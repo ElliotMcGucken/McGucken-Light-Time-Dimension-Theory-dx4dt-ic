@@ -1,0 +1,361 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,helvet,tikz,amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,titlesec,xurl,hyperref}
+\usepackage[margin=0.92in,top=0.95in,bottom=0.92in,headheight=16pt]{geometry}
+\microtypesetup{expansion=true}
+\hypersetup{hidelinks,pdftitle={The Hopf Fibration of the McGucken Sphere}}
+\definecolor{ink}{HTML}{122E46}
+\definecolor{green}{HTML}{11675F}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}McGucken Sphere \quad / \quad Mathematical physics}
+\fancyhead[R]{\small\sffamily\color{green}Null directions and spin frames}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}THE HOPF FIBRATION OF THE McGUCKEN SPHERE}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\titleformat{\section}{\color{ink}\LARGE\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{green}\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titlespacing*{\subsection}{0pt}{4pt}{10pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}\raggedbottom\setlength{\emergencystretch}{2em}
+\linespread{1.115}
+\begin{document}
+\thispagestyle{empty}\vspace*{0.35in}{\sffamily\small\color{green} MATHEMATICAL PHYSICS}\par\medskip\hrule\bigskip
+\section{The Hopf Fibration of the McGucken Sphere}\label{the-hopf-fibration-of-the-mcgucken-sphere}
+
+\subsection{Null propagation, spin frames and twistor incidence}\label{null-propagation-spin-frames-and-twistor-incidence}
+
+\textbf{Abstract.} The McGucken Principle describes a spherically symmetric advance of the fourth dimension at the speed of light from every spacetime event. Fix an event, an observer and a positive radius of its outgoing wavefront. We prove that the normalized two-spinor representatives of the wavefront form the Hopf circle bundle. The determinant of the Hermitian matrix representing a displacement vanishes on the wavefront. Its positive trace fixes the spinor norm, and its rank-one image fixes a complex line. All unit vectors in that line represent the same outgoing direction. We construct smooth local representatives and compute their transition function, whose winding has absolute value one. A second proof identifies the bundle with the spin double cover of the oriented transverse-frame bundle of the round sphere. We then compute the natural connection, its holonomy, the linking of two fibers, and the action of radial expansion. We prove a composition law for secondary fronts, derive the unique rotation-invariant connection on each cut and construct the corresponding flat twistor incidence lines. An explicit Robinson congruence exhibits the Hopf circles on a compactified spatial slice.
+
+\textbf{Theorem.} Write \(B_{p,u}(R)\) for the observer's cut of the future null cone at event \(p\) and radius \(R\). For every \(R>0\) the space of unit spinor representatives over \(B_{p,u}(R)\) is a smooth principal circle bundle isomorphic to \[
+S^1\longrightarrow S^3\xrightarrow{\,h\,} S^2 .
+\] In unnormalized spinor coordinates the family over all positive radii is the product of this bundle with the positive radial half-line. Under the McGucken expansion \(R=c(t-t_0)\), the spinor norm varies as \(\sqrt{c(t-t_0)}\) and the normalized Hopf projection is independent of time.
+
+The proof uses the oriented local Lorentz geometry of outgoing light and its two-spinor representation. The phase circle in the theorem is the set of all representatives of one direction. This definition specifies the physical and mathematical objects on both sides of the projection.
+
+\textbf{Reading guide.} Sections 1--6 derive the projection from the physical front. Sections 7--11 prove its rotational and propagation laws. Sections 12--17 develop quantum, electromagnetic and twistor applications. Section 18 collects the results.
+\clearpage
+\section{1. The physical wavefront and the observer's cut}\label{the-physical-wavefront-and-the-observers-cut}
+
+McGucken proposes that the fourth dimension expands at speed \(c\), with \(dx_4/dt=ic\), spherically from each event. In the programme the wavelength sets the action \(h\) and the sphere's volume enters the proposed account of nonlocality {[}1, 2{]}. The present theorem uses the propagation and rotational symmetry in this physical premise. The coordinate notation \(x_4=ict\) encodes the time coordinate. For the calculation we use the real length coordinate \(x^0=ct\) and Lorentz signature \((+,-,-,-)\).
+
+Let \(T_p\) be the four-dimensional tangent space at an event \(p\), with inner product \(g\). Fix a future-directed unit timelike vector \(u\), so \(g(u,u)=1\). It describes the observer's time axis. On the three-dimensional rest space \(u^\perp\) use the positive inner product \(-g\). A future null displacement \(k\ne0\) satisfies \(g(k,k)=0\). Its observer radius is \(R=g(u,k)>0\). The vector \(v=k-Ru\) obeys \[
+g(u,v)=0,\qquad g(v,v)=-R^2 .
+\] Consequently \(n=v/R\) is a unit spatial vector. Conversely each such \(n\) gives the unique displacement \(k=R(u+n)\) on this cut. These smooth inverse maps identify \[
+B_{p,u}(R)=\{k:g(k,k)=0,\ g(u,k)=R\}
+\quad\text{with}\quad S^2 .
+\] Choose an oriented orthonormal spatial frame to write \(u=(1,\mathbf0)\) and \(k=(R,R\mathbf n)\). In flat spacetime the corresponding wavefront at time \(t\) consists of the actual endpoints \(p+k\) with \(R=c(t-t_0)\). In curved spacetime the construction at \(p\) is exact on its tangent null cone. To obtain a wavefront in spacetime one can follow the associated null geodesics by the exponential map where this map is regular and one-to-one. Global focusing can affect the endpoint surface. The bundle over the initial directions at \(p\) is defined independently of such focusing.
+
+A principal circle bundle over a base \(B\) means a smooth space \(E\) with a projection onto \(B\), a free phase action on \(E\) transitive on each fiber, and smooth product coordinates \(U\times S^1\) over neighborhoods \(U\) of the base. The following sections verify all three properties.
+\clearpage
+\section{2. Fourth-dimensional advance and the null cone}\label{fourth-dimensional-advance-and-the-null-cone}
+
+\textbf{Premise.} At every event the McGucken Principle assigns the same future advance \(dx_4/dt=ic\) and isotropic spatial propagation at speed \(c\). For \(t>t_0\) integration gives \(\Delta x_4=ic(t-t_0)\). Write the real advance as \(R=-i\Delta x_4=|\Delta x_4|\). The sign selects the future branch in this convention. We use \(h\) for the Hopf map when its argument is a spinor and \(h_{\rm P}=2\pi\hbar\) for Planck's constant.
+
+\textbf{Proposition 2.1 (signature).} In the complex-bilinear sum of squares \(dl^2=d\mathbf x\cdot d\mathbf x+dx_4^2\), let \(dx_4=\kappa c\,dt\) with \(|\kappa|=1\). The restriction to real \((t,\mathbf x)\) has real Lorentzian signature precisely for \(\kappa=\pm i\).
+
+\textbf{Proof.} The time coefficient is \(\kappa^2 c^2\). A real unit value of \(\kappa^2\) is \(+1\) or \(-1\). The negative choice gives the single negative direction, with roots \(\pm i\). Conversely both roots give \(d\mathbf x^2-c^2dt^2\). Multiplying by \(-1\) gives the signature used in §1. The bilinear quadratic form is part of this calculation. A Hermitian norm would contain \(|dx_4|^2\) and give a positive time coefficient.
+
+\textbf{Proposition 2.2 (reconstruction from the front).} One can also recover the conformal metric directly from the signal directions. In a rest frame set \(y=c\,dt\). A real quadratic form on displacements has the form \[
+Q(y,v)=a y^2+2y\,b\cdot v+v^TCv,\qquad C=C^T .
+\] Suppose \(Q(1,n)=0\) for every unit \(n\). Subtract the equation at \(-n\) to get \(4b\cdot n=0\) for every \(n\), hence \(b=0\). The remaining equations give \(C_{jj}=-a\) on the coordinate axes and \(C_{jk}=0\) on testing \((e_j+e_k)/\sqrt2\) for \(j\ne k\). Thus \(Q=a(y^2-|v|^2)\). Nondegeneracy excludes \(a=0\). Normalizing the observer's clock sets \(a=1\) in our convention.
+
+The second proof uses the entire sphere of propagation directions. It works pointwise in curved spacetime. Applied at every event, it determines a Lorentzian conformal class wherever the front data and local frames vary smoothly. A choice of positive metric scale is still required to compare lengths.
+\clearpage
+\section{3. Every point generates another sphere}\label{every-point-generates-another-sphere}
+
+Work in the inertial chart of §1. Write \(M_p(R)\) for the spatial points \(\mathbf x_0+Rn\) at time \(t_0+R/c\), and set \(M_p(0)=\{p\}\). Its area for \(R>0\) is \(4\pi R^2\). The union of these cuts is the future null cone, including its apex. Indeed \(\Delta x^0=R\) and \(|\Delta\mathbf x|=R\) characterize the cuts, and solving the future null equation recovers exactly this family.
+
+\textbf{Theorem 3.1 (outer envelope).} Let \(R,r>0\). Each \(q\in M_p(R)\) generates a new front of radius \(r\). At the common time \(t_0+(R+r)/c\) the union of all secondary surfaces is the closed shell \[
+|R-r|\ \leq\ |\mathbf x-\mathbf x_0|\ \leq\ R+r .
+\] Its outer boundary is exactly \(M_p(R+r)\). For each point of the outer boundary there is a unique intermediate generator \(q\).
+
+\textbf{Proof.} A point of the union has displacement \(Rn+rm\) for two unit vectors. Squaring gives \(R^2+r^2+2Rr(n\cdot m)\). Every dot product in \([-1,1]\) occurs. Rotating both vectors together gives every orientation for each nonzero length. The zero vector occurs precisely when \(R=r\) and \(m=-n\). The maximum length requires \(n\cdot m=1\), hence \(n=m\). For endpoint \(\mathbf x_0+(R+r)n\) the sole intermediate point is \(\mathbf x_0+Rn\). This proves the assertion.
+
+\textbf{Composition.} Let \(T_{R,r}\) take a generating point to its outer contact point. Its action on directions is the identity and \[
+T_{R+r,s}\circ T_{R,r}=T_{R,r+s}.
+\] The equality follows by adding the three radii along the same ray. An arbitrary point of a secondary sphere can propagate in any direction. The outer contact condition selects just the continued direction. Section 10 proves the corresponding composition on entire phase circles.
+
+This is the geometric envelope part of Huygens' construction. A wave equation additionally prescribes amplitudes, interference and the support of its Green function. For example, the shell computation itself includes interior points. It is the extremal radius that picks out the continuing front.
+\clearpage
+\section{4. Rank-one factorization and phase}\label{rank-one-factorization-and-phase}
+
+Fix the spatial frame of §1. Associate to any real four-vector \(k\) the Hermitian matrix \[
+K(k)=\frac12\begin{pmatrix}
+k^0+k^3 & k^1-i k^2\\
+k^1+i k^2 & k^0-k^3
+\end{pmatrix}.
+\] The entries recover \(k\): the trace gives \(k^0\), the diagonal difference gives \(k^3\), and twice the lower off-diagonal entry gives \(k^1+i k^2\). Multiplication gives \[
+4\det K=(k^0)^2-(k^1)^2-(k^2)^2-(k^3)^2 .
+\] Thus future null displacements correspond bijectively to nonzero positive Hermitian matrices of rank one. Indeed a Hermitian matrix with positive trace \(R\) and zero determinant has eigenvalues \(R\) and \(0\).
+
+\textbf{Lemma 1.} On \(B_{p,u}(R)\), the matrix \(P=K/R\) is the orthogonal projector onto a one-dimensional complex subspace. Its complete set of factorizations is \[
+P=zz^\dagger,\qquad z^\dagger z=1,\qquad z\sim e^{i\chi}z .
+\] Here \(\dagger\) denotes conjugate transpose and \(\chi\) is real modulo \(2\pi\).
+
+\textbf{Proof.} Pick a unit eigenvector \(z\) for eigenvalue one of \(P\). Both \(P\) and \(zz^\dagger\) act as the identity on the span of \(z\) and vanish on its orthogonal complement. Conversely the image of \(ww^\dagger\) for a unit \(w\) is the span of \(w\). Equality with \(zz^\dagger\) requires \(w=\lambda z\) and the norms require \(|\lambda|=1\). Each such \(\lambda\) indeed preserves the projector. This proves both necessity and sufficiency.
+
+With \(\xi=\sqrt R\,z\) the dimensional factorization is \(K=\xi\xi^\dagger\) and \(\xi^\dagger\xi=R\). Since \(k\) is a displacement here, \(\xi\) has units of square root of length. The same rank-one identity is often written for a photon four-momentum, in which case the normalization has different units. Only the direction and the normalized bundle enter the angular theorem.
+
+The factorization also identifies the base with \(\mathbb{CP}^1\), the set of complex lines in \(\mathbb C^2\). A line determines its orthogonal projector uniquely. Conversely every such projector gives a point of the cut by the inverse matrix formula. The physical direction is thus recoverable from its complex line without choosing any particular vector on it.
+\clearpage
+\section{5. Global construction before any local coordinates}\label{global-construction-before-any-local-coordinates}
+
+Write the three Hermitian Pauli matrices as \[
+\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\] They have trace zero and \(\operatorname{tr}(\sigma_i\sigma_j)=2\delta_{ij}\) by multiplication. In particular \(K=(k^0I+\mathbf k\cdot\sigma)/2\) and \(k^j=\operatorname{tr}(K\sigma_j)\).
+
+\textbf{Theorem 5.1 (global inverse image).} Let \(\mathcal C_R\) be the positive semidefinite rank-one Hermitian matrices of trace \(R>0\). The map \(\Phi(\xi)=\xi\xi^\dagger\) has inverse image \[
+\Phi^{-1}(\mathcal C_R)=S^3_R=\{\xi\in\mathbb C^2:\xi^\dagger\xi=R\}.
+\] Here the subscript labels the physical radius. The Euclidean radius in spinor coordinates is \(\sqrt R\). The projection onto the physical front is \[
+\boxed{\quad\mathbf x=\mathbf x_0+\xi^\dagger\boldsymbol\sigma\xi,\qquad
+\xi^\dagger\xi=|\Delta x_4|=c(t-t_0).\quad}
+\]
+
+\textbf{Proof.} Every nonzero column gives a positive matrix since \(v^\dagger\Phi(\xi)v=|\xi^\dagger v|^2\). Its image is the span of \(\xi\) and its trace is \(\xi^\dagger\xi\). These facts give the entire inverse image in one equality. Lemma 1 proves surjectivity. The trace identities above recover \(\mathbf x-\mathbf x_0\), proving the displayed formula.
+
+For smoothness the gradient of the real function \(|\xi|^2\) is \(2\xi\), nonzero on this level. The level is compact and scaling identifies it with the unit three-sphere. Its simple connectivity follows by approximating a loop by finitely many short geodesic arcs inside convex coordinate balls. The original loop deforms to this polygon inside those balls. Choose a point missed by the polygon and contract the polygon after stereographic projection onto \(\mathbb R^3\).
+
+For a tangent variation \(v\), \(D\Phi_\xi(v)=v\xi^\dagger+\xi v^\dagger\). Write \(v=b\xi+w\) with \(w^\dagger\xi=0\). Tangency gives \(\operatorname{Re}b=0\) and \(D\Phi_\xi(v)\xi=Rw\). Thus the kernel is exactly \(\mathbb R i\xi\). The differential has rank two everywhere on the level. Section 6 gives the local products and reads their transition from this global map.
+\clearpage
+\section{6. The Hopf projection and its single winding}\label{the-hopf-projection-and-its-single-winding}
+
+The normalized vectors \(z=(z_1,z_2)\) obey \(|z_1|^2+|z_2|^2=1\). In four real coordinates they form \(S^3\). Equating \(zz^\dagger\) with \(K/R\) gives the projection \[
+h(z)=\big(2\operatorname{Re}(\bar z_1z_2),\
+2\operatorname{Im}(\bar z_1z_2),\ |z_1|^2-|z_2|^2\big).
+\] Its squared norm is \((|z_1|^2+|z_2|^2)^2=1\). Lemma 1 proves that \(h\) is onto and identifies its fibers with the orbits of the free action \(z\mapsto ze^{i\chi}\).
+
+\textbf{Lemma 2.} The projection has smooth local sections whose equatorial transition winds once.
+
+\textbf{Proof.} Let \(U_N\) omit the south pole and \(U_S\) omit the north pole. On these charts define \[
+s_N(n)=\frac{(1+n_3,\ n_1+i n_2)^T}{\sqrt{2(1+n_3)}},
+\qquad
+s_S(n)=\frac{(n_1-i n_2,\ 1-n_3)^T}{\sqrt{2(1-n_3)}} .
+\] The formulas are smooth even at the included poles. Direct substitution gives norm one and \(h(s_j(n))=n\). Product coordinates on either chart send \((n,\lambda)\) to \(\lambda s_j(n)\), with inverse \(z\mapsto(h(z),s_j(h(z))^\dagger z)\). On the overlap use \(n_1+i n_2=\sin\theta\,e^{i\phi}\). Cancellation gives \[
+s_S=e^{-i\phi}s_N .
+\] For a positively oriented traverse in increasing \(\phi\), this transition has winding \(-1\). Changing either local section multiplies it by a phase function extending over the corresponding closed hemisphere. The boundary loop of such a function shrinks to a constant through concentric circles in the disk and therefore has winding zero. The absolute winding of the transition remains one. A global section would trivialize both hemispheres with identical boundary values and winding zero, an impossibility.
+
+\textbf{Conclusion of the first proof.} The projection just constructed is the complex Hopf map {[}3{]}. The explicit inverse charts prove it is a smooth principal bundle. The winding calculation exhibits its nontrivial topology. Every step started at a point of the physical direction sphere or at a representative of that point. At the north pole the fiber is \((e^{i\chi},0)\), and at the south pole it is \((0,e^{i\chi})\). Those two circles already display how different points on the physical sky have disjoint families of representatives.
+\clearpage
+\section{7. A second proof from rotations}\label{a-second-proof-from-rotations}
+
+There is an intrinsic route starting with the oriented round direction sphere. A rotation \(A\in SO(3)\) carries a reference north direction \(e_3\) to \(Ae_3\). Specifying \(Ae_1\) then fixes a unit transverse vector, and \(Ae_2=(Ae_3)\times(Ae_1)\) completes the frame. The projection \(A\mapsto Ae_3\) is therefore the oriented transverse-frame bundle. Its stabilizer at \(e_3\) is the circle of rotations about that axis.
+
+To lift rotations, use unit quaternions \(q=a+bi+cj+dk\), where \(i^2=j^2=k^2=ijk=-1\). Identify imaginary quaternions with oriented spatial vectors. Conjugation \(\rho(q)v=qvq^{-1}\) preserves their inner product and orientation. Indeed quaternion norm is multiplicative, and the unit quaternions form the connected sphere \(S^3\). For a unit imaginary axis \(v\), multiplication shows that \(q=\cos(\alpha/2)+v\sin(\alpha/2)\) fixes \(v\) and rotates its orthogonal plane through \(\alpha\). Every proper rotation has a fixed unit axis: its nonreal eigenvalues occur in conjugate pairs and its determinant is one. Its action on the perpendicular plane is a planar rotation. Thus \(\rho\) is onto. A quaternion in its kernel commutes with \(i,j,k\) and hence is a real unit, \(+1\) or \(-1\). The half-angle formula gives smooth local lifts near the identity and their translates near every rotation. This is the spin double cover.
+
+Now fix the reference axis \(i\) and project \(q\) to \(qiq^{-1}\). The fiber over \(i\) consists exactly of the units commuting with \(i\), namely \(e^{i\chi}\). The fiber over \(qiq^{-1}\) is therefore \(q e^{i\chi}\). This realizes the homogeneous space \(S^3/S^1=S^2\). To identify the map with §6, write \(q=\bar z_1+j\bar z_2\) with \(z_1,z_2\) complex in the \(1,i\) plane. Right multiplication by \(e^{-i\chi}\) multiplies both \(z_1,z_2\) by that phase. More explicitly the rotation \(qiq^{-1}\) equals \[
+(|z_1|^2-|z_2|^2)i
++2\operatorname{Im}(\bar z_1z_2)j
+-2\operatorname{Re}(\bar z_1z_2)k .
+\] Thus the coordinates in the oriented frame \((-k,j,i)\) reproduce \(h(z)\) term by term. This proves the same theorem directly from rotations and their spin lift.
+
+In the quaternion convention above a spinor phase change through \(\chi\) rotates the transverse frame about its axis through \(-2\chi\). A full \(2\pi\) rotation of the frame sends its chosen lift to its negative. The spin transition of winding \(-1\) therefore induces a frame transition of absolute winding two. This is why attaching a transverse \emph{frame} to each direction and attaching a normalized \emph{spin representative} yield different total spaces, \(SO(3)\) and \(S^3\) respectively. Both project to the same physical sky.
+\clearpage
+\section{8. Uniqueness of the lift and of the connection}\label{uniqueness-of-the-lift-and-of-the-connection}
+
+\textbf{Theorem 8.1.} The spin cover of the oriented transverse frames over a round direction sphere is unique up to covering isomorphism. Its lifted projection to directions is the Hopf bundle, up to orientation of the circle.
+
+\textbf{Proof.} A unit spinor is the first column of precisely one special unitary matrix, \[
+U(z)=\begin{pmatrix}z_1&-\bar z_2\\z_2&\bar z_1\end{pmatrix}.
+\] Thus \(SU(2)\) acts freely and transitively on unit spinors. The stabilizer of the \emph{line} through \((1,0)^T\) is \(\operatorname{diag}(e^{i\chi},e^{-i\chi})\). It is also the stabilizer of the north projector. This gives the homogeneous projection \(SU(2)\to SU(2)/U(1)\). A null flag here consists of a future direction and a unit transverse reference vector. It determines an oriented frame by the cross product. Its space is \(UT(S^2)\cong SO(3)\).
+
+Section 7 constructs a connected double cover with simply connected total space by §5. For any other simply connected cover, match basepoints and send an endpoint of a path upstairs to the endpoint of the lift of its projected path in the second cover. Simple connectivity makes path choices homotopic with fixed endpoints. Lifting the homotopy fixes the endpoint by discreteness of the fiber. These lifting facts follow by subdividing the parameter interval or square into evenly covered neighborhoods. Reversing the procedure gives the inverse. This proves uniqueness over the frames and hence over the directions. The circle angle doubles in magnitude under projection to frames, so the frame bundle has absolute Chern number two.
+
+\textbf{Theorem 8.2.} At fixed \(R\) there is exactly one \(SU(2)\)-invariant real principal connection normalized to take value one on \(i\xi\). It is \[
+\alpha_R=-\frac{i}{R}\xi^\dagger d\xi .
+\] \textbf{Proof.} Tangency makes the expression real. It evaluates to one on \(i\xi\) and is invariant under constant phase and unitary multiplication. The difference of any two such connections vanishes on vertical vectors and is phase invariant. It therefore evaluates on a base tangent vector independently of the lift and of the representative. This defines a smooth rotation-invariant one-form on the base. At a fixed direction a rotation by \(\pi\) about that axis negates every tangent vector. Invariance forces the covector to vanish there, hence everywhere by transitivity. This proves uniqueness on each cut. On the radial family an added term \(f(R)dR\) would preserve rotation invariance. Choosing the positive dilations to be horizontal fixes that remaining freedom.
+\clearpage
+\section{9. Connection, solid angle, and linking}\label{connection-solid-angle-and-linking}
+
+The round metric on the unit spinors defines horizontal transport. At \(z\), the phase tangent is \(iz\). For a tangent displacement \(dz\), differentiating \(z^\dagger z=1\) shows that \(z^\dagger dz\) is purely imaginary. Hence the real one-form \[
+\alpha=-i z^\dagger dz
+\] takes value one on \(iz\). Its kernel is precisely the round-metric orthogonal complement of the fiber tangent, since the real inner product with \(iz\) is \(\operatorname{Re}(-i z^\dagger dz)\). Under a variable phase \(z\mapsto e^{i\chi}z\) the form becomes \(\alpha+d\chi\).
+
+On the north chart write \(s_N=(\cos(\theta/2),e^{i\phi}\sin(\theta/2))^T\). Its pullback of \(\alpha\) and the south pullback satisfy \[
+A_N=\tfrac12(1-\cos\theta)d\phi,\qquad A_S=A_N-d\phi .
+\] They have the same exterior derivative, \[
+F=\tfrac12\sin\theta\,d\theta\wedge d\phi,\qquad
+\frac1{2\pi}\int_{S^2}F=1 .
+\] These signs use the phase action and the orientation \(d\theta\wedge d\phi\) in the interior of the spherical chart. Using the inverse transition exchanges the sign of its winding. The flux computation and the transition calculation agree because the two oriented hemisphere boundaries traverse the equator oppositely.
+
+For a horizontal lift \(z=e^{i\chi}s_N(n)\) one has \(d\chi=-A_N\). Stokes' theorem therefore gives phase \(\exp(-i\Omega/2)\) around a contractible chart loop bounding oriented solid angle \(\Omega\). For a loop crossing charts subdivide a spanning surface and use the transition on internal boundaries. Internal contributions cancel modulo \(2\pi\). Two spanning surfaces change \(\Omega\) by an integer multiple of \(4\pi\), leaving the phase unchanged. This statement concerns transport along a loop of \emph{directions}. Direct outward propagation at fixed direction has constant normalized spinor as a possible lift.
+
+The two pole fibers in §6 also give an explicit linking computation. Write \(z_2=x+iy\). The subset \(y=0,\ x\ge0\) in \(S^3\) is a hemisphere of the two-sphere \(|z_1|^2+x^2=1\). Its boundary is the north fiber \(z_2=0\). The south fiber meets its interior once, at \((z_1,z_2)=(0,1)\), transversely since its tangent there points in the \(y\) direction. By the oriented intersection definition of linking, the absolute linking number is one. Every other ordered pair of distinct directions can be moved continuously to this pole pair while keeping the directions distinct: move the first by a rotation, then move the second in the complement of the first. The lifted circles stay disjoint during the motion, preserving their linking number.
+\clearpage
+\section{10. Expansion, covariance and the apex}\label{expansion-covariance-and-the-apex}
+
+\textbf{Proposition.} Over the punctured future cone the spinor bundle is the radial product of the Hopf bundle. With a chosen unit of length the diffeomorphism and inverse are \[
+(R,z)\longmapsto \xi=\sqrt R\,z,\qquad
+\xi\longmapsto(\xi^\dagger\xi,\ \xi/\sqrt{\xi^\dagger\xi}) .
+\] Indeed the first map has image \(\mathbb C^2\setminus\{0\}\), and direct substitution gives both inverse identities. In these coordinates the projection sends \((R,z)\) to \((R,h(z))\). Advancing from \(R_1\) to \(R_2\) acts by \(\xi\mapsto\sqrt{R_2/R_1}\,\xi\). This map commutes with the circle action and covers \(k\mapsto(R_2/R_1)k\) on displacements. Thus it preserves the entire bundle, including the angular connection and transition. The speed \(c\) enters when this family is parameterized by the observer's elapsed time. The angular bundle at one radius uses only the direction sphere and its spin geometry.
+
+At \(R=0\) the unnormalized spinor equals zero. Multiplication by any phase fixes this point, and a propagation direction cannot be extracted there by dividing by \(R\). Geometrically, each event supplies an apex from which all future directions can emanate. For any prescribed positive radius the construction over that event's sky works in full. This describes precisely how the circle bundle belongs to the emerging fronts.
+
+\textbf{Change of spin frame.} Let \(L\) be a complex two-by-two matrix with determinant one. Then \(K\mapsto LKL^\dagger\) is real-linear on Hermitian matrices, preserves the Lorentz quadratic form by the determinant identity, and preserves future null positivity. If \(K=Rzz^\dagger\) with \(|z|=1\), the transformed cut variables are \[
+R'=R\|Lz\|^2,\qquad z'=Lz/\|Lz\|.
+\] Both the scale and the transformed line are independent of the choice of the original phase. The map on normalized vectors commutes with phase multiplication and has inverse obtained from \(L^{-1}\). For a unitary \(L\) the radius remains fixed. For a boost the transformed radius can depend on direction. Thus a choice of observer specifies a cut, while the projection to projective future-null directions is compatible with spin-frame changes even across different cuts.
+\clearpage
+\section{11. Transport from one generating event to the next}\label{transport-from-one-generating-event-to-the-next}
+
+\textbf{Theorem 11.1.} Along an outer contact ray of §3, write \(k_1=R(1,n)\) and \(k_2=r(1,n)\) in a common inertial frame. Their matrices have the same normalized projector \(P_n\). For any unit \(z\) on its line, \[
+K(k_1)+K(k_2)=(R+r)P_n,\qquad
+\xi_1=\sqrt R\,z,\quad \xi_2=\sqrt r\,z,\quad
+\xi_{12}=\sqrt{R+r}\,z .
+\] Consequently the positive scaling lift of the contact map is \[
+\widetilde T_{R,r}(\xi)=\sqrt{\frac{R+r}{R}}\,\xi,\qquad
+\widetilde T_{R+r,s}\widetilde T_{R,r}=\widetilde T_{R,r+s}.
+\] \textbf{Proof.} The matrix assignment is linear. Equality of directions makes both projectors equal by §4. Taking a square root of their summed trace gives the stated representative. Multiplication of the positive scale factors proves composition. Conversely, for secondary direction \(m\) one has \[
+4\det(K(k_1)+K(k_2))=2Rr(1-n\cdot m).
+\] The sum stays rank one precisely for outer contact. This algebraic equality condition recovers the geometric equality condition in the triangle inequality. Adding the spinors themselves would introduce cross terms in their quadratic map.
+
+\textbf{Radial derivative.} Differentiate the fixed-ray lift \(\xi(t)=\sqrt{c(t-t_0)}\,z\) for \(t>t_0\). Then \[
+\dot\xi=\frac{c}{2R}\xi,\qquad
+\boxed{\frac{d}{dt}(\xi^\dagger\xi)=c},\qquad
+\frac{d}{dt}(\xi^\dagger\boldsymbol\sigma\xi)=cn .
+\] An arbitrary phase choice adds \(i\dot\chi\,\xi\) to the first equation and cancels from the two quadratic equations. On the whole punctured spinor space the radial connection is \[
+\alpha=\frac{\operatorname{Im}(\xi^\dagger d\xi)}{\xi^\dagger\xi}
+=-i z^\dagger dz,\qquad z=\xi/\sqrt R.
+\] Indeed \(\xi^\dagger d\xi=dR/2+Rz^\dagger dz\). This gives zero on positive radial dilation and agrees with \(\alpha_R\) on every fixed level. The term \(dR/2\) explains why a fixed-level formula requires care when differentiating across levels.
+\clearpage
+\section{12. The quantum ray and its angular geometry}\label{the-quantum-ray-and-its-angular-geometry}
+
+The same normalized columns parameterize pure states of a two-dimensional complex Hilbert space. In this section a qubit means a unit vector modulo common phase, with the Born probability rule when probabilities are discussed. Normalization \(z=\xi/\sqrt R\) removes the physical units at every \(R>0\).
+
+\textbf{Theorem 12.1.} The Bloch map of a pure qubit equals the normalized direction map. If \(z,w\) correspond to directions \(n,m\) enclosing angle \(\gamma\), then \[
+P_n=zz^\dagger=\tfrac12(I+n\cdot\sigma),\qquad
+|\langle z,w\rangle|^2=\frac{1+n\cdot m}{2}=\cos^2(\gamma/2).
+\] \textbf{Proof.} The first identity is the factorization on the unit cut. Multiply the two projectors and take the trace. The spinor expression gives \((z^\dagger w)(w^\dagger z)\). The matrix expression gives \((2+2n\cdot m)/4\) by §5. In particular orthogonal states map to antipodal directions. With the Born rule the probability of obtaining the first state in a measurement on the second is exactly this overlap. The identity itself follows from matrix multiplication.
+
+\textbf{Metric.} The quotient norm of a variation is the least squared norm among its lifts differing by vertical phase. Minimizing \(\|dz+i b z\|^2\) over real \(b\) gives \[
+ds^2_{\rm FS}=dz^\dagger dz-|z^\dagger dz|^2
+=\tfrac14(d\theta^2+\sin^2\theta\,d\phi^2).
+\] For the last equality the north section gives \(ds_N^\dagger ds_N=d\theta^2/4+\sin^2(\theta/2)d\phi^2\) and \(|s_N^\dagger ds_N|^2=\sin^4(\theta/2)d\phi^2\). This is the Fubini--Study metric in the convention with orthogonal states at distance \(\pi/2\).
+
+\textbf{Phase weights.} In a representation of circle weight \(m\in\mathbb Z\) a phase \(e^{i\chi}\) acts by \(e^{im\chi}\). Its transition is the \(m\)th power and its holonomy is \(\exp(-im\Omega/2)\). In the helicity convention \(m=2s/\hbar\) the phase becomes \(\exp(-is\Omega/\hbar)\) for angular momentum \(s\). For \(s=\pm\hbar\) the two phases are \(e^{\mp i\Omega}\). The selection of a representation specifies which field is transported. The global phase of one spinor leaves the direction and every projector expectation unchanged.
+\clearpage
+\section{13. Direction space and electromagnetic flux}\label{direction-space-and-electromagnetic-flux}
+
+Two spheres occur in applications of the preceding calculation. The sky at \(p\) parameterizes null generators. An embedded spatial surface \(S\) can instead be a surface through which a gauge field has flux. Even when the endpoint map identifies the two bases smoothly, the bundle supplying the connection must be specified.
+
+\textbf{Proposition 13.1.} Let \(P_{\rm em}\) be an electromagnetic principal circle bundle over a spatial region containing a closed oriented surface \(S\). If its restriction admits a smooth section, its normalized curvature flux on \(S\) is zero.
+
+\textbf{Proof.} A section \(s\) gives product coordinates \((x,\lambda)\mapsto s(x)\lambda\) since the action is free and transitive on every fiber. Pull back the real connection by \(s\) to obtain a single one-form \(A\) on \(S\). The abelian curvature is \(dA\). Stokes' theorem yields \(\int_S dA=0\). In local gauges the same calculation yields \[
+\frac{1}{2\pi}\int_{S^2} F
+=\frac{1}{2\pi}\oint_{\rm equator}(A_N-A_S)
+\] with equatorial orientation induced from the north. The right side is the integer winding in the flux convention of §9. A physical magnetic field may require charge and unit conversion factors to give this normalized \(F\).
+
+\textbf{Test of the proposed section.} The supplied manuscript {[}4{]} identifies the fixed sign \(+ic\) with a section of the electromagnetic phase bundle. Such an identification would require a rule assigning actual phase representatives compatible with gauge transitions. A constant sign is a section of a time-orientation choice. A section of a circle bundle with transition \(g\) requires phase functions satisfying \(\lambda_N=g\lambda_S\) on the overlap. The constant choice on both charts satisfies this equation only for \(g=1\) in those charts.
+
+\textbf{Counterexample to implication from orientation alone.} Take the time-oriented region \(\mathbb R\times(\mathbb R^3\setminus\{0\})\) with its flat metric and the same local future advance everywhere. Pull the Hopf bundle back along \((t,\mathbf x)\mapsto\mathbf x/|\mathbf x|\). On every centered spatial sphere the normalized curvature flux is one by §9. The removed line is outside the domain. The future time axis exists globally there, while the circle bundle has no global section. Thus an electromagnetic model identifying the two choices must supply its own compatibility law. With that law in the form of a section, Proposition 13.1 proves the zero-flux conclusion.
+\clearpage
+\section{14. Incidence of two events in twistor space}\label{incidence-of-two-events-in-twistor-space}
+
+In flat spacetime write \(x=(x^0,\mathbf x)\) with coordinates in common length units. Define \[
+X=x^0I+\mathbf x\cdot\sigma,\qquad
+\widetilde X=x^0I-\mathbf x\cdot\sigma .
+\] Direct multiplication gives \(X\widetilde X=((x^0)^2-|\mathbf x|^2)I\). The tilde denotes the adjugate. We use the adjugate in incidence so that the spinor in its kernel represents the outgoing direction of §6. Using \(X\) instead exchanges the two antipodal spinor lines. This sign choice matters when identifying a ray.
+
+\textbf{Construction.} Let \(\mathbb T=\mathbb C^2\oplus\mathbb C^2\), with elements \(Z=(\omega,\pi)\) and Hermitian form \[
+H(Z,W)=\omega^\dagger\pi_W+\pi^\dagger\omega_W .
+\] The coordinates \((\omega+\pi)/\sqrt2,(\omega-\pi)/\sqrt2\) give signature \((2,2)\) in fixed units. Projective twistor space consists of nonzero pairs modulo common nonzero complex scaling. Each event defines \[
+L_x=\{[i\widetilde X\pi,\pi]:[\pi]\in\mathbb{CP}^1\}.
+\] This graph is a projective line. Hermiticity gives \(H(Z,W)=0\) for every pair on its vector graph. Conversely a two-dimensional totally null subspace projecting invertibly onto the second summand has graph \(\omega=B\pi\). Vanishing of \(H\) on all pairs gives \(B^\dagger+B=0\). Hence \(B=i\widetilde X\) for a unique event. These two directions of the argument recover the flat affine chart.
+
+\textbf{Theorem 14.1.} Two distinct events have incident lines meeting in one point exactly when their separation is null.
+
+\textbf{Proof.} A common representative requires \((\widetilde X-\widetilde Y)\pi=0\). A nonzero solution exists precisely at zero determinant. Distinct events make the matrix nonzero, hence rank one at null separation. Its kernel is then one complex line. For \(y-x=R(1,n)\) the kernel of \(I-n\cdot\sigma\) is exactly the image of \(P_n\). Thus the point shared by the lines identifies the same spinor line as the Hopf projection. Conversely, fixing that point on \(L_x\) gives the complete straight null line \(x+\lambda(1,n)\), \(\lambda\in\mathbb R\), by the same kernel equation. The future half has \(\lambda>0\).
+\clearpage
+\section{15. Conformal transformations and the Euclidean real structure}\label{conformal-transformations-and-the-euclidean-real-structure}
+
+\textbf{Conformal action.} The determinant-one linear transformations preserving \(H\) form \(SU(2,2)\). For blocks \(A,B,C,D\) their action sends the graph matrix \(Y=i\widetilde X\) to \[
+Y'=(AY+B)(CY+D)^{-1}
+\] where defined. This follows by transforming both columns of the graph and solving for the new second coordinate. Preservation of \(H\) makes the new graph skew-Hermitian. The inverse transformation gives a local inverse. The action preserves intersections and hence null separation by §14. Its derivative preserves the cone by differentiating along null straight lines and using the inverse. Proposition 2.2 proves conformality. Scalar central elements act trivially in projective space. This construction realizes the flat conformal action directly {[}5{]}. Pointwise knowledge of the conformal metric in a general spacetime leaves its curvature unrestricted.
+
+\textbf{Wick continuation.} Put \(x^0=-ix_4\) for real Euclidean \(x_4\). The incidence matrix becomes \(B_E=x_4I-i\mathbf x\cdot\sigma\), with determinant \(x_4^2+|\mathbf x|^2\). Define \[
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+jv=J\bar v,\qquad \mathcal J(\omega,\pi)=(j\omega,j\pi).
+\] Then \(j^2=-I\) and \(J\bar\sigma_kJ^{-1}=-\sigma_k\) by multiplication. Hence \(B_Ej=jB_E\) and \(\mathcal J\) preserves each Euclidean graph. On its projective parameter the map is \([a,b]\mapsto[-\bar b,\bar a]\). The two columns are orthogonal, giving antipodes by §12. This is an action within each Euclidean line. A physical parity action on fields additionally specifies the action on spacetime and on the field representation.
+
+\textbf{The compact fibration.} For \(Z\ne0\), \(Z,\mathcal JZ\) are linearly independent since dependence would imply \(-1=|\lambda|^2\). Their complex span is a quaternionic line. Every nonzero vector of this plane generates the same plane with its transform. Thus sending \([Z]\) to that plane gives fibers \(\mathbb{CP}^1\). A quaternionic line in \(\mathbb H^2\) has either a unique slope in \(\mathbb H\) or is vertical. The two slope charts are related by inversion, so the base is the one-point compactification of \(\mathbb R^4\), namely \(S^4\). Each slope chart trivializes the line by one component, giving local projective products. This proves \(\mathbb{CP}^1\to\mathbb{CP}^3\to\mathbb{HP}^1\cong S^4\).
+\clearpage
+\section{16. An explicit Robinson congruence}\label{an-explicit-robinson-congruence}
+
+The Hopf circles over one sky live in a space of spinors. A Robinson congruence gives a second realization in compactified physical space. We derive an example to identify the extra data determining it. A congruence here means a family of rays with one smooth direction through each event. Coordinates are \((T,x,y,z)\) with \(T=ct\).
+
+\textbf{Construction.} Fix \(a>0\) and a non-null twistor \(W=(a e,e)\), \(e=(1,0)^T\), so \(H(W,W)=2a\). Intersect each incidence line with the projective hyperplane \(H(W,Z)=0\). Section 14 gives \[
+[a+i(T-z)]\pi_1-i(x-iy)\pi_2=0.
+\] Put \(w=x-iy\), \(u=T-z\) and \(D=|w|^2+u^2+a^2\). A representative of the unique kernel is \(\pi=(w,u-ia)^T\). It never vanishes. The second component provides a global affine coordinate \(\zeta=w/(u-ia)\) on this family. Applying the normalized Hopf map yields \[
+n=\frac{(2(xu+ay),\,2(yu-ax),\,x^2+y^2-u^2-a^2)}{D}.
+\] \textbf{Ray test.} Let \(V=\partial_T+n\cdot\nabla\). Then \(Vw=2w(u+ia)/D\) and \(Vu=2(u^2+a^2)/D\). The quotient rule gives \(V\zeta=0\). Hence \(Vn=0\), since \(n\) depends only on the projective coordinate. Each integral curve in spacetime has constant unit spatial direction and is a straight future null ray. Conversely the incident point on \(L_x\) is orthogonal to \(W\) along the entire ray by §14.
+
+\textbf{Optical test.} At fixed \(T\) set \(b=(x,y,z-T)\), \(d=b_3\) and \(e_3=(0,0,1)\). The numerator of \(n\) is \(N=-2db-2a\,e_3\times b+(|b|^2-a^2)e_3\). For a variation \(v\), the symmetric part of \(DN\) is \(-2dI\) since the terms \(-2be_3^T+2e_3b^T\) and the cross product are skew. Project \(Dn\) onto the transverse plane on both sides using \(P=I-nn^T\). Differentiating \(1/D\) contributes a term killed by \(Pn=0\). Thus \(P\,\mathrm{sym}(Dn)P=(-2d/D)P\). Its transverse trace-free part vanishes, proving zero shear. At \(b=0\) the transverse derivative is \(-2a^{-1}e_3\times v\), exhibiting twist.
+\clearpage
+\section{17. Circles on a spatial slice and their scale}\label{circles-on-a-spatial-slice-and-their-scale}
+
+Fix \(T\) and use \(b,d,D\) from §16. Inverse stereographic projection at scale \(a\) maps the slice into a unit three-sphere by \[
+Y=\frac{1}{D}\big(2ab_1,2ab_2,2ab_3,|b|^2-a^2\big).
+\] The norm is one by expansion. Away from the missing pole \((0,0,0,1)\) the inverse is \(b=a(Y_1,Y_2,Y_3)/(1-Y_4)\). Let \(s\) denote Euclidean arclength along a \emph{spatial} integral curve \(db/ds=n\). The formula in §16 gives \(b\cdot n=-d\). Differentiating the projection then gives \[
+\frac{dY}{ds}=\frac{2a}{D}(Y_2,-Y_1,Y_4,-Y_3).
+\] After a positive change of parameter, both complex coordinates \(Y_1+iY_2\) and \(Y_3+iY_4\) rotate by the same phase. The completed curves are precisely Hopf circles. The slice pattern translates along \(z\) with speed \(c\) because it depends on \(z-T\). A spatial streamline holds time fixed. A photon trajectory follows \(V\) and is straight in spacetime.
+
+\textbf{Radius calculation.} In complex coordinates every fiber except the one through the missing pole can be written \(Y_3+iY_4=(A+iB)(Y_1+iY_2)\) with real \(A,B\). Inverting gives \[
+b_3=A b_1-B b_2,\qquad
+|b|^2-a^2=2a(B b_1+A b_2).
+\] The plane in the first equation contains the center \((aB,aA,0)\) of the sphere in the second. The intersection circle therefore has radius \(a\sqrt{1+A^2+B^2}\). Its minimum is \(a\), attained on \(b_3=0\), \(b_1^2+b_2^2=a^2\). The exceptional fiber projects to the axis \(b_1=b_2=0\) completed at infinity.
+
+\textbf{Scale convention.} In the particle interpretation assign a momentum spinor \(\pi_W\) to the lower component of \(W\), normalized by \(E=c\|\pi_W\|^2\), and spin projection \(s_{\rm hel}=H(W,W)/2\). For \(W=\lambda(a e,e)\) these definitions give \(s_{\rm hel}=|\lambda|^2a\) and \(a=s_{\rm hel}c/E\). Reversing the sign gives the opposite twist with radius \(|a|\). For \(|s_{\rm hel}|=\hbar\) and \(E=\hbar\omega\) the minimum is \(c/\omega\). At \(E_{\rm P}=\hbar c/\ell_{\rm P}\) it equals \(\ell_{\rm P}\). Equality to a proposed first radius uses \(R_1=\ell_{\rm P}\) as an additional scale choice.
+\clearpage
+\section{18. What the expanding sphere determines}\label{what-the-expanding-sphere-determines}
+
+\textbf{The point and its front.} At each generating event, spherical propagation identifies the complete set of future null directions. The family of fronts determines the local Lorentzian quadratic form up to scale. The observer's clock and the specified advance assign a radius to each cut. In the tangent space these constructions are available even where global spacetime geometry is curved.
+
+\textbf{The global bundle.} The trace of the positive rank-one displacement matrix fixes the spinor norm. Taking the entire inverse image of the cut yields a three-sphere. The geometric rotation construction recovers that same three-sphere as the simply connected spin cover of the transverse frames. The unit winding is measured by the chart transition, the curvature flux and the linking of distinct fibers. These computations refer to the same projection.
+
+\textbf{Propagation.} The following equalities hold together in a common inertial chart along a generating ray, \[
+\boxed{\begin{aligned}
+ \xi^\dagger\xi &= |\Delta x_4|=c(t-t_0)=R,\\
+ \mathbf x-\mathbf x_0 &=\xi^\dagger\boldsymbol\sigma\xi,\\
+ \frac{d}{dt}(\xi^\dagger\xi)&=c .
+\end{aligned}}
+\] At a secondary event the forward contact condition has two equivalent tests. The spatial triangle inequality saturates and the sum of the two displacement matrices stays rank one. Both select the same continued line. The positive dilation transports every representative of that line and composes exactly over successive stages. The action of time on the radial coordinate and the unit winding on the angular coordinates are thereby specified simultaneously.
+
+\textbf{Applications.} On a two-state Hilbert space the same projection gives the Bloch map. For a chosen circle weight its connection gives the corresponding geometric phase. In flat spacetime each event gives an incidence line and every null-separated pair selects a common projective point. The quaternionic continuation organizes the Euclidean lines over the four-sphere. A chosen non-null twistor selects an additional congruence with spatial Hopf circles of a calculable minimum radius.
+
+The elementary direction theorem uses the spherical expansion and the geometry of its spin representatives. A specific physical gauge field, a quantum probability interpretation and a particle energy scale each require the corresponding physical identification described in §§12, 13 and 17. The theorem applies at arbitrary positive radius and arbitrary generating event.
+\clearpage
+\section{Appendix. The conformal spin cover}\label{appendix.-the-conformal-spin-cover}
+
+Here we justify the group relationship behind §15. Take a complex vector space \(V\) of dimension four with the Hermitian form \(H\) diagonalized to \((1,1,-1,-1)\) and oriented complex volume \(\nu=e_1\wedge e_2\wedge e_3\wedge e_4\). On \(\Lambda^2 V\) define the symmetric complex bilinear pairing \(B\) by \(v\wedge w=B(v,w)\nu\). Complementary basis pairs show that \(B\) is nondegenerate. The determinant of the two-by-two matrix of inner products induces the Hermitian form \(H_2\) on bivectors. Define the antilinear map \(*\) uniquely by \(B(*v,w)=H_2(v,w)\).
+
+Writing \(e_{ij}=e_i\wedge e_j\), evaluation gives \[
+*e_{12}=e_{34},\qquad *e_{13}=e_{24},\qquad *e_{14}=-e_{23},
+\] with the same signs in reverse. Thus \(*^2=1\). The fixed real space has dimension six. From each displayed pair \(f,*f\) take \(f+*f\) and \(i(f-*f)\). These six real vectors are mutually \(B\)-orthogonal. Their squared norms are twice \(H_2(f,f)\), giving two positive and four negative signs. Changing the overall sign yields signature \((4,2)\).
+
+Each \(SU(2,2)\) transformation preserves \(H_2\) and \(B\), so its exterior square commutes with \(*\) and acts by real isometries on this six-space. The kernel is \(\{\pm I\}\). Indeed the real fixed space spans the complexification, so a kernel element fixes every decomposable bivector. It preserves every two-plane and hence every line by intersections. A linear map preserving all lines is scalar, and its square must be one.
+
+For completeness \(SU(2,2)\) is connected. In the ordinary polar decomposition \(g=UP\), \(P=(g^\dagger g)^{1/2}\), put \(D=\operatorname{diag}(1,1,-1,-1)\). From \(g^\dagger Dg=D\) one obtains \(DP^2D=P^{-2}\) and hence \(DP^tD=P^{-t}\) by diagonalization. Thus \(UP^t\) joins \(g\) to a unitary matrix commuting with \(D\), with determinant one throughout. Diagonalize its two unitary blocks and choose eigenangles summing to zero by adjusting one by a multiple of \(2\pi\). Scaling all angles to zero gives a path to identity.
+
+The derivative is injective by the discrete kernel. Both Lie groups have real dimension 15, from \(16-1\) real parameters of a traceless \(H\)-skew matrix and \(6\cdot5/2\) of an orthogonal Lie algebra. The inverse function theorem gives an open image in the identity component. An open subgroup of a connected group is the whole group since its other cosets are open. The resulting two-sheeted cover is \(SU(2,2)\to SO_0(4,2)\). The projective action further identifies scalar phases in the center.
+\clearpage
+\section{Sources and conventions}\label{sources-and-conventions}
+
+\textbf{{[}1{]}} Elliot McGucken, \emph{The McGucken Principle \(dx_4/dt=ic\) Reading of the Hopf Fibration and Twistor Space. The Expanding Fourth Dimension as Physical Mechanism}. The programme's connection between the expanding null sphere and spinor geometry motivates the question studied here. McGucken physics manuscript repository, also for {[}2{]}.
+
+\url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic}
+
+\textbf{{[}2{]}} Elliot McGucken, \emph{Quantum Mechanics Derived from the McGucken Principle. A Complete Derivation as a Chain of Theorems}, manuscript dated 11 December 2026, supplied v9 edition. The opening statement gives the physical premise used in §1. Theorem 40.13 treats the related projective-spinor and twistor incidence construction. Section 14 gives an independent matrix proof of the incidence criterion.
+
+\textbf{{[}3{]}} David W. Lyons, ``An Elementary Introduction to the Hopf Fibration,'' \emph{Mathematics Magazine} \textbf{76} (2003), 87--98. Classical background on the Hopf map, quaternions and the geometry of its fibers.
+
+\url{https://doi.org/10.1080/0025570X.2003.11953158}
+
+\textbf{{[}4{]}} Elliot McGucken, \emph{The Emergence of the Hopf Fibration from the McGucken Sphere}, December 2026, supplied LaTeX manuscript. Sections 1--3 motivate the secondary-front calculation, the global inverse image, invariant connection and null flags. Section 5 motivates the incidence and Robinson calculations. This expanded study uses the signature of §1 and the incidence convention of §14.
+
+\textbf{{[}5{]}} Michael Atiyah, Maciej Dunajski and Lionel J. Mason, ``Twistor theory at fifty. From contour integrals to twistor strings,'' \emph{Proceedings of the Royal Society A} \textbf{473} (2017), 20170530. Background on flat and curved twistor theory and its real structures.
+
+\url{https://doi.org/10.1098/rspa.2017.0530}
+
+\textbf{{[}6{]}} Roger Penrose and Wolfgang Rindler, \emph{Spinors and Space-Time}, vol.~2, \emph{Spinor and Twistor Methods in Space-Time Geometry}. Cambridge University Press, 1986. Background on null flags, twistors and congruences. Sections 16--17 specify all scale conventions used in the example.
+\end{document}
