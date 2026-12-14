@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper,onecolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{section}
+\usepackage{booktabs,tabularx,graphicx}
+\usepackage[a4paper,top=23mm,bottom=24mm,left=25mm,right=25mm]{geometry}
+\usepackage{cite}
+\usepackage[hidelinks,pdfauthor={Elliot McGucken},pdftitle={Four problems on the expanding McGucken Sphere}]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.3em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\raggedbottom
+\allowdisplaybreaks
+\makeatletter
+\renewcommand*\l@section[2]{\@dottedtocline{1}{0pt}{1.9em}{#1}{#2}}
+\newcommand{\studycontents}{\@starttoc{toc}}
+\makeatother
+\begin{document}
+\thispagestyle{empty}
+\begingroup\setlength{\parindent}{0pt}
+{\small\itshape hep-th \,/\, gr-qc \,/\, quant-ph\hfill 13 December 2026}\par
+\bigskip
+{\LARGE\bfseries Four problems on the expanding McGucken Sphere\par}
+\smallskip\hrule\medskip
+{\large\itshape Null currents, spectral delays, zero counting and Weil positivity\par}
+\medskip
+{\large\bfseries Elliot McGucken\par}
+\textit{Light Time Dimension Theory}\par
+\smallskip
+{\small Companion to Parts I and II of \emph{Arithmetic, Geometry, Time and Entropy Meet in the Expansion of a Single Sphere}, v4, \S34. Research draft.\par}
+\bigskip
+\textbf{Abstract.} We ask which additional physical statements connect the McGucken Principle \(dx_4/dt=ic\) to spinorial dynamics and arithmetic, and which mathematical tests survive beyond the angular spectrum. A nonconstant Hermitian current of light speed on every pure local amplitude forces a two-dimensional complex amplitude space. Conservation then fixes the free spatial Weyl generator under a linear evolution assumption. A common switch controlled by the instantaneous angular spectrum integrates to the required logarithmic delay. Negative feedback performs the divisor subtraction without prime data. Both results specify physical inputs beyond the front law.\par
+\smallskip
+A fixed exponential potential in logarithmic radius passes the two leading terms of the Riemann zero count. A low-energy bound excludes the proposed spectral identification. Finally we reduce the full Weil form to interval increments, give an explicit positive norm for every smooth test of support length at most \(1/4\), and check positive definiteness on a 256-dimensional space across 465 prime powers using ball arithmetic. The full positivity and spectral problems remain open in this construction.\par
+\medskip
+{\small\textbf{Keywords.} McGucken Principle, Weyl spinors, causal translations, Hilbert--P\'olya, exponential potential, Weil distribution, interval arithmetic.\par}
+\bigskip
+\setlength{\fboxsep}{9pt}
+\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\textbf{Contents}\par\smallskip\studycontents
+\end{minipage}}\par
+\endgroup
+\clearpage
+\section{What the physical expansion fixes}
+
+The McGucken Principle proposes that the fourth dimension advances at \(dx_4/dt=ic\) from every event as a spherically symmetric front, with wavelength carrying an action scale \(h\). We take its outgoing branch in a flat source frame. Write \(t_p\) for the emission time and
+\begin{equation}
+R=c(t-t_p),\quad u=\log(R/R_0),\quad \kappa=1/R_0,\quad
+\frac{du}{dt}=\frac{c}{R}.
+\end{equation}
+A cut has area \(4\pi R^2\). Fixed angular probability and fixed reference area give the spatial entropy increment \(2k_B u\). This permits a second calibration of \(u\). None of the proofs uses the assertion that every thermodynamic entropy follows this law.
+
+On round cuts carrying the untwisted spin bundle, the intrinsic Dirac operator is \(D_R=(\boldsymbol\sigma\cdot\mathbf L+I)/R\) in the ambient spin frame. Here \(\mathbf L\) is dimensionless orbital angular momentum. The positive levels are \(n/R\) with total angular momentum \(j=n-1/2\) and multiplicity \(2n\) \cite{Base,Dir}. Thus the \(n\)-th threshold occurs at \(u=\log n\). The angular spin bundle is conditional throughout the detector construction. The first problem is precisely why such a field should be selected.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Problem & Result obtained here & Physical or mathematical input still needed\\
+\midrule
+I & A current law forces the Pauli representation, and continuity fixes a Weyl equation. & Derive the current law for coherent superpositions from the physical advance.\\
+II & A common threshold switch and feedback realize the prime response on a finite interval. & Explain the couplings, coherent selection and processing by actual apparatus dynamics.\\
+III & A single fixed wall passes the counting test and fails the first spectral test. & Identify a different operator with a full spectral identity.\\
+IV & A short-window norm and a countable family of finite tests for the full form. & Prove the inequalities for every scale and resolution or find a counterexample.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+These are the four questions of \cite[\S34]{Base}. A counterexample to an implication from specified premises does not exclude a stronger physical theory. Likewise, failure of one spectral candidate limits that candidate. The calculations below keep these scopes separate.
+
+\section{I. From a null current to the two-component spinor}
+
+\subsection{A control with the same expanding front}
+
+For \(R>0\), \(\phi(t,R)=R^{-1}F(t-R/c)\) satisfies the scalar wave equation because \(R\phi\) satisfies the one-dimensional wave equation. Choose \(F(s)=a(s)e^{-i\omega s}\) with a smooth compact envelope and \(E=\hbar\omega\). Emission at an apex is represented by the retarded point-source solution with this time profile. Each feature moves outward at \(c\), its intensity per area dilutes as \(R^{-2}\) along a ray, and the phase has the stated cycle convention. Linear superposition allows sources at arbitrary events. A scalar is invariant under a \(2\pi\) rotation. The example suffices to show that outgoing speed, round cuts, phase periodicity and geometric dilution alone cannot select half-integer spin. It is a control for these premises, not a model of all matter.
+
+A stronger premise can be stated without naming a Clifford algebra. A localized pure preparation is represented by a nonzero vector \(z\) in a complex inner-product space \(V\). Let \(A_1,A_2,A_3\) be bounded Hermitian operators. Define density, flux and the dimensionless current direction by
+\begin{equation}
+\rho=z^\dagger z,\qquad J_i=c\,z^\dagger A_i z,\qquad
+\mathbf n(z)=\mathbf J/(c\rho).
+\end{equation}
+Assume that \(|\mathbf n(z)|=1\) for \emph{every} nonzero \(z\) and that at least two directions occur. Every coherent superposition is included. This is local saturation of the speed bound. It is much stronger than light-speed motion of the support of a wave.
+
+\subsection{A dimension theorem without a specified spin space}
+
+\textbf{Theorem 1.} Under these current hypotheses \(V\) has complex dimension two. In a suitable orthonormal basis the three operators are Pauli matrices up to an orthogonal transformation of the spatial indices. In particular
+\begin{equation}
+A_iA_j+A_jA_i=2\delta_{ij}I .
+\end{equation}
+
+\textbf{Proof.} Compress the three forms to any complex two-plane \(E\). Choose an orthonormal pair there. Every Hermitian two-by-two matrix is a real linear combination of \(I,\sigma_1,\sigma_2,\sigma_3\). For unit \(z\in E\), put \(\mathbf r=z^\dagger\boldsymbol\sigma z\). These vectors run through the unit sphere, as seen by taking \(z=(\cos(\theta/2),e^{i\phi}\sin(\theta/2))^T\). Hence
+\[
+\mathbf n(z)=\mathbf b+M\mathbf r,\qquad |\mathbf b+M\mathbf r|^2=1
+\quad (|\mathbf r|=1).
+\]
+Comparison at \(\mathbf r\) and \(-\mathbf r\) forces \(M^T\mathbf b=0\). Constancy of the quadratic part gives \(M^TM=(1-|\mathbf b|^2)I\), by testing axes and pairwise sums. Either \(M=0\) and the map is constant, or \(M\) is invertible, \(\mathbf b=0\), and \(M\) is orthogonal. On every plane, therefore, orthogonal unit vectors have equal or opposite current directions. In the nonconstant case they are opposite because their rank-one projections sum to \(I_E\).
+
+Choose a plane carrying two distinct directions. Its image is the full sphere. If \(\dim V>2\), choose a unit \(w\perp E\). For every unit \(z\in E\) the plane spanned by \(w,z\) forces \(\mathbf n(z)=\pm\mathbf n(w)\). This contradicts surjectivity on \(E\). Dimension one gives a constant map, so dimension two follows. The Pauli product now proves the anticommutator. \(\square\)
+
+A proper orthogonal matrix can be absorbed by a unitary change of basis. An improper one leaves an overall spatial sign. Thus the two orientations yield \(A_i=\pm\sigma_i\) after a basis choice. Rotating the direction by angle \(\theta\) about \(b\) has lift \(\exp(-i\theta b\cdot\boldsymbol\sigma/2)\), as follows by conjugating the Pauli matrices. This is the continuous \(SU(2)\) action with the identity at zero. A further scalar character of \(SU(2)\) has zero Lie algebra derivative since the algebra equals its commutator algebra, hence is trivial. With a coherent group action the lift at \(2\pi\) is \(-I\). The current alone is phase blind.
+
+\subsection{Deriving the generator from conservation}
+
+\textbf{Theorem 2.} Let the local amplitude be a smooth field \(\psi\) on flat space. Assume a complex-linear evolution \(\partial_t\psi=G\psi\) acting on arbitrary smooth compactly supported initial data. Suppose that at the initial time, for all such data, the current of Theorem 1 satisfies the pointwise continuity equation. Then
+\begin{equation}
+G\psi=-c\sum_i A_i\partial_i\psi-iB(\mathbf r)\psi,\qquad B^\dagger=B.
+\end{equation}
+If the free evolution is homogeneous, isotropic under the lifted rotations and time independent, \(B\) is a constant scalar removable by a common phase. The remaining equation is the Weyl equation.
+
+\textbf{Proof.} Put \(D=G+c\sum A_i\partial_i\). At every point \(x\) continuity gives \(\Re[\psi(x)^\dagger(D\psi)(x)]=0\). For a field \(\eta\) vanishing at \(x\), compare \(\psi\) with \(\psi+\eta\) and \(\psi+i\eta\). It follows that \(\psi(x)^\dagger(D\eta)(x)=0\) for every value of \(\psi(x)\). Hence \(D\eta(x)=0\). Thus \(D\psi(x)\) depends only on \(\psi(x)\), by linearity. Polarization makes that matrix skew Hermitian. Translation invariance makes it constant and commutation with all rotations makes it scalar. \(\square\)
+
+The argument does not presuppose the differential order of \(G\). It uses availability of independent local data. It would fail on a constrained solution space where the required variations cannot be made. The two orientations square to the wave equation upon multiplication by the opposite first-order factor. Combining opposite chiralities with an additional mass coupling gives a Dirac model. The coupling is extra. In particular a general massive Dirac current is not null for every pure state.
+
+\textbf{Distinguishing measurement.} Compare coherent equal-weight superpositions of two orthogonal opposite-direction preparations while varying their relative phase \(\phi\). In the coordinates of Theorem 1 the current direction is \((\cos\phi,\sin\phi,0)\) up to a fixed orthogonal map. A classical equal incoherent mixture has zero mean current. A separate two-arm experiment with identical normalized inputs and only one arm acted on by the lifted rotation gives output probability \((1+\Re\langle z,U z\rangle)/2\) at a balanced port. It changes from one to zero at \(2\pi\) when dynamical phases are matched. These tests distinguish preparation hypotheses. The outstanding step is to explain why a pure local amplitude must always saturate the null condition. Spherical symmetry and front speed alone allow a superposition with a smaller flux.
+
+
+\section{II. A threshold coupling and a causal arithmetic response}
+
+The operator \(V=\exp[-i(\log A)\otimes P_x]\) in \cite[\S34]{Base} encodes the desired answer in its exponent. We replace it by a comparison of the instantaneous spectrum with one fixed threshold. The logarithm will be an integral of the time spent above threshold.
+
+\subsection{A single switch for all modes}
+
+Identify the spin spaces at successive radii by radial norm transport. Put \(A=R|D_R|\), use the positive angular branch and take \(P_x=-i\partial_x\) on \(H^1(\mathbb R)\) for a separate dimensionless register coordinate \(x\). Assume that a mode drives this register only while its angular inverse length exceeds \(\kappa\). Set
+\begin{equation}
+H_{\rm int}(t)=\hbar\frac{c}{R(t)}\,
+\mathbf1_{(\kappa,\infty)}(|D_{R(t)}|)\otimes P_x .
+\end{equation}
+This Hamiltonian has units of energy. On a finite angular band it is a direct sum of scalar translation generators with piecewise continuous coefficients. Take their self-adjoint closures, using the whole register space on inactive blocks. Assume no additional mixing of the angular levels, or use an interaction picture in which such mixing is absent.
+
+\textbf{Theorem 3.} Starting at \(R_0\), after advance to \(R_0 e^L\) the register on level \(n\) has translated by \(\min(L,\log n)\). Compression to records supported in \(0<x<L\) realizes precisely the shifts of the finite-prime construction.
+
+\textbf{Proof.} The spectral projection on level \(n\) equals \(\mathbf1_{\{R<nR_0\}}\). All generators commute in their common spectral representation. Thus the translation length is
+\begin{equation}
+d_n=\int_{t_0}^{t_{\rm out}}\frac{c}{R(t)}
+\mathbf1_{\{R(t)<nR_0\}}dt
+=\int_0^L\mathbf1_{\{u<\log n\}}du .
+\end{equation}
+Translation through \(L\) has zero compression. Level one gives the identity. This proves the claim, including an endpoint crossing. \(\square\)
+
+This mechanism uses a fractional expansion rate and a threshold, with no programmed list of logarithms. The clock could equivalently integrate \(dS_A/(2k_B)\) under the transport assumptions. A drive proportional to \(c/R_0\) instead would give \(n-1\) for complete crossings, which fails additivity under multiplication. The drive law is experimentally consequential.
+
+\textbf{Restricted necessity.} Suppose the register has continuous rate \(v(R)\), fixed as calibration varies, and the same threshold gate. Requiring a completed displacement \(\log q\) at ratios \(q=2,3\) at every calibration radius forces \(v(R)=c/R\). Indeed \(W(x)=\int_{r_*}^{r_*e^x} v(r)\,dr/c-x\) then has both \(\log2\) and \(\log3\) as periods. The continuity argument of \cite[\S26]{Base} makes it constant. Differentiating proves the rate. This is uniqueness under a calibration requirement, not a derivation of that requirement.
+
+\subsection{Selection and readout}
+
+Let \(\Pi_+\) project onto the positive branch. For dimensionless total angular momentum \(J_b\) about a chosen axis, the channel projector has an exact Fourier representation
+\begin{equation}
+F_b=\Pi_+\frac{1}{2\pi}\int_0^{2\pi}e^{i\theta(J_b-1/2)}\,d\theta .
+\end{equation}
+Indeed \(m-1/2\) is an integer for every weight \(m\). Averaging keeps only zero frequency. Each spin \(j=n-1/2\) contains that weight once. A finite band \(n\le M\) needs only \(M+1\) equally spaced angles by the roots-of-unity identity. This is a coherent amplitude average with a reference phase. An incoherent average of detector intensities would not implement it.
+
+For \(M=\lceil e^L\rceil-1\), prepare the selected modes with equal amplitude \(1/\sqrt M\) and project the output onto that same angular state after the controlled shift. The resulting map on a register amplitude is \(M^{-1}\sum_{n\le M}T_{\log n}\), where \(T_a f(x)=\mathbf1_{\{x>a\}}f(x-a)\) on the record. The factor \(1/M\) is a known readout gain. Interference between modes requires a phase reference and recombination preserving relative phases. The map is a projected amplitude rather than deterministic unitary evolution on the record.
+
+An auxiliary attenuation rate \(z\) per active unit of \(u\) multiplies the amplitude by \(e^{-zd_n}\). For \(z=1/2\) it gives the symmetric weight. An accumulator with derivative equal to the active attenuated amplitude minus \(z\) times the accumulator per active unit, initialized at zero, gives \(d_ne^{-zd_n}\) times the initial amplitude. Explicitly \(a'=-za,\ b'=a-zb\) on the active interval and both derivatives vanish afterwards. This supplies the two calibrated responses
+\begin{equation}
+B_z=I+N_z=\sum_{n<e^L}n^{-z}T_{\log n},\qquad
+C_z=\sum_{n<e^L}(\log n)n^{-z}T_{\log n}.
+\end{equation}
+The attenuation and accumulator describe linear signals. A closed quantum model of the losses would need ancillary degrees of freedom. With the real positive weights one could instead realize attenuation by an extra output port with the corresponding survival amplitude.
+
+\subsection{Subtraction by delayed feedback}
+
+\textbf{Theorem 4.} Feed the output of the bank of strictly positive delays back with opposite amplitude, imposing
+\begin{equation}
+y=C_zf-N_zy .
+\end{equation}
+The finite causal solution is \(y=\sum_{p^k<e^L}(\log p)p^{-kz}T_{k\log p}f\).
+
+\textbf{Proof.} The earliest feedback is at \(\log2\). Thus \(N_z^m=0\) for \(m\log2\ge L\). Forward evaluation by successive strips gives a unique output with no infinite feedback limit. If \(y=\sum n^{-z}b_n T_{\log n} f\), composition gives \(\sum_{d\mid n} b_d=\log n\). This triangular system starts at \(b_1=0\). The assignment \(b_{p^k}=\log p\) and zero elsewhere solves it since \(\sum_{p\mid n}v_p(n)\log p=\log n\). Uniqueness proves the formula. \(\square\)
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Ratio & Direct \(C_z\) & Returned proper divisors & Net coefficient\\
+\midrule
+4 & \(\log4\)&\(\log2\)&\(\log2\)\\
+6 & \(\log6\)&\(\log2+\log3\)&0\\
+8 & \(\log8\)&\(2\log2\)&\(\log2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The common factor \(n^{-z}\) is suppressed. A feedback gain \(g\) instead of one leaves \((1-g)\log6\) at six. Thus the cancellation is a test of processing, while the raw threshold at six remains. The model realizes all operations by specified couplings. It does not establish that an undisturbed front performs them. The spectral gate itself requires access to a global angular observable. Its local physical implementation, noise and finite bandwidth are outstanding issues.
+
+\section{III. A fixed self-adjoint candidate and a decisive failure}
+
+The bare angular operator has linear distinct-level counting and quadratic full counting. A constant-length interval in logarithmic radius also gives linear frequency counting. We test an exponential confining potential because the radius itself is exponential in \(u\). The test uses one operator at all heights.
+
+\subsection{The count}
+
+On \(L^2(0,\infty;du)\) let \(H\) be the Friedrichs operator of
+\begin{equation}
+q[f]=\int_0^\infty\left(|f'|^2+4\pi^2 e^{2u}|f|^2\right)du,\qquad
+f\in H^1_0(0,\infty),\quad e^u f\in L^2 .
+\end{equation}
+The form is densely defined and closed in the sum of the indicated norms. Its unit ball has uniformly small tails by the exponential bound and is compact in \(L^2\) on bounded subintervals by Rellich compactness. Thus \(H\) has compact resolvent. The signed candidate is \(\mathcal D=2\sqrt H\oplus(-2\sqrt H)\), with domain two copies of the form domain.
+
+\textbf{Proposition 5.} The positive count of this candidate satisfies
+\begin{equation}
+N_{\mathcal D}^+(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}
+-\frac{T}{2\pi}+O(1).
+\end{equation}
+\textbf{Proof.} Write \(v=u+\log(4\pi)\). The potential becomes \(e^{2v}/4\) on \(v\ge v_0=\log(4\pi)\). Lagarias's half-line Morse asymptotic \cite[Thm.~3.2]{Lag} with linear coefficient zero gives
+\[
+N_H(E)=\pi^{-1}\sqrt E\,[\log\sqrt E+2\log2-1-v_0]+O(1).
+\]
+Set \(E=T^2/4\). \(\square\)
+
+This is a specialization of an existing theorem. The normalization \(2\pi\) in the potential was chosen to match the linear term. It is not predicted by the front. The construction meets the first asymptotic test of Problem III even before asking about individual eigenvalues.
+
+\subsection{A mismatch below height fifteen}
+
+\textbf{Proposition 6.} The candidate has no spectral parameter in \([0,15]\), whereas \(\xi(1/2+it)\) has a zero in \(14<t<15\).
+
+\textbf{Proof.} Split the form at \(a=3/10\), allowing independent boundary values there. On the first interval the Dirichlet--Neumann lower kinetic bound is \(\pi^2/(4a^2)\), obtained from the first sine mode. On the second the potential is at least \(4\pi^2e^{2a}\). Therefore
+\begin{equation}
+H\ \ge\ \min\{4\pi^2+\pi^2/(4a^2),\,4\pi^2e^{2a}\}\,I
+>\tfrac{225}{4}I .
+\end{equation}
+This proves the spectral exclusion. For the zero use the continuous real function \(Y(t)=\pi^{-s/2}\Gamma(s/2)\zeta(s)\), \(s=1/2+it\). Reality follows from conjugation and the functional equation. The companion Arb calculation encloses
+\[
+-2.052\cdot10^{-6}<Y(14)<-2.051\cdot10^{-6},\qquad
+6.265\cdot10^{-6}<Y(15)<6.267\cdot10^{-6}.
+\]
+The polynomial factor in \(\xi(s)=s(s-1)Y(t)/2\) does not vanish there. The intermediate value theorem proves the claim. \(\square\)
+
+This exclusion is stronger than a visual discrepancy in a plot. No ambiguity about multiplicities, completeness of a zero table or fitting a high-energy offset enters. The low-energy obstruction applies to the specified operator and domain. An operator incorporating arithmetic interactions would require a new analysis.
+
+
+\section{IV. The complete Weil form as an interval calculation}
+
+We retain all terms of the explicit formula, including the real place and both poles. The use of integrated translation kernels is related to Suzuki's screw-function formulation \cite{Suz}. Positivity on restricted supports has an extensive history, including the archimedean analysis of Connes and Consani \cite{CC}. We make no claim of a new support record. Our purpose is an explicit bound in the coordinates of the expanding front and a reproducible family of tests spanning many prime powers.
+
+\subsection{The interval function}
+
+Extend \(f\) by zero outside its support and put \(g(a)=\int\overline{f(x)}f(x-a)\,dx\), \(C=\log(4\pi)+\gamma_E\). In the conventions of \cite[\S13]{Base}, with \(\Lambda(p^k)=\log p\) and zero otherwise, the form is
+\begin{equation}\label{full}
+\begin{aligned}
+\mathcal W(f)={}&4\int_0^\infty\cosh(a/2)\Re g(a)\,da-Cg(0)\\
+&+\int_0^\infty\frac{g(0)-e^{a/2}\Re g(a)}{\sinh a}\,da
+-2\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\Re g(\log n).
+\end{aligned}
+\end{equation}
+It is translation invariant. For a bounded compactly supported function of bounded variation, \(|g(a)-g(0)|\le\|f\|_\infty\,{\rm Var}(f)|a|\), by the \(L^1\) translation estimate. Both the smooth tests and the step tests below therefore have finite real-place integrals. We use the right-hand side directly on steps, with no assumption about convergence of a zero expansion on discontinuous tests.
+
+Define \(B(t)=\mathcal W(\mathbf1_{[0,t]})\) for \(t\ge0\), and extend it evenly. Here \(B\) is a scalar, distinct from the delay bank \(B_z\). Since \(g(a)=(t-|a|)_+\),
+\begin{equation}\label{pulse}
+\begin{aligned}
+B(t)={}&16(\cosh(t/2)-1)-Ct\\
+&+\int_0^\infty\frac{t-e^{a/2}(t-a)_+}{\sinh a}\,da
+-2\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}(t-\log n)_+ .
+\end{aligned}
+\end{equation}
+The derivative has a downward jump \(2\Lambda(n)/\sqrt n\) at each prime-power displacement. This is the same arithmetic information produced by the feedback construction, now appearing as a change of slope in the complete form.
+
+\subsection{A positive norm for every sufficiently short record}
+
+\textbf{Theorem 7.} For every complex \(f\in C_c^\infty(0,L)\), \(0<L\le1/4\),
+\begin{equation}
+\boxed{\mathcal W(f)\ \ge\ 0.09\,\|f\|_2^2 .}
+\end{equation}
+The proof gives an explicit sum of positive squared norms.
+
+\textbf{Proof.} No prime displacement occurs below \(\log2\). For \(0<t<\log2\), differentiating \eqref{pulse} on either side of \(a=t\) gives
+\begin{equation}\label{der}
+B'(t)=8\sinh(t/2)-C-\log\tanh(t/2)
++\int_0^t\frac{1-e^{a/2}}{\sinh a}\,da .
+\end{equation}
+In particular \(B''(t)=-h(t)\), where
+\[
+h(t)=\frac{e^{t/2}}{\sinh t}-4\cosh(t/2).
+\]
+On \((0,1/4]\) this function is strictly decreasing because the logarithmic derivative of its first term is \(1/2-\coth t<0\). It is positive at \(1/4\) since \(e^{1/8}>4\sinh(1/4)\cosh(1/8)\) (the left side exceeds \(1.13\) and the right side is below \(1.02\)). Thus \(B'\) is decreasing and convex there.
+
+On the interval the following identity holds:
+\begin{equation}\label{norm}
+\begin{aligned}
+\mathcal W(f)
+={}&\int_0^L\frac{B'(x)+B'(L-x)}2 |f(x)|^2dx\\
+&+\frac12\int_{0<y<x<L} h(x-y)|f(x)-f(y)|^2\,dy\,dx .
+\end{aligned}
+\end{equation}
+To verify it, cut the real-place integral off below \(\epsilon>0\), and also omit the pole integral below that cutoff. The coefficient of \(\|f\|^2\) is \(-C+\int_\epsilon^\infty da/\sinh a\). The off-diagonal term is \(-\int_\epsilon^L h(a)\Re g(a)\,da\). Replace each negative product by half the squared difference minus half the two squared values. At \(x\) the two subtractions have integrals from \(\epsilon\) to \(x\) and \(L-x\), respectively. Combining with the constant and taking the limit gives exactly \eqref{der} averaged over those distances. Compact support away from the endpoints and the \(O(a^2)\) squared difference justify this limit.
+
+Convexity bounds the first coefficient below by \(B'(L/2)\ge B'(1/8)\). For \(r=1/8\), \(e^{a/2}-1\le ae^{r/2}/2\) and \(\sinh a\ge a\) on \(0<a<r\). Thus
+\begin{equation}
+B'(r)\ge 8\sinh(r/2)-C-\log\tanh(r/2)-re^{r/2}/2
+>0.0994 .
+\end{equation}
+The last strict inequality can be checked with the enclosed ball calculation. Both terms in \eqref{norm} are nonnegative and the first supplies the asserted bound. \(\square\)
+
+In physical units the support constraint reads \(R_{\rm out}/R_0\le e^{1/4}\), or \(\Delta S_A\le k_B/2\) under the entropy law. The norm measures a weighted amplitude and weighted differences between pairs of scale readings. This is an explicit Hilbert norm on this test class. Its weights came from the analytic Weil functional. Deriving them from a microscopic probability law is still required for a physical solution of Problem IV.
+
+\subsection{Why the proof does not extend by subdividing time}
+
+At \(a=\log2\), \(h(a)<0\). Furthermore the primes add singular interactions at precise displacements. Even if two pulses each have very short support, their cross term depends on the distance between them. For unit pulses with disjoint supports separated by \(\log2\), the contribution of the first prime changes sign when the second amplitude changes sign. Dropping cross terms in a partition of a long record therefore cannot prove its positivity. We instead retain them all in a matrix.
+
+\section{An exact countable test and a finite certificate}
+
+\textbf{Theorem 8.} For a cell width \(\delta>0\) and \(N\) consecutive cells, let \(G_{ij}=c_{|i-j|}\) for \(0\le i,j<N\), where
+\begin{equation}\label{toeplitz}
+c_0=B(\delta),\qquad
+c_k=\frac{B((k+1)\delta)-2B(k\delta)+B((k-1)\delta)}2,\quad k\ge1 .
+\end{equation}
+The full form on \(f=\sum_{j=0}^{N-1}v_j\mathbf1_{[j\delta,(j+1)\delta)}\) equals \(v^*Gv\). Positivity of \eqref{full} on all compact smooth tests on the real line is equivalent to positive semidefiniteness of these matrices for all \(\delta=2^{-m}\), \(m=0,1,\ldots\), and all \(N\ge1\).
+
+\textbf{Proof.} The polarized form on real cell indicators is real and symmetric by the even real kernel in \eqref{full}. Translation invariance gives a Toeplitz matrix. A sum of \(k\) adjacent cells has form \(B(k\delta)=kc_0+2\sum_{j=1}^{k-1}(k-j)c_j\). Taking second differences gives \eqref{toeplitz}. Hermitian extension proves the complex identity.
+
+For necessity mollify any fixed finite step function with a compact smooth approximate identity. For sufficiency translate a smooth test inside a bounded positive interval and use its left-endpoint step approximations on the dyadic grids. Both procedures converge in \(L^2\), have common bounded support, and have uniformly bounded sup norm and total variation. For steps the variation is bounded by the integral of the absolute derivative of the smooth original. For mollification use a nonnegative normalized kernel. Autocorrelations converge uniformly by Cauchy--Schwarz. The variation estimate preceding \eqref{pulse} supplies a uniform integrable majorant near zero after division by \(\sinh a\). Away from zero the tail decays and the prime sum is finite. Dominated convergence now carries positivity both ways. \(\square\)
+
+Every matrix in this family is a compression of a sufficiently fine grid on a sufficiently large interval, with coarse cells represented by sums of fine cells. It would thus suffice to control the single nested sequence \(\delta_m=2^{-m},\,N_m=2^{2m}\). Its length \(2^m\) tends to infinity. The reduction does not provide the required uniform control.
+
+\subsection{Evaluation with explicit error control}
+
+The integral in \eqref{pulse} can be evaluated without resolving a numerical cancellation at the origin. Write \(q=1/4\), \(\zeta(2,q)=\sum_{j\ge0}(j+q)^{-2}\) and \(\Phi(z,2,q)=\sum_{j\ge0}z^j(j+q)^{-2}\). For \(t>0\) the integral equals
+\begin{equation}
+-(\pi/2+\log2)t+
+\tfrac12\left[\zeta(2,q)-e^{-t/2}\Phi(e^{-2t},2,q)\right].
+\end{equation}
+Indeed expand \(1/\sinh a=2\sum_{j\ge0} e^{-(2j+1)a}\). The sum of absolute integrals of the combined numerator is finite by its linear vanishing at zero. With \(b_j=2j+1/2\), each integrated term gives
+\[
+2t\big((2j+1)^{-1}-b_j^{-1}\big)+2(1-e^{-b_jt})/b_j^2 .
+\]
+The first sum divided by \(t\) equals \(\psi(1/4)-\psi(1/2)=-\pi/2-\log2\) by the digamma reflection and duplication identities. The other sum gives the two series above. At zero use \(B(0)=0\) directly.
+
+The supplied Python program uses python-flint 0.9.0 (Arb, 640-bit working precision) \cite{Arb}. It verifies the convolution coefficients independently through \(3000>e^8\) using exact rational arithmetic. In the Dirichlet algebra the coefficient of \(n\) in \(\log B_0\) is \(1/k\) for \(n=p^k\), and zero otherwise, by finite expansion of the Euler product modulo indices above the cutoff. The program compares the ordered-factor expansion with trial division and checks all strict threshold comparisons used in the pulse evaluation. There are 466 prime powers through 3000, of which 465 are below \(e^8\). The remaining prime, 2999, is outside the record.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Length & Cells & First pivot & Last pivot\\
+\midrule
+8 & 8 & 0.08801461 & 0.03929787\\
+8 & 16 & 0.08032516 & 0.03346024\\
+8 & 32 & 0.10246699 & 0.02737383\\
+8 & 64 & 0.11041236 & 0.02183594\\
+8 & 128 & 0.09168185 & 0.01539185\\
+8 & 256 & 0.06579184 & 0.01058644\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are rounded diagnostics. The proof by computation uses strict interval comparisons for \emph{every} diagonal pivot of the unpivoted \(LDL^*\) factorization, not the rounded numbers. A positive lower endpoint permits the next division and proves positivity inductively. The endpoints in Proposition 6 use the real parts of the completed zeta function, whose reality on the line is analytic. No zeros enter the matrix calculation.
+
+\section{What would change the conclusions?}
+
+\textbf{I.} The decisive missing measurement is the local flux of a coherent superposition. If all such pure states are null and the current is Hermitian quadratic, two components follow without a postulate of minimal matrix size. A subluminal pure-state current would defeat that premise. A complex amplitude and the quadratic density are assumptions here.
+
+\textbf{II.} A constant fractional drive, a spectral threshold, a magnetic selector and negative feedback suffice. The gate derives the list of delays from a spectrum. The response at six distinguishes the switch from the feedback operation. No deduction of a natural feedback mechanism from spherical expansion has been made.
+
+\textbf{III.} A single operator can meet both leading asymptotic conditions and still miss a zero below height 15. Any replacement should be subjected to a test of actual spectral data in addition to its counting law.
+
+\textbf{IV.} The next mathematical target is the sign of the Schur complements under simultaneous extension and refinement of \eqref{toeplitz}. For a positive block \(G\), the one-cell extension with last column \(b\) above the diagonal has last pivot \(c_0-b^*G^{-1}b\). This formula identifies the needed estimate. No finite list of successful pivots proves it in general. A proof of the full Weil criterion would require all tests, including all cross terms. These results establish neither an identification of all nontrivial zeros with a self-adjoint spectrum nor a proof of the Riemann hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{Base} E. McGucken, \emph{Arithmetic, Geometry, Time and Entropy Meet in the Expansion of a Single Sphere}, Parts I and II, v4, 13 December 2026, especially \S\S6--13, 21, 26 and 34.
+\bibitem{Dir} E. McGucken, \emph{The Dirac Equation and Spinors from the McGucken Principle}, supplied October 2026 manuscript, Part I, pp.~110--117 and 148--149. See also R. Camporesi and A. Higuchi, \href{https://arxiv.org/abs/gr-qc/9505009}{On the eigenfunctions of the Dirac operator on spheres and real hyperbolic spaces} (1996).
+\bibitem{Lag} J. C. Lagarias, \href{https://arxiv.org/abs/0712.3238}{The Schr\"odinger operator with Morse potential on the right half line}, Theorem 3.2.
+\bibitem{Suz} M. Suzuki, \href{https://doi.org/10.1112/jlms.12785}{Aspects of the screw function corresponding to the Riemann zeta-function}, especially \S3.2.
+\bibitem{CC} A. Connes and C. Consani, \href{https://arxiv.org/abs/2006.13771}{Weil positivity and trace formula, the archimedean place}. See also A. Connes, C. Consani and H. Moscovici, \href{https://arxiv.org/abs/2511.22755}{Zeta spectral triples}, \S3.
+\bibitem{Arb} F. Johansson, \href{https://arxiv.org/abs/1611.02831}{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}. Companion script \texttt{2026-12-13\_McGucken\_Four\_Problems\_Checks.py}.
+\end{thebibliography}
+\end{document}

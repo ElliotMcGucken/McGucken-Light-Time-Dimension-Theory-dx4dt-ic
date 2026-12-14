@@ -1,0 +1,1764 @@
+\documentclass[11pt,a4paper,onecolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{section}
+\usepackage{booktabs,tabularx,graphicx}
+\usepackage[a4paper,top=23mm,bottom=24mm,left=25mm,right=25mm]{geometry}
+\usepackage{cite}
+\usepackage[hidelinks,pdfauthor={Elliot McGucken},pdftitle={Arithmetic, Geometry, Time and Entropy Meet in the Expansion of a Single Sphere},pdfsubject={hep-th / gr-qc / quant-ph}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{2pt plus 1pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\makeatletter
+\renewcommand*\l@section[2]{\@dottedtocline{1}{0pt}{1.9em}{#1}{#2}}
+\newcommand{\frontcontents}{\begingroup
+\setlength{\fboxsep}{8pt}\setlength{\fboxrule}{0.45pt}
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\setlength{\parskip}{0pt}\fontsize{9}{11.6}\selectfont
+\begin{minipage}[t]{.485\linewidth}
+\textbf{Contents \quad I\enspace The construction}\par\smallskip
+\noindent\hyperref[the-question-posed-by-a-single-event]{\makebox[1.7em][l]{1}The question posed by a single event\dotfill\,\pageref*{the-question-posed-by-a-single-event}}\par
+\noindent\hyperref[the-principal-result]{\makebox[1.7em][l]{2}The principal result\dotfill\,\pageref*{the-principal-result}}\par
+\noindent\hyperref[from-the-physical-postulate-to-a-radius]{\makebox[1.7em][l]{3}From the postulate to a radius\dotfill\,\pageref*{from-the-physical-postulate-to-a-radius}}\par
+\noindent\hyperref[why-the-entropy-differential-is-haar-measure]{\makebox[1.7em][l]{4}Entropy and Haar measure\dotfill\,\pageref*{why-the-entropy-differential-is-haar-measure}}\par
+\noindent\hyperref[conserved-flux-and-the-limits-of-the-identity]{\makebox[1.7em][l]{5}Conserved flux and its limits\dotfill\,\pageref*{conserved-flux-and-the-limits-of-the-identity}}\par
+\noindent\hyperref[three-operators-and-their-domains]{\makebox[1.7em][l]{6}Three operators and their domains\dotfill\,\pageref*{three-operators-and-their-domains}}\par
+\noindent\hyperref[the-integer-spectrum-of-the-round-cut]{\makebox[1.7em][l]{7}Integer spectrum of the round cut\dotfill\,\pageref*{the-integer-spectrum-of-the-round-cut}}\par
+\noindent\hyperref[two-spectral-zeta-functions-of-spherical-geometry]{\makebox[1.7em][l]{8}Two spectral zeta functions\dotfill\,\pageref*{two-spectral-zeta-functions-of-spherical-geometry}}\par
+\noindent\hyperref[multiplication-as-a-finite-family-of-translations]{\makebox[1.7em][l]{9}Multiplication by translations\dotfill\,\pageref*{multiplication-as-a-finite-family-of-translations}}\par
+\noindent\hyperref[why-the-prime-powers-survive]{\makebox[1.7em][l]{10}Why prime powers survive\dotfill\,\pageref*{why-the-prime-powers-survive}}\par
+\noindent\hyperref[the-difference-between-four-and-six]{\makebox[1.7em][l]{11}The difference between four and six\dotfill\,\pageref*{the-difference-between-four-and-six}}\par
+\noindent\hyperref[the-finite-primes-in-weils-formula]{\makebox[1.7em][l]{12}Finite primes in Weil's formula\dotfill\,\pageref*{the-finite-primes-in-weils-formula}}\par
+\noindent\hyperref[the-complete-explicit-formula-in-entropy-coordinates]{\makebox[1.7em][l]{13}The complete explicit formula\dotfill\,\pageref*{the-complete-explicit-formula-in-entropy-coordinates}}\par
+\noindent\hyperref[recovering-the-arithmetic-distribution-by-varying-the-radius]{\makebox[1.7em][l]{14}Varying the radius\dotfill\,\pageref*{recovering-the-arithmetic-distribution-by-varying-the-radius}}\par
+\noindent\hyperref[the-scaling-generator-and-the-boundary-of-a-record]{\makebox[1.7em][l]{15}The scaling generator\dotfill\,\pageref*{the-scaling-generator-and-the-boundary-of-a-record}}\par
+\noindent\hyperref[from-a-finite-experiment-to-a-dirichlet-series]{\makebox[1.7em][l]{16}From a record to a Dirichlet series\dotfill\,\pageref*{from-a-finite-experiment-to-a-dirichlet-series}}\par
+\noindent\hyperref[which-features-of-the-sphere-are-essential]{\makebox[1.7em][l]{17}Which features are essential?\dotfill\,\pageref*{which-features-of-the-sphere-are-essential}}\par
+\noindent\hyperref[exact-cancellation-and-finite-resolution]{\makebox[1.7em][l]{18}Cancellation and finite resolution\dotfill\,\pageref*{exact-cancellation-and-finite-resolution}}\par
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}
+\noindent\hyperref[a-numerical-check-of-the-complete-formula]{\makebox[1.7em][l]{19}Numerical check\dotfill\,\pageref*{a-numerical-check-of-the-complete-formula}}\par
+\noindent\hyperref[a-reproducible-test-without-a-prime-table]{\makebox[1.7em][l]{20}Test without a prime table\dotfill\,\pageref*{a-reproducible-test-without-a-prime-table}}\par
+\noindent\hyperref[where-the-construction-meets-arithmetic-dynamics]{\makebox[1.7em][l]{21}Arithmetic dynamics\dotfill\,\pageref*{where-the-construction-meets-arithmetic-dynamics}}\par
+\noindent\hyperref[two-routes-from-a-common-source]{\makebox[1.7em][l]{22}Two routes from a common source\dotfill\,\pageref*{two-routes-from-a-common-source}}\par
+\noindent\hyperref[a-single-trace-for-both-constructions]{\makebox[1.7em][l]{23}A single trace for both constructions\dotfill\,\pageref*{a-single-trace-for-both-constructions}}\par
+\noindent\hyperref[conclusion]{\makebox[1.7em][l]{24}Conclusion\dotfill\,\pageref*{conclusion}}\par
+\noindent\hyperref[sources-and-mathematical-conventions]{\makebox[1.7em][l]{25}Sources and conventions\dotfill\,\pageref*{sources-and-mathematical-conventions}}\par
+\medskip\textbf{II\enspace Meaning and significance}\par\smallskip
+\noindent\hyperref[fiveII]{\makebox[1.7em][l]{26}One sphere, five readings\dotfill\,\pageref*{fiveII}}\par
+\noindent\hyperref[countII]{\makebox[1.7em][l]{27}Continuity, spin and counting\dotfill\,\pageref*{countII}}\par
+\noindent\hyperref[entropyII]{\makebox[1.7em][l]{28}Multiplication and entropy\dotfill\,\pageref*{entropyII}}\par
+\noindent\hyperref[routesII]{\makebox[1.7em][l]{29}Four convergences\dotfill\,\pageref*{routesII}}\par
+\noindent\hyperref[halfII]{\makebox[1.7em][l]{30}Dilation and the critical line\dotfill\,\pageref*{halfII}}\par
+\noindent\hyperref[spectraII]{\makebox[1.7em][l]{31}Spectra, primes and quantum chaos\dotfill\,\pageref*{spectraII}}\par
+\noindent\hyperref[pairsII]{\makebox[1.7em][l]{32}Symmetries and physical dualities\dotfill\,\pageref*{pairsII}}\par
+\noindent\hyperref[meaningII]{\makebox[1.7em][l]{33}What the construction establishes\dotfill\,\pageref*{meaningII}}\par
+\noindent\hyperref[problemsII]{\makebox[1.7em][l]{34}Four open problems\dotfill\,\pageref*{problemsII}}\par
+\noindent\hyperref[whyII]{\makebox[1.7em][l]{35}Why mathematics describes the front\dotfill\,\pageref*{whyII}}\par
+\end{minipage}
+\end{minipage}}\endgroup}
+\makeatother
+\title{Arithmetic, Geometry, Time and Entropy Meet in the Expansion of a Single Sphere}
+\author{Elliot McGucken}
+\date{13 December 2026}
+\begin{document}
+\thispagestyle{empty}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+{\small\itshape hep-th \,/\, gr-qc \,/\, quant-ph\hfill 13 December 2026\par}
+\vspace{12pt}
+{\raggedright\fontsize{20}{23}\selectfont\bfseries
+Arithmetic, Geometry, Time and Entropy\\
+Meet in the Expansion of a Single Sphere\par}
+\vspace{6pt}\hrule height .7pt
+\vspace{6pt}
+{\normalsize\itshape The McGucken Principle, the Dirac spectrum and the prime terms in Weil's explicit formula\par}
+\vspace{11pt}
+{\large\bfseries Elliot McGucken\par}
+{\itshape Light Time Dimension Theory\par}
+\vspace{10pt}
+\begin{small}
+\setlength{\parskip}{3pt}
+\textbf{Abstract.} The McGucken Principle proposes that the fourth dimension expands at the velocity of light, \(dx_4/dt=ic\), from every event as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality. We study one precise consequence of treating the expanding sphere as a physical source of spectral data. For lossless transport of a fixed angular probability profile, spatial entropy in units of \(2k_B\) measures logarithmic radial advance. Its differential is the invariant measure of the positive multiplicative group.
+
+A second construction uses the intrinsic spin Dirac operator on each round cut. Its distinct positive levels cross a fixed inverse-length threshold at integral radius ratios. We assign a causal translation to each crossing on a finite interval of logarithmic radius. A logarithmic derivative of their weighted sum cancels every integer with two or more distinct prime factors. At the symmetric Mellin weight, the resulting operator and its adjoint reproduce exactly the finite-prime contribution to Weil's explicit formula on smooth autocorrelations.
+
+Two different calculations thus meet at a measurable scale interval. The proof specifies the angular operator, the translation rule and the normalization separately. It establishes a representation of an arithmetic distribution, with no assumption about the location of zeta zeros. It also explains which parts survive changes of propagation speed, angular resolution, spectral multiplicity and boundary conditions.
+
+We derive the angular operator both from the Hopf spin bundle and by radial separation of a free Dirac field. A fixed magnetic channel counts each positive level once. At a crossing, total angular momentum in units labelled by \(j\) supplies the fifth reading \(j+1/2\) of the radius ratio. We isolate the physical hypotheses needed to realize these constructions.
+
+
+Part II examines how the discrete labels and continuous expansion constrain one another. It gives converse tests for the clock and spectrum, compares four derivations and formulates four open problems concerning physical selection and the Riemann zeros.
+
+\textbf{Keywords.} McGucken Sphere, multiplicative Haar measure, Dirac spectrum, von Mangoldt function, entropy, Weil explicit formula
+\par\end{small}
+\vspace{9pt}
+\enlargethispage{19pt}
+\renewcommand{\baselinestretch}{0.955}
+
+\frontcontents\par
+\endgroup
+\clearpage
+
+\pdfbookmark[0]{Part I. The construction}{partone}
+\section{The question posed by a single event}\label{the-question-posed-by-a-single-event}
+
+Imagine an observer who can measure the radius of a propagating front, resolve its angular modes and record its arrival probabilities. Can the observer extract an arithmetic law from these measurements without first being supplied with a list of primes?
+
+The question has a modest affirmative answer in a specific model. Suppose a spectral instrument registers one event whenever a distinct positive angular Dirac level passes a fixed threshold. Set the first crossing to radius \(R_0\). The next crossings occur at \(2R_0,3R_0,4R_0,\ldots\). The most elementary trace would count all these events. We shall instead compare a single dilation with every possible composition of smaller dilations having the same final radius. The comparison retains the event at \(4R_0\) and cancels the one at \(6R_0\). At \(8R_0\) the retained logarithmic weight equals that at \(2R_0\). The reason is unique factorization.
+
+The arithmetic question arises explicitly in McGucken's \emph{Connes' Spectral Triple Geometry} \cite{M}. Section 16, O-9 (p. 89), asks about the spectral realization of zeta zeros. O-13 (p. 90) asks for the spectral zeta function and its relation to running couplings. O-17 (p. 91) asks whether a common scaling geometry underlies apparently separate constructions. The present paper studies a restricted problem suggested by those questions. It identifies the contribution of the finite primes on an interval of scales. We do not assume a solution to any of the three larger problems.
+
+\subsection{Four readings of an interval}\label{four-readings-of-an-interval}
+
+Let \(t_p\) be the source time, \(R=c(t-t_p)>0\) the radius in a local inertial frame extended in a flat region, and \(u=R/R_0\). Write \(x=\log u\). With the entropy convention established below,
+
+\begin{equation}
+x=\log\frac{R}{R_0}
+=\log\frac{t-t_p}{t_0-t_p}
+=\frac{S_A(R)-S_A(R_0)}{2k_B}.
+\end{equation}
+
+A dilation of radius through \(n\) becomes translation of \(x\) through \(\log n\). Its duration depends on the initial radius. Its entropy increment for the stipulated transport does not. This distinction supplies a way to compare a stage of propagation with a later repetition of the same proportionate change.
+
+
+
+\subsection{Why does a half-integer enter a counting problem?}
+
+A detector that distinguishes angular momentum multiplets could label its first three observations by \(j=1/2,3/2,5/2\). A clock could label the very same observations by \(1,2,3\) in units of the first elapsed time. How could one arrange for these labels to agree after a single additive shift? Why would the shift be exactly one half? The question brings the spinor construction of \cite{Spin} into the arithmetic problem. Its answer depends on the spin connection on the cut, the operator measured and the counting of a multiplet.
+
+Throughout, \(R_0\) is a calibration radius and \(t_0=t_p+R_0/c\). We write \(R_{\rm out}\) for the upper endpoint called \(R_1\) in interval formulas. In a sequence of crossings we write \(R_{(n)},t_{(n)}\) interchangeably with \(R_n,t_n\), so \(R_{(1)}=R_0,\ t_{(1)}=t_0\). This convention distinguishes the first crossing from the far end of the record.
+
+
+\section{The principal result}\label{the-principal-result}
+
+\textbf{Theorem 1 (finite arithmetic response of a round front).} Let \(0<R_0<R_1\), \(X=R_1/R_0\) and \(L=\log X\). Consider round two-spheres carrying their intrinsic spin Dirac operators \(D_R\). Count distinct positive eigenvalues once as they cross \(1/R_0\). Assign to a crossing at radius \(R\) the delay \(a=\log(R/R_0)\). Include the initial crossing. On \(\mathcal K_L=L^2((0,L),dx)\) put
+
+\begin{equation}
+(T_a f)(x)=\mathbf 1_{\{x>a\}}f(x-a),\quad
+(Qf)(x)=xf(x),\quad
+B_z=\sum_{0\le a<L}e^{-za}T_a .
+\end{equation}
+
+The sum runs over the crossing delays. For every complex \(z\), \(B_z\) is invertible. With \([Q,B]=QB-BQ\),
+
+\begin{equation}
+\boxed{
+B_z^{-1}[Q,B_z]=-B_z^{-1}\partial_z B_z
+=\sum_{p^m<X}\frac{\log p}{p^{mz}}\,T_{m\log p}.}
+\end{equation}
+
+Here and below \(p\) in an arithmetic sum is a rational prime and \(m\ge1\). The geometric source event will always carry a subscript or appear in words. Let \(K=B_{1/2}^{-1}[Q,B_{1/2}]\) and extend \(f\) by zero to the real line. For \(f\in C_c^\infty(0,L)\) set \(g(a)=\int_{\mathbb R}\overline{f(x)}f(x-a)\,dx\). Then
+
+\begin{equation}
+\langle f,(K+K^*)f\rangle
+=\sum_{p^m<X}\frac{\log p}{p^{m/2}}
+\big[g(m\log p)+g(-m\log p)\big].
+\end{equation}
+
+This is the finite-place term with the positive convention \(W_p\) of \cite[Eq. 3.3]{Z}. It occurs with a minus sign on the zero side of the explicit formula. The inner product is linear in its second argument.
+
+\textbf{Plan of proof.} Sections 3--5 identify the measure and its physical conditions. Sections 6--8 construct the crossing delays. Sections 9--11 prove the operator identity. Sections 12--13 identify its precise role in the explicit formula. No continuation of an infinite operator sum to the critical line is needed.
+
+
+
+\subsection{Theorem A. Five readings of a spectral crossing}
+
+Adopt the physical expansion and round cuts of \S3. Choose either the intrinsic spin construction or the free-field angular separation of \S6, with the same orientation. Resolve the positive angular eigenvalues, compare them with a fixed \(\kappa=R_0^{-1}\), and assume the transport and entropy convention of \S\S4--5. For the crossing with total angular momentum Casimir \(\hbar^2 j(j+1)\), one has
+\begin{equation}\label{five}
+\boxed{\displaystyle
+\underbrace{j+\tfrac12}_{\text{angular label}}
+=\underbrace{n}_{\text{integer}}
+=\underbrace{\frac{R_{(n)}}{R_0}}_{\text{geometry}}
+=\underbrace{\frac{t_{(n)}-t_p}{t_{(1)}-t_p}}_{\text{time}}
+=\underbrace{\exp\!\left(\frac{\Delta S_n}{2k_B}\right)}_{\text{entropy}} .}
+\end{equation}
+Here \(\Delta S_n=S_A(R_{(n)})-S_A(R_0)\). Theorem A concerns distinct thresholds. Theorem 1 concerns a specified operation on their record. Sections 7 and 8 prove the identity and show how one magnetic channel implements the required counting. Section 23 gives the joint operator statement.
+
+The five entries are accessible in different ways. For example, measuring the radius and dividing it by \(R_0\) never requires knowledge of a spin projection. Conversely a measurement of \(\mathbf J^2\) determines \(j\) without reference to the arrival time. Which equalities can fail separately is an experimental question even when the entire identity is a theorem of the ideal model.
+
+
+\section{From the physical postulate to a radius}\label{from-the-physical-postulate-to-a-radius}
+
+In the McGucken programme the physical statement precedes the integrated coordinate expression. The fourth dimension advances with rate \(ic\). Choosing an origin gives \(x_4=ict+C\). The additional physical clauses specify a spherical front at every event and a wavelength carrying an action scale. The calculations here use the following precise parts of that proposal, drawing on the geometric and spectral constructions of Refs.~\cite{M,T,D,C}.
+
+\textbf{Geometry.} In a source frame let \(\mathbf n\in S^2\) and let \(\mathbf r_p\) denote the position of the event. The front is parametrized by
+
+\begin{equation}
+(t,\mathbf n)\longmapsto
+(ct,\mathbf r_p+c(t-t_p)\mathbf n),\qquad t>t_p .
+\end{equation}
+
+Its radius is the unique solution of \(\dot R=c\), \(R(t_p)=0\). A cut at a given \(t\) has metric \(R^2d\Omega^2\), area element \(R^2d\Omega\) and total area \(4\pi R^2\). The generators have null tangent in signature \((-,+,+,+)\). The instantaneous cut, the three-dimensional history of the cut and the enclosed spatial ball have different dimensions and measures. A boost changes the simultaneity slices. The calculation uses one fixed family of cuts.
+
+\textbf{Transport.} For an idealized crossing experiment one uses an ensemble of identically prepared fronts. Each array intercepts the front in a separate trial. The probability measure of a crossing in a given solid angle is assumed independent of \(R\). This hypothesis concerns an angular distribution. It need not be uniform. In particular, the spherical support and the intensity on that support are independent pieces of data.
+
+\textbf{Spectral observation.} We use the intrinsic spin operator of the cut and compare it with a fixed inverse length. The physical identification of that operator with modes accessible to an apparatus is an additional hypothesis. One can study this family of round metrics without identifying its spinor eigenvectors with photons. The crossing experiment in Theorem 1 is an ideal mathematical measurement protocol.
+
+\textbf{Scale.} The construction allows any \(R_0>0\). The specialization \(R_0=\ell_P\) is meaningful if one adopts the substrate-scale proposal in \cite[\S{}11A]{M}. Neither the equality \(R=c(t-t_p)\) nor an action \(h\) alone determines a length. A physical frequency cutoff must be converted to inverse length by a dispersion law, for example \(\omega_0/c\) for a linear massless dispersion.
+
+
+
+\subsection{The physical premises and the two routes to propagation}
+
+We use \(dx_4/dt=ic\) in the physical sense of \cite{Spin}. The direction of advance, the source at each event, isotropy in the source frame and the identification of radial advance with the magnitude of fourth-coordinate advance belong to that statement. Integrating a complex coordinate derivative by itself fixes only the coordinate. In the following chain each use of further field structure is indicated where it enters.
+
+\textbf{Lemma B (interval and null generators).}
+Take the quadratic interval \(d\mathbf r^2+dx_4^2\) of the four-coordinate construction, with a bilinear square. Then
+\begin{equation}
+d\mathbf r^2+dx_4^2=d\mathbf r^2-c^2dt^2,\qquad
+\dot{\mathbf r}=c\mathbf n,\quad |\mathbf n|=1
+\quad\Longrightarrow\quad ds^2=0 .
+\end{equation}
+The first equality uses \(i^2=-1\). A Hermitian square would instead give \(+c^2dt^2\). Keeping the same spatial axes and holding \(\mathbf n\) fixed gives the straight generators of the outgoing cone. At fixed \(t\), angular differentiation yields \(d\mathbf r^2=R^2d\mathbf n^2\). This proves the cut metric and fixes the radius entering every angular eigenvalue. The outgoing choice gives an ordering of the cuts. The sign of a thermodynamic entropy change will require a probability law and a resolution. \(\square\)
+
+\textbf{Proposition C (phase and translation chains).}
+For the free matter sector take a timelike momentum \(p^\mu=m\,dX^\mu/d\tau\), \(X^0=ct\), with \(m>0\) and proper time given by Lemma B. Assign action \(h\) per phase cycle, \(\hbar=h/(2\pi)\), and use the free phase \(S=\mathbf p\cdot\mathbf r-Et\). Assume linear superposition of the modes. Then both constructions below yield
+\begin{equation}\label{kgnew}
+(\Box+\mu^2)\phi=0,\qquad
+\Box=c^{-2}\partial_t^2-\nabla^2,\qquad \mu=mc/\hbar .
+\end{equation}
+
+\emph{Geometric route.} Proper-time normalization gives \(E^2=c^2|\mathbf p|^2+m^2c^4\), where \(E=cp^0\). At rest the phase \(e^{iS/\hbar}\) advances in magnitude by \(mc^2/\hbar\) radians per second. In any inertial frame two differentiations of the phase give \(\Box e^{iS/\hbar}=(-E^2/c^2+|\mathbf p|^2)e^{iS/\hbar}/\hbar^2\). Integration against smooth compactly supported momentum amplitudes gives \eqref{kgnew}.
+
+\emph{Algebraic route.} Represent translations by shifts of fields in a fixed mass sector. Their energy and spatial momentum on these characters are \(i\hbar\partial_t\) and \(-i\hbar\nabla\). The invariant quadratic Casimir \(P_0^2-\mathbf P^2=m^2c^2I\), \(P_0=E/c\), now gives \(-\hbar^2\Box=m^2c^2 I\) on the sector. This proves the same equation by the generator algebra. The two routes share the orbit of momenta and the phase convention. They test consistency of the representations of that orbit. \(\square\)
+
+For comparison with \cite[Thms.~3.4--3.6]{Spin}, put \(\phi=e^{-imc^2t/\hbar}u\). Direct substitution yields
+\begin{equation}
+i\hbar\partial_tu=-\frac{\hbar^2}{2m}\nabla^2u+
+\frac{\hbar^2}{2mc^2}\partial_t^2u .
+\end{equation}
+For a positive-energy mode the ratio of the last term to the time derivative in magnitude is \((E-mc^2)/(2mc^2)\) away from zero frequency. The low-momentum limit explains the slow envelope. No such approximation enters the arithmetic spectrum. The massless sector uses the null mass shell directly. A massive particle's worldline and the outgoing null front used to label cuts must be distinguished.
+
+\subsection{From the first-order requirement to a matter field}
+
+\textbf{Theorem D (Clifford factorization).}
+For the factorization set \(g=\mathrm{diag}(1,-1,-1,-1)\), the negative of the metric of Lemma B, and \(\partial_0=c^{-1}\partial_t\). Seek a local, constant-coefficient first-order homogeneous operator \(F=\Gamma^\alpha\partial_\alpha\) over a finite-dimensional complex space with \(F^2=\Box I\). Comparison of polynomial coefficients on plane waves gives, in both directions,
+\begin{equation}
+\{\Gamma^\alpha,\Gamma^\beta\}=2g^{\alpha\beta}I .
+\end{equation}
+The smallest nonzero module has dimension four. Up to similarity the irreducible matrices can be chosen as
+\begin{equation}
+\gamma^0=\begin{pmatrix}0&I\\ I&0\end{pmatrix},\qquad
+\gamma^a=\begin{pmatrix}0&\sigma_a\\-\sigma_a&0\end{pmatrix}
+\quad (a=1,2,3),
+\end{equation}
+where \(\sigma_a\sigma_b=\delta_{ab}I+i\epsilon_{abc}\sigma_c\).
+
+\textbf{Proof.} Anticommutation reduces all words to at most sixteen ordered monomials. In the displayed representation every nonidentity ordered monomial is traceless. Conjugate by an included generator for even degree, or by an omitted one for odd degree, to reverse its sign. Pairing each word with its inverse by trace thus proves linear independence. The algebra is \(M_4(\mathbb C)\). Its diagonal matrix units split any module into four isomorphic summands via the off-diagonal units. An irreducible module has one dimension per summand, proving the assertion. Commuting \(\tfrac14[\gamma^\mu,\gamma^\nu]\) with \(\gamma^\rho\) gives \(g^{\nu\rho}\gamma^\mu-g^{\mu\rho}\gamma^\nu\), the infinitesimal vector transformation. This implements connected Lorentz covariance on the spin cover. \(\square\)
+
+Taking the first-order matter equation gives
+\begin{equation}
+(i\hbar cF-mc^2)\Psi=0,\qquad
+(iF+\mu)(iF-\mu)=-(\Box+\mu^2)I .
+\end{equation}
+Each component therefore satisfies \eqref{kgnew}. The converse requires the first-order constraint on data. In the displayed basis the off-diagonal blocks of \(F\) are \(\partial_0\pm\boldsymbol\sigma\cdot\nabla\). The mass term couples the two Weyl fields. For fixed spatial momentum the Hermitian Hamiltonian \(H=c\gamma^0\gamma^a p_a+mc^2\gamma^0\) satisfies \(H^2=E^2I\) and has zero trace. For \(E>0\) the projectors \((I\pm H/E)/2\) have rank two, and
+\begin{equation}
+e^{-itH/\hbar}=I\cos(Et/\hbar)-i(H/E)\sin(Et/\hbar).
+\end{equation}
+This supplies the finite motion of \cite[Thms.~9.1--9.3]{Spin}. The two signs of the spacetime energy and those of an angular Dirac eigenvalue are distinct decompositions. A particle--antiparticle interpretation requires the additional field-theoretic identification. Counting both angular signs below never counts antiparticles by assumption.
+
+Theorem D proves uniqueness within a class of roots. The scalar equation by itself admits scalar solutions. The status of the first-order field is exactly the issue raised in Part I, Open Problem 1 of \cite[pp.~148--149]{Spin}. We next determine how much can be proved without answering that physical question.
+
+
+\section{Why the entropy differential is Haar measure}\label{why-the-entropy-differential-is-haar-measure}
+
+Let \(p(\mathbf n)\ge0\) satisfy \(\int p\,d\Omega=1\) and \(\int p|\log p|\,d\Omega<\infty\), with \(0\log0=0\). The density per unit physical area is \(\rho_R=p/R^2\). For a fixed reference area \(a_0>0\) define the spatial differential entropy
+
+\begin{equation}
+S_A(R)=-k_B\int_{S_R^2}\rho_R\log(a_0\rho_R)\,dA_R .
+\end{equation}
+
+\textbf{Proposition 2.} Under the angular transport hypothesis,
+
+\begin{equation}
+S_A(R)=k_B\log\frac{4\pi R^2}{a_0}
+-k_B D_{\rm KL}\!\left(p\,\middle\|\,\frac1{4\pi}\right).
+\end{equation}
+
+In particular, with \(u=R/R_0\),
+
+\begin{equation}
+\boxed{\frac{du}{u}=\frac{dR}{R}=\frac{dt}{t-t_p}=\frac{dS_A}{2k_B}.}
+\end{equation}
+
+\textbf{Proof.} Substitute \(dA_R=R^2d\Omega\). The terms depending on \(R\) factor out of the angular integral by normalization. Adding and subtracting \(k_B\log(4\pi)\) gives the relative entropy displayed above. The second term is constant. Differentiate and use \(dR=c\,dt\). \(\square\)
+
+For any \(b>0\), the substitution \(v=bu\) leaves \(du/u\) invariant. In logarithmic coordinates the measure is \(dx\). Translation-invariant locally finite positive Borel measures on the line are multiples of Lebesgue measure. Indeed their values on half-open intervals depend only on length, add under subdivision and are monotone. Rational approximation and uniqueness of measure extension finish the argument. Thus \(dS_A/(2k_B)\) is exactly multiplicative Haar measure in the chosen normalization.
+
+The normalization by \(2\) records the dimension of the cut. On a homothetically growing \(d\)-dimensional support the same argument gives \(dS_A=d\,k_B\,dR/R\), with the first \(d\) on the right denoting dimension. Changing \(a_0\) shifts the origin of entropy and leaves the difference unchanged. The apex is excluded because both \(\log R\) and the density relative to area are singular there.
+
+
+
+\section{Conserved flux and the limits of the identity}\label{conserved-flux-and-the-limits-of-the-identity}
+
+A scalar front amplitude provides a second derivation of the radial power. Let \(\mathcal H_R=L^2(S_R^2,dA_R)\) and assume a direction-preserving multiplier between cuts. Unitarity requires
+
+\begin{equation}
+(U_{21}\psi)(R_2\mathbf n)
+=\frac{R_1}{R_2}e^{i\phi_{21}(\mathbf n)}
+\psi(R_1\mathbf n).
+\end{equation}
+
+Indeed, norm equality for all functions supported on arbitrary measurable angular sets implies \(|U_{21}(\mathbf n)|^2R_2^2=R_1^2\) for the multiplier almost everywhere. The reciprocal map gives the inverse. For a spinor transported by a fiberwise unitary the same modulus argument applies. With \(p=R^2|\psi|^2\) the entropy calculation follows immediately.
+
+Double the radius. For uniform illumination and ideal equal-area pixels the number of possible addresses quadruples, the probability per pixel falls by four and the entropy increases by \(k_B\log4\), or two bits. If the detector instead follows fixed angular cells, the address probabilities remain unchanged. For general smooth densities and fine equal-area pixels, \(S_A\) with \(a_0\) the pixel area approximates the discrete address entropy. The continuum identity is exact for the specified reference measure. The von Neumann entropy of a density operator carried unitarily is constant.
+
+\textbf{Test of failure.} If \(p=p_R\) varies with radius and differentiation under the integral is valid, the exact relation is
+
+\begin{equation}
+\frac{dS_A}{2k_B}=d\log R-\tfrac12\,dD_{\rm KL}(p_R\Vert 1/(4\pi)).
+\end{equation}
+
+Thus constant angular relative entropy is sufficient and necessary for the differential identity on an interval. A rigid rotation of the profile also works. Scattering that changes angular contrast generally does not. For a nonround beam with conserved ray weights and positive area Jacobian \(J\), the change is \(k_B\langle\log J\rangle\) before caustics. A single radius then need not parametrize the result.
+
+The equality between radial and temporal measures is more restrictive. For a general positive increasing \(R(t)\) it becomes \(\dot R\,dt/R\). Equality to \(dt/(t-t_p)\) throughout an interval forces \(R=C(t-t_p)\) by integration. The dimensionless measure detects linear growth with the given origin but cannot determine the coefficient \(C\). Measuring \(c\) requires a clock and a ruler.
+
+
+
+\section{Three operators and their domains}\label{three-operators-and-their-domains}
+
+The proposed relation with noncommutative geometry requires care about which spectrum is being calculated. Three operators occur in the argument.
+
+\textbf{The four-dimensional operator.} McGucken's Definition 4.1 \cite[p. 30]{M} uses a Euclidean four-manifold at Wick angle \(\pi/2\), a Hilbert space of spinor sections and a Dirac operator \(D_{\mathcal M}\). For an ordinary compact spectral triple one needs compact resolvent. A noncompact geometry generally requires localization or a trace density. This paper takes no global trace on an unspecified noncompact spacetime.
+
+\textbf{The angular operator.} On the compact cut \(S_R^2\) use its spin bundle \(\Sigma_R\) and self-adjoint intrinsic Dirac operator \(D_R\) on \(L^2(S_R^2,\Sigma_R)\) with domain \(H^1\). The spin structure is unique up to equivalence since \(H^1(S^2;\mathbb Z/2)=0\) and the oriented sphere is spin. In local orthonormal frames the derivative contains the spin connection. An ambient operator restricted to a surface may contain normal derivatives and extrinsic curvature. Obtaining \(D_R\) from \(D_{\mathcal M}\) would require an explicit reduction.
+
+\textbf{The scale operator.} On \(L^2(\mathbb R_+,du/u)\) the unitary change \(f(u)\mapsto f(e^x)\) gives the self-adjoint generator \(-i\partial_x\) on \(H^1(\mathbb R)\). Its pullback is \(-iu\partial_u\). The finite-interval version requires a boundary condition. In contrast, the bounded operator \(Q\) in Theorem 1 multiplies by \(x\). It generates the weights in a commutator with a delay. It is distinct from the derivative generating translations.
+
+\subsection{What a four-sphere would change}\label{what-a-four-sphere-would-change}
+
+\cite[Theorem H, pp. 70--71]{M} investigates an identification with quanta of geometry in the work of Chamseddine, Connes and Mukhanov \cite{C}. Their one-sided construction gives a disconnected union of spheres under its hypotheses. The two-sided construction permits a different volume-quantization mechanism. An instantaneous \(S^2\) is neither an \(S^4\) nor a four-ball. Their common length scale does not identify their spectra. In \S{}8 we calculate a concrete spectral difference. Theorem 1 is independent of the proposed four-dimensional identification.
+
+
+
+\subsection{First route to the angular operator. Null directions and the Hopf bundle}
+
+\textbf{Lemma E (spinorial root of a generator).}
+For \(v=(v^0,\mathbf v)\) put \(V=v^0I+\mathbf v\cdot\boldsymbol\sigma\). Its determinant is \((v^0)^2-|\mathbf v|^2\). A nonzero future null vector gives a positive rank-one matrix \(V=2zz^\dagger\). Its eigenvalues are \(2v^0,0\), so take the unit positive eigenvector multiplied by \(\sqrt{v^0}\), unique up to phase. Conversely \(v^0=z^\dagger z,\ \mathbf v=z^\dagger\boldsymbol\sigma z\) give a null vector. At \(v^0=1\) the direction is
+\begin{equation}
+\mathbf n=(2\Re(\bar z_1z_2),2\Im(\bar z_1z_2),|z_1|^2-|z_2|^2).
+\end{equation}
+Projectivizing a ray also removes its positive scale. Thus \(S^3/U(1)=\mathbb{CP}^1=S^2\). The determinant is invariant under \(V\mapsto GVG^\dagger\) for \(G\in SL(2,\mathbb C)\). In the unitary subgroup, conjugation by \(\exp(-i\theta\mathbf a\cdot\boldsymbol\sigma/2)\), \(|\mathbf a|=1\), rotates the direction by \(\theta\) by the Pauli identity. Every rotation has an axis and angle. A kernel element commutes with all three Pauli matrices, hence is \(\pm I\) in \(SU(2)\). This proves the double cover and the change \(z\mapsto-z\) at \(2\pi\). \(\square\)
+
+This is the null-vector square root of \cite[Thms.~5.2, 5A.3, 6.1--6.4, 7.3, 8.1]{Spin}. The total space \(S^3\) is the unit spinor space, the base labels directions and each circle describes phase freedom. The rest phase \(e^{-imc^2t/\hbar}\) gives motion along such a circle. Its frequency comes from Proposition C. The projection admits every phase law. The fourth-root description in \cite{Spin} counts the degrees of two quadratic maps, vector to interval and spinor to vector. On a null ray the interval vanishes identically, so there is no inversion of a scalar fourth power.
+
+\textbf{Lemma F (the Hopf line is a spin line).}
+Identify the oriented cut with \(\mathbb{CP}^1\). On the overlap of charts with coordinates \(w\) and \(u=1/w\) the tautological frames \((1,w)\) and \((u,1)\) differ by \(w^{-1}\). The canonical frames obey \(du=-w^{-2}dw\). Absorbing a constant sign in one frame gives
+\begin{equation}
+K=\mathcal O(-2),\qquad K^{1/2}=\mathcal O(-1),\qquad
+\Sigma^+\oplus\Sigma^-=\mathcal O(-1)\oplus\mathcal O(1).
+\end{equation}
+The last identity is of smooth complex bundles, up to exchange of chiralities. A rotation of a tangent frame has two inverse half-angle characters on spinors. Equivalently the summands are \(K^{1/2}\) and \(K^{1/2}\otimes\overline K\), with the metric identifying \(\overline K\) smoothly with \(K^{-1}\). The tautological unit vectors are \((\mathbb Cz,z)\) with \(\|z\|=1\), projecting by Lemma E's Hopf map. Uniqueness follows by the cohomology calculation above. \(\square\)
+
+The spin frame bundle \(SU(2)\to SU(2)/U(1)\) projects to the oriented frame bundle by sending \(U\) to the rotated standard frame with third axis \(\mathbf n\). On each fibre it doubles the angle. A homogeneous coordinate in Lemma E admits local normalized lifts. A global smooth normalized lift would trivialize the tautological line, contradicting its transition winding number of absolute value one.
+
+\subsection{The spin connection fixes the additive constant}
+
+\textbf{Theorem G (intrinsic construction and uniqueness).}
+In the ambient two-component frame put \(\sigma_v=\boldsymbol\sigma\cdot v\), \(\Gamma=\sigma_{\mathbf n}\) and \(c(v)=-i\sigma_{\mathbf n\times v}=\sigma_v\Gamma\) for tangent \(v\). For an orthonormal tangent basis \(e_1,e_2\) and ordinary ambient differentiation \(\partial_v\) along the cut, the untwisted spin derivative and its contraction are
+\begin{equation}\label{cutspin}
+\nabla^\Sigma_v=\partial_v-\frac{1}{2R}\sigma_v\Gamma,\qquad
+D_R=\sum_{a=1}^2c(e_a)\nabla^\Sigma_{e_a}
+=\frac{\boldsymbol\sigma\cdot\mathbf L+I}{R}.
+\end{equation}
+Among rotation-equivariant first-order operators on this module with this principal symbol and anticommuting with \(\Gamma\), the operator is unique.
+
+\textbf{Proof.} The projectors \(P_\pm=(I\pm\Gamma)/2\) split the trivial bundle into the tautological line of Lemma E and its orthogonal complement. Project the flat derivative onto each line and add. Since \(\partial_v\Gamma=\sigma_v/R\),
+\[
+P_+\partial_v(P_+\psi)+P_-\partial_v(P_-\psi)
+=\partial_v\psi+\tfrac12\Gamma(\partial_v\Gamma)\psi .
+\]
+This is the derivative in \eqref{cutspin}. Its matrix term is traceless and skew Hermitian. For tangent \(w\), write \(\partial_v w=\nabla^{S}_v w-\langle v,w\rangle\mathbf n/R\). The commutator of the matrix term with \(\sigma_w\) is \(\langle v,w\rangle\Gamma/R\), cancelling the normal derivative. Further \(\nabla^\Sigma\Gamma=0\). Hence the derivative is compatible with \(c(w)\). A difference of compatible connections commutes with the full two-dimensional Clifford representation and is scalar. Tracelessness removes this scalar in the ambient determinant frame.
+
+Now \(c(e_a)^2=-I\). The two connection contributions sum to \(I/R\). The derivative part is \(-i\boldsymbol\sigma\cdot(\mathbf n\times\nabla)=\boldsymbol\sigma\cdot\mathbf L/R\). This proves the formula and chirality oddness. Equal symbols leave a zeroth-order endomorphism. At the north pole equivariance forces it to commute with the stabilizer, hence to be diagonal in the two distinct weight lines. Oddness forces both entries to vanish. Transitivity propagates this equality everywhere. \(\square\)
+
+Adding \(bI/R\), \(b\) real, preserves the principal symbol and rotational covariance while violating oddness for \(b\ne0\). A scalar field or a twist by another line bundle changes the module. These examples locate the force of the hypotheses.
+
+\subsection{Second route. Radial separation of the spacetime field}
+
+\textbf{Theorem H (angular separation).}
+On a flat spatial slice use \(\mathbf r\) relative to the source and \(R=|\mathbf r|>0\). On smooth fields away from the origin each spatial Pauli block in Theorem D obeys
+\begin{equation}\label{sep}
+\boxed{\boldsymbol\sigma\cdot\nabla
+=\Gamma\left[\underbrace{\partial_R+R^{-1}}_{\text{radial derivative}}
+-\underbrace{R^{-1}(\boldsymbol\sigma\cdot\mathbf L+I)}_{\text{angular operator}}\right].}
+\end{equation}
+
+\textbf{Proof.} Acting on the field to the right, the Pauli product gives
+\[
+\Gamma\,\boldsymbol\sigma\cdot\nabla
+=\partial_R+i\boldsymbol\sigma\cdot(\mathbf n\times\nabla)
+=\partial_R-R^{-1}\boldsymbol\sigma\cdot\mathbf L .
+\]
+To fix the splitting independently of Theorem G, the spatial measure is \(R^2dR\,d\Omega\). Integration by parts on compact radial support gives \(\partial_R^*=-\partial_R-2/R\). The unique real correction making \(\partial_R+b(R)\) formally skew is \(b=1/R\). Subtract that radial derivative and use \(\Gamma^2=I\). The angular operator agrees with \eqref{cutspin}. \(\square\)
+
+One derivation adds two half contributions of a spin connection. The other splits the spatial derivative with the physical volume measure. The Pauli representation and round metric are common inputs. The resulting equality of tangential expressions leaves the full four-dimensional Euclidean operator of \cite{M} distinct.
+
+\textbf{Characteristic-surface check.} In \eqref{sep} the derivative holds \(t\) fixed. For \(u=t-t_p-R/c\) this derivative becomes \(\partial_R|_u-c^{-1}\partial_u\). Thus
+\begin{equation}
+\partial_0+\boldsymbol\sigma\cdot\nabla
+=c^{-1}(I-\Gamma)\partial_u+
+\Gamma(\partial_R|_u+R^{-1}-D_R).
+\end{equation}
+The normal coefficient has rank one. Restriction to \(u=0\) cannot determine both transverse derivatives. Also \(\Gamma D_R=-D_R\Gamma\), so multiplication by \(\Gamma\) exchanges angular signs. A positive angular eigenmode alone need not propagate as a closed Weyl mode. The threshold measurement analyzes successive cuts without assuming autonomous Cauchy evolution on the cone.
+
+\subsection{The common origin of the two radial powers}
+
+Multiplication by \(R\) maps \(L^2(R^2dR\,d\Omega)\) unitarily onto \(L^2(dR\,d\Omega)\). If \(\psi=R^{-1}\chi\), then
+\begin{equation}
+(\partial_R+R^{-1})\psi=R^{-1}\partial_R\chi,\qquad
+\boldsymbol\sigma\cdot\nabla\psi=R^{-1}\Gamma(\partial_R-D_R)\chi .
+\end{equation}
+At a cut \(R^2|\psi|^2=|\chi|^2\) is the density per solid angle. If normalized crossing data have this density and \(\chi(R,\mathbf n)=U(R,\mathbf n)\chi(R_0,\mathbf n)\) for fibrewise unitaries, Proposition 2 applies. For a current detector the relevant density involves a normal velocity. Identifying it with a squared amplitude requires an outgoing sector or calibrated response.
+
+For a varying normalized angular profile \(p_R\) subtraction of the entropy integrals gives
+\begin{equation}\label{drift}
+\frac{\Delta S_A}{2k_B}=\log(R/R_0)
+-\tfrac12\{D_{\rm KL}(p_R\|p_*)-D_{\rm KL}(p_{R_0}\|p_*)\},
+\qquad p_*=(4\pi)^{-1}.
+\end{equation}
+Equal relative entropies suffice even for a rotating pattern. Redistribution of intensity can spoil the entropy reading while leaving every eigenvalue unchanged. The \(1/R\) amplitude and \(n/R\) eigenvalue share the same radius, with different roles in the experiment.
+
+
+\section{The integer spectrum of the round cut}\label{the-integer-spectrum-of-the-round-cut}
+
+\textbf{Lemma 3 (round spin spectrum).} In the self-adjoint convention, the eigenvalues of \(D_R\) are \(\pm n/R\), \(n=1,2,\ldots\), each sign having multiplicity \(2n\) \cite[\S{}3]{D}. In particular, \(R|D_R|\) has level \(n\) with multiplicity \(4n\).
+
+\textbf{Derivation.} One realization of the round spin operator in the ambient two-component spinor frame is \(R D_R=\boldsymbol\sigma\cdot\mathbf L+1\), up to unitary equivalence and an overall sign. Here \(\mathbf L\) is dimensionless orbital angular momentum and \(\mathbf J=\mathbf L+\boldsymbol\sigma/2\). This standard realization includes the spin-connection shift. Since
+
+\begin{equation}
+\boldsymbol\sigma\cdot\mathbf L=\mathbf J^2-\mathbf L^2-\tfrac34 ,
+\end{equation}
+
+the \(j=\ell+1/2\) branch gives \(\ell+1\) with multiplicity \(2\ell+2\). For \(\ell\ge1\) the \(j=\ell-1/2\) branch gives \(-\ell\) with multiplicity \(2\ell\). Spinor spherical harmonics exhaust the space. Relabel both branches by positive \(n\). \(\square\)
+
+\textbf{Corollary 4 (threshold sequence).} Fix \(\kappa=1/R_0\). The \(n\)th positive level decreases through \(\kappa\) once, at
+
+\begin{equation}
+R_n=nR_0,\qquad t_n=t_p+\frac{nR_0}{c},\qquad
+x_n=\log n,\qquad S_A(R_n)-S_A(R_0)=2k_B\log n .
+\end{equation}
+
+Indeed \(n/R_n=\kappa\) and \(d(n/R)/dt=-nc/R^2<0\). The entropy equality assumes Proposition 2. If \(R_0=\ell_P\), the crossings are separated by \(t_P=\ell_P/c\). This sampling does not require time itself to be discrete.
+
+Equal separations in ordinary clock time become progressively closer in logarithmic time, with \(x_{n+1}-x_n=\log(1+1/n)\). The logarithmic shift associated with multiplying any starting radius by \(n\) remains \(\log n\). Applying the measured ratios as delays from arbitrary starting points uses the homogeneity of the chosen scale model. It is an operation on recorded functions of scale, not an assertion that the detector physically regenerates its own earlier readings.
+
+
+
+\subsection{Why the half-integers yield integers}
+
+\textbf{Proof of Theorem A.} Use dimensionless generators, so \(\mathbf S=\boldsymbol\sigma/2\). Since \(2\mathbf L\cdot\mathbf S=\mathbf J^2-\mathbf L^2-3/4\), the eigenvalues of \(RD_R\) on the two branches are
+\begin{equation}
+\begin{aligned}
+(\ell+\tfrac12)(\ell+\tfrac32)-\ell(\ell+1)+\tfrac14&=\ell+1,\quad \ell\ge0,\\
+(\ell-\tfrac12)(\ell+\tfrac12)-\ell(\ell+1)+\tfrac14&=-\ell,\quad \ell\ge1 .
+\end{aligned}
+\end{equation}
+For completeness, the rotation weights of the spin-\(\ell\) orbital space tensored with the two spin weights are the sums \(m\pm1/2\), \(-\ell\le m\le\ell\). Removing the single highest-weight string from \(\ell+1/2\) down to \(-\ell-1/2\) leaves exactly the string of spin \(\ell-1/2\) for \(\ell\ge1\). This proves both multiplicities and excludes extra branches by orthogonal decomposition. In either sign \(n=j+1/2\) and \(2j+1=2n\). Equivalently on smooth spinors
+\begin{equation}
+(RD_R)^2=\mathbf J^2+\tfrac14 I .
+\end{equation}
+One can verify this without diagonalization from \((\boldsymbol\sigma\cdot\mathbf L)^2=\mathbf L^2-\boldsymbol\sigma\cdot\mathbf L\), using \([L_a,L_b]=i\epsilon_{abc}L_c\). Substitution into the crossing law above proves \eqref{five}. \(\square\)
+
+\begin{center}
+\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+\(j\)&\(\ell_+\)&\(\ell_-\)&\(R|\lambda|\)&States per sign&\(\Delta S_n/(2k_B)\)\\
+\midrule
+\(1/2\)&0&1&1&2&0\\
+\(3/2\)&1&2&2&4&\(\log 2\)\\
+\(5/2\)&2&3&3&6&\(\log 3\)\\
+\(7/2\)&3&4&4&8&\(\log 4\)\\
+\(9/2\)&4&5&5&10&\(\log 5\)\\
+\(11/2\)&5&6&6&12&\(\log 6\)\\
+\(13/2\)&6&7&7&14&\(\log 7\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The elementary spin remains \(1/2\) throughout. It is the total angular momentum \(j\) that changes. The same half-angle representations that permit spinor matter on the cut thereby supply an integer sequence of angular frequencies in inverse-length units \cite{D,Abr}. Multiplication of those integers will use the composition of scale ratios. It is different from tensoring angular momentum representations.
+
+
+\section{Two spectral zeta functions of spherical geometry}\label{two-spectral-zeta-functions-of-spherical-geometry}
+
+For a dimensionless elliptic operator \(A\) with discrete nonzero spectrum define \(\zeta_A(s)=\operatorname{Tr}|A|^{-s}\) in the half-plane of convergence. With \(A=RD_R\), Lemma 3 gives
+
+\begin{equation}
+\zeta_A(s)=4\sum_{n\ge1}n^{1-s}=4\zeta(s-1),\qquad \Re s>2 .
+\end{equation}
+
+Here \(\zeta\) denotes the Riemann zeta function. Equivalently,
+
+\begin{equation}
+\boxed{\tfrac14\operatorname{Tr}(R|D_R|)^{-s-1}=\zeta(s),\quad \Re s>1 .}
+\end{equation}
+
+This formula recovers the series counting distinct levels without first discarding multiplicities. On level \(n\), insertion of \((4R|D_R|)^{-1}\) weights each of the \(4n\) states by \(1/(4n)\). The trace divided by four with the extra inverse power thus implements exactly the counting convention of Theorem 1. Meromorphic continuation extends the scalar identity. Outside the trace half-plane it is the continued function that is evaluated.
+
+\textbf{Dimension check.} On a round four-sphere the corresponding positive eigenvalues are \((k+2)/R\) with multiplicity \(4\binom{k+3}{3}\) per sign \cite{D}. Writing \(n=k+2\) and summing both signs yields
+
+\begin{equation}
+\zeta_{RD_{S^4}}(s)=\frac43\big[\zeta(s-3)-\zeta(s-1)\big],
+\qquad \Re s>4 .
+\end{equation}
+
+The \(n=1\) contribution vanishes. Both expressions involve the same arithmetic function, but their pole structures differ. A change of radius cannot turn one into the other.
+
+\subsection{The heat-kernel route}\label{the-heat-kernel-route}
+
+For \(A\) as above and \(\Re s\) sufficiently large,
+
+\begin{equation}
+\Gamma(s/2)\zeta_A(s)
+=\int_0^\infty v^{s/2-1}\operatorname{Tr}' e^{-vA^2}\,dv .
+\end{equation}
+
+Integrate each nonzero eigenvalue by substituting \(w=v|\lambda|^2\). Absolute convergence justifies interchange. The prime removes the kernel. This gives a route from \cite[Theorem F]{M} toward O-13. A finite list of small-\(v\) heat coefficients constrains poles and residues. It cannot replace the full trace across all \(v\) needed for this integral.
+
+
+
+\subsection{A magnetic measurement that realizes distinct-level counting}
+
+\textbf{Theorem I (one channel per positive multiplet).}
+Let \(\Pi_+\) be the positive spectral projection of \(D_R\). Choose an axis \(b\) and let \(E_b\) project onto \(J_b=+1/2\). Then \(F_b=\Pi_+E_b\) is a projection. For \(A=R|D_R|\) and any \(f\) with \(\sum_{n\ge1}|f(n)|<\infty\),
+\begin{equation}\label{axis}
+\operatorname{Tr}(F_b f(A))=\sum_{n\ge1}f(n)
+=\tfrac14\operatorname{Tr}(A^{-1}f(A)).
+\end{equation}
+In particular the restriction of \(A^{-s}\) to this channel has trace \(\zeta(s)\) for \(\Re s>1\).
+
+\textbf{Proof.} Rotation invariance gives commutation of the spectral projections. For fixed sign each \(n\) carries one spin-\(n-1/2\) irreducible representation. Its weights from \(-j\) through \(j\) contain \(+1/2\) exactly once. Thus on that positive eigenspace \(F_b\) has rank one. The full absolute level has rank \(4n\), giving the second trace by direct summation. Both trace norms are finite by the stated condition. \(\square\)
+
+There is also a rotation-invariant implementation. On a positive level average \(F_b\) uniformly over axes. The result commutes with all rotations and has trace one. Schur's lemma gives \(I/(2n)\) there. For the negative level use the analogous projection with \(\Pi_-\). Average the two signs with equal probabilities as well. The resulting operator on the absolute level is \(I/(4n)\). Thus as a weak operator identity on the angular space,
+\begin{equation}
+\frac12\int_{S^2}(\Pi_+E_b+\Pi_-E_b)\,\frac{d\Omega_b}{4\pi}
+=\frac1{4A}.
+\end{equation}
+The equality follows level by level and extends by boundedness. It supplies a measurement interpretation of the inverse multiplicity insertion. The rank-one selection remains a choice of apparatus. For instance selecting \(J_b=3/2\) loses \(n=1\) and removes the identity term required to invert the record operator. Selecting all weights recovers the raw multiplicity discussed in \S17.
+
+For the positive channel \(\operatorname{Tr}(F_b A^{-s}\log A)\) converges locally uniformly for \(\Re s>1\) by comparison with \(\sum n^{-1-\epsilon}\log n\). Hence
+\begin{equation}
+\frac{\operatorname{Tr}(F_b A^{-s}\log A)}{\operatorname{Tr}(F_b A^{-s})}
+=-\frac{\zeta'(s)}{\zeta(s)}
+=\sum_{p}\sum_{k\ge1}\frac{\log p}{p^{ks}} .
+\end{equation}
+The last step differentiates the absolutely convergent Euler product, obtained by expanding finite products and exhausting integers by unique factorization. For real \(s>1\) the ratio is a mean logarithmic crossing delay. The weight \(n^{-s}\) is then normalizable. At \(s=1/2\) the infinite positive sum diverges, which makes the finite record in Theorem 1 essential.
+
+
+\section{Multiplication as a finite family of translations}\label{multiplication-as-a-finite-family-of-translations}
+
+Write \(I=(0,L)\) and extend functions by zero outside \(I\). For \(a\ge0\), the right shift \(T_a\) satisfies
+
+\begin{equation}
+T_0=I_{\mathcal K_L},\quad T_aT_b=T_{a+b},\quad
+\|T_a\|\le1,\quad T_a=0\ \text{if }a\ge L.
+\end{equation}
+
+The composition law follows because a path from \(x-a-b\) to \(x\) with nonnegative delays cannot leave the interval and reenter it. Also \(T_a^*f(x)=\mathbf1_{\{x+a<L\}}f(x+a)\). Endpoint values affect no \(L^2\) equivalence class. Define \(V_n=T_{\log n}\), whence \(V_mV_n=V_{mn}\). In particular \(V_1=I_{\mathcal K_L}\) and \(V_n=0\) for \(n\ge X\).
+
+\textbf{Lemma 5.} For any arithmetic functions \(a,b\) define 
+\begin{equation}
+\mathcal R_{L,z}(a)=\sum_{n<X}a(n)n^{-z}V_n,\qquad
+(a*b)(n)=\sum_{d\mid n}a(d)b(n/d).
+\end{equation} Then \(\mathcal R_{L,z}(a*b)=\mathcal R_{L,z}(a)\mathcal R_{L,z}(b)\). Only the values for \(n<X\) enter, and these values are recoverable from the operator for fixed \(z\).
+
+\textbf{Proof.} Every product of delays with \(mn\ge X\) vanishes. For \(mn<X\) its weight is \(m^{-z}n^{-z}=(mn)^{-z}\). Group equal products. For recoverability choose a nonzero test pulse supported in \((0,\epsilon)\) with \(\epsilon\) smaller than every positive gap between the finitely many delays and between the last delay and \(L\). The translated pulses have disjoint supports. Their coefficients are recovered by inner products. \(\square\)
+
+The algebra generated by the \(V_n\) is a concrete finite-dimensional representation of truncated Dirichlet convolution, even though its Hilbert space is infinite-dimensional. Its identity corresponds to the arithmetic function supported at \(1\) with value one. The constant function \(\mathbf 1(n)=1\) corresponds to \(B_z\). Conflating these two units would lose the arithmetic content of the construction.
+
+
+
+\section{Why the prime powers survive}\label{why-the-prime-powers-survive}
+
+\textbf{Proof of Theorem 1, operator identity.} By Corollary 4,
+
+\begin{equation}
+B_z=I+N_z,\qquad N_z=\sum_{2\le n<X} n^{-z}V_n .
+\end{equation}
+
+If \(2^j\ge X\) then \(N_z^j=0\). Each product of \(j\) nonidentity shifts travels at least \(j\log2\). Therefore \(B_z^{-1}=\sum_{r=0}^{j-1}(-N_z)^r\) for every \(z\), including points where the continued Riemann zeta function vanishes. No spectral inverse of \(\zeta\) has been taken.
+
+Since \([Q,V_n]=(\log n)V_n\), we have \([Q,B_z]=-\partial_zB_z\). Define \(\Lambda(1)=0\), \(\Lambda(p^m)=\log p\) and \(\Lambda(n)=0\) for all other positive integers. Unique factorization gives
+
+\begin{equation}
+\sum_{d\mid n}\Lambda(d)
+=\sum_{p\mid n}v_p(n)\log p=\log n .
+\end{equation}
+
+In the algebra of Lemma 5 this reads \(B_z\mathcal R_{L,z}(\Lambda)=[Q,B_z]\). Multiply by \(B_z^{-1}\). This proves the first identity. \(\square\)
+
+\subsection{A second calculation through the Euler product}\label{a-second-calculation-through-the-euler-product}
+
+There is an independent way to do the bookkeeping, although it uses the same unique factorization. Each nonidentity factor is nilpotent after subtracting the identity. Hence
+
+\begin{equation}
+B_z=\prod_{p<X}(I-p^{-z}V_p)^{-1},\qquad
+\log B_z=\sum_{p^m<X}\frac{p^{-mz}}{m}V_{p^m}.
+\end{equation}
+
+The logarithm here is the terminating power series in \(N_z\). The operators commute, so the scalar formal identities hold in their nilpotent ideal. Differentiation multiplies each coefficient by \(-m\log p\). The factor \(m\) cancels the repetition divisor \(1/m\) and leaves the logarithm of the primitive prime.
+
+This proof explains why all powers of one prime carry the same logarithmic coefficient before the Mellin weight. The first proof also supplies an algorithm. Solve the triangular divisor equation for its unknown coefficients in increasing order. The algorithm requires the crossing indices and multiplication of their ratios. It needs no prime table.
+
+
+
+\subsection{Unique factorization as an entropy identity}
+
+\textbf{Corollary J.} In the ideal transport model the dimensionless increments \(d_n=\Delta S_n/(2k_B)\) give an injective homomorphism from the multiplicative monoid of positive integers into the additive nonnegative reals. Its image is freely generated as a commutative monoid by the \(d_p\) with \(p\) prime. In particular
+\begin{equation}
+\Delta S_{mn}=\Delta S_m+\Delta S_n,\qquad
+\Delta S_n=\sum_{p\mid n}v_p(n)\Delta S_p,\qquad
+\Delta S_p=2k_B\log p .
+\end{equation}
+
+\textbf{Proof.} Theorem A gives \(d_n=\log n\). Thus \(S_A(mnR_0)-S_A(mR_0)=2k_B\log n\), independent of \(m\). Exponentiation of any equality of finite sums of the \(d_p\) gives equality of integer products. Unique factorization forces equality of all exponents, including the empty factorization of 1. \(\square\)
+
+For \(12=2^2\cdot3\) a succession of ratios \(2,2,3\) gives radii \(R_0,2R_0,4R_0,12R_0\). The ordinary time increments in units \(R_0/c\) are \(1,2,8\), whereas the entropy increments in units \(2k_B\) are \(\log2,\log2,\log3\). Their sum is \(2\log2+\log3\). The total delay is nonzero although the logarithmic derivative has coefficient \(\Lambda(12)=0\). These are two different questions about a crossing.
+
+Indeed subtracting all proper-divisor contributions from \(d_n\) leaves \(\Lambda(n)\) because \(\sum_{d\mid n}\Lambda(d)=\sum_{p\mid n}v_p(n)\log p\). At \(p^k\) exactly one new copy of \(\log p\) survives. Thus the irreducible integral ratios are primes and their repetitions are prime powers. Continuous dilations also admit nonintegral factors. The irreducibility assertion uses the spectrally selected submonoid. It makes no assertion of elementary thermodynamic quanta.
+
+
+\section{The difference between four and six}\label{the-difference-between-four-and-six}
+
+Set \(z=0\) temporarily and denote the coefficient of \(V_n\) in \(B_0^{-1}[Q,B_0]\) by \(b_n\). Read the operator identity one delay at a time,
+
+\begin{equation}
+b_1=0,\qquad b_n=\log n-\sum_{\substack{d\mid n\\d<n}}b_d.
+\end{equation}
+
+For \(n=4\), removing the contribution at \(2\) leaves \(\log 2\). For \(n=6\), removing both \(2\) and \(3\) leaves zero. At \(n=12\) the lower contributions at \(2,3,4\) already exhaust \(\log12\). The event at \(6\) contributes nothing. Thus the integer sequence can be processed before prime status is assigned.
+
+\begingroup\small\renewcommand{\arraystretch}{1.14}\par\medskip\noindent\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\bfseries Ratio & \bfseries Contributions removed & \bfseries Weight left\\\midrule
+$2$ & $0$ & $\log 2$\\[2pt]
+$3$ & $0$ & $\log 3$\\[2pt]
+$4$ & $\log 2$ & $\log 2$\\[2pt]
+$6$ & $\log 2+\log 3$ & $0$\\[2pt]
+$8$ & $2\log 2$ & $\log 2$\\[2pt]
+$9$ & $\log 3$ & $\log 3$\\[2pt]
+$12$ & $2\log 2+\log 3$ & $0$\\[2pt]
+$13$ & $0$ & $\log 13$\\[2pt]
+\bottomrule\end{tabularx}\par\medskip\endgroup
+
+\textbf{Proof of Theorem 1, quadratic form.} For \(a\ge0\) the zero extension gives \(\langle f,T_a f\rangle=g(a)\) and \(\langle f,T_a^*f\rangle=g(-a)\). Substitute the operator identity with \(z=1/2\) and add the adjoint. The result is real because \(g(-a)=\overline{g(a)}\). It need not be nonnegative. \(\square\)
+
+The zero extension is essential. A cyclic shift would transport a pulse through the right endpoint and back into the left. Then \(T_L\) would be the identity instead of zero, the terminating logarithm would cease to apply and dilations larger than the observation interval would reappear. The periodic derivative in \cite{Z} and the finite translations just used have different boundary rules. Section 15 explains how the two rules can coexist in the same calculation.
+
+
+
+\section{The finite primes in Weil's formula}\label{the-finite-primes-in-weils-formula}
+
+Let \(g\in C_c^\infty(\mathbb R)\) and define the multiplicative test function \(F(u)=g(\log u)\). The conversion to the classical Mellin convention is \(h(u)=u^{-1/2}F(u)\). Its dual is \(h^\sharp(u)=u^{-1}h(1/u)\). Consequently
+
+\begin{equation}
+h(p^m)+h^\sharp(p^m)
+=p^{-m/2}\big[g(m\log p)+g(-m\log p)\big].
+\end{equation}
+
+This is the normalization of Connes, Consani and Moscovici \cite[Eqs. 3.1--3.7]{Z}. Denote by \(W_{\rm fin}(g)\) the sum of these expressions over \(m\ge1\) and primes \(p\), weighted by \(\log p\). When \(g\) is the autocorrelation in Theorem 1 its support lies strictly inside \((-L,L)\). Hence \(W_{\rm fin}(g)=\langle f,(K+K^*)f\rangle\). The equality extends to the associated sesquilinear forms by polarization.
+
+\textbf{Proposition 6 (why the real part is one half).} A power reweighting \(h(u)=u^{-z}F(u)\) makes the two Mellin exponents of the direct and reciprocal terms equal precisely at \(z=1/2\). It makes their magnitudes agree for every \(u\) precisely at \(\Re z=1/2\).
+
+\textbf{Proof.} The exponents are \(-z\) and \(z-1\). Equality of the powers for all positive real arguments implies equality of the exponents. For their moduli replace \(z\) by its real part. \(\square\)
+
+This is one source of the half-power. Another is the unitary identification of \(L^2(du)\) with \(L^2(du/u)\) by multiplication by \(\sqrt u\). A third observation concerns a uniform physical wave with amplitude proportional to \(A^{-1/2}\). Because \(A\propto R^2\), that amplitude falls as \(u^{-1}\) in our radial coordinate. At the \(n\)th crossing its ratio to the initial amplitude is \(1/n\), whereas the Weil weight is \(1/\sqrt n\). The distinction survives any change of units.
+
+The dilation model supplies the locations of the delays. Mellin duality supplies the symmetric weighting. Locating the reflection axis of a functional equation and locating every zero of a function symmetric about that axis are different mathematical problems.
+
+
+
+\section{The complete explicit formula in entropy coordinates}\label{the-complete-explicit-formula-in-entropy-coordinates}
+
+Define an entire function of \(s\) and an archimedean functional by
+
+\begin{equation}
+H_g(s)=\int_{\mathbb R}g(a)e^{(s-1/2)a}\,da,
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+W_{\mathbb R}(g)&=(\log(4\pi)+\gamma_E)g(0)\\
+&\quad+\int_0^\infty
+\frac{e^{a/2}\big[g(a)+g(-a)\big]-2g(0)}
+{e^a-e^{-a}}\,da ,
+\end{aligned}
+\end{equation}
+
+where \(\gamma_E\) is Euler's constant. The integrand tends to \(g(0)/2\) at zero for smooth \(g\). Its tail after the support has exponential decay. The distribution at the real place is essential even for a finite observation interval.
+
+\textbf{Corollary 7 (explicit formula for the front data).} Under the hypotheses and test convention of Theorem 1,
+
+\begin{equation}
+\boxed{\begin{aligned}
+\sum_{\rho}H_g(\rho)
+={}&H_g(0)+H_g(1)-W_{\mathbb R}(g)\\
+&-\langle f,(K+K^*)f\rangle .
+\end{aligned}}
+\end{equation}
+
+The sum counts nontrivial zeros of the Riemann zeta function with multiplicity. There is no restriction to the critical line.
+
+\textbf{Proof.} Apply the classical Weil explicit formula in \cite[Eqs. 3.1--3.4]{Z} to \(h(u)=u^{-1/2}g(\log u)\). The Mellin transform of \(h\) is \(H_g\). Substituting \(u=e^a\) in the real-place integral gives the displayed expression. Section 12 and Theorem 1 evaluate the finite places. Repeated integration by parts gives rapid decay in vertical strips. The classical zero-count estimate \(N(T)=O(T\log(2+T))\) ensures absolute convergence \cite{N}. \(\square\)
+
+The delay \(a\) in this equation equals the entropy increment divided by \(2k_B\) for the stipulated transport. On \(s=1/2+i\gamma\), the function \(H_g(s)\) is \(|\int f(x)e^{-i\gamma x}dx|^2\). Away from this line the same transform need not be nonnegative. The corollary invokes an established explicit formula. It does not use positivity of an unknown distribution or assume that a zero is an eigenvalue of the angular operator.
+
+
+
+\section{Recovering the arithmetic distribution by varying the radius}\label{recovering-the-arithmetic-distribution-by-varying-the-radius}
+
+The preceding construction used smooth test pulses. A simple family of nonsmooth pulses reveals the actual delay distribution. Only the bounded finite-place operator is needed here. On each interval take \(f_L=\mathbf 1_{(0,L)}\) and put
+
+\begin{equation}
+C(L)=\tfrac12\langle f_L,(K_L+K_L^*)f_L\rangle ,
+\end{equation}
+
+where \(K_L\) denotes \(K\) of Theorem 1 on that interval. This choice fixes the pulse height, not its norm. Normalizing the pulse would divide the response by \(L\).
+
+\textbf{Theorem 8 (recovery from interval length).} For positive \(L\),
+
+\begin{equation}
+C(L)=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}(L-\log n)_+,\qquad
+C''=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\delta_{\log n}.
+\end{equation}
+
+The second equality holds in distributions on \((0,\infty)\). In particular \(C\) is convex and piecewise linear, with a positive slope jump precisely at every prime-power delay.
+
+\textbf{Proof.} The overlap of two intervals of length \(L\) separated by \(a\ge0\) has length \((L-a)_+\). Apply the operator formula. Every compact set meets only finitely many thresholds. Test the second derivative against \(\varphi\in C_c^\infty(0,\infty)\) and integrate twice by parts to get \(\int(a-b)_+\varphi''(a)\,da=\varphi(b)\) for \(b>0\). \(\square\)
+
+For \(L<\log2\) the response vanishes. For \(\log2<L<\log3\) it equals \((\log2)(L-\log2)/\sqrt2\). The slope changes at \(\log4\) and \(\log5\) but passes smoothly through \(\log6\). At \(L=\log n\) the newly available shift has zero overlap, so the convention on the endpoint is immaterial.
+
+The dimensionless entropy variable is \(L=\Delta S_A/(2k_B)\). A jump at \(\log n\) thus belongs to an interval of physical entropy \(2k_B\log n\). These jumps occur in a calculated correlation of processed spectral data. The entropy of the freely expanding sphere itself is smooth throughout. Detecting a kink in the latter would require additional physics.
+
+
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\resizebox{.97\linewidth}{!}{% 
+\begin{picture}(450,140)
+\put(2,125){\small Distinct positive Dirac levels crossing the same threshold}
+\linethickness{.4pt}
+\put(30,99){\line(1,0){410}}
+\put(2,68){\small Response after composition\quad $\Lambda(n)/\sqrt{n}$}
+\put(30,14){\line(1,0){410}}
+
+\put(33.00,99){\circle*{4}}\put(33.00,111){\makebox(0,0){\scriptsize 1}}
+\linethickness{.6pt}\put(33.00,14){\circle{4}}
+\put(133.00,99){\circle*{4}}\put(133.00,111){\makebox(0,0){\scriptsize 2}}
+\linethickness{1.5pt}\put(133.00,14){\line(0,1){24.506}}\put(133.00,38.506){\circle*{4}}
+\put(191.50,99){\circle*{4}}\put(191.50,111){\makebox(0,0){\scriptsize 3}}
+\linethickness{1.5pt}\put(191.50,14){\line(0,1){31.714}}\put(191.50,45.714){\circle*{4}}
+\put(233.00,99){\circle*{4}}\put(233.00,111){\makebox(0,0){\scriptsize 4}}
+\linethickness{1.5pt}\put(233.00,14){\line(0,1){17.329}}\put(233.00,31.329){\circle*{4}}
+\put(265.19,99){\circle*{4}}\put(265.19,111){\makebox(0,0){\scriptsize 5}}
+\linethickness{1.5pt}\put(265.19,14){\line(0,1){35.988}}\put(265.19,49.988){\circle*{4}}
+\put(291.50,99){\circle*{4}}\put(291.50,111){\makebox(0,0){\scriptsize 6}}
+\linethickness{.6pt}\put(291.50,14){\circle{4}}
+\put(313.74,99){\circle*{4}}\put(313.74,111){\makebox(0,0){\scriptsize 7}}
+\linethickness{1.5pt}\put(313.74,14){\line(0,1){36.774}}\put(313.74,50.774){\circle*{4}}
+\put(333.00,99){\circle*{4}}\put(333.00,111){\makebox(0,0){\scriptsize 8}}
+\linethickness{1.5pt}\put(333.00,14){\line(0,1){12.253}}\put(333.00,26.253){\circle*{4}}
+\put(349.99,99){\circle*{4}}\put(349.99,111){\makebox(0,0){\scriptsize 9}}
+\linethickness{1.5pt}\put(349.99,14){\line(0,1){18.310}}\put(349.99,32.310){\circle*{4}}
+\put(365.19,99){\circle*{4}}\put(365.19,111){\makebox(0,0){\scriptsize 10}}
+\linethickness{.6pt}\put(365.19,14){\circle{4}}
+\put(378.94,99){\circle*{4}}\put(378.94,111){\makebox(0,0){\scriptsize 11}}
+\linethickness{1.5pt}\put(378.94,14){\line(0,1){36.150}}\put(378.94,50.150){\circle*{4}}
+\put(391.50,99){\circle*{4}}\put(391.50,111){\makebox(0,0){\scriptsize 12}}
+\linethickness{.6pt}\put(391.50,14){\circle{4}}
+\put(403.04,99){\circle*{4}}\put(403.04,111){\makebox(0,0){\scriptsize 13}}
+\linethickness{1.5pt}\put(403.04,14){\line(0,1){35.569}}\put(403.04,49.569){\circle*{4}}
+\put(413.74,99){\circle*{4}}\put(413.74,111){\makebox(0,0){\scriptsize 14}}
+\linethickness{.6pt}\put(413.74,14){\circle{4}}
+\put(423.69,99){\circle*{4}}\put(423.69,111){\makebox(0,0){\scriptsize 15}}
+\linethickness{.6pt}\put(423.69,14){\circle{4}}
+\put(433.00,99){\circle*{4}}\put(433.00,111){\makebox(0,0){\scriptsize 16}}
+\linethickness{1.5pt}\put(433.00,14){\line(0,1){8.664}}\put(433.00,22.664){\circle*{4}}
+\put(33.00,2){\makebox(0,0){\scriptsize $\log 1$}}
+\put(133.00,2){\makebox(0,0){\scriptsize $\log 2$}}
+\put(233.00,2){\makebox(0,0){\scriptsize $\log 4$}}
+\put(291.50,2){\makebox(0,0){\scriptsize $\log 6$}}
+\put(333.00,2){\makebox(0,0){\scriptsize $\log 8$}}
+\put(391.50,2){\makebox(0,0){\scriptsize $\log 12$}}
+\put(433.00,2){\makebox(0,0){\scriptsize $\log 16$}}
+\end{picture}}
+\caption{The numbers label radius ratios. Each dot in the upper row is one crossing. The lower row shows the atomic weights of Theorem 8 for an interval extending beyond $\log 16$. Open circles mark cancellation or the identity. The crossing at 6 cancels. The one at 8 survives.}\label{fig:crossings}
+\end{figure}
+
+\section{The scaling generator and the boundary of a record}\label{the-scaling-generator-and-the-boundary-of-a-record}
+
+Set \(R_*=\sqrt{R_0R_1}\) and \(\lambda=\sqrt{R_1/R_0}\). The centered coordinate \(v=R/R_*\) belongs to \([\lambda^{-1},\lambda]\), and \(y=\log v\in[-L/2,L/2]\). Then \(L=2\log\lambda\). On smooth compactly supported tests,
+
+\begin{equation}
+D_{\log}=-iv\partial_v=-iR\partial_R
+=-i(t-t_p)\partial_t=-2ik_B\partial_{S_A}.
+\end{equation}
+
+Each equality is the chain rule along the same family of records. The Hilbert measures are respectively \(dv/v\), \(dR/R\), \(dt/(t-t_p)\) and \(dS_A/(2k_B)\). All the generators are dimensionless. A physical Hamiltonian would require an energy scale and a specification of the evolution parameter.
+
+\textbf{Proposition 9.} The derivative \(-i\partial_y\) is self-adjoint on the domain \(H^1([-L/2,L/2])\) subject to \(f(L/2)=e^{i\theta}f(-L/2)\), \(\theta\) real. Its spectrum is \((2\pi k+\theta)/L\), \(k\in\mathbb Z\).
+
+\textbf{Proof.} The boundary form is \(-i[\bar f g]_{-L/2}^{L/2}\). The stated domain annihilates it. A vector in the adjoint domain has weak derivative in \(L^2\) by interior testing. Testing all allowed boundary values forces the same condition. Solving the eigenvalue equation gives the claimed frequencies. Multiplication by \(e^{i\theta y/L}\) carries the complete periodic Fourier basis to these eigenfunctions. \(\square\)
+
+For \(\theta=0\) the spacing is \(\pi/\log\lambda\). This is the unperturbed basis in \cite[Theorem 1.1]{Z}. Connes, Consani and Moscovici restrict the Weil form to a finite set of those modes extended by zero outside the interval. They use a lowest eigenvector with specified simplicity and parity conditions and a rank-one perturbation, with a modified inner product on a quotient. The periodic basis and zero-extended tests serve different purposes.
+
+Their arithmetic cutoff \(p\le\lambda^2\) now reads \(p\le X\). In the correlation formula each power must separately satisfy \(p^m<X\). The sharp support rule explains the matching cutoff. It does not imply that unperturbed periodic eigenvalues equal zeta ordinates.
+
+
+
+\subsection{What fixes the one-half in a unitary dilation?}
+
+\textbf{Theorem K (change of measure).} On \(L^2(\mathbb R_+,R^\alpha dR)\), \(\alpha\) real, the unique real exponent \(\beta\) making \(U_af(R)=a^\beta f(aR)\) unitary for all \(a>0\) is \(\beta=(\alpha+1)/2\). In the convention \(U_{e^u}=\exp(iuH_\alpha/\hbar)\),
+\begin{equation}
+H_\alpha=-i\hbar(R\partial_R+\beta),\qquad
+(W_\alpha f)(x)=(R_0e^x)^\beta f(R_0e^x).
+\end{equation}
+The self-adjoint domain is \(W_\alpha^{-1}H^1(\mathbb R)\), and the full-line spectrum is absolutely continuous.
+
+\textbf{Proof.} Substitution gives norm squared multiplied by \(a^{2\beta-\alpha-1}\). At the unique real exponent \(W_\alpha\) is unitary onto \(L^2(dx)\) and conjugates dilation to \(g(x+u)\). The Fourier transform sends the generator to multiplication by \(\hbar\xi\) on its maximal domain, which proves all assertions. \(\square\)
+
+For \(dR\) this yields
+\begin{equation}
+H_{\rm dil}=-i\hbar(R\partial_R+\tfrac12),\qquad
+f_\eta(R)=R^{-1/2}e^{i\eta\log(R/R_0)/\hbar}.
+\end{equation}
+These generalized eigenfunctions have eigenvalue \(\eta\) in units of action because \(u\) is dimensionless. For \(dR/R\) the shift vanishes, and for \(R^2dR\) it is \(3/2\). The difference between \(3/2\) and \(1/2\) is exactly the unit shift absorbed by \(\chi=R\psi\) in \S6.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Occurrence of one half & Mathematical reason\\
+\midrule
+Spin and rotation & A lifted rotation acts by \(e^{-i\theta\mathbf a\cdot\boldsymbol\sigma/2}\).\\
+\(K^{1/2}\) & The spin line squares to the canonical line.\\
+\(n=j+1/2\) & The Casimir gains \(1/4\) on squaring the cut operator.\\
+\(R\partial_R+1/2\) & A square root of the Jacobian compensates the measure \(dR\).\\
+\(n^{-1/2}\) & The centered Mellin parameter assigns this real factor to \(n^{-s}\).\\
+\(\Re s=1/2\) & The completed zeta symmetry \(s\mapsto1-s\) exchanges the two sides of this line.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Writing \(s=1/2+i\tau\) gives \(n^{-s}=n^{-1/2}e^{-i\tau\log n}\), the value ratio \(f_{-\hbar\tau}(nR_0)/f_{-\hbar\tau}(R_0)\). This exhibits the exact link with the dilation characters. Moving to Haar measure absorbs the real factor into the wavefunction convention. Rotation weights are unchanged by that move. Reflection symmetry pairs zeros off the line just as it preserves the line as a set. A proof of the Riemann hypothesis by this route would require an independent positivity argument for the full Weil form or a self-adjoint spectral realization identifying precisely the nontrivial zeros. Neither the continuous generator nor its periodic restriction has that identification.
+
+
+\section{From a finite experiment to a Dirichlet series}\label{from-a-finite-experiment-to-a-dirichlet-series}
+
+Theorem 8 permits a transform that does not require a boundary identification. Integrating the delay distribution against a decaying exponential gives, for \(\Re w>1/2\),
+
+\begin{equation}
+\int_{0}^{\infty}e^{-wa}\,dC'(a)
+=\sum_{n=2}^{\infty}\frac{\Lambda(n)}{n^{w+1/2}}
+=-\frac{\zeta'(w+1/2)}{\zeta(w+1/2)}.
+\end{equation}
+
+The first equality uses the atomic second derivative. The second follows by logarithmic differentiation of the absolutely convergent Euler product \cite{N}. Convergence follows from \(\Lambda(n)\le\log n\). A further integration gives the transform of \(C\) itself by division by \(w^2\) in this half-plane.
+
+\subsection{The same calculation from the angular trace}\label{the-same-calculation-from-the-angular-trace}
+
+Define \(Z(s)=\tfrac14\operatorname{Tr}(R|D_R|)^{-s-1}\). Differentiating the absolutely convergent series for \(\Re s>1\) gives
+
+\begin{equation}
+-\frac{Z'(s)}{Z(s)}
+=\frac{\operatorname{Tr}\big[(R|D_R|)^{-s-1}\log(R|D_R|)\big]}
+{\operatorname{Tr}(R|D_R|)^{-s-1}} .
+\end{equation}
+
+For real \(s>1\) this is a positive weighted mean of \(\log n\). If the reference radius is the first crossing radius, it is also the mean entropy increment in units of \(2k_B\) with weights \(n^{-s}/\zeta(s)\). The mean is over a specified ensemble of crossing indices. The theory of an expanding front has not supplied a heat bath with those occupation probabilities.
+
+Two operations have now returned the same transform. One takes a trace on one sphere. The other collects data from successive radii and differentiates a correlation as its interval grows. Both depend on the round spin spectrum. Their agreement is an internal check on the multiplicity convention and the scale parameter. It is not two independent measurements of a physical force.
+
+After analytic continuation the logarithmic derivative has a pole of residue \(-m\) at \(w=\rho-1/2\) for a zero of multiplicity \(m\). The finite-window operator was invertible for all complex weights. These poles belong to the continued infinite transform. Their appearance cannot be inferred from singularities of any one finite matrix.
+
+
+
+\section{Which features of the sphere are essential?}\label{which-features-of-the-sphere-are-essential}
+
+A claim of physical necessity is best examined by changing the assumptions one at a time. The resulting distinctions are quite sharp.
+
+\textbf{Different propagation law.} Let \(R=C(t-t_p)^\beta\) with \(\beta>0\). The eigenvalue crossings remain at \(R_n=nR_0\). Their times obey \((t_n-t_p)/(t_0-t_p)=n^{1/\beta}\). The angular trace and the entropy increments remain unchanged. The equality of logarithmic temporal and radial increments selects \(\beta=1\). Neither the arithmetic of the cut nor the ratios alone identify the universal rate \(c\).
+
+\textbf{Different angular operator.} The scalar Laplace operator on a round cut has eigenvalues \(\ell(\ell+1)/R^2\) with multiplicity \(2\ell+1\). For its positive square root the distinct crossings relative to the first occur at \(\sqrt{\ell(\ell+1)/2}\). The level \(\sqrt3\) occurs, but its square \(3\) would require \(\ell(\ell+1)=18\), which has no integral solution. The delay set is no longer closed under addition before truncation. The inverse series can now create a delay absent in the original spectrum. Roundness by itself does not select the Dirichlet convolution of \S{}9.
+
+\textbf{Different multiplicity convention.} Counting the full absolute Dirac degeneracy and dividing only by the initial degeneracy produces \(n\) at level \(n\). The new sum is \(B_{z-1}\). Its commutator ratio weights each \(\Lambda(n)\) by \(n^{1-z}\). Thus a raw channel count at \(z=1/2\) would give \(\sqrt n\,\Lambda(n)\), a factor \(n\) larger than the term in Weil's formula. The inverse-power insertion in \S{}8 has an observable effect.
+
+\textbf{Different spatial dimension.} The Haar differential survives homothetic transport in any dimension. The arithmetic spectrum does not follow from Haar invariance. Conversely an abstract sequence \(1,2,3,\ldots\) on a Hilbert space with no spherical geometry realizes the same translation algebra after the logarithm is taken.
+
+The round spin sphere supplies a sufficient geometric realization. What is special to the McGucken proposal is the identification of radius, source age and entropy along a particular physical propagation. Comparing these readings gives experimental content to the identification, while the arithmetic extraction can be implemented on other data with the same ratios.
+
+
+
+\subsection{Which observation distinguishes the operators?}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+Question & Scalar \(\sqrt{-\Delta}\) & Untwisted \(D_R\)\\
+\midrule
+Local first-order differential expression & Spectral square root is nonlocal & Clifford contraction is local\\
+Rotation weights & Integral \(\ell\) & Half-integral \(j\)\\
+First three positive ratios & \(1,\sqrt3,\sqrt6\) & \(1,2,3\)\\
+Closed under products & Fails already at \(\sqrt3\) & Yes, before truncation\\
+Positive states per multiplet & \(2\ell+1\) & \(2j+1=2n\)\\
+Trace and prime response of \S\S8--10 & Direct counting fails & Follows with the stated selection\\
+\bottomrule
+\end{tabularx}
+\end{center}
+A further control reveals why the integer sequence alone cannot identify spin. On scalars, the nonlocal operator \(\sqrt{-\Delta+1/(4R^2)}+1/(2R)\) has levels \((\ell+1)/R\), since \(\ell(\ell+1)+1/4=(\ell+1/2)^2\). Its degeneracies are \(2n-1\), distinguishable from \(2n\). Thus a test of the spin hypothesis should measure representation content as well as spacings. Locality and the spin module in Theorem G carry real mathematical information.
+
+
+\section{Exact cancellation and finite resolution}\label{exact-cancellation-and-finite-resolution}
+
+The cancellation of the coefficient at \(6\) rests on a resonance of delays. In the ideal spectrum \(a_6=a_2+a_3\). A small distortion can separate these two arrivals, though coarse tests may still see almost complete cancellation. This suggests a precise distinction between the exact distributional identity and its measurement.
+
+\textbf{Proposition 10 (stability on a smooth test).} Let a finite list of positive delays \(a_j\) and perturbed delays \(\tilde a_j\) lie in \([\delta,L]\), with \(\delta>0\). Form 
+\begin{equation}
+B(a)=I+\sum_j e^{-a_j/2}T_{a_j},\qquad
+K(a)=B(a)^{-1}[Q,B(a)] .
+\end{equation} For \(f\in H^1_0(0,L)\) and \(\epsilon=\max_j|\tilde a_j-a_j|\), let \(M\) be the number of delays and \(J=\lceil L/\delta\rceil\). Then 
+\begin{equation}
+\big|\langle f,(K(\tilde a)-K(a))f\rangle\big|
+\le \epsilon\!\!\sum_{r=1}^{J-1}M^r r
+\left[(1+L/2)\|f\|_2^2+L\|f\|_2\|f'\|_2\right].
+\end{equation}
+
+\textbf{Proof.} Write \(N=B-I\). Since \(N^J=0\) and \([Q,N]\) commutes with \(N\), \(K=[Q,\log B]\) with the terminating series of \S{}10. A word of length \(r\) and total delay \(b\) contributes \((-1)^{r+1}b e^{-b/2}g(b)/r\) to the tested expression. The zero extension of \(f\) lies in \(H^1(\mathbb R)\), so \(|g|\le\|f\|_2^2\) and \(|g'|\le\|f\|_2\|f'\|_2\). For \(b\ge L\) the correlation vanishes. On \([0,L]\) the expression in brackets bounds the Lipschitz constant of \(b e^{-b/2}g(b)\). The delay change is at most \(r\epsilon\). Sum over the \(M^r\) words and bound \(1/r\) by one. \(\square\)
+
+The bound is deliberately conservative. It proves continuity for a fixed finite record tested at finite resolution. It gives no uniform control as the number of observed modes increases. In particular a small miscalibration of radius can spoil exact cancellation of two point masses even when their responses on smooth tests differ very little.
+
+
+
+\section{A numerical check of the complete formula}\label{a-numerical-check-of-the-complete-formula}
+
+Choose \(X=16\), \(L=\log16\) and \(b=L/2\). Center the record and take the triangular pulse \(f(x)=b^{-1}(1-|x|/b)_+\). Translation back to \((0,L)\) leaves its autocorrelation unchanged. With \(v=|a|/b\) the integral of two triangles is
+
+\begin{equation}
+g(a)=\frac1{6b}\begin{cases}
+4-6v^2+3v^3,&0\le v\le1,\\
+(2-v)^3,&1<v<2,\\
+0,&v\ge2 .
+\end{cases}
+\end{equation}
+
+This \(C^2\) piecewise cubic meets the test conditions of \cite[\S{}3]{Z}. Convolving two normalized boxes of width \(b\) gives the triangle. Hence \(H_g(1/2+i\gamma)=\operatorname{sinc}^4(b\gamma/2)\), where \(\operatorname{sinc}(z)=\sin(z)/z\) with value one at zero. The fourth-power decay on bounded horizontal strips suffices for absolute convergence on the zero side.
+
+\begingroup\small\renewcommand{\arraystretch}{1.14}\par\medskip\noindent\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+\bfseries Contribution & \bfseries Computed value\\\midrule
+$H_g(0)+H_g(1)$ & $2.1660484175461611$\\[2pt]
+$W_{\mathbb R}(g)$ & $1.3233527704923490$\\[2pt]
+$W_{\rm fin}(g)$ & $0.8426243913169330$\\[2pt]
+Pole terms less both distributions & $0.0000712557368791302$\\[2pt]
+Sum over 10 positive ordinates and reflections & $0.0000673512870485345$\\[2pt]
+Sum over 30 positive ordinates and reflections & $0.0000706954141612857$\\[2pt]
+Sum over 100 positive ordinates and reflections & $0.0000711981210339745$\\[2pt]
+\bottomrule\end{tabularx}\par\medskip\endgroup
+
+The last residual is approximately \(5.76\times10^{-8}\). The arithmetic side is small compared with each component. This makes the example sensitive to the sign of the real-place term and the factor two in the adjoint contribution. Beyond \(L\), the real-place integral is \(g(0)\log\tanh(L/2)\), included in the table.
+
+The accompanying computation uses 50 decimal digits of working precision. It compares a truncated sum of numerically located critical-line zeros with the complete right side. This is a consistency check, with neither certified rounding nor a bound on the omitted zeros. The proof of Theorem 1 uses no numerical zeros.
+
+
+
+\section{A reproducible test without a prime table}\label{a-reproducible-test-without-a-prime-table}
+
+The shift algebra can be checked in exact rational arithmetic before evaluating a single logarithm. Take a cutoff \(X=4097\). For the integer indices \(1\le n\le4096\), let \(c_r(n)\) count ordered factorizations into \(r\) integers each at least two. Initialize \(c_0(1)=1\) and \(c_0(n)=0\) for \(n>1\). Then 
+\begin{equation}
+c_{r+1}(n)=\sum_{\substack{d\mid n\\ n/d\ge2}}c_r(d),\qquad
+b(n)=\sum_{r=1}^{12}\frac{(-1)^{r+1}}r c_r(n).
+\end{equation}
+
+No word longer than twelve contributes since \(2^{13}>4096\). The coefficient \(b(n)\) is that of \(V_n\) in \(\log B_0\). Multiplication by \(\log n\) gives the coefficient in the commutator. The Euler-product calculation predicts \(b(p^m)=1/m\) and zero elsewhere. The first algorithm uses successive products. A second algorithm sieves the primes independently and marks each power. The supplied program compares the entire rational arrays exactly. There are \textbf{604 nonzero entries}, with agreement at every index.
+
+As a hand check, \(12\) has one one-factor word, four two-factor words and three three-factor words. Its coefficient is \(1-4/2+3/3=0\). For \(8\) one obtains \(1-2/2+1/3=1/3\). Taking the commutator returns \(\log 2\) at the latter index.
+
+\subsection{What the computation verifies}\label{what-the-computation-verifies}
+
+The script also integrates both overlapping triangular pulses at all sixteen test ratios, compares with the piecewise cubic and evaluates the three terms in \S{}19 separately. Run the Python source with Python 3 and mpmath 1.3.0. The output lists the contributions and partial sums used in the paper. No network connection or downloaded prime table is used by the calculation.
+
+The two algorithms share the integers and ordinary multiplication. Their agreement verifies a finite implementation of the identity. It cannot establish that a physical detector counts spin multiplicities according to the inverse weight in \S{}8. An experimental test would have to record the raw multiplicities and report the subsequent normalization separately.
+
+
+
+\section{Where the construction meets arithmetic dynamics}\label{where-the-construction-meets-arithmetic-dynamics}
+
+\textbf{Deninger's orbit analogy.} A prime contributes at \(\log p\) and again at each multiple \(m\log p\) \cite{P}. In a dynamical zeta function this pattern suggests a primitive orbit and its repetitions. Our logarithmic delay is the duration of a dilation in scale coordinates. No freely expanding trajectory returns to its starting radius. The construction realizes composition and repetition lengths without giving a periodic flow on physical space.
+
+\textbf{The dilation Hamiltonian.} A fixed angular scale \(k_n=n/R\) contracts reciprocally as \(R\) expands. In \(x=\log(R/R_0)\), \(dR/dx=R\) and \(dk_n/dx=-k_n\). These are the scaling equations associated with a classical product of a coordinate and its conjugate momentum. The distinction is symplectic. A transverse wave number does not thereby acquire a radial Poisson bracket. On \(L^2(dR)\) the unitary conjugate of \(-iR\partial_R\) on \(L^2(dR/R)\) is \(-i(R\partial_R+1/2)\). This follows by conjugation with the map \(\psi\mapsto\sqrt R\,\psi\) from the first space to the second.
+
+\textbf{Spectral realization.} In \cite{Z} arithmetic information modifies a scaling operator through the Weil form. Our \(K\) is a sum of strictly positive delays and is nilpotent on every finite interval. It has spectrum \(\{0\}\). It cannot itself have the zeta ordinates as eigenvalues. Its symmetrization supplies the finite-place form. A construction of the perturbed operator in \cite{Z} would additionally need the real place, pole terms, the prescribed finite-mode subspace, the variational eigenvector and the appropriate Hilbert quotient.
+
+\textbf{Spectral statistics.} The spin spectrum used here has equally spaced distinct levels and growing multiplicities. The spherical average of a plane wave is \(\sin(kR)/(kR)\) by direct integration over the polar cosine. The appearance of the sine kernel is insufficient to produce a random matrix ensemble. A determinantal point process requires joint correlation laws beyond a one-front Fourier transform.
+
+These distinctions localize the contribution of the sphere. It realizes an arithmetic test distribution by compositions of measured scale ratios. It does not supply an identification of a physical energy spectrum with the imaginary parts of the nontrivial zeros.
+
+
+
+\subsection{Hilbert--P\'olya and the spectrum that must be explained}
+
+The spectral question in the surveys \cite{Sch,Wolf,Sierra,HP} is stronger than a question about a Dirichlet series. Write \(\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\), with \(\Gamma\) here denoting Euler's gamma function, and \(\Xi(z)=\xi(1/2+iz)\). A sufficient target is an independently specified self-adjoint operator whose discrete spectral parameters, including multiplicity, are exactly the complex zeros of \(\Xi\). For \(\rho=\beta+i\gamma\) the required parameter is
+\begin{equation}
+z_\rho=-i(\rho-\tfrac12)=\gamma+i(\tfrac12-\beta).
+\end{equation}
+Recording only \(\gamma\) discards the very quantity to be proved zero. If the full correspondence held, reality of the spectrum would imply \(\beta=1/2\).
+
+\textbf{Proposition L (counting obstruction).} Neither \(A=R|D_R|\), its distinct-level restriction, nor the fixed-length self-adjoint derivative of Proposition 9 can have the required positive spectrum after a fixed affine rescaling of positive slope.
+
+\textbf{Proof.} Up to \(T\), \(A\) counts \(2M(M+1)\) states, \(M=\lfloor T\rfloor\), by summing \(4n\). Its distinct levels count \(M\). The periodic or twisted derivative counts \(LT/(2\pi)+O(1)\) positive frequencies. In contrast the Riemann--von Mangoldt law \cite{N,BK} gives
+\begin{equation}
+N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T).
+\end{equation}
+No fixed affine change converts either growth order into \(T\log T\). The full radial dilation has continuous spectrum by Theorem K. \(\square\)
+
+A second way to see the problem is that \(A^{-s}\) has a normalized trace equal to \(\zeta(s)\) in a half-plane, whereas a spectral determinant would have zeros at spectral parameters. These are different functions of an operator. Even on a finite record \(B_z=I+N_z\) with \(N_z\) nilpotent. Every finite-dimensional invariant restriction has determinant one. The inverse that extracts the primes has no finite-window poles.
+
+\subsection{Berry--Keating dynamics and the physical clock}
+
+On the independent canonical half-plane \(R>0,\ P\in\mathbb R\), \(\{R,P\}=1\), let \(h_{\rm sc}=RP\). Hamilton's equations in the dimensionless parameter \(u\) yield
+\begin{equation}
+R(u)=R(0)e^u,\qquad P(u)=P(0)e^{-u},\qquad
+\tfrac12(R\widehat P+\widehat P R)=-i\hbar(R\partial_R+\tfrac12)
+\end{equation}
+on compactly supported smooth functions, with \(\widehat P=-i\hbar\partial_R\) a differential expression. The self-adjoint closure of the symmetrized expression follows from Theorem K. It does not require a self-adjoint momentum on a half-line. The sign convention there gives pullback by the forward dilation. State evolution \(e^{-iuH_{\rm dil}/\hbar}\) transports densities forward by the inverse pullback.
+
+For the expanding front \(u=\log[(t-t_p)/(t_0-t_p)]\), hence \(du/dt=1/(t-t_p)\). The corresponding laboratory-time operator for this transport is \(H_{\rm dil}/(t-t_p)\), with energy units. A fixed mode satisfies \(R\hbar k_n=n\hbar\). If one imposes \(P=\hbar n/R\) before constructing phase space, the pullback of \(dR\wedge dP\) vanishes. This one-dimensional curve cannot supply the canonical pair. The parallel with \(xp\) is exact for the scale generator, and conditional for a physical radial Hamiltonian.
+
+The semiclassical area calculation makes the missing scale explicit \cite{BK,Sierra}. In the positive quadrant choose independent cutoffs \(R\ge r_*, P\ge p_*\) and \(RP\le E\), with \(E\) in action units. For \(E\ge E_*=r_*p_*\),
+\begin{equation}
+\frac{1}{2\pi\hbar}\int_{r_*}^{E/p_*}(E/R-p_*)\,dR
+=\frac{E\log(E/E_*)-E+E_*}{2\pi\hbar}.
+\end{equation}
+Taking \(E=\hbar T\) and \(E_*=2\pi\hbar\) reproduces the two leading terms of \(N(T)\). This is a phase-space volume estimate. The cutoff product was chosen, and the area calculation supplies neither boundary conditions nor the fluctuations of the zeros. Unbounded expansion has no periodic returns. The lengths \(m\log p\) in the record are repetitions under multiplication, while closed trajectories in a trace formula would require a return mechanism.
+
+\subsection{Montgomery, Dyson and a test of the sine kernel}
+
+The historical connection \cite{IAS} concerns statistics after unfolding, which rescales the local average spacing to one. The GUE bulk prediction for the off-diagonal two-point density is
+\begin{equation}
+r_2(v)=1-\left(\frac{\sin\pi v}{\pi v}\right)^2 .
+\end{equation}
+The pair-correlation results with restrictions on test functions and the broader statistical predictions have different scope \cite{Bou}. The distinction matters here because the sphere supplies a sine kernel by a direct Fourier integral.
+
+\textbf{Proposition M (one-point transform and two-point statistics).}
+With a uniform direction \(\mathbf n\), fixed axis \(b\) and \(q=\mathbf n\cdot b/2\), the distribution of \(q\) is uniform on \([-1/2,1/2]\). Consequently
+\begin{equation}
+C(x,y)=\int_{-1/2}^{1/2} e^{2\pi iq(x-y)}\,dq
+=\frac{\sin\pi(x-y)}{\pi(x-y)} .
+\end{equation}
+The integral operator on the real line is the orthogonal projection onto that Fourier band. Its two-by-two kernel determinant is \(r_2(x-y)\). Distinct integer angular levels do not have this pair law.
+
+\textbf{Proof.} In polar coordinates the normalized area element integrates over azimuth to \(d(\cos\theta)/2\), using increasing cosine limits. Fourier inversion identifies \(C\) with the multiplier \(\mathbf1_{[-1/2,1/2]}\). Since \(C(x,x)=1\), the determinant is \(1-|C(x,y)|^2\). For the distinct angular levels and a continuous compactly supported test \(h\),
+\begin{equation}
+\frac1M\sum_{\substack{1\le a,b\le M\\a\ne b}}h(a-b)
+=\sum_{0<|k|<M}(1-|k|/M)h(k)
+\longrightarrow \sum_{k\in\mathbb Z\setminus\{0\}}h(k).
+\end{equation}
+A nonnegative nonzero test inside \((1/4,3/4)\) gives zero here and strictly positive integral against \(r_2\). Keeping degeneracies adds coincident pairs. \(\square\)
+
+There is a concrete additional physical model that would produce the determinant. Put \(M=2m+1\) free fermions on a circle of length \(M\) in the normalized Slater state of modes \(k=-m,\ldots,m\). Integrating the squared determinant over all but two coordinates and using orthonormality leaves the direct product of diagonal kernels minus the exchange product. The kernel is
+\begin{equation}
+C_M(v)=\frac1M\sum_{k=-m}^m e^{2\pi ikv/M}
+=\frac{\sin\pi v}{M\sin(\pi v/M)}\longrightarrow C(v,0).
+\end{equation}
+The two-point density counts ordered distinct pairs, hence includes the factor \(M(M-1)\) multiplying the two-coordinate marginal. This calculation identifies the extra input as a filled band and antisymmetric many-body state. A single spinor coordinate supplies neither of them. Moreover these are position correlations in an auxiliary model. A further spectral correspondence would be needed to apply them to zeta zeros.
+
+\subsection{A finite test on the full Weil form}
+
+A useful next calculation uses smooth test functions \(f_a\) compactly supported in \((0,L)\). Define \(g_{ab}(u)=\int\overline{f_a(x)}f_b(x-u)\,dx\) and form the Hermitian matrix
+\begin{equation}
+M_{ab}=H_{g_{ab}}(0)+H_{g_{ab}}(1)-W_{\mathbb R}(g_{ab})
+-\langle f_a,(K+K^*)f_b\rangle .
+\end{equation}
+Polarization of Corollary 7 gives \(M_{ab}=\sum_\rho H_{g_{ab}}(\rho)\). If all \(\rho=1/2+i\gamma\), changing variables \(y=x-u\) gives \(H_{g_{ab}}(\rho)=\overline{\widehat f_a(\gamma)}\widehat f_b(\gamma)\) with \(\widehat f(\gamma)=\int f(y)e^{-i\gamma y}dy\). Thus positivity is necessary on every such family. One can compute the left side using only cut measurements, the specified processing and the analytic real-place and pole terms. The latter two require independent mathematical input. Checking finitely many positive matrices leaves uniform control over all test spaces and all \(L\) unresolved.
+
+A sharp warning comes from \(\log2<L<\log3\). Here \(K=(\log2)/\sqrt2\,T_{\log2}\). Take a unit smooth bump \(h\) inside \((0,L-\log2)\) and \(h'=T_{\log2}h\). They are orthogonal, and on their span \(K+K^*\) has eigenvectors \(h\pm h'\) with opposite eigenvalues \(\pm(\log2)/\sqrt2\). Thus the first prime alone already gives an indefinite form. The key positivity question concerns the entire combination.
+
+
+\section{Two routes from a common source}\label{two-routes-from-a-common-source}
+
+The McGucken manuscripts describe a recurring distinction between geometric propagation and algebraic invariance. Here it is possible to display the entire dependency structure for one quantity. Take real \(s>1\) and consider the mean logarithmic scale of the instrument's crossings.
+
+\textbf{Route through the operator.} At any fixed radius form \(R|D_R|\), insert the inverse multiplicity and differentiate the resulting dimensionless trace. Section 16 gives \(-\zeta'(s)/\zeta(s)\). Neither clock readings nor detector addresses were required to compute this ratio.
+
+\textbf{Route through successive observations.} Measure \(R_n/R_0\) at successive threshold events. Under Proposition 2 the delay is also \((S_A(R_n)-S_A(R_0))/(2k_B)\). Form the weighted delay sum, calculate its commutator ratio and vary the observation interval. The Laplace transform of the curvature of the resulting piecewise linear response, with parameter \(s-1/2\), gives the same quantity.
+
+\textbf{Common dependence.} Both routes use the integer spectrum and a count of distinct levels. The second additionally uses the expansion to order the crossings and the apparatus conventions that turn an entropy change into the same delay. The arithmetic factorization is applied to the same sequence. There is room for experimental disagreement in the cross-calibration of radii, clocks, modal thresholds and probabilities.
+
+\subsection{A discriminating experiment in the model}\label{a-discriminating-experiment-in-the-model}
+
+Calibrate \(\kappa\) independently. At each resolvable positive level crossing compare four estimators, 
+\begin{equation}
+n,\qquad \kappa R_n,\qquad
+c\kappa(t_n-t_p),\qquad
+\exp\!\left(\frac{S_A(R_n)-S_A(R_0)}{2k_B}\right).
+\end{equation}
+
+Equality of the first two tests the postulated spin spectrum and level assignment. Equality of the second and third tests the measured propagation law. Agreement with the fourth tests the angular transport and resolution convention. Measuring at multiple thresholds tests reciprocal radial scaling without assuming a Planck-scale instrument. A scalar wave experiment with a different angular operator is a control, not an implementation of the spin hypothesis.
+
+Even an ideal agreement would be compatible with ordinary round spin geometry on an expanding family of cuts. Evidence discriminating the physical interpretation of \(dx_4/dt=ic\) would require an additional independently identified consequence on which physically competing models differ.
+
+
+
+\subsection{Experimental separation of the five readings}
+
+A practical sequence begins with independent calibration of the source time, the radial metric and the threshold. Determine \(j\) by the rotation Casimir and the sign of the angular operator by phase-sensitive mode analysis. For each selected positive multiplet put \(n=j+1/2\). Compare the following dimensionless residuals across repeated preparations,
+\begin{equation}
+\begin{aligned}
+\epsilon_{\rm ang}&=\log(\kappa R_{(n)}/n),\\
+\epsilon_{\rm time}&=\log[c(t_{(n)}-t_p)/R_{(n)}],\\
+\epsilon_{\rm ent}&=\Delta S_n/(2k_B)-\log(R_{(n)}/R_0).
+\end{aligned}
+\end{equation}
+A threshold offset can affect the first while the other two vanish. A constant speed different from \(c\) leaves ratios of elapsed times unchanged and shifts the second. Equation \eqref{drift} predicts the third from independently recorded intensity profiles. Calibrating \(R\) from the same clock used in the second residual would make that comparison circular.
+
+Record the unfiltered multiplicity before applying Theorem I. Repeat with rotated axes and with the \(3/2\) channel. Estimate the spatial entropy on identically prepared unfiltered fronts, since angular projection can itself change a probability profile. A measurement of spin in one run need not commute with a direction-resolved interception in another. The common radial label allows separate ensembles. No data from an actual detector are assumed here.
+
+
+\section{A single trace for both constructions}\label{a-single-trace-for-both-constructions}
+
+There is a compact way of expressing what is common to the two routes. Let \(A=R|D_R|\) on the angular Hilbert space \(\mathcal H\). Its spectral projections \(P_n\) have rank \(4n\). With \(\mathcal K_L\) the space of scale records define the controlled translation 
+\begin{equation}
+\mathcal U_L=\sum_{n<X}P_n\otimes T_{\log n}
+\quad\text{on }\mathcal H\otimes\mathcal K_L .
+\end{equation} Orthogonality of the angular projections makes this a contraction. For arbitrary complex \(z\) restrict powers of \(A\) to the finite angular subspace \(\bigoplus_{n<X}P_n\mathcal H\) before taking the partial trace.
+
+\textbf{Proposition 11.} The two operators in Theorem 1 admit the representations 
+\begin{equation}
+\begin{aligned}
+B_z &=\tfrac14\operatorname{Tr}_{\mathcal H}
+\left[(A^{-z-1}\otimes I)\mathcal U_L\right],\\
+[Q,B_z]&=\tfrac14\operatorname{Tr}_{\mathcal H}
+\left[(A^{-z-1}\log A\otimes I)\mathcal U_L\right].
+\end{aligned}
+\end{equation}
+
+\textbf{Proof.} On each angular block the first trace has coefficient \((4n)n^{-z-1}/4=n^{-z}\). For the second use \([I\otimes Q,\mathcal U_L]=(\log A\otimes I)\mathcal U_L\) on the finite angular subspace. This identity follows blockwise from \([Q,T_a]=aT_a\). Taking the partial trace proves both statements. \(\square\)
+
+The spectral insertion \(\log A\) and the commutator with scale position thus represent the same measured delay. By Proposition 2, \(2k_B Q\) multiplies a record by its entropy increment. Consequently, on this finite subspace the eigenvalue of \(\log A\) in the angular channel is the entropy displacement of the associated translation in units of \(2k_B\).
+
+This formula avoids a common ambiguity. The partial trace is a finite sum of bounded operators on the record space. The individual shifts are generally not trace class there. Taking a trace over both factors would be unjustified. The formula also exposes the exact extra structure in the construction. The angular spectrum alone determines the labels. The controlled translation assigns those labels an action on the record. A microscopic theory would have to derive that action to turn the present representation into an autonomous dynamics.
+
+
+
+\subsection{The joint theorem chain}
+
+\textbf{Theorem N (resolved angular trace and the full record).}
+Let \(P_{n,+}\) denote the positive projection at \(n/R\) and \(F_b\) the selector of Theorem I. On the finite angular subspace of Proposition 11,
+\begin{equation}
+\begin{aligned}
+\operatorname{Tr}_{\mathcal H}\!\left[(F_b A^{-z}\otimes I)\mathcal U_L\right]&=B_z,\\
+\operatorname{Tr}_{\mathcal H}\!\left[(F_b A^{-z}\log A\otimes I)\mathcal U_L\right]&=[Q,B_z].
+\end{aligned}
+\end{equation}
+Hence either the magnetic selector or the rotation-averaged weighting gives exactly the same finite-prime form, including the cutoff and every repetition weight. The statements hold for every axis.
+
+\textbf{Proof.} Each \(F_bP_{n,+}\) has trace one and \(F_b\) annihilates negative levels. Thus the coefficients of the shifts are \(n^{-z}\) and \(n^{-z}\log n\). By Theorem A their labels are also measured logarithmic times and normalized entropy increments. Composition of the shifts multiplies the labels up to truncation. Multiplication by \(B_z^{-1}\) performs the divisor subtraction of Corollary J. At \(z=1/2\) adjoining the reflected record gives Theorem 1. Inserting the separate real-place and pole terms gives Corollary 7. \(\square\)
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}YY@{}}
+\toprule
+Stage & Input and inference & Output and dependence\\
+\midrule
+Physical expansion & \(dx_4/dt=ic\), isotropic outward front, bilinear interval & \(R=c(t-t_p)\), round cuts, null generators (B)\\
+Geometric spin route & Null rank-one factorization, Hopf line, half-angle lift & Intrinsic spin derivative and \(D_R\) on the chosen module (E--G)\\
+Field route & Free mass shell, phase, linearity, irreducible first-order root & Clifford matrices and Dirac propagation (C--D)\\
+Radial separation & Pauli block and spatial measure \(R^2dR\,d\Omega\) & The same \(D_R\) and radial \(1/R\) correction (H)\\
+Angular measurement & Casimir, positive branch and one magnetic weight & \(n=j+1/2\), counted once (A, I)\\
+Transport & Conserved angular profile and fixed reference area & \(2k_B\log n\) at the crossing (Proposition 2)\\
+Arithmetic & Compose scale ratios and differentiate their weighted sum & Prime powers and \(\Lambda(n)\) (J, Theorem 1)\\
+Spectral comparison & Symmetric weight and adjoint, then analytic completion & Finite primes (N), full formula (Corollary 7), counting obstruction (L)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The chains branch twice. Geometry of null directions and separation of a matter field meet at a common angular operator. A spectral trace at fixed radius and a succession of ordered observations then meet at a common arithmetic distribution. The second meeting uses the first result twice. The first meeting uses the same rotation group and two-component module in both descriptions. The agreement identifies what is invariant under a change of description and which inputs require separate physical evidence.
+
+
+\section{Conclusion}\label{conclusion}
+
+The expansion of one sphere provides a concrete meeting place for four measurements. Geometry measures a ratio of radii. A clock measures a ratio of elapsed times from the same event. A fixed-area detector measures an increment of spatial entropy. The angular Dirac spectrum labels a sequence of threshold crossings. Under the stated conditions their common coordinate is logarithmic scale.
+
+The most instructive part of the construction is the cancellation at \(6\). A front passes its sixth spectral threshold just as it passes its fifth. No local irregularity announces the arithmetic difference. The difference appears when an operation on the whole record compares a direct dilation with all its decompositions. At six the contributions of two and three exhaust the logarithm. At a power of two a residual \(\log 2\) survives. The arithmetic distinction belongs to relations between stages of expansion.
+
+Three logically separate facts make the result possible. The inverse-square dilution of probability fixes the entropy coordinate. The spin connection on a round cut fixes the integer indexing. Multiplication of scale ratios makes convolution of delays represent factorization. The symmetric Mellin convention then produces the prime weights in Weil's formula. Each step can be tested or altered separately.
+
+The construction answers a limited version of the question raised in McGucken's O-9. A sphere equipped with a specified operator and a specified composition rule represents the complete finite-prime term on tests of bounded logarithmic support. Its angular trace also answers a two-dimensional version of the spectral-zeta question in O-13. The full four-dimensional operator, its renormalization properties and the proposed relation with scattering amplitudes in O-17 remain separate investigations.
+
+The physical interpretation can now be stated precisely. The expansion supplies a clock for multiplicative scale. A conserved angular distribution makes its reading accessible through entropy. An integer angular spectrum supplies marks on that clock. Arithmetic enters when we ask which marks can be composed from earlier ones. In that sense, with all of its hypotheses exposed,
+
+\begin{equation}
+\boxed{
+\log n
+=\log\frac{R_n}{R_0}
+=\log\frac{t_n-t_p}{t_0-t_p}
+=\frac{S_A(R_n)-S_A(R_0)}{2k_B}.
+}
+\end{equation}
+
+
+
+\subsection{What the spinor adds to the physical proposal}
+
+The physical question can now be sharpened. Can the same sphere whose null directions admit spinor coordinates explain why a spinor propagates, why its angular modes count by integers, and why those integers are read in logarithmic units by an expanding probability distribution? For an untwisted spin field the angular and entropy statements have precise answers. The geometric shift in the angular operator and the radial factor preserving the norm are tied by \eqref{sep}. A single magnetic channel links this geometry to the normalized trace without an externally tabulated degeneracy factor.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+Spherical symmetry on a cut & Directed expansion through successive cuts\\
+\midrule
+Rotation of the direction and spin frame & Dilation of the radius and translation of \(\log R\)\\
+Half-integer total angular momentum & Ordered times \(t_p+nR_0/c\)\\
+Discrete dimensionless spectrum & Continuous movement of each threshold level\\
+Conserved angular probability in the transport model & Increasing entropy relative to fixed physical area\\
+Spectral trace at one radius & Record of the crossings at many radii\\
+Factorization of integral scale labels & Addition of the corresponding entropy intervals\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The map between cuts can preserve the Hilbert norm and possess an inverse while spatial entropy increases. A fixed angular profile occupies an area proportional to \(R^2\). Its density per unit area falls, whereas the normalized fine-grained pure state can remain pure. Dissipation, loss of phase information and thermodynamic irreversibility would each require a further physical argument. Even the direction of expansion is best tested with an independent clock.
+
+The unresolved step in \cite[Part I, Open Problem 1]{Spin} has consequences for arithmetic. A kinematic coordinate on the space of rays does not determine the dynamical content of a detector. Theorems G and H narrow this problem by specifying the symbol, grading and field hypotheses sufficient for the integer ladder. An independent physical derivation of that selection and of the controlled translation would advance the programme beyond the conditional realization proved here. A separate spectral question survives even then. The arithmetic object recovered by the two routes is the prime contribution to a trace formula. Proposition L identifies why the bare spectra cannot themselves be the required zero spectrum.
+
+
+\section{Sources and mathematical conventions}\label{sources-and-mathematical-conventions}
+
+\begingroup
+\makeatletter
+\renewcommand{\section}[2]{}
+\makeatother
+\begin{thebibliography}{9}
+\bibitem{M} Elliot McGucken. \emph{Connes' Spectral Triple Geometry derived as Theorems of the McGucken Principle \(dx_4/dt=ic\)}. Supplied 124-page manuscript, PDF dated May 3, 2026. Definition 4.1, p. 30, specifies the Euclidean triple. Theorem F, \S{}9, treats the spectral action. Theorem H, pp. 70--71, proposes the geometric identification. See also pp. 83 and 89--91, especially O-9, O-13 and O-17, and \S{}17.8 on convergence of derivations.
+
+\bibitem{T} Elliot McGucken. \emph{Thermodynamics Derived from the McGucken Principle}, supplied December 12, 2026 version, v143. The synopsis T9 and T10 gives the diffusion and spherical-front entropy coefficients. Sections 4--5 here specify the reference measure for the second coefficient.
+
+\bibitem{D} R. Camporesi and A. Higuchi. \href{https://arxiv.org/abs/gr-qc/9505009}{On the eigenfunctions of the Dirac operator on spheres and real hyperbolic spaces}. \emph{Journal of Geometry and Physics} \textbf{20} (1996), 1--18. See \S{}3, particularly the multiplicities in even dimension. We absorb the factor of \(i\) of the skew-adjoint convention and count both signs for the absolute operator.
+
+\bibitem{C} A. H. Chamseddine, A. Connes and V. Mukhanov. \href{https://arxiv.org/abs/1411.0977}{Geometry and the Quantum. Basics} (2014). See the distinction between one-sided and two-sided higher Heisenberg relations.
+
+\bibitem{P} C. Deninger. \href{https://arxiv.org/abs/2301.11643}{Primes, knots and periodic orbits} (2023). Section 3 discusses the dynamical analogy.
+
+\bibitem{Z} A. Connes, C. Consani and H. Moscovici. \href{https://arxiv.org/abs/2511.22755v1}{Zeta Spectral Triples} (2025). Theorem 1.1 and Eqs. (3.1)--(3.10) fix the scaling interval, Fourier conventions, finite and real places, and Weil form used here. Their test function \(f\) in Eq. (3.1) corresponds to our \(h\). Their \(F\) in Eq. (3.7) is our \(g\circ\log\).
+
+\bibitem{N} NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/25.2}{\S{}25.2, Definition and Expansions}, including Euler's product, and \href{https://dlmf.nist.gov/25.10}{\S{}25.10, Zeros}. For the counting estimate see the \href{https://mathworld.wolfram.com/Riemann-vonMangoldtFormula.html}{Riemann--von Mangoldt formula}.
+
+\bibitem{Spin} E. McGucken. \emph{The Dirac Equation and Spinors from the McGucken Principle \(dx_4/dt=ic\): A Complete Derivation by Theorem Chains of the Lorentzian Signature, the Clifford Algebra, the Spinor as the Fourth Root of the Interval, the \(SU(2)\) Double Cover, Spin-\(\tfrac12\), and the Matter--Antimatter Structure}. Supplied manuscript, title page dated October 2026, file dated December 1, 2026. Part I, Thms.~2.1--2.2, 3.1--3.6, 4.1--4.2, 5.2 (p.~68), 5A.3 (p.~75), 6.1--6.4, 7.3 (p.~104), 8.1 (pp.~110--111), 9.1--9.3 (pp.~116--117) and Open Problem 1 (pp.~148--149).
+\bibitem{Abr} A. A. Abrikosov Jr. \href{https://arxiv.org/abs/hep-th/0212134}{Dirac operator on the Riemann sphere} (2002).
+\bibitem{Sch} D. Schumayer and D. A. W. Hutchinson. \href{https://arxiv.org/abs/1101.3116}{Physics of the Riemann Hypothesis} (2011).
+\bibitem{Wolf} M. Wolf. \href{https://arxiv.org/abs/1410.1214}{Will a physicist prove the Riemann Hypothesis?} (2014).
+\bibitem{Sierra} G. Sierra. \href{https://arxiv.org/abs/1012.4264}{A physics pathway to the Riemann hypothesis} (2010).
+\bibitem{HP} E. W. Weisstein. \href{https://mathworld.wolfram.com/Hilbert-PolyaConjecture.html}{Hilbert--P\'olya conjecture}. MathWorld. See also the \href{https://en.wikipedia.org/wiki/Hilbert\%E2\%80\%93P\%C3\%B3lya_conjecture}{historical overview} in Wikipedia.
+\bibitem{BK} M. V. Berry and J. P. Keating. \href{https://michaelberryphysics.wordpress.com/wp-content/uploads/2013/06/berry307.pdf}{The Riemann zeros and eigenvalue asymptotics}. \emph{SIAM Review} \textbf{41} (1999), 236--266.
+\bibitem{IAS} Institute for Advanced Study. \href{https://www.ias.edu/ideas/2013/primes-random-matrices}{From prime numbers to nuclear physics and beyond} (2013).
+\bibitem{Bou} P. Bourgade and J. P. Keating. \href{https://courant.nyu.edu/~bourgade/papers/PoincareSeminar.pdf}{Quantum chaos, random matrix theory, and the Riemann \(\zeta\)-function}. \emph{S\'eminaire Poincar\'e} \textbf{XIV} (2010), 115--153.
+
+
+\end{thebibliography}
+\endgroup
+\noindent\textbf{Scope.} The numbered results are organized for this exposition. No priority claim is made for identities in Dirichlet convolution, spherical spectral geometry or the explicit formula. The computation checks the finite identities and one normalization example. No conclusion about the status of any proposed proof of the Riemann hypothesis is needed.
+
+\clearpage
+\pdfbookmark[0]{Part II. Meaning and significance}{parttwo}
+\noindent{\small\scshape Part II\hfill Foundations and open problems}\par
+\medskip
+\noindent{\LARGE\bfseries Arithmetic and the physical meaning\\[2pt]of an expanding sphere\par}
+\medskip\hrule\medskip
+\section{One sphere, five readings}\label{fiveII}
+
+At the sixtieth crossing an angular spectrometer reports \(j=119/2\). A clock reports sixty times the age of the first crossing. A calibrated array registers an entropy increment of \(2k_B\log60\). What licenses calling these three observations the same number? What would make their agreement evidence about the underlying physics?
+
+The McGucken Principle proposes a physical advance of the fourth dimension, \(dx_4/dt=ic\), from every event as a spherical front. The hypothesis has two aspects. Rotation of a cut leaves its metric unchanged. Motion from cut to cut in the chosen future direction changes its scale. The former organizes the angular modes. The latter allows the observer to order them by the passage of a fixed threshold. The mathematical content of their conjunction is unusually easy to state.
+\begin{equation}\label{fiveIIeq}
+\boxed{\underbrace{j+\tfrac12}_{\text{angular label}}
+=\underbrace{n}_{\text{arithmetic}}
+=\underbrace{\frac{R_{(n)}}{R_0}}_{\text{geometry}}
+=\underbrace{\frac{t_{(n)}-t_p}{t_{(1)}-t_p}}_{\text{source age}}
+=\underbrace{\exp\!\left(\frac{\Delta S_n}{2k_B}\right)}_{\text{spatial entropy}}.}
+\end{equation}
+Each equality has a different failure mode. The first uses the spin representation and connection. The next uses the spectral threshold. The clock equality uses linear advance from the apex. The entropy equality uses a fixed physical area convention and preserved angular information. Theorem A proves the forward implication. The converse question is how much of the physical law can be recovered from the equalities.
+
+\subsection{What a clock can establish}
+
+\textbf{Proposition II.1 (identifiability of the radial law).}
+Let \(T(R)>0\) be the continuous source age at radius \(R>0\) for a strictly expanding front. Suppose that thresholds can be recalibrated at every \(r>0\). If
+\begin{equation}
+T(2r)=2T(r),\qquad T(3r)=3T(r)
+\quad\text{for all }r>0,
+\end{equation}
+then \(T(R)=R/v\) for a single constant \(v>0\). Conversely any such law gives the full sequence of age ratios. A single absolute measurement fixes \(v\).
+
+\textbf{Proof.} Fix a length \(r_*>0\) and put \(F(x)=T(r_*e^x)/(r_*e^x)\). Its periods include \(\log2\) and \(\log3\). Their ratio is irrational, since a rational ratio would equate positive powers of two and three. By the pigeonhole principle applied to fractional parts of multiples of this ratio, integer combinations of the two periods include arbitrarily small positive numbers. Multiples of these approximate every real displacement. Continuity makes every displacement a period, hence \(F\) is constant. The converse follows by substitution. \(\square\)
+
+Two prime ratios thus determine the functional form of the continuous radial clock under repeated calibration. A dimensionless ratio cannot identify the speed of light. That requires an absolute speed comparison. Even perfect data at one calibration would be inadequate. For example
+\begin{equation}
+T(R)=\frac{R+\varepsilon R_0\sin(2\pi R/R_0)}{c},
+\qquad 0<|\varepsilon|<(2\pi)^{-1},
+\end{equation}
+has positive derivative and agrees with \(R/c\) at every integer multiple of \(R_0\), while its instantaneous speed varies. This is a concrete reason to vary the detector scale in \S22.
+
+\textbf{Corollary II.2 (entropy calibration).}
+Suppose \(S(R)\) is continuous and \(S(qr)-S(r)=2k_B\log q\) for \(q=2,3\) and every \(r>0\). Then \(S(R)=S(r_*)+2k_B\log(R/r_*)\). Apply the same periods argument to \(S(r_*e^x)-2k_Bx\). For the entropy in \S4 this condition fixes the relative entropy of the angular profile, by \eqref{drift}. It leaves the angular distribution itself undetermined. \(\square\)
+
+These converse results illustrate the difference between discovering a relation and identifying its cause. In the ideal continuum limit the readings constrain a propagation law and an entropy law. They leave room for different microscopic mechanisms and even for different fields with the same angular eigenvalues.
+
+\section{Continuity, spin and the origin of the counting sequence}\label{countII}
+
+Why does a continuous geometry support discrete quantities? Why should its spectral labels be integers? These are different questions. A compact cut and an elliptic self-adjoint operator supply discrete levels. The exact spacing depends on the operator. A round sphere with a scalar Laplacian already has discrete levels, but its square root fails the multiplicative closure test of \S17.
+
+In the spin construction \(S^2\simeq\mathbb{CP}^1\) is the space of null directions. The Hopf line squares to the canonical line. The corresponding half-angle representation enters the transport of frames. Let \(\mathbf J=\mathbf L+\boldsymbol\sigma/2\) in dimensionless units. By Theorems G and H,
+\begin{equation}
+D_R=\frac{\boldsymbol\sigma\cdot\mathbf L+I}{R},\qquad
+(RD_R)^2=\mathbf J^2+\tfrac14 I.
+\end{equation}
+As \(j\) runs through \(1/2,3/2,\ldots\), the positive root
+\(\sqrt{j(j+1)+1/4}=j+1/2\) runs through \(1,2,\ldots\). The \(1/4\) completes a square on every irreducible multiplet. The intrinsic spin stays \(1/2\). The sequence describes changing total angular momentum. The half-angle action is observable through its representation on fields, whereas the direction obtained by taking a spinor bilinear is unchanged by a full turn.
+
+A static cut already supports this structure. Expansion adds the time dependence
+\begin{equation}
+\lambda_n^\pm(t)=\pm\frac{n}{c(t-t_p)},\qquad
+\frac{d}{dt}\log|\lambda_n^\pm(t)|=-\frac1{t-t_p}.
+\end{equation}
+No instantaneous eigenvalue has to jump for a discrete sequence of events to occur. The apparatus reads intersections of continuous curves with a horizontal line. In particular the infinite sequence of modes does not imply infinitely many positive crossings on a compact interval of positive source ages at fixed threshold.
+
+\subsection{How rigid is the unit shift?}
+
+\textbf{Proposition II.3 (a test for the connection shift).}
+Deform the operator to \(D_R+bI/R\) with \(-1<b<1\) so that the two sign branches stay separate. Calibrate the first positive level to one. The entire distinct positive ratio set is
+\begin{equation}
+\mathcal S_b=\{1+kd:k=0,1,\ldots\},\qquad d=(1+b)^{-1}.
+\end{equation}
+It is multiplicatively closed exactly when \(d\) is a positive integer. It equals all positive integers exactly when \(b=0\).
+
+\textbf{Proof.} The levels are \((n+b)/R\), so division by the first gives the displayed set. Closure requires \((1+d)^2=1+kd\) for some integer \(k\), forcing \(d=k-2\). Conversely \((1+jd)(1+kd)=1+(j+k+jkd)d\) proves sufficiency. The second member equals 2 precisely when \(d=1\). \(\square\)
+
+For \(b=-1/2\) only odd integers occur. The unweighted Dirichlet series for distinct ratios becomes \((1-2^{-s})\zeta(s)\) for \(\Re s>1\), by subtraction of the even terms. Its negative logarithmic derivative omits the full tower \(2,4,8,\ldots\). A change of a local zeroth-order term can remove a whole Euler factor in this model. Closure alone would have missed that difference. Theorem G excludes the deformation by chirality oddness.
+
+There is a converse limitation. The shifted scalar square root of \S17 realizes exactly the positive integers while carrying the wrong multiplicities. It follows that an integer sequence, even known at every radius, cannot establish that its carrier has spin one half. Observing the rotation multiplets and verifying locality are separate physical requirements.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+Continuous quantity & Discrete observation or structure\\
+\midrule
+Radius of a round cut & Integer label of an angular multiplet\\
+Elapsed time from an event & Passage of a fixed threshold\\
+Expansion through a range of radii & Ordered total angular momenta\\
+Surface area at a fixed inverse length & Finite count of modes below that threshold\\
+Positive real dilation & Integral ratio selected by a spectral crossing\\
+Logarithmic radius & Sums of prime logarithms at the selected ratios\\
+Continuous spinor phase & Quantized weights under rotations about an axis\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The area entry can be checked directly. Put \(M=\lfloor\kappa R\rfloor\). Counting positive states of eigenvalue at most \(\kappa\) gives
+\begin{equation}
+N_+(R)=\sum_{n=1}^M2n=M(M+1)
+=\frac{\kappa^2}{4\pi}\operatorname{Area}(S_R^2)+O(\kappa R+1).
+\end{equation}
+At \(R=n/\kappa\), \(N_+=n(n+1)\). In contrast the count of distinct positive levels is \(n\). The exponential entropy ratio in \eqref{fiveIIeq} equals the latter. It would be inaccurate to identify the stipulated spatial entropy with the logarithm of the full mode count without examining the finite correction.
+
+\section{Multiplication and entropy as laws of composition}\label{entropyII}
+
+For a cut of radius \(R\), denote dilation by \(a>0\) by \(\delta_a R=aR\). Direct composition gives \(\delta_b\delta_a=\delta_{ba}\). A record whose increment is independent of the initial cut must therefore obey an additive law in the group parameter.
+
+\textbf{Proposition II.4 (the additive coordinate).}
+Let a continuous reading \(Y\) satisfy \(Y(aR)-Y(R)=C(a)\) for every \(a,R>0\). Then \(C(a)=q\log a\) for a real constant \(q\).
+
+\textbf{Proof.} Comparing a composite change with its two stages yields \(C(ab)=C(a)+C(b)\). The function \(F(x)=C(e^x)\) is continuous and additive, hence \(F(x)=xF(1)\) first on rationals and then by approximation on the real line. \(\square\)
+
+The group fixes the logarithm up to normalization. Geometry supplies the normalization. For probability conserved per solid angle, the density per physical area decreases by \(a^{-2}\). Thus \(-k_B\log(a_0\rho)\) increases by \(2k_B\log a\) at every occupied direction. Its probability average gives \(q=2k_B\). Infinitesimally,
+\begin{equation}
+\boxed{\frac{dS_A}{2k_B}=\frac{dR}{R}},\qquad
+\int_{aE}\frac{dR}{R}=\int_E\frac{dR}{R}
+\end{equation}
+for measurable \(E\subset\mathbb R_+\). This is the Haar measure of real dilations. The positive integers with multiplication form a submonoid, since most reciprocals are missing. They inherit the logarithmic coordinate, while the continuous Haar measure itself assigns them measure zero. Spectral counting supplies their discrete measure.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Arithmetic operation & Interpretation in the record\\
+\midrule
+\(1\) & Reference crossing with zero entropy displacement\\
+\(n\) & Dilation from \(R_0\) to \(nR_0\)\\
+\(mn\) & Two successive scale changes of ratios \(m\) and \(n\)\\
+Prime \(p\) & Integral ratio admitting no nontrivial integral intermediate factor\\
+\(p^a\) & \(a\) repetitions of the same irreducible step\\
+Factorization & Decomposition of a net change, up to the order of the steps\\
+Logarithm & Additive displacement in units of \(2k_B\)\\
+Unique factorization & Unique finite list of prime multiplicities in that displacement\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For \(60=2^2\cdot3\cdot5\) take the ordered path \(1,2,4,12,60\). The elapsed increments in units of \(R_0/c\) are \(1,2,8,48\). The entropy increments in units of \(2k_B\) are \(\log2,\log2,\log3,\log5\). Therefore
+\begin{equation}
+\Delta S_{60}=2\Delta S_2+\Delta S_3+\Delta S_5,\qquad
+\Delta S_n=\sum_p v_p(n)\Delta S_p .
+\end{equation}
+A reordering changes intermediate arrival times. The net increment is unaffected. Exponentiation proves uniqueness of the prime multiplicities by ordinary unique factorization. The uniqueness concerns integral scale labels. The real dilation \(p=\sqrt p\,\sqrt p\) is always possible.
+
+A further distinction matters. At \(60\), all prime-power divisors \(2,4,3,5\) contribute to \(\log60\), but \(\Lambda(60)=0\). At \(8\) the proper divisors account for two of the three copies of \(\log2\), leaving one. This is why a detector that simply registers arrivals would see no excess at a prime. The comparison of histories performs the arithmetic extraction.
+
+
+\section{Four convergences and their common assumptions}\label{routesII}
+
+The earlier relativity and quantum-mechanics programme repeatedly asks whether two mathematical routes reach the same physical law. For the arithmetic problem one can compare the intermediate objects explicitly. Two arguments may be independent as calculations yet share a physical hypothesis. In each case below we identify both the equality and the data that survive a change of route.
+
+\subsection{I. The angular operator}
+
+\textit{Geometric channel.} A future null ray fixes a complex projective spinor. The Hopf line over \(\mathbb{CP}^1\) supplies a square root of the canonical line. Its two chiralities give the rank-two spin bundle. Contracting the untwisted connection with Clifford multiplication contributes \(1/(2R)\) from each tangent direction.
+
+\textit{Field channel.} Factor the Klein--Gordon symbol over a complex irreducible Clifford module. The spatial Weyl block contains \(\boldsymbol\sigma\cdot\nabla\). Separation with measure \(R^2dR\,d\Omega\) fixes the formally skew radial derivative to \(\partial_R+1/R\). The residual angular expression agrees with the geometric calculation,
+\begin{equation}
+D_R^{\rm intrinsic}=\partial_R+R^{-1}-\Gamma\,\boldsymbol\sigma\cdot\nabla
+=\frac{\boldsymbol\sigma\cdot\mathbf L+I}{R}.
+\end{equation}
+The middle expression acts on ambient extensions. Changing the normal derivative of the extension cancels between its two derivative terms. The result depends only on the cut data. Both channels use the round metric, the spin representation and a compatible orientation. An experiment that detects the predicted shift tests the common expression, without by itself choosing which physical premise produced the spin module.
+
+\subsection{II. The additive scale coordinate}
+
+\textit{Geometric channel.} Increasing the radius by a factor \(a\) multiplies area by \(a^2\). Conservation in each solid angle gives the inverse density factor and the entropy differential \(dS_A/(2k_B)=dR/R\).
+
+\textit{Group channel.} Suppose an invariant measure on positive scales has continuous density \(w\). The substitution \(R\mapsto aR\) requires \(aw(aR)=w(R)\), hence \(w(R)=C/R\). Normalizing the interval \([R_0,eR_0]\) to unit measure sets \(C=1\). Its cumulative coordinate is \(x=\log(R/R_0)\). The invariance calculation alone cannot fix the resolution of an entropy detector. The agreement tests whether the physical statistic has that invariance.
+
+\subsection{III. The zeta function}
+
+\textit{Fixed-radius channel.} On a single cut, take \(A=R|D_R|\). The full trace counts \(4n\) states at \(n\). With \(F_b\) the channel of Theorem I,
+\begin{equation}
+\tfrac14\operatorname{Tr}(A^{-s-1})
+=\operatorname{Tr}(F_b A^{-s})=\zeta(s),\qquad\Re s>1 .
+\end{equation}
+
+\textit{Successive-observation channel.} Let \(d\nu(x)=\sum_{n\ge1}\delta_{\log n}(dx)\), measuring \(x\) by age, radius or entropy. Then
+\begin{equation}
+\int_{[0,\infty)}e^{-sx}\,d\nu(x)=\sum_{n\ge1}n^{-s}.
+\end{equation}
+The finite approximation through \(N\) has absolute tail at most \(N^{1-\sigma}/(\sigma-1)\) for \(\sigma=\Re s>1\), by the integral test. This also gives uniformity on half-planes bounded away from 1. The two channels agree before analytic continuation. They both require one count per distinct level. Neither justifies a convergent positive trace at \(s=1/2\).
+
+\subsection{IV. The prime powers}
+
+\textit{Analytic channel.} Within the same half-plane of absolute convergence the Euler product and logarithmic differentiation give
+\begin{equation}
+-\frac{\zeta'(s)}{\zeta(s)}
+=\sum_{p}\sum_{k\ge1}(\log p)e^{-sk\log p}.
+\end{equation}
+\textit{Operator channel.} Before taking any infinite limit, compose the measured translations on \((0,L)\). With \(X=e^L\),
+\begin{equation}
+B_z^{-1}[Q,B_z]=\sum_{p^k<X}(\log p)e^{-zk\log p}T_{k\log p}.
+\end{equation}
+The inverse exists for every complex \(z\) on the finite interval because a product of sufficiently many strictly positive delays exceeds \(L\). Thus analytic continuation is unnecessary for the finite identity. Unique factorization explains why its coefficients have precisely this support.
+
+\textbf{Proposition II.5 (faithfulness before truncation).}
+For a finite set of distinct \(a\in[0,L)\), the operators \(T_a\) are linearly independent.
+
+\textbf{Proof.} Choose \(\epsilon>0\) smaller than \(L-\max a\) and every nonzero distance between the delays. A nonzero smooth bump supported in \((0,\epsilon)\) has disjoint nonzero images under the translations. Applying a vanishing linear combination to the bump forces all coefficients to vanish. \(\square\)
+
+Consequently, with the full ideal operator available, cancellation at six is an equality of identifiable coefficients. A single quadratic-form measurement need not separate them. As \(L\) grows the required support can shrink, as quantified in \S18. This distinguishes algebraic uniqueness from experimental conditioning.
+
+\subsection{The logical structure of the complete chain}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+\multicolumn{2}{c}{\(\displaystyle dx_4/dt=ic\) with the physical front postulate of \S3}\\
+\midrule
+\textbf{Symmetry on a cut} & \textbf{Advance between cuts}\\
+Null directions, projective spinors and the Hopf line & Radius \(c(t-t_p)\), area \(4\pi R^2\) and order of arrival\\
+Spin bundle and Clifford action, conditional on a spin field & Conserved angular distribution, conditional on the transport law\\
+\(\mathbf J^2+1/4=(RD_R)^2\) & \(dS_A/(2k_B)=dR/R\)\\
+\midrule
+\multicolumn{2}{c}{Fixed threshold and resolved multiplets give \(x_n=\log n\)}\\
+\midrule
+\textbf{Angular trace} & \textbf{Ordered scale record}\\
+Selected trace of \(A^{-s}\) & Weighted count of crossings\\
+Euler product and logarithmic derivative & Composition, commutator and inversion\\
+\midrule
+\multicolumn{2}{c}{Prime powers at \(k\log p\) with coefficient \(\log p\) before weighting}\\
+\multicolumn{2}{c}{Symmetric weight and reflected record give the finite places}\\
+\multicolumn{2}{c}{Real place and pole terms complete the explicit formula}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Agreement at an endpoint tests the intermediate calculations. Shared assumptions can transmit the same error through both routes. The evidence for physical reality would be strongest where the alternatives disagree, for example in multiplicities, the response to a change of calibration, or the angular and temporal statistics of a single preparation.
+
+\section{Dilation dynamics and the recurring one-half}\label{halfII}
+
+Berry and Keating's product Hamiltonian \cite{BK} poses a natural physical question. Where might one find a coordinate growing at the same fractional rate at which a momentum scale contracts? Put \(u=\log(R/R_0)\) and \(k_n=n/R\) for a fixed angular level. Along the outgoing front,
+\begin{equation}
+\frac{dR}{du}=R,\qquad \frac{dk_n}{du}=-k_n,\qquad
+Rk_n=n,\qquad R p_{\perp,n}=n\hbar,\quad p_{\perp,n}:=\hbar k_n .
+\end{equation}
+The last definition gives a momentum scale from an angular inverse length. The product has units of action. The Casimir magnitude of angular momentum is \(\hbar\sqrt{j(j+1)}\), so the two magnitudes differ by the very shift discussed in \S27.
+
+On a canonical half-plane with independent momentum \(P\), \(h=RP\) generates these reciprocal scalings. The quantized expression is
+\begin{equation}
+H_{\rm dil}=\tfrac12(R\widehat P+\widehat P R)
+=-i\hbar(R\partial_R+\tfrac12).
+\end{equation}
+Theorem K fixes its domain on \(L^2(dR)\). For a fixed angular label the measured pair \((R,p_{\perp,n})\) lies on a single curve, on which \(dR\wedge dp_{\perp,n}=0\). Identifying that curve with the phase space would lose the symplectic structure. A physical derivation of independent canonical data remains necessary. Also \(u\) is logarithmic age. Ordinary clock evolution has \(dR/dt=c\), not exponential growth in laboratory time.
+
+\subsection{Three different reasons for a factor of two}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Appearance & Operation that produces it\\
+\midrule
+Elementary spin \(1/2\) & Choose the fundamental spin representation of \(SU(2)\).\\
+\(e^{-i\theta\boldsymbol\sigma\cdot b/2}\) & A rotation lifts to a half-angle action on that representation.\\
+\(K^{1/2}\) & Squaring the transition function of the spin line gives that of the canonical line.\\
+\(n=j+1/2\) & The positive spectral branch is shifted by the connection.\\
+\(j(j+1)+1/4\) & Completing the Casimir square fixes the same shift.\\
+\(R\partial_R+1/2\) & Unitary dilation on \(dR\) acts on half-densities.\\
+\(n^{-1/2}\) & The Mellin character at the symmetric real weight contributes the inverse square root.\\
+\(s\leftrightarrow1-s\) & The completed function exchanges the two arguments in its functional equation.\\
+\(\Re s=1/2\) & The reflection \(s\mapsto1-\bar s\) fixes this entire vertical line pointwise.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The spin bundle, the Jacobian of a dilation and the reflection of a complex argument give three distinct explanations. Two variations separate them. First, replacing \(dR\) by \(R^\alpha dR\) changes the unitary shift to \((\alpha+1)/2\) while the spin bundle stays fixed. Second, dropping the multiplicity correction changes the scalar Dirichlet series to \(\zeta(s-1)\), up to a constant. The corresponding completed function \(\xi(s-1)\) is symmetric under \(s\mapsto3-s\). Its center in this shifted coordinate is \(3/2\), while the spin and the laboratory propagation law are unchanged. These are changes of representation or weighting. They prevent the inference that every half in the table follows from spin alone.
+
+An exact relationship survives these tests. For \(s=1/2+i\tau\) the character \(n^{-s}\) is the ratio of generalized dilation eigenfunctions at \(nR_0\) and \(R_0\) in the \(dR\) realization of Theorem K. This identifies a canonical way to evaluate the record in that convention. Proving an identification of the zeros with a discrete physical spectrum is a further problem.
+
+\section{Spectra, primes and quantum chaos}\label{spectraII}
+
+The connection between integers and geometry has several meanings. A spectrum can label the integers, a trace can generate a Dirichlet series, a distribution can encode primes, and a spectral determinant can vanish at prescribed points. Confusing these tasks would obscure precisely which part the sphere accomplishes.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}YY@{}}
+\toprule
+Programme & Structure compared & Status in the present model\\
+\midrule
+Hilbert--P\'olya \cite{HP,Sierra} & Self-adjoint realization of zero parameters & Bare spectra fail the counting test of Proposition L.\\
+Montgomery--Dyson \cite{IAS,Bou} & Unfolded local correlations & Angular averaging gives a kernel. Integer spacings give a different pair law.\\
+Berry--Keating \cite{BK} & Dilation and semiclassical counting & Scale flow is exact. Cutoffs enter the counting estimate separately.\\
+Deninger \cite{P} & Primitive periods and repetitions & Repeated dilations have the required lengths. Monotone radii never return.\\
+Connes and collaborators \cite{C,Z} & Spectral geometry and the Weil form & The finite-place term has a realization. A perturbed spectral operator needs further data.\\
+Weil formula, conventions of \cite{Z} & Prime and zero distributions & The record enters with its adjoint. Analytic terms complete the identity.\\
+McGucken \cite{M,T,Spin} & A physical expanding front & Radius, phases, angular labels and entropy are related through independently specified measurement laws.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Why the same sine function is insufficient}
+
+For an isotropic direction \(\mathbf n\) and a fixed unit vector \(b\),
+\begin{equation}
+\frac1{4\pi}\int_{S^2}e^{ikR\,b\cdot\mathbf n}\,d\Omega
+=\frac12\int_{-1}^1 e^{ikRt}\,dt
+=\frac{\sin(kR)}{kR}.
+\end{equation}
+Putting \(kR=\pi v\) produces the normalized sine function in the GUE bulk kernel. This is a characteristic function of one random projection. A two-point correlation is an expectation over pairs. For example, draw two independent projections with exactly this same one-point law. Their joint density factors and has no suppression at coincidence. The determinantal density of \S21 vanishes there. One-point agreement therefore cannot recover the exchange term. Nor are the distinct spherical eigenvalues random after unfolding. Proposition M computes their pair measure explicitly.
+
+Similarly the list \(k\log p\) fixes lengths and multiplicities of repeated prime displacements. It does not supply unstable periodic orbits or chaotic mixing. In fact the free dilation on the positive radius coordinate has no recurrent point at any positive scale time, since \(e^uR>R\). To obtain a return one must add an identification, a boundary, or other dynamical variables.
+
+\subsection{Where zero information enters}
+
+For \(\Re s>1\) the trace and logarithmic derivative of \S29 determine analytic data. If \(s=\rho\) is a zero of multiplicity \(m\) after continuation, write \(\zeta(s)=(s-\rho)^m h(s)\), \(h(\rho)\ne0\). Then
+\begin{equation}
+-\frac{\zeta'(s)}{\zeta(s)}=-\frac{m}{s-\rho}-\frac{h'(s)}{h(s)} .
+\end{equation}
+This is a pole in the continued transform. No finite sum of recorded exponentials has that pole. Nor does self-adjointness of \(A\) place it on a vertical line. As a simple test, a positive operator with eigenvalues \(1,2,2\) has trace of its negative power \(1+2^{1-s}\). Its zeros have real part 1. Real energy levels by themselves impose no universal line of zeros on such traces.
+
+The precise achievement here is that a physical scale model, endowed with a specified observation rule, realizes the finite-prime distribution in the explicit formula. An independent construction of the zeros would require information about the full form or the associated spectral problem.
+
+
+\section{Symmetry, asymmetry and the proposed physical dualities}\label{pairsII}
+
+A rotation about the source acts within a cut. Reversing the selected direction of expansion changes the ordered family of cuts. There is no contradiction in a history having the first symmetry and selecting one of the two radial orientations. In the flat cone model \(R=c(t-t_p)\) with \(t>t_p\), replacing \(t-t_p\) by its negative takes the history out of the prescribed future branch. The model therefore includes a time orientation from the start. Whether a microscopic law compels that orientation is a different question.
+
+The following inventory distinguishes exact correspondences from compatible descriptions and from physical conjectures. Only an identified map with the specified properties warrants a mathematical duality in the strict sense.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}Y@{}}
+\toprule
+Paired descriptions & Relation and its limit\\
+\midrule
+Symmetry and asymmetry & Each round cut has rotation symmetry. Its increasing area orders distinct cuts.\\
+Isotropy and directed expansion & The outward radial sign is the same for all directions. No spatial axis is selected.\\
+Space and time & The source-frame null relation converts age to distance. It does not identify spacelike and timelike intervals in general.\\
+Point and sphere & An apex determines a cone. Each later cut is an extended sphere. An inverse reconstruction needs the family or further source data.\\
+Locality and nonlocality & A local angular differential operator has global eigenfunctions. This fact alone makes no prediction of Bell correlations or superluminal influence.\\
+Wave and particle & An extended mode can be analyzed by localized detectors. A model of the formation of an individual outcome requires a measurement law.\\
+Geometry and algebra & The lifted frame connection and the Pauli algebra yield the same \(D_R\) under \S6's conditions.\\
+Unitarity and entropy growth & Transport preserving angular norm can increase spatial differential entropy relative to a fixed area.\\
+Conservation and irreversibility & Probability is conserved. A one-sided record can discard data. Microscopic dissipation requires a mechanism.\\
+Hamiltonian and Lagrangian & Canonical dilation has a phase-space action. Its momentum dependence is linear, so a regular configuration-space Legendre transform is unavailable.\\
+Continuous propagation and discrete measurement & A fixed threshold singles out countably many radii along a continuous history.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}Y@{}}
+\toprule
+Paired descriptions & Relation and its limit\\
+\midrule
+Continuum and integers & Compact angular geometry permits discrete spectra. The spin connection fixes this integer ladder.\\
+Half-integer spin and integer spectrum & \(j+1/2\) labels the positive absolute level, with \(2j+1\) states per sign.\\
+Multiplication and addition & The logarithm carries positive real multiplication to real addition bijectively.\\
+Arithmetic and geometry & Integral scale ratios are selected by the angular threshold rule.\\
+Prime factorization and entropy decomposition & The normalized increments are sums of \(\log p\) with unique nonnegative integer coefficients.\\
+Angular spectrum and radial dynamics & \(R|\lambda_n|=n\) is fixed for a given mode even as the radius grows.\\
+Position expansion and wave-number contraction & Dilation preserves the product of a length and an inverse length. The symplectic qualification is in \S30.\\
+Spectral trace and historical record & The trace and the Laplace transform agree on their convergence half-plane for the specified counting.\\
+Static relationships and physical evolution & A single cut contains the spectral labels. Ordered expansion converts them into a temporal sequence accessible by calibration.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Which loss of information is irreversible?}
+
+Let \(U_a f(x)=f(x-a)\) on the full logarithmic line, and let \(P_L\) project onto \((0,L)\). The compression \(P_LU_aP_L\) on the range of \(P_L\) is the shift \(T_a\) of Theorem 1. For \(0<a<L\),
+\begin{equation}
+\|T_af\|^2=\|f\|^2-\int_{L-a}^L|f(x)|^2\,dx,\qquad
+T_a^*T_a=\mathbf1_{(0,L-a)} .
+\end{equation}
+The forward record loses the entire terminal component. Different initial records whose difference is supported there become indistinguishable. On the full line the translated component is recoverable by \(U_{-a}\). The distinction is exact. It explains how an observer with finite access can encounter irreversible data loss under an invertible translation.
+
+Meanwhile the transport \(\psi_R(\mathbf n)=R^{-1}\chi(\mathbf n)\) is invertible between the angular Hilbert spaces with their respective area measures. For a normalized pure state the von Neumann entropy remains zero. Yet \(dS_A/dt=2k_B/(t-t_p)>0\). These statements involve a compressed record, a state entropy and a spatial density entropy, respectively. None implies heat production. To address the thermodynamic second law one would have to specify the system, its environment, the relevant state preparation and the entropy whose monotonicity is claimed. The proposal of a common physical source for unitarity and dissipation is thus sharpened into an explicit distinction between two processes already modeled and a third still to be derived.
+
+\subsection{A variational check}
+
+For the canonical auxiliary dynamics let a dot denote \(d/du\). The action
+\begin{equation}
+\mathcal I[R,P]=\int_{u_i}^{u_f}P(\dot R-R)\,du
+\end{equation}
+has units of action. Vary \(P\) freely and hold \(R\) fixed at both endpoints. Integrating by parts gives the coefficients \(\dot R-R\) and \(-\dot P-P\) of the two variations. Hence the action and Hamilton equations agree. Since \(\partial^2(RP)/\partial P^2=0\), solving \(\dot R=\partial_P h\) for \(P\) is impossible. This example identifies the exact variational content of the scaling law without assuming a regular second-order particle Lagrangian.
+
+\section{What the construction establishes and why it matters}\label{meaningII}
+
+\subsection{Conceptual significance}
+
+The salient feature of the model is the availability of several readings of a common event that probe different structures. One can determine the angular label on a fixed cut where nothing evolves. One can measure the time sequence without measuring the density. One can measure the spatial distribution without taking a spectral trace. Equality of their calibrated outputs has physical content to the extent that the measurements are independent. The equalities become tautological if, for example, the same arrival time is used to define the radius and to test the propagation speed.
+
+\subsection{Mathematical significance}
+
+The construction connects the spin spectrum, multiplicative Haar measure, a finite representation of Dirichlet convolution and the prime terms of the explicit formula. The nontrivial point of the synthesis is the sequence of maps between them. In particular one magnetic weight realizes a count per positive multiplet, and the partial trace realizes the same weights on an ordered record. The converse tests of \S\S26--27 show that these connections are restrictive in some directions and nonunique in others. No priority or novelty claim for the constituent spectral or arithmetic identities is needed. An assessment of priority for the combined construction would require a separate comparison with the literature.
+
+\subsection{Foundational significance}
+
+The wider programme proposes that a physical advance of the fourth dimension underlies spacetime, quantum mechanics, spin, matter, thermodynamics and the arrow of time. The present investigation isolates a part of that proposal in which the consequences of changing the hypotheses can be computed. In particular a spinor coordinate on the sphere exists before any claim about spinorial matter is made. The two routes to \(D_R\) show what is gained once the physical field and its first-order dynamics are selected. They also explain why many different physical systems with the same local geometry could reproduce the angular data.
+
+The strongest evidence for a special role of \(dx_4/dt=ic\) would come from a quantitatively discriminating prediction. Agreement with standard spin geometry alone would also be expected from a conventional free spinor analyzed on round cuts. A useful test must specify an alternative preparation, predict which observable differs and fix the parameters without using that observable to calibrate them. This requirement preserves the distinction between the economy of a physical explanation and its empirical confirmation.
+
+\subsection{Significance for the Riemann hypothesis}
+
+The result closest to the zeros is the realization of the finite places in the full Weil form. There the arithmetic distribution has exactly the support and weights required by the explicit formula. In turn, the bare spectra have the wrong counting asymptotics, and the isolated prime operator has an indefinite quadratic form. These obstructions direct attention toward the complete form. They exclude shortcuts without excluding a different, independently constructed operator.
+
+The following four problems state what would substantially strengthen each of these conclusions. They are formulated as future research targets. Their numbering is fixed for subsequent work.
+
+\subsection{How to assess an apparent unification}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Question & Finding and standard for further progress\\
+\midrule
+Conceptual reach & Five readings can be placed on one crossing. Independent instruments would make the comparison informative.\\
+Mathematical content & Exact identities, converse results and counterexamples specify which maps are necessary within the model. Priority requires comparison beyond this construction.\\
+Physical force & The front supplies a common scale. Selection of dynamical matter and a device that realizes the arithmetic response remain open.\\
+Zero location & The record realizes a term in the explicit formula. A complete positivity or spectral argument is required for a conclusion about all zeros.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+These standards are deliberately separate. A new physical prediction could be important even if the zeta calculation remains an application of known identities. Conversely a rigorous positivity theorem could be important even if its derivation applies to many realizations of the same operator algebra. The broadest interpretation would require both kinds of progress and an explanation of why the common physical premise selects the structures used in the mathematics.
+
+\clearpage
+\section{Four open problems for the McGucken programme}\label{problemsII}
+
+\subsection{I. Why should the dynamical field be a spinor?}\label{openI}
+
+\textbf{Question.} Can the physical McGucken Principle force the spinorial degree of freedom to carry the dynamics, beginning with the outgoing expansion and its phase content? This is the primitivity question of \cite[Part I, pp.~148--149]{Spin}.
+
+\textbf{What is available.} Lemmas E and F construct a projective coordinate and spin line on the direction sphere. Theorem D identifies the irreducible complex first-order Clifford root once a homogeneous local square root is required. Theorem G fixes the angular operator on the specified module under equivariance, symbol and grading hypotheses.
+
+\textbf{What a solution would require.} Derive the transformation of observable preparations under a lifted rotation and the local evolution law from physically stated data. Explain why the sign of a lifted \(2\pi\) rotation can be compared in an interference experiment even though a single projective direction loses that sign. Establish why first-order spinorial propagation, the untwisted module and its coupling follow. A proof that begins by postulating a Clifford square root answers a conditional uniqueness question.
+
+\textbf{First test.} Compare scalar, vector and spinor fields on the same outgoing cuts, holding the speed, area measure and phase convention fixed. Determine which additional physically measurable quantity could distinguish them. A countermodel satisfying every stated premise would demonstrate that more physical input is necessary.
+
+\subsection{II. Why should physical propagation perform the arithmetic operation?}\label{openII}
+
+\textbf{Question.} Can a specified physical coupling implement both a count per multiplet and the subsequent controlled translations without inserting a list of arithmetic delays into the apparatus?
+
+\textbf{What is available.} With \(A=R|D_R|\), the magnetic filter \(F_b\) gives one count per positive level. In full-line logarithmic coordinate \(x\), put \(P_x=-i\partial_x\). On the angular eigenspace of eigenvalue \(n\), the unitary
+\begin{equation}
+V=\exp[-i(\log A)\otimes P_x]
+\end{equation}
+translates the record by \(\log n\). Indeed the strongly commuting spectral resolutions on the two factors make \(V\) the direct sum of the translations \(U_{\log n}\). Zero extension and restriction to \((0,L)\) give \(\mathcal U_L\) of \S23, since shifts of at least \(L\) vanish. This supplies a mathematical unitary dilation of the record operation.
+
+\textbf{What a solution would require.} Derive a coupling that generates the logarithm, its strength, the spectral filter and the subtraction of composite histories. Simply prescribing \(V\) already encodes the target operation. Demonstrate the distinction between raw detector response, chosen measurement and numerical processing.
+
+\textbf{First test.} Compare the unfiltered signal, a \(J_b=1/2\) filter and a \(J_b=3/2\) filter on identical preparations. Predict independently the change in multiplicity and the loss of the reference crossing. Then test the relative amplitudes at \(4,6,8\) before applying a computational inverse.
+
+\subsection{III. Can the zero parameters be obtained as a self-adjoint spectrum?}\label{openIII}
+
+\textbf{Question.} Construct a Hilbert space and a self-adjoint operator \(\mathcal D\) determined independently of the nontrivial zeros, with discrete spectrum satisfying the multiset equality
+\begin{equation}
+\operatorname{Spec}(\mathcal D)=
+\{-i(\rho-\tfrac12):\xi(\rho)=0\}.
+\end{equation}
+Here \(\xi\) is the completed entire function of \S21. The right side includes both signs of the ordinates. For \(\rho=\beta+i\gamma\), reality of \(\gamma+i(1/2-\beta)\) forces \(\beta=1/2\). Matching only the imaginary parts of zeros would bypass this necessary step.
+
+\textbf{What is available.} The angular spectrum supplies a zeta trace, the radial generator supplies a continuous unitary scaling group and the finite shifts give the prime term. Proposition L excludes a fixed affine rescaling of the simplest discrete spectra.
+
+\textbf{What a solution would require.} Specify the domain, boundary conditions and any quotient or perturbation from the physical or arithmetic construction. Prove self-adjointness, control the spectrum and multiplicities, and establish a trace identity or determinant identity identifying all zeros with no extras. An operator defined by first listing the desired eigenvalues cannot explain their location.
+
+\textbf{First test.} Establish the \(T\log T\) counting term and its linear correction with a single fixed operator before studying fluctuations. Rechoosing the interval for each spectral parameter requires a separate proof that these choices belong to one spectral problem.
+
+\subsection{IV. Can complete Weil positivity follow from a physical norm?}\label{openIV}
+
+\textbf{Question.} For every \(L>0\) and complex \(f\in C_c^\infty(0,L)\), use the zero extension and autocorrelation of Theorem 1. Establish from independently constructed physical data
+\begin{equation}\label{targetIV}
+\mathcal W_L(f)=H_g(0)+H_g(1)-W_{\mathbb R}(g)
+-\langle f,(K+K^*)f\rangle\ \ge0.
+\end{equation}
+This is the full quadratic form in the conventions of \S13. The test space matters. Every compactly supported smooth function on the logarithmic line fits in some such interval after translation, which leaves its autocorrelation unchanged.
+
+\textbf{What is available.} Corollary 7 and \S21 give a finite-prime construction, the independent analytic terms and a matrix test. For a complex spectral parameter, with \(F(z)=\int f(x)e^{-izx}\,dx\), a direct change of variables gives
+\begin{equation}
+H_g(\rho)=\overline{F(\bar z_\rho)}F(z_\rho),\qquad
+z_\rho=-i(\rho-\tfrac12).
+\end{equation}
+The expression is a modulus square for real \(z_\rho\). Using that reality as a premise would assume the desired zero location. Likewise positivity of the angular Born norm alone cannot fix the signs of the separate contributions in \eqref{targetIV}.
+
+\textbf{What a solution would require.} A sufficient construction would provide compatible maps \(C_L\) into positive Hilbert spaces with
+\(\mathcal W_L(f)=\|C_L f\|^2\) on every test space, including the real place, pole terms and all cross terms. The maps must be constructed without presupposing positivity of the target form or the zero locations. To infer the zero statement, justify the full test class and the applicable Weil criterion, including any change of transform conventions.
+
+\textbf{First test.} Polarize \eqref{targetIV} for a family of separated smooth pulses. Evaluate the cross terms at the first prime displacements and compare with a proposed physical Gram matrix. Include the two-pulse negative direction of the prime term in \S21. A finite positive matrix can support a candidate identity. Only a proof covering the entire test class can establish the required positivity.
+
+\subsection{How the questions depend on each other}
+
+Problems I and II concern physical necessity. A solution to either would strengthen the physical interpretation even if it said nothing further about zeros. Problems III and IV offer distinct routes toward zero location. Either route would need a proof independent of the desired conclusion. A solution of the arithmetic problem need not decide between competing physical mechanisms. The four questions therefore form a research programme with several independent standards of success.
+
+\section{Why mathematics describes the expanding front}\label{whyII}
+
+Why should complex numbers, geometry, group representations, differential operators and integers be useful in describing one physical process? The example studied here gives a limited answer that can be examined one step at a time.
+
+Start with a point and ask where a signal can reach in a fixed elapsed time. Isotropic advance at speed \(c\) gives a round cut. Ask what observers who rotate their instruments must agree on. This identifies a rotation group and its invariants. Ask how a phase-bearing spin field can be carried consistently between local frames. The lifted action leads to the spin connection. Ask for its intrinsic first-order angular operator. Its spectrum labels multiplets by positive integers. Ask when each eigenvalue reaches a prescribed scale. The continuous expansion turns the labels into an ordered record.
+
+Now ask a different question. Which scale changes give the same final reading when performed in succession? Their ratios multiply. A continuous additive reading of the same history must therefore be logarithmic. A fixed physical area convention makes the spatial entropy exactly such a reading. Restrict the ratios to the selected integers and ask which cannot be resolved into smaller integral steps. Those are the primes. Count the angular levels with the specified weights and one obtains the zeta function. Compare each displacement with all of its factorizations and one obtains the prime powers.
+
+This chain explains why one can pass between several mathematical descriptions without changing the event under study. It also shows where a new question supplies new information. A radius does not specify an angular field, a field does not specify a detector, and a detector does not choose its own arithmetic processing. Each of these choices can be exposed experimentally or mathematically.
+
+\begin{quote}
+The spherical symmetry of the McGucken Sphere organizes the spin modes on each cut. Its directed expansion gives their threshold crossings an order in time. Under conserved angular transport the growth of area makes their multiplicative scale visible as an additive entropy. The prime structure appears when histories of expansion are compared by composition.
+\end{quote}
+
+The broad proposal is that a single physical geometry might also explain why these choices are realized in nature. The narrower theorem established here is that, once the physical and spectral conditions have been specified, five readings of the same event agree, and two ways of comparing the events give the same arithmetic distribution. That distinction gives the larger idea a precise direction for further work.
+
+
+\end{document}

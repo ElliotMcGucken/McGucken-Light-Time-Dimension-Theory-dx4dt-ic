@@ -1,0 +1,1052 @@
+\documentclass[11pt,a4paper,onecolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{section}
+\usepackage{booktabs,tabularx,graphicx}
+\usepackage[a4paper,top=23mm,bottom=24mm,left=25mm,right=25mm]{geometry}
+\usepackage{cite}
+\usepackage[hidelinks,pdfauthor={Elliot McGucken},pdftitle={The Born Rule, Physical Wick Rotation, and the Critical Line of the Riemann Zeta Function}]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.3em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\raggedbottom
+\allowdisplaybreaks
+\makeatletter
+\renewcommand*\l@section[2]{\@dottedtocline{1}{0pt}{1.9em}{#1}{#2}}
+\newcommand{\studycontents}{\@starttoc{toc}}
+\makeatother
+\begin{document}
+\thispagestyle{empty}
+\begingroup\setlength{\parindent}{0pt}
+{\small\itshape hep-th \,/\, gr-qc \,/\, quant-ph\hfill 13 December 2026}\par
+\bigskip
+{\raggedright\fontsize{18}{21}\selectfont\bfseries The Born Rule, Physical Wick Rotation, and the\\Critical Line of the Riemann Zeta Function\par}
+\smallskip\hrule\medskip
+{\raggedright\large\itshape The McGucken Sphere as a Common Geometric Origin of Arithmetic Amplitudes,\\Reflection Positivity, and Complementary Measurement Flux\par}
+\medskip
+{\large\bfseries Elliot McGucken\par}
+\textit{Light Time Dimension Theory}\par
+\medskip
+\textbf{Abstract.} Does the same physical interaction that converts the expanding McGucken Sphere's complex wave amplitude into a normalized Born probability also convert the complete Riemann explicit formula into a positive measurement probability? We study a sphere expanding according to \(dx_4/dt=ic\). Isotropic registration on a diameter and coherent phase matching give an overlap \(e^{-|x-y|/2}\) in logarithmic radius. We realize every prime loop as a Gram matrix of this one family and derive its Born intensity, including the reference subtraction. The same overlap enters a reflection-positive angular sum.\par
+\smallskip
+Two lossless scattering constructions recover the complete signed Weil form without arithmetic positivity. We derive a second, equivalent detector inequality for unit gain and prove that a bounded detector acting only on the integrated diameter amplitude cannot suffice, even on one finite interval. The full history permits a calibrated realization. Exact complementary probability at every length remains equivalent to the Riemann hypothesis.\par
+\medskip
+{\small\textbf{Keywords.} McGucken Sphere, Born rule, Wick rotation, reflection positivity, prime powers, unitary scattering, Weil explicit formula.}\par
+\medskip
+\setlength{\fboxsep}{9pt}
+\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small\textbf{Contents}\par\smallskip\studycontents
+\end{minipage}}\par
+\endgroup
+\clearpage
+\section{Two physical questions about the same arithmetic form}
+
+The McGucken Principle proposes a physically expanding fourth dimension, \(dx_4/dt=ic\), realized as an isotropic sphere from each event. The measurement hypothesis in \cite{QM} assigns the absorber an active role in converting the phase of this expansion into a registered density. We ask whether this interaction also fixes the absolute normalization of arithmetic scattering. Sections 1--14 retain the scattering analysis of \cite{v1}. Sections 15--21 develop the measurement argument. The central test is whether one detector works on every superposition, including those whose different expansion histories nearly cancel.
+
+A pulse enters a lossless two-port device. One part returns to the same device after a delay, and the other leaves through a monitored port. The circulating amplitude is a geometric progression. The detected amplitude has a prompt term and two transmission factors. Which of these three quantities, circulating field, detected field or measured phase, carries the coefficients of the Riemann explicit formula?
+
+This question grows out of the intersection of three parts of the McGucken programme \cite{Sphere,Scatter,Base}. The first treats the light cone as the history of an expanding physical sphere. The second treats scattering as coherent propagation through an intersection network. The third realizes arithmetic by comparing changes of scale on successive cuts. Here we retain the further distinction developed in \cite{Four,Norm,History} between the norm on a single cut, the norm of a history, and the norm of processed outputs.
+
+The first target is a unitary \(\mathcal S_L\) whose frequency representation \(S_L(\omega)\) satisfies
+\begin{equation}\label{main}
+\boxed{\mathcal W(f)=\int_{\mathbb R}|\widehat f(\omega)|^2
+\left[-i S_L(\omega)^*\frac{d S_L(\omega)}{d\omega}\right]
+\frac{d\omega}{2\pi}},\qquad f\in C_c^\infty(0,L).
+\end{equation}
+We construct this operator in \S\S6--9. All the frequency factors have unit modulus. The observable in brackets is real and can have either sign. It is the scalar version of a scattering phase derivative, with a dimensionless frequency conjugate to logarithmic radius. We do not assume a physical energy Hamiltonian generating that variable.
+
+The second target is a different unitary \(\mathcal U_L\) which sends a specified input \((P_L f,0)\) to \((N_L f,D_L f)\), with
+\begin{equation}\label{strong}
+\boxed{\mathcal W(f)=\|P_L f\|^2-\|N_L f\|^2=\|D_L f\|^2.}
+\end{equation}
+It is essential to fix the two channel maps \emph{before} constructing the unitary. With arbitrary rescaling an apparatus could report a positive output unrelated to the required quantity. Section 10 constructs an exact network with an explicit scale factor. Section 11 identifies the remaining unit-gain question and proves its logical strength.
+
+\subsection{What is meant by a derivation from the principle?}
+
+We separate the physical postulate from choices of representation and apparatus. A quantity is forced by the stated premises only if every model satisfying them gives the same result. An explicit realization requires the weaker assertion that the stated operations, with their parameters specified, give the claimed output. We give both implications and countermodels. Terms such as measured, port and detector refer to the mathematical signal model. No laboratory result is reported.
+
+\section{The expanding sphere, its spin levels and its record}
+
+The McGucken Principle asserts that the fourth dimension expands at \(dx_4/dt=ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines the proposed nonlocality. We use the physical clauses of isotropy, outward propagation and identification of the radial advance with \(c\,dt\). Integration of the coordinate derivative alone would only give \(x_4=ict+\text{constant}\).
+
+In a flat source frame an event at \(t_p\) generates the round cuts
+\begin{equation}
+R=c(t-t_p),\quad dA=R^2d\Omega,\quad
+x=\log(R/R_0),\quad dx=c\,dt/R,\qquad R>0 .
+\end{equation}
+The outgoing cuts form a null cone. At a receiver, the family of earlier sources whose fronts arrive simultaneously is a different, convergent family. Lemma 6.6A, Theorem 6.6B, Lemma 6.6C and Remark 6.6D of \cite[pp.~18--21]{Sphere} motivate using both families. An arriving wave from a different apex is retarded from that apex. It cannot be assigned arbitrary knowledge of a later signal from the original source.
+
+\subsection{Conservation, entropy and the half-density}
+
+With conserved probability \(p(\mathbf n)d\Omega\) and a fixed physical reference area \(a_0\), the density per area is \(\rho_R=p/R^2\). Subtracting the two integrals \(S_A=-k_B\int\rho_R\log(a_0\rho_R)dA\) gives
+\begin{equation}
+\frac{S_A(R)-S_A(R_0)}{2k_B}=\log\frac R{R_0}.
+\end{equation}
+The amplitude normalized per unit area falls as \(1/R\). Integration of its squared magnitude over a volume shell proportional to \(R^2dR\) leaves the radial measure \(dR\), for equal source sampling per unit volume. Set \(r=R/R_0\). In this convention the logarithmic representation of the shell amplitude \(b\) is
+\begin{equation}
+f(x)=e^{x/2}b(e^x),\qquad \int|f|^2dx=\int|b|^2dr.
+\end{equation}
+Indeed the square of the multiplier equals the Jacobian. Outward dilation by \(p>0\) on \(L^2(dr)\) acts as \(b(r)\mapsto p^{-1/2}b(r/p)\). This action preserves the entire norm. Its amplitude factor alone does not specify a fraction of probability lost through a mirror. In \(dx\) the same action is translation.
+
+The positive edge coordinate \(\alpha=R/R_0\) and additive coordinate \(\rho=\log\alpha\) give
+\begin{equation}\label{dlog}
+\boxed{d\rho=\frac{d\alpha}{\alpha}=\frac{dR}{R}
+=\frac{dt}{t-t_p}=\frac{dS_A}{2k_B}.}
+\end{equation}
+This explains the connection with the \(d\log\) form of Theorem 30 in \cite{Scatter}. The last equality requires the stated entropy convention. Identifying a network coordinate with a physical radius ratio is a model choice. An angular phase modulo \(2\pi\) would require a lift before it could parametrize an unbounded additive real coordinate. Proper time along an exactly null ray is zero.
+
+\subsection{Two routes to the angular operator}
+
+A future null direction admits spinor factorization
+\(I+\mathbf n\cdot\boldsymbol\sigma=2zz^\dagger\) for a unit two-component \(z\), unique up to phase. Thus the direction sphere is the base of the Hopf fibration. The tautological line \(\mathcal O(-1)\) squares to the canonical line on \(\mathbb{CP}^1\). Selecting the untwisted spin module on a round cut supplies the spin connection. In the ambient two-component frame write \(\Gamma=\boldsymbol\sigma\cdot\mathbf n\), \(c(v)=\boldsymbol\sigma\cdot v\,\Gamma\) for unit tangent \(v\). Projecting the flat derivative onto the two \(\Gamma\) eigenlines gives \(\nabla_v=\partial_v-c(v)/(2R)\). Since \(c(v)^2=-I\), contraction on the two tangent axes adds \(I/R\). Equivalently the Pauli product on a spatial Weyl block gives
+\begin{equation}
+\boldsymbol\sigma\cdot\nabla
+=\Gamma(\partial_R+1/R-D_R),\qquad
+D_R=(\boldsymbol\sigma\cdot\mathbf L+I)/R,\quad
+\mathbf L=-i\mathbf r\times\nabla .
+\end{equation}
+The radial term is fixed by making \(\partial_R+1/R\) formally skew in \(R^2dR\). These complementary routes share the spin and round-metric hypotheses \cite{Base,Dir}. A coordinate on null directions does not by itself select a propagating matter field.
+
+With \(\mathbf J=\mathbf L+\boldsymbol\sigma/2\), the Pauli relations give \((RD_R)^2=\mathbf J^2+I/4\). Addition of angular momentum gives \(j=\ell\pm1/2\) with the lower branch absent for \(\ell=0\). The eigenvalues of \(RD_R\) are \(\ell+1\) and \(-\ell\) respectively. Thus \(|\lambda_n|=n/R\), with \(2n\) states per sign. Resolving \(J_b=1/2\) along a fixed axis in the positive branch selects one state for every \(n\). A threshold at \(1/R_0\) then gives
+\begin{equation}
+\boxed{j+\tfrac12=n=\frac{R_{(n)}}{R_0}
+=\frac{t_{(n)}-t_p}{t_{(1)}-t_p}
+=\exp\!\left(\frac{S_A(R_{(n)})-S_A(R_0)}{2k_B}\right).}
+\end{equation}
+These are distinct-level labels; the elementary spin is still \(1/2\).
+
+\subsection{Generating a delay without a table}
+
+Let \(A=R|D_R|\), \(P_x=-i\partial_x\) on the full record line, and choose an interaction \(H(t)=\hbar(c/R)\mathbf1_{\{|D_R|>1/R_0\}}\otimes P_x\) in the transported angular frame, with no mode mixing. On level \(n\) the register displacement during \(0<x<L\) is
+\begin{equation}
+\int_0^L\mathbf1_{\{u<\log n\}}du=\min(L,\log n).
+\end{equation}
+This follows by integrating the commuting block generators. Thus comparison with a single threshold and a fractional expansion clock can supply the delays. The gate and the interaction are additional physical inputs \cite{Four}. A fixed laboratory delay would implement an additive time shift. A shift by \(a\) in the record connects radii in ratio \(e^a\), with elapsed time \((e^a-1)R/c\) depending on the starting radius.
+
+\section{Huygens networks, positive geometry and conservation}
+
+\subsection{The proposed correspondence}
+
+The integrated scattering manuscript \cite{Scatter} develops an interpretation of amplitude calculations through Huygens propagation on intersecting fronts. The following table records the entire correspondence used here. A network interpretation is distinct from a derivation of its scattering parameters.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}YY@{}}
+\toprule
+Source in \cite{Scatter} & Proposed physical content & Role in the present calculation\\
+\midrule
+Proposition 11 & Factorization at an internal on-shell channel & Splitting histories at an intermediate edge. A pole residue is distinct from conservation of a port norm.\\
+Theorem 21 & Permutation labels for intersection networks & Ordered routes to a common net dilation.\\
+Theorem 24 & Positive edge data and the forward direction & Positive magnitudes before phases are inserted.\\
+Theorem 27 & Surfaceology and iterated curve integrals & Sums and integrals over propagation histories.\\
+Theorem 29 & \(Y=CZ\) as coherent Huygens superposition & Linear transfer with products along paths and sums over paths.\\
+Theorem 30 & Logarithmic measure on positive coordinates & Equation \eqref{dlog} and products for independent edges.\\
+Theorem 34 & Conservation on closed cascades & A local-to-global theorem with an explicit vertex condition below.\\
+Theorem 35 & Associahedra and composition & Parenthesizations of repeated transfer. Associativity suffices here.\\
+Lemma 39 & Quarter-turn reflection & Two reflections implement a negative amplitude.\\
+Hong--Ou--Mandel example & Cancellation between alternative two-photon histories & A check of the phase convention and its normalization.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For a finite directed acyclic network with linear edge factors \(\alpha_e\) the transfer coefficient from \(a\) to \(\mu\) is
+\begin{equation}
+C_{\mu a}=\sum_{\gamma:a\to\mu}\prod_{e\in\gamma}\alpha_e,\qquad
+Y_\mu^I=\sum_a C_{\mu a}Z_a^I .
+\end{equation}
+Induct on a topological ordering, collecting the possible last edge. Matrix edge products must be ordered. Loops require convergence or a causal cutoff. For \(\alpha_i=e^{\rho_i}\) the product of independent translation-invariant differentials becomes \(\bigwedge_i d\alpha_i/\alpha_i\) with a chosen orientation. This coordinate identity makes no assertion about global pushforward degree, boundary residues or positivity of a signed quadratic form. We use the network calculus without identifying the arithmetic model with a particular planar gauge theory or proving a correspondence of all its amplitudes with the amplituhedron \cite{AH}.
+
+For instance the matrix \(\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)\) has strictly positive entries and determinant one, yet sends the first unit vector to a vector of norm \(\sqrt2\). Even the same projective row space can be represented by \(C\) and \(gC\) for any \(g>0\). Their operator gains differ. This is why positivity of ordered minors cannot fix the arithmetic normalization. Likewise a scattering residue \(\sum_h\mathcal A_L^{(h)}i\mathcal A_R^{(-h)}/P^2\) organizes intermediate states but supplies no port metric by itself.
+
+\subsection{What propagation along a characteristic proves}
+
+For a transported amplitude \(\psi(t,x_4)=\widetilde\psi(x_4-ict)\) the derivative along \(x_4=ict+C\) vanishes. In a flux-normalized channel, a real phase accumulated along the path also preserves magnitude. On the physical real parameter \(y=-ix_4\) the transport expression is \(\partial_t+c\partial_y\). Translation on the full real line is unitary in its translation-invariant measure. On intervals, integration by parts leaves an endpoint form. Vanishing of that form on a domain and equality with the adjoint domain must be checked when claiming skew-adjointness. Treating \(x_4\) as an independent real variable would give a different adjoint for \(ic\partial_{x_4}\).
+
+\textbf{Proposition 1 (closed-network balance).} In a discretized propagation circuit let the internal state and incident ports be mapped at each step to the new internal state and all outgoing ports by a unitary matrix. Connect channels by lossless permutations, delays with their storage included, and phases. Then
+\begin{equation}
+\|q_0\|^2+\sum_{j=0}^{M-1}\|u_j\|^2
+=\|q_M\|^2+\sum_{j=0}^{M-1}\|v_j\|^2 .
+\end{equation}
+Indeed the one-step identities telescope. The finite map including both end states is unitary by reversal of the steps. For an infinite scattering limit one must control residual storage and existence of the inverse. We verify these explicitly for the prime loops.
+
+The same fronts permit a transparent junction \(I\), a balanced junction, or a continuously variable lossless mixing angle. Prescribing no interaction at all respects the rate, the area law, the phase along a characteristic and conservation. Consequently those conditions alone cannot select a nonzero delayed response or its specific coupling. This is a counterexample to uniqueness of a scattering network from the stipulated kinematics. It does not contradict a more detailed theory with independent interaction equations.
+
+
+\section{The arithmetic path algebra and the complete target}
+
+We use the unitary Fourier convention up to the displayed Plancherel factor,
+\[
+\widehat f(\omega)=\int_{\mathbb R}f(x)e^{i\omega x}dx,\qquad
+\|f\|^2=\int_{\mathbb R}|\widehat f(\omega)|^2\,\frac{d\omega}{2\pi}.
+\]
+Thus the full-line shift \(U_af(x)=f(x-a)\) has multiplier \(e^{i\omega a}\). Write \(E_L\) for zero extension from \((0,L)\), \(T_a=E_L^*U_aE_L\), \(a\ge0\). Then \(T_aT_b=T_{a+b}\), with \(T_a=0\) at \(a\ge L\). On the full line \(U_a^*=U_{-a}\). The compressed \(T_a\) generally loses norm into the exterior. The simultaneous use of these two objects is intentional.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+Sphere cascade & Arithmetic representation\\
+\midrule
+Edge and its amplitude & Dilation by \(n\) with weight \(n^{-z}\)\\
+Travel in the scale register & Delay \(a_n=\log n\)\\
+Concatenation & \((m^{-z}T_{a_m})(n^{-z}T_{a_n})=(mn)^{-z}T_{a_{mn}}\)\\
+Amplitude along one route & Product of its constituent weights\\
+Coherent superposition & Sum over ordered factorizations\\
+Boundary measurement & Action of a transfer operator on the record\\
+Repeated traversal & Prime-power subsequence \(p,p^2,\ldots\) for a prime loop\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Let \(X=e^L\), \(Qf(x)=xf(x)\), \(B_z=\sum_{n<X}n^{-z}T_{a_n}=I+N_z\), where \(n\) starts at 1. The symbol \(N_z\) in this algebra denotes a positive-delay bank; the required norm output \(N_L\) below is a different operator. To avoid ambiguity we use \(V_z=B_z-I\) henceforth. Since \(V_z^j=0\) for \(j\log2\ge L\), the inverse and logarithm terminate for every complex \(z\). Also \([Q,T_a]=aT_a\).
+
+\textbf{Theorem 2 (finite prime extraction).} For \(w_n=\Lambda(n)/\sqrt n\), with \(\Lambda(p^k)=\log p\) and zero otherwise,
+\begin{equation}\label{primebank}
+B_z^{-1}[Q,B_z]=-B_z^{-1}\partial_z B_z
+=\sum_{p^k<X}(\log p)p^{-kz}T_{k\log p},\qquad
+K_L=\sum_{2\le n<X}w_nT_{a_n}.
+\end{equation}
+Here \(K_L\) is the first expression at \(z=1/2\). Multiplying the proposed expression by \(B_z\) gives the coefficient \(n^{-z}\sum_{d\mid n}\Lambda(d)=n^{-z}\log n\). Unique factorization proves the identity. The proof contains no restriction on zeta zeros.
+
+For \(f\in C_c^\infty(0,L)\), identify \(f\) with its zero extension when using full translations. Put \(g(a)=\langle f,U_af\rangle\) with conjugation in the first slot. Then \(g(-a)=\overline{g(a)}\) and \(g(a)=0\) for \(|a|\ge L\). Let
+\[
+H_g(s)=\int_{\mathbb R}g(a)e^{(s-1/2)a}\,da,\qquad c_0=\log(4\pi)+\gamma_E .
+\]
+In the conventions of \cite{Base,Norm,Z} the explicit formula gives
+\begin{equation}\label{weil}
+\begin{aligned}
+\sum_{\rho}H_g(\rho)=\mathcal W(f)
+={}&\underbrace{4\int_0^\infty\cosh(a/2)\Re g(a)\,da}_{\mathcal P(f)}\\
+&\underbrace{-c_0g(0)+\int_0^\infty
+\frac{g(0)-e^{a/2}\Re g(a)}{\sinh a}\,da}_{\mathcal A(f)}\\
+&\underbrace{-\langle f,(K_L+K_L^*)f\rangle}_{\mathcal F(f)}.
+\end{aligned}
+\end{equation}
+Zeros are counted with multiplicity. The three terms are the poles at zero and one, the real place, and the finite places. We take this classical analytic identity as input. The problem here is to produce its right side by a specified scattering operation. Dropping a constant, an adjoint or a pole would change the problem.
+
+\section{Quarter-turns, negative amplitudes and M\"obius inversion}
+
+\subsection{Interferometers and the normalization of a vertex}
+
+Take \(r,t\ge0,\ r^2+t^2=1\) and
+\begin{equation}\label{split}
+U(r)=\begin{pmatrix}r&it\\it&r\end{pmatrix}.
+\end{equation}
+The rows have unit length and zero Hermitian cross product. The off-diagonal quarter-turn is the convention of Lemma 39 of \cite{Scatter}. A symmetric lossless splitter with both entries nonzero requires the cross term to vanish, hence a relative phase \(\pm\pi/2\) after fixing the diagonal phase. Different port conventions redistribute phases. Conservation leaves \(r\) free.
+
+For \(r=t=1/\sqrt2\), two such vertices and phases \(e^{i\theta_u},e^{i\theta_d}\) on the arms give
+\begin{equation}
+U(r)\begin{pmatrix}e^{i\theta_u}&0\\0&e^{i\theta_d}\end{pmatrix}
+U(r)\binom10=\frac12\binom{e^{i\theta_u}-e^{i\theta_d}}{i(e^{i\theta_u}+e^{i\theta_d})}.
+\end{equation}
+The probabilities are \(\sin^2((\theta_u-\theta_d)/2)\) and its complement. Two turns produce \(i^2=-1\). In the two-photon experiment one input in each port gives the coincidence coefficient \(r^2-t^2=0\) after multiplying the transformed creation operators and using bosonic commutation. The remaining state is \(i(|2,0\rangle+|0,2\rangle)/\sqrt2\). This check needs indistinguishability and the bosonic algebra. The arithmetic interference below occurs already for linear complex amplitudes.
+
+\subsection{Ordered histories and their signs}
+
+For \(j\) positive edges, the coefficient of \(n^{-z}T_{\log n}\) in \(V_z^j\) counts ordered products \(n=n_1\cdots n_j,\ n_i\ge2\). Each additional pair of quarter-turns supplies one negative sign. Thus
+\begin{equation}
+B_z^{-1}=I-V_z+V_z^2-V_z^3+\cdots
+=\sum_{n<X}\mu(n)n^{-z}T_{\log n}.
+\end{equation}
+The second equality follows by convolution with the constant sequence one, which characterizes the M\"obius function. The phases alone do not ensure equal magnitudes on different routes. Two reflections at a balanced splitter supply \(-1/2\) before other path factors. Exact unit-modulus signs may instead be supplied by two phase shifters. Splitting and recombination must be accounted for separately.
+
+\begin{center}\small
+\begin{tabular}{@{}ccc@{\qquad}ccc@{}}
+\toprule
+Stage \(j\)&Phase&Sign &\(n\)&Ordered counts for \(j=1,2,3\)&\(\mu(n)\)\\
+\midrule
+0&\(1\)&\(+\)&1&empty product&1\\
+1&\(i^2\)&\(-\)&2&\(1,0,0\)&\(-1\)\\
+2&\(i^4\)&\(+\)&4&\(1,1,0\)&0\\
+3&\(i^6\)&\(-\)&6&\(1,2,0\)&1\\
+4&\(i^8\)&\(+\)&8&\(1,2,1\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two halves of the table list separate examples. In particular \(\mu(6)=1\) whereas \(\Lambda(6)=0\). The logarithmic derivative first inserts a delay and then inverts. At six, \(\log6-\log2-\log3=0\); at eight the proper prime powers remove only \(2\log2\), leaving \(\log2\). Likewise \(\log B_z=\sum_{p^k<X}p^{-kz}T_{k\log p}/k\), because the finite Euler factors commute and the logarithm of each geometric series has these coefficients. Realizations by a sum of paths and by a measured phase must respect these distinct normalizations.
+
+\subsection{A lossless sum-of-paths circuit}
+
+For any finite list \(a_j\) and nonzero complex coefficients \(c_j\), put \(C=\sum_j|c_j|\). Prepare a unit path vector \(v_j=\sqrt{|c_j|/C}\) from the first basis vector by a unitary \(W\). Apply the block diagonal unitary with blocks \(e^{i\arg c_j}U_{a_j}\), then recombine by \(W^*\). Its first output is
+\begin{equation}
+C^{-1}\sum_j c_j U_{a_j}f .
+\end{equation}
+All other ports together carry \(\|f\|^2\) minus the squared norm of this output. The construction applies before grouping the individual signed histories, so no prime input is needed for the inverse expansion. A finite record additionally discards the portion outside the interval, which must be counted as another port. Multiplying the first output by \(C\) is a calibration of the measured signal. It is not a lossless amplitude operation.
+
+There is a quick obstruction to taking the raw \(K_L\) as a block of a unitary. For \(L>\log5\), choose a unit smooth pulse sufficiently near zero and narrow enough that all its finitely many translated copies inside the window are disjoint. Then
+\begin{equation}
+\|K_L f\|^2\ge
+\frac{\log^2 2}{2}+\frac{\log^2 3}{3}+\frac{\log^2 2}{4}+
+\frac{\log^2 5}{5}>1.28 .
+\end{equation}
+Every port compression of a unitary has norm at most one. Thus a different observable is needed even before the real place is included. This does not exclude the distinct block acting on the larger space \(P_Lf\) in \eqref{strong}.
+
+\section{Repeated prime scattering with both ports retained}
+
+\subsection{Three origins proposed for the square-root factor}
+
+The radial Jacobian of \S2 supplies the outward factor \(p^{-1/2}\) in \(dr\). Algebraically the generator \(-i\hbar(r\partial_r+1/2)\) of unitary dilation has generalized characters \(r^{-1/2+i\omega}\), giving the centered Mellin weight. For scattering, a symmetric division into \(p\) equally probable alternatives gives modulus \(p^{-1/2}\) in each output. The first two descriptions are related by unitarity of a change of variables. The third requires an apparatus that actually selects those alternatives.
+
+For example a \(p\)-port discrete Fourier matrix has unit first column with equal entries \(p^{-1/2}\). Restricted to the first basis vector and the normalized uniform vector on the remaining \(p-1\) ports it has matrix \(\left(\begin{smallmatrix}r&t\\t&-r\end{smallmatrix}\right)\) with \(r=1/\sqrt p,\ t=\sqrt{1-1/p}\), by the roots-of-unity sum. Rephasing the second input and output by \(i\) gives \eqref{split}. The orthogonal spectator modes remain unitary. This supplies a lossless realization of the coupling for each chosen \(p\). The same device works at composite size. Primality still comes from irreducibility under multiplication of the measured integer ratios.
+
+\subsection{What is stored and what comes out}
+
+Fix a prime \(p<X\). Write \(a=\log p,\ r=p^{-1/2},\ t=\sqrt{1-r^2}\) and \(z=e^{i\omega a}\) in this subsection. Feed the second output of \eqref{split} back through one delay. For incident field \(u\), detected field \(v\), returning field \(b\) and outgoing internal field \(c\),
+\begin{equation}
+v=ru+itb,\qquad c=itu+rb,\qquad b=zc .
+\end{equation}
+The internal denominator is bounded away from zero on the real frequency axis. In the time representation the feedback series converges in operator norm because \(r<1\). Direct elimination gives
+\begin{equation}\label{loop}
+\frac{c}{u}=\frac{it}{1-rz},\qquad
+S_p(\omega)=\frac{v}{u}=\frac{r-z}{1-rz}
+=r-t^2\sum_{k\ge1}r^{k-1}z^k .
+\end{equation}
+Here ratios denote transfer functions, with no division required at a vanishing input. A circulating amplitude starting at one has retained fraction \(r^k\) after \(k\) returns. A monitored echo has coefficient \(-t^2 r^{k-1}\). The prompt output has coefficient \(r\). For a short unit pulse the total energy is \(r^2+t^4/(1-r^2)=1\). For arbitrary overlapping pulses \(|r-z|=|1-rz|\) proves unitarity of the full-line multiplier, whose inverse is its conjugate. Stability removes residual internal energy after a finite input. A negative echo is precisely the product of the two transmission phases.
+
+The proposed positive-delay operator for one prime is
+\begin{equation}
+K_p=a\sum_{k\ge1}r^kU_{ka}=arU_a(I-rU_a)^{-1}.
+\end{equation}
+It is a scaled version of the delayed field after prompt subtraction,
+\(K_p=(ar/t^2)(rI-\mathcal S_p)\), with \(\mathcal S_p\) the full-line scattering operator. The coefficient \(ar/t^2\) cannot be dropped. The compressed sum of \(K_p\) over \(p<X\) gives \(K_L\). The following alternative retains unit-modulus scattering throughout.
+
+\subsection{The phase generates the logarithm}
+
+\textbf{Theorem 3 (prime phase response).}
+With the sign convention of \S4 the phase derivative of a prime loop is
+\begin{equation}\label{poisson}
+-i\overline S_p S_p'
+=a\,\frac{1-r^2}{|1-r e^{i\omega a}|^2}
+=a\left(1+2\sum_{k\ge1}r^k\cos(k\omega a)\right).
+\end{equation}
+Indeed logarithmic differentiation of \eqref{loop} gives the rational expression. Summing the two conjugate geometric series gives the Fourier expansion. Each series converges absolutely. The primitive length \(a\) is supplied by the derivative. Equivalently the factor \(k\) obtained by differentiating a repeated orbit cancels the \(1/k\) in the logarithm.
+
+Compare a simple delay with the loop through the relative scattering phase
+\begin{equation}
+S_{{\rm fin},L}(\omega)=\prod_{p<X}e^{i\omega\log p}\,\overline{S_p(\omega)} .
+\end{equation}
+Its derivative of phase is the sum over primes of \(a-(-i\overline S_p S_p')\). By Plancherel, pairing this sum with \(|\widehat f|^2\) gives precisely \(\mathcal F(f)\). Terms with \(ka\ge L\) vanish by support of the correlation, even though the actual loop has infinitely many returns. This is an exact cutoff on the measurement. The loops have not been cut short and no energy is silently lost.
+
+The reference delay removes the constant part of \eqref{poisson}. Complex conjugation reverses the relative phase. It is an adjoint comparison, realizable mathematically by inverse scattering on complete records or by comparing phases of two forward experiments. The adjoint of a nontrivial causal loop is generally not causal. The selected sign in \eqref{weil} is not a consequence of unitarity alone.
+
+
+\section{The real place from spherical spin and cosine transformation}
+
+\subsection{The same kernel in angular and radial coordinates}
+
+Let \(A_+=RD_R\) on the positive branch, \(F\) the selector \(J_b=1/2\), and \(P_o=(I-e^{i\pi A_+})/2\). On that branch \(n=\ell+1\), so selection of odd \(n\) is antipodal symmetrization of the orbital functions in an ambient Cartesian spin frame. The real-place kernel is
+\begin{equation}\label{spintrace}
+k_\infty(a)=\operatorname{Tr}(FP_o e^{-a(A_+-1/2)})
+=\sum_{\ell\ {\rm even}\ge0}e^{-(\ell+1/2)a}
+=\frac{e^{a/2}}{2\sinh a}.
+\end{equation}
+The same expression follows from nested spheres. A regular interior solid harmonic scales by \(q^\ell\) at radius ratio \(q=e^{-a}\). The shell Jacobian contributes \(q^{1/2}\), and the antipodal sum retains even \(\ell\). The calculation uses harmonic continuation rather than free retarded evolution. Both routes share the filter and the radius convention. A free oscillatory spinor evolution does not by itself implement the decaying semigroup.
+
+Expanding squared differences, using \(\int_0^\infty(1-e^{a/2})/\sinh a\,da=-\pi/2-\log2\), gives
+\begin{equation}
+\mathcal A(f)=\int_0^\infty k_\infty(a)\|f-U_af\|^2da-d_0\|f\|^2,
+\quad d_0=c_0+\pi/2+\log2 .
+\end{equation}
+For the constant, put \(v=e^{-a/2}\) and integrate \(-4/[(1+v)(1+v^2)]\) from zero to one. The subtraction is essential. The norm integral is finite since a smooth pulse has translation difference of order \(a\) near zero.
+
+\subsection{A lossless radial transformation}
+
+Set \(Mf(x)=e^{x/2}f(e^x)\) for a radial function on \(r>0\), and let \(\mathcal R h(x)=h(-x)\). Use the unitary cosine transform
+\begin{equation}
+(\mathcal C b)(r)=2\int_0^\infty\cos(2\pi r s)b(s)\,ds .
+\end{equation}
+Its unitarity follows by even extension to the full-line Fourier transform. The variables in the cosine are a dimensionless reciprocal pair. Physically identifying that reciprocal axis with the logarithmic record is a separate choice of calibration.
+
+\textbf{Theorem 4 (real-place scattering).} The operator \(M\mathcal C M^{-1}\mathcal R\) has scalar frequency multiplier
+\begin{equation}\label{gam}
+S_\infty(\omega)=
+\pi^{-i\omega}\frac{\Gamma(1/4+i\omega/2)}{\Gamma(1/4-i\omega/2)}.
+\end{equation}
+Moreover
+\begin{equation}
+-i\overline S_\infty S_\infty'=\Re\psi(1/4+i\omega/2)-\log\pi,\qquad
+\int |\widehat f|^2(-i\overline S_\infty S_\infty')\frac{d\omega}{2\pi}=\mathcal A(f),
+\end{equation}
+where \(\psi=\Gamma'/\Gamma\).
+
+\textbf{Proof.} For the Mellin transform \(Mb\) followed by our positive-sign Fourier transform the complex exponent is \(s=1/2+i\omega\). The cosine integral gives the factor
+\[
+2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)
+=\pi^{1/2-s}\frac{\Gamma(s/2)}{\Gamma((1-s)/2)}
+\]
+times the Mellin transform at \(1-s\). The identity follows from the duplication and reflection formulas. One may first take \(b\) smooth with compact support away from zero, damp the cosine integral in the output radius by \(e^{-\epsilon r}\), and evaluate the two exponentials by the gamma integral. The resulting complex powers converge uniformly on that input support. The undamped output is rapidly decreasing, so dominated convergence removes the damping. Density and unitarity extend the multiplier identity. Reflection \(\mathcal R\) exchanges the Mellin arguments, giving \eqref{gam}. Complex conjugation of the denominator proves unit modulus.
+
+Differentiate \eqref{gam} and use
+\[
+\Re\psi(1/4+i\omega/2)-\psi(1/4)
+=2\int_0^\infty k_\infty(a)(1-\cos(\omega a))\,da .
+\]
+This identity follows by integrating each exponential in \eqref{spintrace} and using the convergent digamma difference series. Finally \(\psi(1/4)-\log\pi=-d_0\). Plancherel and nonnegative integration of the difference terms finish the proof. \(\square\)
+
+The transformation realizes the real-place observable by an even Fourier operation and a reflection in logarithmic radius. Both preserve norm. Their relative phase derivative includes a negative constant at zero frequency. This is already an example in which unitarity does not force positivity of a derivative.
+
+\section{The pole channels and the complete unitary network}
+
+\subsection{Shell sums and the two pole terms}
+
+Let \(m_c=\int_0^L f(x)\cosh((x-L/2)/2)\,dx\) and \(m_s\) be the corresponding hyperbolic sine moment. Then
+\begin{equation}
+m_c+m_s=e^{-L/4}\int_1^{e^L}b(r)\,dr,\qquad
+m_c-m_s=e^{L/4}\int_1^{e^L}b(r)\,\frac{dr}{r}.
+\end{equation}
+Consequently \(\mathcal P(f)=2|m_c|^2-2|m_s|^2\) is twice the real pairing of the total shell amplitude and an inverse-radius weighted amplitude. The latter uses the radial dependence of a Newtonian shell potential at the center \cite{Sphere,History}. This is a statement about weights, without a gravitational identification of a complex amplitude.
+
+A direct lossless realization of this signed term is the phase shifter
+\begin{equation}
+S_{{\rm pole},L}=e^{i\phi_L(\omega)},\qquad
+\phi_L(\omega)=4\int_0^L\cosh(a/2)\frac{\sin(\omega a)}a\,da.
+\end{equation}
+The continuous value at \(a=0\) is understood. Each finite \(L\) gives a smooth real phase. Its derivative is \(4\int_0^L\cosh(a/2)\cos(\omega a)da\). Fourier inversion proves that its expectation is exactly \(\mathcal P(f)\). Equivalently a symmetric delayed comparison with gain density \(4\cosh(a/2)/a\) supplies the relative phase. The combination with sine is integrable. Splitting it into two individually divergent channels without a regulator would be invalid. This shifter was designed from the required pole pairing. Its physical necessity is not deduced from the expansion law.
+
+\subsection{Assembly and proof}
+
+\textbf{Theorem 5 (complete unitary phase network).} For every \(L>0\) set \(X=e^L\) and define on \(L^2(\mathbb R,dx)\) the Fourier multiplier
+\begin{equation}\label{master}
+\boxed{\displaystyle
+S_L(\omega)=
+e^{i\phi_L(\omega)}
+\pi^{-i\omega}
+\frac{\Gamma(1/4+i\omega/2)}{\Gamma(1/4-i\omega/2)}
+\prod_{p<X} z_p\,\frac{1-r_pz_p}{r_p-z_p},\quad
+z_p=e^{i\omega\log p},\quad r_p=p^{-1/2}.}
+\end{equation}
+The operator is unitary and satisfies \eqref{main} for every complex compact smooth test in the observation interval. No zero positions or assumptions about arithmetic positivity enter its construction.
+
+\textbf{Proof.} All factors have modulus one on the real axis and every denominator is nonzero. Their adjoints give an inverse on the whole record line. The logarithmic derivative of a finite product is the sum of its logarithmic derivatives. The pole calculation, Theorem 4 and Theorem 3 give \(\mathcal P+\mathcal A+\mathcal F\), respectively. Exchanging the finite prime product's absolutely convergent echo series with the integral is valid for fixed \(L\). The real-place multiplier grows at most logarithmically at infinity by the digamma asymptotics. The test transform decays faster than every inverse power. This proves \eqref{main}. \(\square\)
+
+More precisely the real multiplier \(\mathcal D_L=-i\overline S_L S_L'\) defines a self-adjoint multiplication operator with domain \(\{h\in L^2:\mathcal D_Lh\in L^2\}\) in the frequency representation. With the Fourier convention of \S4, multiplication by \(x\) becomes \(-i\partial_\omega\). For a smooth test,
+\begin{equation}\label{moment}
+\mathcal W(f)=
+\int_{\mathbb R}x|(\mathcal S_L f)(x)|^2dx-
+\int_{\mathbb R}x|f(x)|^2dx .
+\end{equation}
+Indeed apply the product rule to \(-i\partial_\omega(S_L\widehat f)\) and use \(|S_L|=1\). Both first moments exist since the transformed vectors have square-integrable first derivatives. The norm is unchanged. For a normalized input the complete arithmetic quantity is a displacement of the mean logarithmic radius of the record. In the fixed-area entropy calibration, multiplying this displacement by \(2k_B\) gives the corresponding difference of mean scale readings. This is not a derivation of thermodynamic entropy production.
+
+\subsection{What is observable and what is causal?}
+
+An interferometer may compare a reference record with an output of scattering at a small frequency offset. In fact
+\begin{equation}
+\mathcal W(f)=\lim_{\epsilon\to0}\frac1\epsilon\Im
+\int|\widehat f(\omega)|^2\overline S_L(\omega)
+S_L(\omega+\epsilon)\,\frac{d\omega}{2\pi}.
+\end{equation}
+The derivative bound in the proof justifies the limit. The two balanced output intensities at relative phase \(\pi/2\) determine this imaginary cross term by subtraction. The two arms together conserve probability, while their difference can have either sign. For a complex carrier the sign depends on the stated port ordering.
+
+The network includes reconstruction from recorded data, inverse filters and scale reflection. It is a full-history unitary. It does not represent a claim that the output of the complete multiplier is available before all necessary data arrive. The phase of the pole shifter depends on \(L\), and each \(L\) uses its own finite prime bank. Agreement of the form on overlapping test spaces does not imply that the scattering matrices coincide there. No pointwise infinite Euler product on \(\Re s=1/2\) has been taken.
+
+\section{A second construction without a prime table}
+
+The prime-loop geometry puts elementary labels \(p\) in by hand. One can instead let the positive angular levels supply all integers through the threshold rule of \S2. The following phase circuit has no primality test or factorization table in its specification.
+
+\textbf{Theorem 6 (ordered-factor phase).} For every ordered word \(\mathbf n=(n_1,\dots,n_j)\), \(n_i\ge2\), with \(m=\prod_i n_i<X\), introduce a phase
+\begin{equation}
+\phi_{\mathbf n}(\omega)=-\frac{2(-1)^{j+1}}{j\sqrt m}\sin(\omega\log m).
+\end{equation}
+Replace the finite product in \eqref{master} by the product of \(e^{i\phi_{\mathbf n}}\) over these words. The new network is unitary with the same compressed phase derivative and the same full quadratic form.
+
+\textbf{Proof.} There are finitely many words, since \(2^j<X\). For fixed \(m\), their signed sum \(\sum_{\prod n_i=m}(-1)^{j+1}/j\) is the coefficient of the logarithm in \S5 before the Mellin factor. It is \(1/k\) if \(m=p^k\) and zero otherwise. The derivative of the grouped phase is therefore \(-2(\log p)p^{-k/2}\cos(k\omega\log p)\) at a prime power. The derivative agrees with that of the prime-loop product after discarding echoes of length at least \(L\) in quadratic-form measurements. \(\square\)
+
+\textbf{Support qualification.} The two phase derivatives agree as forms on the stated test space. As functions of \(\omega\) the prime loops retain longer echoes. Thus the phase derivatives in the theorem are understood after compression to the observation interval. Equality as functions would require adding the omitted harmonics. This distinction can be tested with pulses separated by more than \(L\).
+
+Each word shifter can be generated without a loss channel by exponentiating a real multiple of \((U_{\log m}-U_{\log m}^*)/(2i)\). This bounded self-adjoint operator has multiplier \(\sin(\omega\log m)\). It uses comparison of both orientations of a recorded shift. The real coefficient \(1/j\) can be obtained by integrating \(s^{j-1}\) from zero to one. Its choice implements the logarithm. The two quarter-turns control the sign; they do not determine \(1/j\). Similarly the pole phase is a limit of finite products of such elementary shifters with quadrature weights. Pointwise convergence of phases and unit modulus imply strong convergence on \(L^2\) by dominated convergence.
+
+The word network explains how a path calculation can remove composites without programming a prime list. Its number of paths can be large. No claim of computational superiority over a sieve, or of derivation of the arithmetic logarithm from generic Huygens superposition, follows.
+
+
+\section{A lossless network for the amplitude block at calibrated gain}
+
+We turn to the stronger probability interpretation. The earlier history calculation \cite{History} supplies a reconstruction formula. We implement it below using orthogonal input combinations, mode-dependent splitters and explicitly retained output ports. We will also determine the exact cost of this particular implementation.
+
+\subsection{The two bundles of channels}
+
+On the input history \(f\) define
+\begin{equation}\label{ports}
+\begin{aligned}
+P_L f&=\left(\sqrt{k_\infty(a)}(I-U_a)f,\
+  \{\sqrt{w_n}(I-U_{a_n})f\}_{2\le n<X},\ \sqrt2\,m_c\right),\\
+N_L f&=\left(\sqrt{d_L}f,\ \sqrt2\,m_s\right),\qquad
+d_L=d_0+2\sum_{2\le n<X}w_n .
+\end{aligned}
+\end{equation}
+The first component of \(P_L\) has measure \(da\,dx\) on \(\mathbb R_+\times\mathbb R\); the prime components have counting measure and \(dx\) on the whole line. The moments are ordinary scalar ports. Denote the corresponding direct sums by \(\mathcal H_P,\mathcal H_N\), taking the first \(N_L\) component on \((0,L)\). In a spin experiment a common transported unit polarization embeds the scalar signals isometrically into the outgoing spin channels. Relative spin rotations would change cross terms. A scalar experiment can realize the same signal algebra.
+
+Expanding \(\|f-U_af\|^2=2\|f\|^2-2\Re g(a)\) in \eqref{ports} and using \S\S7--8 proves the first equality of \eqref{strong}. Both groups of ports have positive norms. Their difference has no sign from this fact alone. Computing the inputs \(P_L f\) is itself a preparation step. A passive device taking \(P_L f\) as input need not be a passive device taking \(f\) alone as input.
+
+\subsection{The two delayed copies}
+
+For \(a>L\), \(0<x<L\), the first channel \(p\) of \(P_L f\) obeys
+\[
+p(a,x)=\sqrt{k_\infty(a)}f(x),\qquad
+p(a,x+a)=-\sqrt{k_\infty(a)}f(x).
+\]
+Define
+\begin{equation}
+\beta_L=2\int_L^\infty k_\infty(a)\,da
+=2\{\operatorname{artanh}(e^{-L/2})+\arctan(e^{-L/2})\}.
+\end{equation}
+The integral follows by the substitution \(v=e^{-a/2}\). Define \(E:L^2(0,L)\to\mathcal H_P\) with only its first component nonzero:
+\[
+(Eh)(a,x)=\mathbf1_{\{a>L\}}\sqrt{k_\infty(a)/\beta_L}\,[h(x)-h(x-a)]
+\]
+where \(h\) is zero extended. The two terms have disjoint supports at fixed \(a\), so \(E^*E=I\). The incoming pair in the preceding display is the antisymmetric mode of a balanced splitter, aligned in time. The measured projection is
+\begin{equation}
+(E^*p)(x)=\beta_L^{-1/2}\int_L^\infty
+\sqrt{k_\infty(a)}[p(a,x)-p(a,x+a)]\,da .
+\end{equation}
+Here and below \(E^*p\) uses the first component of the full input. Thus \(E^*P_L f=\sqrt{\beta_L}f\). The unused symmetric mode, other delay profiles and the remaining channels lie in the orthogonal complement of the selected input space. None need be discarded.
+
+\subsection{The singular values and the scattering circuit}
+
+Write \(s(x)=\sinh((x-L/2)/2)\), \(e=s/\|s\|\), and \(F=N_L\) viewed as a bounded operator on the ordinary record space. Its squared gain is
+\begin{equation}
+F^*F=d_L I+2|s\rangle\langle s|,\qquad
+2\|s\|^2=2\sinh(L/2)-L .
+\end{equation}
+This diagonalization is independent of arithmetic positivity. Let \(W=F(F^*F)^{-1/2}\), an explicit isometry, and let
+\[
+\sigma_\perp=\sqrt{d_L/\beta_L},\qquad
+\sigma_s=\sqrt{(d_L+2\sinh(L/2)-L)/\beta_L},\qquad
+\eta_L=\min(1,\sigma_s^{-1}).
+\]
+Define \(R=\eta_L(F^*F/\beta_L)^{1/2}\) and \(T=(I-R^2)^{1/2}\). Their eigenvalues are the two real splitter amplitudes and their complements, with one setting on \(e\) and a second on \(e^\perp\).
+
+\textbf{Theorem 7 (all ports, calibrated amplitude).} For every \(L>0\) there is a unitary from \(\mathcal H_P\oplus\mathcal H_N\) to \(\mathcal H_N\oplus\mathcal H_P\) sending \((P_L f,0)\) to \((\eta_LN_L f,D^{(\eta)}_L f)\). Its complementary flux is
+\begin{equation}\label{gain}
+\boxed{\|D^{(\eta)}_L f\|^2
+=\mathcal W(f)+(1-\eta_L^2)\|N_L f\|^2 .}
+\end{equation}
+Among maps using only the selected pair \(E^*p\) for the first output, \(\eta_L\) is the largest gain up to one.
+
+\textbf{Construction and proof.} Decompose a general incident pair uniquely as \(p=Eu+p_\perp,\ n=Wv+n_\perp\). Send it to
+\begin{equation}\label{explicitunitary}
+\big(W(Ru+iTv)+n_\perp,\ E(iTu+Rv)+p_\perp\big).
+\end{equation}
+The first residual is orthogonal to the range of \(W\), and the second to the range of \(E\). On the two coupled spaces the matrix is \(\left(\begin{smallmatrix}R&iT\\iT&R\end{smallmatrix}\right)\), which has inverse given by changing \(i\) to \(-i\) since \(R,T\) commute and \(R^2+T^2=I\). This is a direct sum of the physical two-port convention in \eqref{split}. The other ports pass through. At \(p=P_L f,\ n=0\), the first output is \(WR\sqrt{\beta_L}f=\eta_L Ff\). Conservation gives \eqref{gain}. Any map restricted to this selected input must act there by \(\eta F/\sqrt{\beta_L}\) on the dense test space. Its norm is \(\eta\sigma_s\), proving optimality for this extraction. \(\square\)
+
+For \(0<L\le0.01\) the formula for \(\beta_L\) gives \(\beta_L>\log(2/L)+1\), while \(d_L=d_0\) and \(2\sinh(L/2)-L<10^{-6}\). Thus the physical block in \eqref{explicitunitary} works at the required gain there. This interval contains no prime displacement. For larger \(L\), failure of this specific extraction at unit gain leaves other combinations of the input channels available. Equation \eqref{gain} gives an exact calibrated measurement of the arithmetic form by subtraction. It does not imply positivity of the difference.
+
+\section{Complementary flux at unit gain and the remaining theorem}
+
+\subsection{The precise unitary completion problem}
+
+Fix \(L\), the weights, the channels of \eqref{ports} and their inner products. Write \(\mathcal M_L=\overline{\operatorname{ran}P_L}\) for the closure obtained from compact smooth tests, with projection \(\Pi_L\). The complete-history reconstruction of \S10 gives
+\begin{equation}
+J_L^0=\frac{1}{\sqrt{\beta_L}}F E^*\Pi_L,\qquad
+J_L^0P_L f=N_L f .
+\end{equation}
+Every bounded solution agrees on \(\mathcal M_L\), so the zero extension is the solution of least norm. The norm is the supremum of \(\|N_L f\|/\|P_L f\|\) over nonzero tests. The projection is significant. The correlations with other channels can improve the cost of the two-copy reconstruction.
+
+\textbf{Theorem 8 (unit-gain equivalence).} The following statements are equivalent for fixed \(L\).
+\begin{enumerate}
+\item \(\mathcal W(f)\ge0\) for every compact smooth test supported in \((0,L)\).
+\item A contraction \(J_L:\mathcal H_P\to\mathcal H_N\) satisfies \(J_LP_L=N_L\).
+\item A unitary \(\mathcal U_L=\left(\begin{smallmatrix}J_L&C_L\\D_L&E_L'\end{smallmatrix}\right)\) between the ordered port spaces of Theorem 7 has first output \(N_L f\) at input \((P_L f,0)\).
+\end{enumerate}
+
+\textbf{Proof.} The norm formula for \(J_L^0\) proves the first implication. For the second, put \(J=J_L\), and use
+\begin{equation}
+\mathcal U_L=\begin{pmatrix}
+J &(I-JJ^*)^{1/2}\\
+(I-J^*J)^{1/2}&-J^*
+\end{pmatrix}.
+\end{equation}
+The identity \(J(I-J^*J)^{1/2}=(I-JJ^*)^{1/2}J\) follows by polynomial approximation on \([0,1]\). Multiplication in both orders proves unitarity. Conversely for any such unitary \(J_L^*J_L+D_L^*D_L=I\) and
+\begin{equation}
+\boxed{\mathcal W(f)=\|P_L f\|^2-\|J_LP_L f\|^2=\|D_LP_L f\|^2.}
+\end{equation}
+This proves the first statement. \(\square\)
+
+The square-root construction in this proof presupposes a contraction. It explains what an independent scattering derivation must accomplish. Substituting the unverified \(J_L^0\) into it as if the roots were already positive would be circular.
+
+\subsection{A restricted implementation beyond the prime threshold}
+
+The packet theorem of \cite[Thm.~4]{Norm} gives an independent bound for arbitrary \(M\ge2\) on the space of profiles \(\sum_{m\le M} f_m(x-\log m)\) with \(f_m\in C_c^\infty(0,\delta)\) and \(\delta\le1/[100M(1+\log M)]\). The interval must contain these supports. The complete form is at least \(3\|f\|^2/4\) there. The estimate follows by completing the pairwise squares of the delayed amplitudes, bounding the prime row cost by \(\log M+2\), the smooth cross cost by \(0.095\) and the diagonal from below by \(\log(4/\delta)-c_0-0.01\). In particular this estimate is independent of any unrestricted positivity hypothesis. Projecting the reconstruction onto the closure of the image of this restricted space gives a contraction there, and Theorem 8 supplies its unitary completion. The packet widths decrease with \(M\). Increasing their number does not prove a bound for unrestricted superpositions.
+
+Another family treated in \cite[Thm.~2]{History} consists of \(\mathbf1_{(0,L)}e^{x/2+i\tau x}U(x)z\), for fixed \(|\tau|\le100\) and a fixed isometric polarization transport with \(\int_0^L\|U'\|\le1/20\). Its bound uses finite zero verification and tail control. Different preparations need not share the same contraction. The explicit phase circuit in Theorem 5 uses neither of these restricted positivity results.
+
+\subsection{How much remains after using all the delayed copies?}
+
+We record the finite reduction of \cite[\S\S5--6]{History} because it specifies a concrete target for another physical vertex law. On cells of width \(\delta=L/m\), let \(Q_0\) subtract each cell average. The continuous delay channel alone controls
+\[
+G_\delta\|Q_0 f\|^2,\qquad
+G_\delta=2\delta\sum_{j\ge1} k_\infty((j+1)\delta)>
+\log(1/\delta)\quad(0<\delta<1).
+\]
+Indeed on ordered pairs of different cells attenuate \(\sqrt{k_\infty(x-y)}\) to its minimum on the rectangle. Orthogonal projections onto functions of one coordinate of zero cell mean give two copies of the mean-free data, one with reversed sign. Sum over all rectangles, including the exterior zeros. The squared norm of this replication is \(G_\delta\) times the mean-free norm squared. Integral comparison gives \(G_\delta\ge2\int_{2\delta}^\infty k_\infty\). For \(m>L e^{d_L}\) normalized recombination therefore provides a strict contraction \(A_0\) on \(\mathcal M_L\) taking \(P_L f\) to \(\sqrt{d_L}Q_0 f\).
+
+Let \(B_0\) extract the complementary coefficients \(\sqrt{d_L/\delta}\int_{I_j}f\) on the \(m\) cells and \(\sqrt2m_s\), using recovery from \S10. Here \(B_0\) labels the coarse outputs only. The finite matrix condition for full contractivity is
+\begin{equation}\label{schur}
+\boxed{B_0(I-A_0^*A_0)^{-1}B_0^*\le I_{m+1}.}
+\end{equation}
+Indeed the fine and coarse outputs are orthogonal. Subtract the fine norm and change variables by the positive square root of \(I-A_0^*A_0\). This proves equivalence. The adjoints involve the genuine range closure. Evaluation of the matrix still involves an infinite-dimensional inverse, and the sufficient \(m\) grows very rapidly. Solving the finite problem approximately without error bounds does not prove the inequality.
+
+\subsection{The force of the all-length claim}
+
+Suppose the unit-gain network exists for all lengths. Translation moves any compact smooth test into one of the intervals. Positivity and polarization yield
+\(\left|\mathcal W(f,U_t f)\right|\le\mathcal W(f)\).
+In the zero formula the polarized correlation is \(g(a+t)\). Laplace transformation for \(t\ge0\) gives
+\begin{equation}
+\int_0^\infty e^{-zt}\mathcal W(f,U_t f)\,dt
+=\sum_\rho\frac{H_g(\rho)}{z+\rho-1/2},\qquad\Re z>1/2 .
+\end{equation}
+The left side extends holomorphically to \(\Re z>0\) by boundedness. The right side is meromorphic by rapid vertical decay of \(H_g\) and the standard \(O(T\log(2+T))\) zero count \cite{Titch}. A zero with real part less than \(1/2\) produces a pole there. Take \(f\) a sufficiently narrow smooth approximate unit with integral one, so \(H_g(\rho)\) is arbitrarily close to one. Its residue including multiplicity cannot vanish. Analytic continuation excludes such a zero. The functional equation excludes zeros on the other side. Conversely, if every nontrivial zero is on the line then \(H_g(1/2+i\gamma)=|\widehat f(-\gamma)|^2\), giving positivity for every \(L\).
+
+Thus the requested all-input, all-length probability interpretation is as strong as the Riemann hypothesis. The phase construction does not bypass this equivalence. A pure advance \(S=e^{-i\omega a}\) has unit modulus and phase derivative \(-a\). Even for the present network, variations of the reference phase can change the mean displacement without changing total intensity.
+
+
+\section{Timing, limits and the role of the convergent family}
+
+\subsection{When does the input reach a port?}
+
+An outgoing front at one event and incoming fronts at the same event can coexist \cite[Remark 6.6D]{Sphere}. This permits an enlarged input space. Two situations must be distinguished. If an extra channel contains no incident signal, its outgoing norm contributes to the complementary probability. If an incoming field from another apex supplies a signal \(h\), conservation reads
+\begin{equation}
+\|J_LP_L f+C_L h\|^2+\|D_LP_L f+E'_L h\|^2
+=\|P_L f\|^2+\|h\|^2 .
+\end{equation}
+A correlated incoming amplitude can change an interference pattern. It must be included in the budget. Setting its input norm to zero while retaining its interference would invalidate the conservation argument.
+
+The three-pulse test of \cite[Thm.~6]{History} shows why the timing is important. Suppose the first output is delivered immediately in order of \(x\), with no initial storage. At any prefix the emitted norm cannot exceed the arrived norm. Take \(d=1/5,\ u=\mathbf1_{(0,d)}\) and \(f=u-2\cosh(d/2)U_du+U_{2d}u\). Both exponential moments vanish since \(1-2\cosh(d/2)q+q^2=0\) at \(q=e^{\pm d/2}\). The support ends at \(3/5<\log2\). At that time the unseen continuous tail alone carries at least
+\[
+\|f\|^2\int_{3/5}^{\infty} k_\infty(a)\,da
+\ge 2e^{-3/10}\|f\|^2>1.48\|f\|^2 .
+\]
+The complete form for the test is less than \(1.04\|f\|^2\), by the interval calculation in \cite[\S7]{History}. The output already demanded exceeds the available budget by more than \(0.44\|f\|^2\). Interior smoothing of \(u\) preserves the moment cancellation and the strict gap. This defeats immediate passive processing at these ports for \(L\ge3/5\), yet leaves complete-record comparisons available.
+
+\subsection{Why one global output norm is a further constraint}
+
+Even a proof at all finite lengths would require care in taking a global operator limit. Suppose one closable linear factor \(C\) on ordinary \(L^2(dx)\) satisfied \(\|Cf\|^2=\mathcal W(f)\) on all compact smooth tests. Section 11 then places the zeros on the critical line. For an ordinate \(\gamma_0\) and a smooth unit-integral \(\varphi\) supported in \((1,2)\), take
+\[
+f_T(x)=T^{-1}\varphi(x/T)e^{i\gamma_0x}.
+\]
+Its incident norm tends to zero. Its spectral samples \(\widehat f_T(-\gamma)=\widehat\varphi(T(\gamma_0-\gamma))\) converge in the multiplicity-weighted sequence norm to a nonzero vector supported at \(\gamma_0\), by rapid decay and the zero count. Hence \(Cf_T\) is Cauchy with nonzero limiting norm, contradicting closability. This is the obstruction of \cite[Thm.~6]{Norm}. The Hilbert space associated to the Weil distribution has its own topology \cite{Suz}. The full-line unitary in \eqref{master} escapes this obstruction because the signed first moment is measured and the circuit depends on \(L\).
+
+\section{Verification, prior work and physical predictions}
+
+\subsection{Independent calculations}
+
+The companion Python program uses rational arithmetic for the truncated inverse and logarithm. It counts words by extending each partial product with every admissible integer, without a prime table. Trial division provides a separate check. Through 4096 the inverse obeys the full divisor identity and the logarithmic coefficients agree at every integer, with 604 nonzero prime-power positions.
+
+For a numerical comparison of the two sides of \eqref{main}, choose \(L=\log16\), \(h=L/2\) and the normalized triangular pulse \(f(x)=h^{-1}(1-|x-h|/h)_+\). With \(u=|a|/h\) it gives
+\begin{equation}
+g(a)=\frac1{6h}
+\begin{cases}
+4-6u^2+3u^3,&0\le u\le1,\\
+(2-u)^3,&1<u<2,\\
+0,&u\ge2 .
+\end{cases}
+\qquad
+|\widehat f(\omega)|^2=\left(\frac{\sin(\omega h/2)}{\omega h/2}\right)^4 .
+\end{equation}
+This pulse is in \(H^1_0(0,L)\). The phase formula extends to it by smooth approximation in that norm, since the multiplier grows at most logarithmically and the finite-place form is bounded. The time-domain formula follows also by dominated convergence using translation differences.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Direct contribution & Value\\
+\midrule
+Both poles & \(+2.166048417546161\)\\
+Real place & \(-1.323352770492349\)\\
+Finite primes & \(-0.842624391316933\)\\
+Complete form & \(+0.00007125573687913\)\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}rr@{}}
+\toprule
+Frequency cutoff & Largest term error\\
+\midrule
+512 & \(6.08\cdot10^{-9}\)\\
+2048 & \(1.23\cdot10^{-10}\)\\
+8192 & \(2.36\cdot10^{-12}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The right table compares direct integrals with frequency-domain quadrature on a mesh \(1/64\). The entries are observed errors rounded upward for this run, not certified bounds on truncation. The phase derivative computed by symmetric differences at eight frequencies agreed with the multiplier formula to within \(3.0\cdot10^{-9}\), and the largest unit-modulus discrepancy was \(3.4\cdot10^{-16}\). The analytic proofs are independent of this floating-point comparison.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Length \(L\) & Gain \(\sigma_s\) of unscaled tail extraction & Passive scale \(\eta_L\)\\
+\midrule
+0.01 & 0.843127 & 1.000000\\
+0.25 & 1.128353 & 0.886247\\
+1 & 1.600211 & 0.624918\\
+2 & 2.799475 & 0.357210\\
+4 & 7.808496 & 0.128066\\
+8 & 60.199221 & 0.016612\\
+\bottomrule
+\end{tabular}
+\end{center}
+These values describe the explicit tail-only circuit of Theorem 7. They are not the gains of the least-norm solution of Theorem 8. At large lengths much of the information resides in channels discarded by that particular extraction.
+
+\subsection{A discriminating measurement}
+
+First measure the propagation speed and the positive-level multiplicities without using the arithmetic response for calibration. Resolve the \(J_b=1/2\) channel and vary the threshold. Test the clock, radius and entropy equalities of \S2 independently. Next drive a single loop with a pulse shorter than its round-trip interval. The prompt amplitude should be \(r\), and the first two delayed amplitudes \(-t^2\) and \(-t^2r\). Measuring only the stored field would give a different normalization. Then measure the phase derivative against the simple-delay reference. It should show harmonics of the primitive logarithmic length with the coefficients of \eqref{poisson}.
+
+A two-pulse test can distinguish the smooth and atomic terms. Take unit narrow pulses separated by \(\log n\) and compare phases \(\pi\) and zero. As their width tends to zero the difference of the full readings tends to \(4\Lambda(n)/\sqrt n\), since the smooth cross kernel is bounded at that positive separation and the autocorrelation at the atom changes by two \cite{Norm}. Ratios \(2,4,6,8\) give limiting contrasts \(1.96051629,1.38629436,0,0.98025814\). In a signed feedback implementation changing the negative return gain to \(g\) leaves a residual \((1-g)\log6\) before the Mellin weight at six. Separating the bare and processed outputs distinguishes a prediction of free propagation from successful implementation of a programmed filter.
+
+\subsection{Relation to other spectral programmes}
+
+Quantum graphs with scattering amplitudes chosen to match prime oscillations have been constructed by Kuipers, Hummel and Richter \cite{KHH}. That work makes clear why primitive lengths, repetitions and signs must be tracked separately. The present calculation uses a relative phase measured on test histories, without identifying the energy levels of a graph with the zeros. The archimedean component comes from the Mellin transform of an even Fourier operation. The pole factor is calibrated separately. The relation to Hilbert--P\'olya concerns a possible positive realization of the entire form. The uniformly spaced angular levels and the freely propagating scale register do not themselves supply that zero spectrum.
+
+The structural correspondence with the amplituhedron is the organization of coherent sums and logarithmic measures. Positivity of a coordinate cell, positivity of probability, and positivity of the complete Weil form are different assertions. The first orients a parametrization, the second constrains the norm of an experiment, and the third quantifies over every compact test across all scales. Each additional identification requires its own theorem.
+
+\section{The complete chain and its remaining physical input}
+
+The two branches meet at a calculable observable. They also separate again at the question of its sign.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+\toprule
+\multicolumn{2}{c}{\(dx_4/dt=ic\) with the physical outgoing front postulate}\\
+\midrule
+\textbf{Angular geometry} & \textbf{Radial history}\\
+Null directions and the spin module & Expanding cuts and convergent source shells\\
+Dirac spectrum and magnetic selection & Conserved flux and shell half-density\\
+Positive integer labels & Logarithmic delays and \(d\log\) measure\\
+\midrule
+\textbf{Scattering operations} & \textbf{Arithmetic operations}\\
+Quarter-turns and coherent path summation & Signed ordered products and M\"obius inversion\\
+Repeated traversal of a lossless loop & Prime-power harmonics and the primitive length\\
+Antipodal symmetry and cosine transform & Real-place kernel and gamma phase\\
+Total and inverse-radius shell amplitudes & Both pole moments\\
+\midrule
+\multicolumn{2}{c}{Unitary relative scattering gives the complete signed Weil observable}\\
+\midrule
+\textbf{Established at every length} & \textbf{Further physical requirement}\\
+A normalized amplitude block with every complementary port accounted for & The prescribed amplitude block at unit gain for every input\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The closed circuit \eqref{master} shows how a prime-power distribution can occur in the response of a unitary system. Its exact expression as a shift of mean logarithmic radius links the arithmetic directly to the proposed physical record. The phase and amplitude experiments answer different questions. In the former the measured quantity is a difference between two moments of distributions of equal total weight. In the latter it would be the entire weight carried by unobserved outputs.
+
+The strongest conjecture is therefore a statement about interactions. Can a specified physical junction law for overlapping outward and convergent fronts produce precisely the transfer on the true history subspace, with no reference gain, external reservoir or postselection correction? It would have to select the mode couplings, the comparison of histories, the pole channels and the normalization in \eqref{ports}, and prove \eqref{schur} for every length. A proof from independently specified dynamics would give the desired complementary-flux identity. The geometric rate and local flux conditions permit other lossless networks. They leave this selection unresolved.
+
+\clearpage
+\section{The emitter, the absorber and the physical Wick hypothesis}
+
+\noindent\textit{Does the same physical interaction that converts the expanding McGucken Sphere's complex wave amplitude into a normalized Born probability also convert the complete Riemann explicit formula into a positive measurement probability?}
+
+The question concerns both the amplitude incident on an absorber and the state of the absorber itself. A phase response can be measured as a difference of two counts. A probability for one outcome must be obtained from the norm assigned to that outcome, divided by the total incident norm squared when the input is unnormalized. This distinction fixes the experimental question throughout the second part.
+
+\subsection{The two readings of a collision}
+
+Theorem 15.5 of \cite{QM} describes two expanding wavefronts meeting at an event. Each source has the forward rate \(+ic\) in its own description. The opposite rotor sense in the conjugate amplitude is read at the encounter. This permits a forward history and its adjoint to enter the calculation without postulating physical signals sent backwards in time. In the equal-mass example of Step 3 the assigned fourth components cancel. For unequal masses that step gives \(i(m_A-m_B)c\). The overlap argument below uses neither a mass equality nor a conversion of this difference into spatial momentum.
+
+At an event a complex number \(\overline\phi\psi\) describes a phase-sensitive overlap. It may be imaginary, for instance for \(\phi=1,\psi=i\). A positive rate requires a further specification of what the detector records. Step 5 of Theorem 15.5 proposes that the effective conjugate response follows the incident field. We implement the matched response by forming the bra of the incident ket. In this convention the conjugation occurs once. A second conjugation of an already conjugated response would give \(\psi^2\). A fixed external bra cannot coincide with the bra of every incident field. A detector can nevertheless measure a quadratic function of every field by resolving a complete family of output modes.
+
+For example let the incident field be \(h\), and let \(b_j\) be the modes to which the detector couples. For orthogonal pointer records the count in a set \(D\) of outcomes is
+\begin{equation}
+ I_D(h)=\sum_{j\in D}|\langle b_j,h\rangle|^2,
+ \qquad \sum_j |b_j\rangle\langle b_j|=I .
+\end{equation}
+The second equality is understood weakly. It expresses exhaustion of the available flux. A spatially uniform efficiency multiplying all rates cancels from normalized probabilities when it is common to every registered alternative. It cannot be dropped in comparing absolute amplitudes between distinct ports.
+
+\subsection{Four operations at the proposed measurement event}
+
+Theorem 1.44 of \cite{QM} calls the registration a physical Wick rotation. Lemma 36.13 describes the pairing, Theorem 36.19L the localized projection, and Lemma 23.2 the coupling of device and field. Their roles can be tested separately.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Operation & Mathematical action & Consequence for flux\\
+\midrule
+Coordinate change & \(x_4^W=-ix_4=ct\) & Removes the coordinate factor \(i\).\\
+Conjugate response & \(h\mapsto\langle h,\cdot\rangle\) & Forms the antilinear partner of an amplitude.\\
+Born registration & \(h\mapsto\|M_jh\|^2\) & Gives the weight of an outcome once \(M_j\) is specified.\\
+Euclidean transfer & \(e^{-aH}\), \(H\ge0\), \(a\ge0\) & Gives a contraction with a specified generator.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Multiplication by \(-i\) preserves the modulus. The quadratic operation changes the scaling under \(h\mapsto\lambda h\) to \(|\lambda|^2\). Analytic continuation of \(e^{-itH}\) to \(t=-ia\) gives the last operation by functional calculus in dimensionless units. These facts allow the physical hypothesis to be tested without deriving any one of the operations by renaming another. In particular a direction of increasing time permits both \(e^{it}\) and \(e^{-it}\). A positive generator or an explicit decaying overlap must be supplied.
+
+The coupling in Lemma 23.2 is \(g\hat O\otimes\hat p_{\rm dev}\). On an eigenvector of eigenvalue \(o\), it translates the pointer by \(g\tau o\). The Born exponent fixes how a pointer amplitude is counted. The operator \(\hat O\), interaction strength, duration and initial pointer width determine which alternatives can be resolved. Our next calculation replaces an unspecified coupling magnitude by a concrete geometrical overlap.
+
+\section{A diameter measurement and the exponent one half}
+
+Let \(R=c(t-t_0)>0\), let \(\mathbf n\) be a direction and choose a fixed unit vector \(e\). The coordinate measured along the diameter is \(z=R\mathbf n\cdot e\). We assume registration uniform in solid angle, so that the detector samples \(dA/(4\pi R^2)\). This is the normalized rotation-invariant surface measure. Counting the volume of a ball or collecting photons with angle-dependent efficiency would give different laws.
+
+\textbf{Theorem 9 (diameter law and sharp coherent overlap).}
+The probability density on the measurement axis and its positive square root are
+\begin{equation}
+ \rho_R(z)=\frac{\mathbf1_{[-R,R]}(z)}{2R},\qquad
+ u_R(z)=\frac{\mathbf1_{[-R,R]}(z)}{\sqrt{2R}} .
+\end{equation}
+For any two pure scalar preparations with these respective densities,
+\begin{equation}\label{diam}
+ |\langle e^{i\alpha}u_R,e^{i\beta}u_S\rangle|
+ \le \langle u_R,u_S\rangle=\sqrt{\min(R,S)/\max(R,S)} .
+\end{equation}
+Equality holds exactly when the phase difference is constant modulo \(2\pi\) almost everywhere on the common interval.
+
+\textbf{Proof.} In polar coordinates about \(e\), the area of a belt is
+\(2\pi R^2\sin\theta\,d\theta=2\pi R|dz|\). Dividing by the area of the sphere proves the density and gives unit norm. For \(R\le S\) the overlap integrates the relative phase over an interval of length \(2R\) with coefficient \(1/(2\sqrt{RS})\). Equality in the integral triangle inequality is precisely the stated phase condition. \(\square\)
+
+A position histogram alone does not select a coherent square root. There is an explicit coherent implementation. Write the angular space with probability measure \(d\Omega/(4\pi)\) in coordinates \((z,\varphi)\). The map
+\begin{equation}
+ h(\theta,\varphi)\longmapsto (2R)^{-1/2}h(\arccos(z/R),\varphi)
+ \quad (|z|<R)
+\end{equation}
+is unitary onto the interval space with measure \(dz\,d\varphi/(2\pi)\). The constant angular mode maps to \(u_R\) times the constant azimuthal mode. Embed each output by zero extension into a common detector space. Coherent comparison then requires alignment of these modes and removal of any distinguishable radius label. A radius-dependent preparation can perform this transformation. A universal lossless erasure of orthogonal preparation labels is ruled out below.
+
+For \(R\le S\), conditioning on \(|z|\le R\) in the state \(u_S\) has probability \(R/S\) and restores \(u_R\). If the input carries a varying phase, the same aperture still has probability \(R/S\), while the projection onto the single mode \(u_R\) can vanish. A relative phase of zero on one half and \(\pi\) on the other gives this null result. This separates a position count from a coherent projection in a direct experiment.
+
+\subsection{Dilation, logarithmic phase and the critical line}
+
+Put \(u_x=u_{R_0e^x}\) from here on, using the subscript \(x\) for logarithmic radius. Then
+\begin{equation}
+ C(x,y)=\langle u_x,u_y\rangle=e^{-|x-y|/2},\qquad
+ \sum_{i,j}\overline{c_i}c_j C(x_i,x_j)=\Big\|\sum_j c_j u_{x_j}\Big\|^2 .
+\end{equation}
+For \(x\le y\le z\), \(C(x,z)=C(x,y)C(y,z)\). The dilation \(D_a h(z)=e^{-a/2}h(e^{-a}z)\) on the entire measurement axis is unitary by substitution and satisfies \(D_a u_x=u_{x+a}\). Its matrix element on the original mode is a contraction for positive \(a\). Rephasing the family by \(v_x=e^{-i\omega x}u_x\) yields
+\begin{equation}\label{criticalborn}
+ \boxed{\langle v_x,v_{x+\log n}\rangle=n^{-1/2-i\omega},\qquad
+ |\langle v_x,v_{x+\log n}\rangle|^2=n^{-1}.}
+\end{equation}
+This is a Mellin character evaluated on the positive integers. The phase parameter here is conjugate to dimensionless log radius. It is independent of the frequency convention for the loop delay in \S6, which uses the conjugate phase. For expansion from the apex, a phase \(\omega x\) has instantaneous laboratory frequency \(\omega/(t-t_0)\). A monochromatic laboratory oscillator would require a change of clock.
+
+The factor \(1/2\) is fixed for this diameter protocol. For contrast a normalized constant mode on nested \(d\)-dimensional balls has overlap \((R/S)^{d/2}\) by volume scaling. The choice of readout is consequential. Equation \eqref{criticalborn} locates a family of characters on the critical line. It contains no assertion about the locations of zeros.
+
+\section{One sphere history, repeated encounters and prime loops}
+
+Let \(a=\log p\), \(r=e^{-a/2}\), \(t=\sqrt{1-r^2}\). The normalized increment
+\begin{equation}
+ w_j=\frac{u_{x+ja}-r u_{x+(j-1)a}}{t},\qquad j\ge1
+\end{equation}
+is supported on the two new outer intervals. These increments and \(u_x\) are orthonormal. Induction gives
+\begin{equation}\label{shellseries}
+ u_{x+Na}=r^N u_x+t\sum_{j=1}^N r^{N-j}w_j,
+ \qquad 1=r^{2N}+t^2\sum_{j=1}^N r^{2(N-j)} .
+\end{equation}
+This is a direct decomposition of a single final state. Reversing the shell order labels the same weights by depth from the outside. A sequential detection experiment needs a protocol to give those depths a temporal meaning.
+
+\subsection{A sequential instrument and a coherent experiment}
+
+Prepare \(u_x\), dilate by \(a\), and interrogate the original mode. A successful projection onto that mode leaves the normalized state \(u_x\), available for another dilation. Stop on its orthogonal complement. With \(\Pi=|u_x\rangle\langle u_x|\), the operators \(\Pi D_a,(I-\Pi)D_a\) obey the completeness identity. First exit at encounter \(k\) has probability
+\begin{equation}
+ q_k=(1-p^{-1})p^{-(k-1)},\qquad
+ \sum_{k=1}^N q_k+p^{-N}=1 .
+\end{equation}
+The coherent retained amplitude before normalization is \(p^{-k/2}\). The projection resets the mode. Freely expanding to successively larger radii without such an interrogation has the same end overlap but no sequence of observed exits. On the two relevant modes a unitary completion of the first column \((r,t)^T\) is a real rotation. Rephasing the second ports gives the splitter in \eqref{split}. The moduli follow from the projection and the relative port phases are a choice.
+
+Keep the alternatives coherent instead. In \(\ell^2(\mathbb N_0)\) the exit vector has components \(t r^j\) up to the chosen phases. Its Fourier series on the circle with measure \(d\theta/(2\pi)\) has unit norm:
+\begin{equation}
+ \Psi_p(\theta)=\frac{t}{1-r e^{i\theta}},\qquad
+ |\Psi_p(\theta)|^2=1+2\sum_{k\ge1}r^k\cos(k\theta).
+\end{equation}
+The coefficient at lag \(k\) is \(\sum_{j\ge0}t^2r^{2j+k}=r^k\). Thus it is the overlap of the entire exit sequence with a shifted copy. Theorem 3 now gives
+\begin{equation}
+ -i\overline{S_p(\omega)}S'_p(\omega)=a|\Psi_p(\omega a)|^2 .
+\end{equation}
+The intensity is a probability density relative to normalized angle. Its peak may exceed one. A pointer that records each traversal in an orthogonal state and is then ignored removes every off-diagonal term. Its angle density is the constant \(\sum_j t^2r^{2j}=1\). In this experiment the reference-subtracted prime signal vanishes. More generally pointer overlaps multiply the cross terms, offering a direct test of coherence.
+
+\subsection{A common detector space for the finite places}
+
+\textbf{Theorem 10 (exact prime decomposition by sphere modes).}
+For \(0\le y<a\) define the vector-valued record
+\begin{equation}
+ (B_p f)(y)=\sum_{j\ge0} f(y+ja)u_{y+ja}\quad
+ \text{in }L^2([0,a),dy;L^2(\mathbb R,dz)).
+\end{equation}
+Use zero extension as in \S4. Every sum on the input window is finite. With the same sphere family for every prime,
+\begin{equation}\label{primegram}
+ \boxed{\mathcal F(f)=\sum_{p<e^L}(\log p)
+ \big(\|f\|^2-\|B_p f\|^2\big).}
+\end{equation}
+\textbf{Proof.} At fixed \(y\) the Gram matrix of the summands has entries \(r^{|j-k|}\). Its diagonal integrates to \(\|f\|^2\), since the translated intervals partition the positive axis. The \(k\)-th pair of off-diagonals contributes \(2r^k\Re g(ka)\) for \(k\ge1\). Multiplication by \(-a\) after deletion of the diagonal gives precisely the weights and the two orientations in \eqref{weil}. \(\square\)
+
+The identity uses no infinite product. In each fibre the same Gram matrix is the moment matrix of \(|\Psi_p|^2d\theta/(2\pi)\). Equivalently, for any finite sequence \(b_j\),
+\begin{equation}
+ \Big\|\sum_j b_j u_{y+ja}\Big\|^2
+ =\int_0^{2\pi}\Big|\sum_j b_j e^{ij\theta}\Big|^2
+ |\Psi_p(\theta)|^2\frac{d\theta}{2\pi}.
+\end{equation}
+Thus the sphere projection and the coherent exit experiment give the same quadratic response for arbitrary complex coefficients. The reference subtraction and the sign in \eqref{primegram} remain essential.
+
+\textbf{A two-pulse obstruction.} Take \(L>a\) and a unit pulse \(h\) supported in \((0,\min(a,L-a))\). The inputs \(f_\pm=(h\pm U_a h)/\sqrt2\) have unit norm, yet
+\begin{equation}
+ \|B_p f_\pm\|^2=1\pm p^{-1/2}.
+\end{equation}
+A contraction taking two orthogonal input labels to the two normalized overlapping modes would therefore amplify the plus superposition. Adding unused output ports only raises its total squared norm. On this two-dimensional subspace the largest common passive amplitude gain is \((1+r)^{-1/2}\), by the eigenvalues \(1\pm r\). This proves the restriction on erasing radius labels in \S16. It concerns ordinary incident norm. The full input in \eqref{ports} has additional channels.
+
+\section{Wick reflection and the real place}
+
+For positive log radii relative to the reference cut, reflection is \(x\mapsto-x\), or \(R\mapsto R_0^2/R\). It reverses a scale comparison. It does not reverse laboratory time. The forward overlap is \(e^{-a/2}\), the transfer semigroup generated on a one-dimensional space by \(1/2\). It is the compression of the unitary dilations to one mode. Here the semigroup law follows from nesting. Generic compressions of unitary groups need not have that property.
+
+\textbf{Theorem 11 (two reflection-positive forms).} For \(f\in C_c^\infty(0,\infty)\),
+\begin{align}
+ \iint_{(0,\infty)^2}\overline{f(x)}C(-x,y)f(y)\,dx\,dy
+ &=\left|\int_0^\infty e^{-x/2}f(x)\,dx\right|^2,\\
+ \iint_{(0,\infty)^2}\overline{f(x)}k_\infty(x+y)f(y)\,dx\,dy
+ &=\sum_{j\ge0}\left|\int_0^\infty e^{-(2j+1/2)x}f(x)\,dx\right|^2 .
+\end{align}
+\textbf{Proof.} The first kernel separates because \(|-x-y|=x+y\). The positive angular tower of \S7 gives
+\begin{equation}
+ k_\infty(a)=\frac{e^{-a/2}}{1-e^{-2a}}
+ = C(0,a)\sum_{j\ge0}e^{-2ja}.
+\end{equation}
+The double integral is supported away from the singularity at zero. Uniform absolute convergence there permits integration term by term. Each exponential separates into a vector and its conjugate. \(\square\)
+
+The first reflected space after quotient by null vectors has dimension one. A single reflected diameter mode can see only one Laplace moment. The tower sees an infinite family. In fact if all these moments vanish on a finite interval, substitution \(v=e^{-2x}\) gives every polynomial moment of the density \(f(-\log(v)/2)v^{-3/4}/2\) equal to zero on \([e^{-2L},1]\). Polynomial approximation of continuous functions there forces that density to vanish. This injectivity gives no uniform lower bound for the sum of squared moments. On any fixed interior support, modulation by a growing frequency sends each moment to zero, and the exponentially decaying bounds in \(j\) make the entire sum tend to zero.
+
+Theorem W.12 of \cite{QM} motivates testing a forward history against its reflected partner. The two identities prove this property directly for the displayed kernels. They do not invoke reconstruction of a quantum field theory. In particular the reflected kernel depends on \(x+y\), whereas the real-place energy in \S7 uses translation differences and a subtraction. Replacing one by the other would remove the short-distance term that dominates rapidly varying histories.
+
+\section{The complete absorber inequality at unit gain}
+
+Write \(\vartheta_L=\sum_{p<e^L}\log p\) and let
+\(\mathcal D f(a,x)=\sqrt{k_\infty(a)}(f(x)-f(x-a))\).
+Use the centered moments \(m_c,m_s\) of \S8. The following two lists use orthogonal output spaces and the indicated direct-sum norms:
+\begin{align}
+ Y_L f&=(\mathcal D f,\sqrt2\,m_c,\sqrt{\vartheta_L}f),\\
+ Z_L f&=(\sqrt{d_0}f,\sqrt2\,m_s,
+            (\sqrt{\log p}\,B_p f)_{p<e^L}).
+\end{align}
+A zero prime sum contributes a zero port. All constants have been fixed before any norm comparison.
+
+\textbf{Theorem 12 (detector criterion).} For each \(L>0\),
+\begin{equation}\label{secondbalance}
+ \boxed{\mathcal W(f)=\|Y_L f\|^2-\|Z_L f\|^2
+                    =\|P_L f\|^2-\|N_L f\|^2.}
+\end{equation}
+A complete measurement with retained amplitude \(JY_L f=Z_L f\) exists exactly when
+\begin{equation}\label{detbound}
+ \sum_{p<e^L}(\log p)\|B_p f\|^2+d_0\|f\|^2+2|m_s|^2
+ \le \|\mathcal D f\|^2+2|m_c|^2+\vartheta_L\|f\|^2
+\end{equation}
+for every test. Its existence is equivalent to the unit-gain criterion of Theorem 8. The two realizations need not use identical input spaces or identical probabilities after normalization.
+
+\textbf{Proof.} Add \eqref{primegram}, the real-place difference identity and the pole identity. This gives \eqref{secondbalance}. Let \(M_0=J\) and let \(M_\alpha\) for \(\alpha\ge1\) record the other alternatives. Completeness in the form \(\sum_{\alpha\ge0}M_\alpha^*M_\alpha=I\) gives
+\begin{equation}
+ \mathcal W(f)=\sum_{\alpha\ge1}\|M_\alpha Y_L f\|^2 .
+\end{equation}
+Conversely, \eqref{detbound} makes the prescription \(J(Y_L f)=Z_L f\) well-defined and contractive, first on the range and then on its closure. Extend by zero on the orthogonal complement. Taking \(M_1=(I-J^*J)^{1/2}\) suffices. Equation \eqref{secondbalance} and Theorem 8 give equivalence. \(\square\)
+
+For a nonzero history the resulting probability of a complementary event would be \(\mathcal W(f)/\|Y_L f\|^2\). Scaling \(f\) rules out interpreting the raw homogeneous quadratic form as a normalized probability. The reverse construction in the proof uses the inequality. It cannot serve as its physical derivation.
+
+\subsection{What a single absorber would have to verify}
+
+For any candidate apparatus specified independently of the form, test its retained output on two input histories, their sum and their sum with relative phase \(i\). Polarization recovers every complex cross term. Agreement of the retained Gram matrices gives an isometry between their closed output spans by linear extension, hence the intended amplitude reading up to an output isometry. Agreement on isolated sphere radii alone leaves those cross terms undetermined. In particular a perfectly discriminating record of the radius makes the cross terms vanish. Equal first moments or equal individual click rates cannot repair the loss.
+
+A unique interaction law is unnecessary for existence. The map on the span of the prepared histories is fixed if its vector outputs are specified. Complementary outputs can still be followed by an arbitrary unitary. What would settle the physical argument is one independently specified complete interaction satisfying the transfer on that span for every length.
+
+\section{What information must survive registration?}
+
+A natural proposal is to collect the complete field on the diameter before the final Born measurement. Define
+\begin{equation}
+ T_L f=\int_0^L f(x)u_x\,dx .
+\end{equation}
+The vector integral exists since \(x\mapsto u_x\) is norm continuous. The following test separates the information present in this field from the resources needed to recover it passively.
+
+\textbf{Theorem 13 (limitation of integrated registration).}
+For every fixed \(L>0\), \(T_L\) is injective on \(L^2(0,L)\), but no bounded linear map \(A\) of its output into any Hilbert space satisfies either
+\begin{equation}
+ \|AT_L f\|^2=\mathcal W(f)\quad\text{for all tests},
+ \qquad\text{or}\qquad AT_L f=N_L f\quad\text{for all tests}.
+\end{equation}
+The same obstruction applies to any fixed finite stack of bounded postprocessings of that record.
+
+\textbf{Proof.} The ordinary Gram kernel of \(T_L\) is \(e^{-|x-y|/2}\). Transforming the two half-line exponentials gives
+\begin{equation}
+ \|T_L f\|^2=\int_{\mathbb R}
+ \frac{|\widehat f(\omega)|^2}{\omega^2+1/4}\,\frac{d\omega}{2\pi}.
+\end{equation}
+The weight is strictly positive. Fix a unit smooth pulse \(h\) inside the interval and put \(f_b(x)=e^{ibx}h(x)\). Translation of the Fourier transform and dominated convergence imply \(\|T_L f_b\|\to0\) as \(b\to+\infty\). Yet \(\|N_L f_b\|^2\ge d_L>0\).
+
+For the first assertion we give an independent real-variable estimate. We have \(g_b(a)=e^{-iba}g_h(a)\), \(g_h(a)=1+O(a)\) at zero and \(2k_\infty(a)=1/a+O(1)\). For a fixed \(0<\epsilon<\min(1,L)\),
+\begin{align}
+ \|\mathcal D f_b\|^2
+ &=2\int_0^\infty k_\infty(a)(1-\Re g_b(a))\,da\\
+ &=\int_0^\epsilon\frac{1-\cos(ba)}a\,da+O_{h,L}(1)
+ =\log b+O_{h,L}(1).
+\end{align}
+The upper tail is uniformly bounded by integrability away from zero. In the last step split at \(ba=1\) and integrate \(\cos v/v\) by parts above one. Both pole moments are bounded by Cauchy--Schwarz and the finite prime sum is uniformly bounded at fixed \(L\). Consequently
+\begin{equation}\label{highfreq}
+ \boxed{\mathcal W(f_b)=\log b+O_{h,L}(1),\qquad
+ \|AT_L f_b\|^2\longrightarrow0.}
+\end{equation}
+A finite stack is itself a bounded map into a direct sum. \(\square\)
+
+In fact the first obstruction applies to any bounded preparation from ordinary \(L^2(0,L)\) followed by a bounded detector, because \(\|f_b\|=1\). It already applies below the first prime threshold. The prepared input \(P_L f\) evades this objection precisely because its difference channel has the growing squared norm calculated above. The same holds for \(Y_L\). This distinction explains why adding more angular information after integration cannot replace retaining the scale differences before integration.
+
+\subsection{An exact inverse and its physical cost}
+
+On the positive half of the diameter put \(z=R_0 e^s\) and define
+\(F(s)=\sqrt{2R_0e^s}(T_L f)(R_0e^s)\).
+Evenness gives \(\|F\|_2=\|T_L f\|_2\). Substitution with zero extension yields
+\begin{equation}
+ F(s)=\int_s^\infty e^{-(x-s)/2}f(x)\,dx,\qquad
+ f(s)=\tfrac12F(s)-F'(s).
+\end{equation}
+The inverse is a derivative, initially on smooth data and then weakly. Thus one diameter field contains the history in an information-theoretic sense. Recovering fine oscillations from it requires unbounded gain in the ordinary detector norm. A device resolving differences during expansion has access to a different input budget.
+
+\section{Predictions, checks and the remaining interaction problem}
+
+\subsection{Three tests of the proposed mechanism}
+
+A phase plate on half the common diameter, a record of the traversal number and a rapidly modulated history probe different steps of the argument. For the first test let the two halves have relative phases zero and \(\chi\). For the second let the pointer vectors have Gram entries \(\lambda+(1-\lambda)\delta_{ij}\), \(0\le\lambda\le1\), realized by a common component of amplitude \(\sqrt\lambda\) and orthogonal tags of amplitude \(\sqrt{1-\lambda}\). The following predictions follow respectively by integration, by tracing over the pointer and by Theorem 13.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Intervention & Predicted response & What is tested\\
+\midrule
+Half-aperture phase & Mode count \((R/S)\cos^2(\chi/2)\), position count \(R/S\) for \(R\le S\) & Whether phases across a diameter have been matched.\\
+Partial path records & Angle intensity \(1+\lambda(|\Psi_p|^2-1)\) & Whether the prime harmonics survive until the final registration.\\
+Increasing \(b\) & Integrated norm tends to zero while the full form grows as \(\log b\) & Whether scale differences are measured before the history is combined.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+These distinguish apparatus models. The same predictions are available to a conventional coherent optical implementation with the indicated modes. A test of a universal physical mechanism would require independent evidence that the proposed interaction selects these settings without engineering them into the apparatus.
+
+\subsection{A check with a nontrivial phase}
+
+The supplementary program repeats the calculations of \S13 and checks Theorem 10 on a separate complex history. Set \(L=\log16\), \(h=L/2\), and
+\[
+ f(x)=h^{-1}(1-|x-h|/h)_+ e^{0.7ix}.
+\]
+The triangular test has finite difference energy and is reached by interior dilation and smoothing. For the finite prime identity only square integrability is required. Its zero-lag norm squared is \(2/(3h)\). The program splits each fibre at every translated spline knot. On each piece the relative phases are independent of \(y\), so two-point Gaussian quadrature integrates the quadratic products exactly in real arithmetic. It compares the direct prime-power sum with the vector norm obtained by summing the actual amplitudes on disjoint diameter belts. The check also evaluates the two-pulse eigenvalues and an example with opposite projected phases. No numerical test over a finite list of pulses implies the all-input inequality.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Prime-power sum, modulated input & \(-0.5880905235438498\)\\
+Diameter computation, modulated input & \(-0.5880905235438489\)\\
+Two-pulse squared gains at \(p=2\) & \(0.292893219,\ 1.707106781\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Answer to the central question}
+
+The proposed interaction gives an exact model of the local arithmetic weights under a specified coherent measurement. Isotropy fixes the belt law. Phase matching saturates its amplitude bound. Successive scales produce the exit sequence, and interference of that sequence yields every prime harmonic. A single common family of diameter states represents the prime Gram matrices. The angular trace uses the same elementary overlap. This explains why the exponent one half appears in both calculations.
+
+The simplest global implementation fails. An absorber that first adds the entire diameter history into one field and then measures it passively cannot recover the full form, by \eqref{highfreq}. A complete detector must have access to the short-scale information or an equivalent source of input norm. Even with those channels, the positive prime intensities occur with a minus sign relative to their references. The needed bound is \eqref{detbound}. Neither the individual Born normalizations nor reflection positivity of the two kernels proves that bound.
+
+A constructive route is to specify how the incident difference modes couple to the retained diameter modes, with the centering and both pole moments fixed, and verify the resulting transfer on arbitrary pairs of histories. The finite-dimensional residual in \eqref{schur} supplies an alternative target for the original ports. An independent construction satisfying either full criterion at every length would resolve the arithmetic question by Theorem 8. The local projection model selects definite couplings at a given ratio. It leaves the collective coupling across different primes and the continuum unresolved.
+
+\begin{thebibliography}{99}
+\bibitem{Sphere} E. McGucken, \emph{The McGucken Sphere Throughout Physics}, supplied manuscript v11-2, November 2026, especially pp.~18--23, 27--30, 39--41.
+\bibitem{Scatter} E. McGucken, \emph{Scattering Amplitudes, Amplituhedron, Surfaceology, and the End of Space--Time as Theorems of \(dx_4/dt=ic\)}, integrated with \emph{Where the McGucken Wavefront Construction Simplifies Quantum-Mechanical Calculation}, supplied integrated manuscript. Proposition 11, Theorems 21, 24, 27, 29, 30, 34, 35, Lemma 39 and the worked interferometers.
+\bibitem{Base} E. McGucken, \emph{Arithmetic, Geometry, Time and Entropy Meet in the Expansion of a Single Sphere}, Parts I and II, v4, especially \S\S6--15, 21--23 and 34.
+\bibitem{Four} E. McGucken, \emph{Four Problems on the Expanding McGucken Sphere}, companion research draft, Theorems 1--4.
+\bibitem{Norm} E. McGucken, \emph{The Spinorial Norm and the Complete Weil Form}, companion research draft, Theorems 1, 3--6.
+\bibitem{History} E. McGucken, \emph{Contraction on the Complete History of the Expanding McGucken Sphere}, companion research draft, Theorems 1--6.
+\bibitem{Dir} R. Camporesi and A. Higuchi, \href{https://arxiv.org/abs/gr-qc/9505009}{On the eigenfunctions of the Dirac operator on spheres and real hyperbolic spaces}, \emph{J. Geom. Phys.} 20 (1996), 1--18.
+\bibitem{AH} N. Arkani-Hamed and J. Trnka, \href{https://arxiv.org/abs/1312.2007}{The Amplituhedron}, \emph{JHEP} 10 (2014), 030.
+\bibitem{Z} A. Connes, C. Consani and H. Moscovici, \href{https://arxiv.org/abs/2511.22755}{Zeta spectral triples}, \S3, for the real and finite places and test conventions.
+\bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford, 1986, Chapters 2 and 9.
+\bibitem{Suz} M. Suzuki, \href{https://arxiv.org/abs/2301.00421}{On the Hilbert space derived from the Weil distribution}.
+\bibitem{KHH} J. Kuipers, Q. Hummel and K. Richter, \href{https://arxiv.org/abs/1307.6055}{Quantum graphs whose spectra mimic the zeros of the Riemann zeta function}, \emph{Phys. Rev. Lett.} 112 (2014), 070406.
+\bibitem{QM} E. McGucken, \emph{Quantum Mechanics Derived from the McGucken Principle: A Complete Derivation as a Chain of Theorems with Appendix A}, manuscript dated 12 December 2026, supplied v9, Theorems 1.44, 15.5, 36.19L and W.12, Lemmas 23.2 and 36.13, and the proof of Theorem 21.32.
+\bibitem{v1} E. McGucken, \emph{The Riemann Explicit Formula as a Unitary Scattering Network of McGucken Spheres: Prime Powers as Repeated Scattering, M\"obius Inversion as Destructive Interference, and Weil Positivity as Conservation of Complementary Flux}, research manuscript, 13 December 2026, v1.
+\end{thebibliography}
+\end{document}
