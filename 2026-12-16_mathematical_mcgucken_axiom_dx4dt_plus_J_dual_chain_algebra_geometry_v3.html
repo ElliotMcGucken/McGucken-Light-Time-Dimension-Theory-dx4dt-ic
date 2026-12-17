@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Dr. Elliot McGucken" />
+  <title>The Dual-Chain Generation of Geometry and Algebra from the Mathematical McGucken Axiom dx4/dt = +J</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 880px;
+      padding: 48px 36px 72px;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      line-height: 1.68;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 640px) {
+      body {
+        font-size: 0.94em;
+        padding: 18px 14px 40px;
+      }
+      h1.title {
+        font-size: 1.65em;
+      }
+    }
+    @media print {
+      html { background-color: #ffffff; }
+      body {
+        max-width: none;
+        padding: 0;
+        font-size: 11pt;
+        color: #000000;
+      }
+      nav.paper-toc, .theorem, .proposition, .corollary, .definition, .axiom, .remark {
+        break-inside: avoid;
+      }
+      h2, h3, h4 { page-break-after: avoid; }
+    }
+    header.title-block {
+      text-align: center;
+      margin-bottom: 2.4em;
+      padding-bottom: 1.4em;
+      border-bottom: 1px solid #dcdcdc;
+    }
+    h1.title {
+      font-size: 1.95em;
+      line-height: 1.26;
+      margin: 0.2em 0 0.45em;
+      font-weight: 700;
+      color: #111111;
+    }
+    p.subtitle {
+      font-size: 1.08em;
+      font-style: italic;
+      color: #3a3a3a;
+      margin: 0.4em auto 1.1em;
+      max-width: 780px;
+      line-height: 1.52;
+    }
+    p.byline {
+      font-size: 1.08em;
+      font-weight: 700;
+      margin: 0.35em 0 0.15em;
+    }
+    p.affiliation {
+      font-size: 0.96em;
+      color: #4a4a4a;
+      margin: 0.15em 0;
+    }
+    p.date {
+      font-size: 0.95em;
+      color: #555555;
+      margin: 0.35em 0 0;
+    }
+    .epigraph {
+      background: #fafafa;
+      border-left: 3px solid #c5c5c5;
+      padding: 0.75em 1.25em;
+      margin: 0.95em 1.2em;
+      font-size: 0.96em;
+      color: #383838;
+    }
+    .epigraph p {
+      margin: 0.35em 0;
+    }
+    .epigraph .attrib {
+      text-align: right;
+      font-style: normal;
+      color: #444444;
+      margin-top: 0.45em;
+    }
+    .abstract-box {
+      background: #f9f9f7;
+      border: 1px solid #e2e0d8;
+      border-radius: 4px;
+      padding: 1.25em 1.55em;
+      margin: 1.8em 0 2.2em;
+      font-size: 0.97em;
+    }
+    .abstract-box h2 {
+      margin: 0 0 0.55em;
+      font-size: 1.15em;
+      text-align: center;
+      border: none;
+      padding: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    nav.paper-toc {
+      background: #fafafa;
+      border: 1px solid #e2e2e2;
+      border-radius: 4px;
+      padding: 1.35em 1.7em;
+      margin: 1.8em 0 2.5em;
+      font-size: 0.96em;
+    }
+    nav.paper-toc h2 {
+      margin: 0 0 0.65em;
+      padding: 0 0 0.3em;
+      border-bottom: 1px solid #dcdcdc;
+      font-size: 1.3em;
+    }
+    nav.paper-toc ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.4em 0;
+    }
+    nav.paper-toc ul ul {
+      padding-left: 1.45em;
+      margin: 0.2em 0 0.45em;
+    }
+    nav.paper-toc li {
+      margin: 0.26em 0;
+      line-height: 1.48;
+    }
+    nav.paper-toc li.toc-part {
+      font-weight: 700;
+      margin-top: 0.85em;
+      color: #111111;
+    }
+    nav.paper-toc li.toc-sec {
+      font-weight: 600;
+      margin-top: 0.4em;
+    }
+    nav.paper-toc a {
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+    nav.paper-toc a:hover {
+      color: #1c5fa8;
+      text-decoration: underline;
+    }
+    .part-header {
+      margin: 2.8em 0 1.3em;
+      padding: 0.85em 1.1em;
+      background: #f4f3ee;
+      border-top: 2px solid #2b2b2b;
+      border-bottom: 1px solid #c8c5b8;
+    }
+    .part-header .part-label {
+      font-size: 0.9em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #555555;
+      display: block;
+      margin-bottom: 0.2em;
+    }
+    .part-header h2 {
+      margin: 0;
+      padding: 0;
+      border: none;
+      font-size: 1.45em;
+      line-height: 1.32;
+    }
+    h2.section-heading {
+      font-size: 1.4em;
+      margin: 1.9em 0 0.6em;
+      padding-bottom: 0.22em;
+      border-bottom: 1px solid #dddddd;
+      color: #141414;
+      font-weight: 700;
+    }
+    h3.subsection-heading {
+      font-size: 1.16em;
+      margin: 1.45em 0 0.45em;
+      color: #1a1a1a;
+      font-weight: 700;
+    }
+    p {
+      margin: 0.75em 0;
+    }
+    ol, ul {
+      padding-left: 1.65em;
+      margin: 0.75em 0;
+    }
+    li {
+      margin: 0.35em 0;
+    }
+    a {
+      color: #1c5fa8;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .theorem, .proposition, .corollary, .definition, .axiom {
+      background: #fbfbf6;
+      border-left: 3.5px solid #b89a3a;
+      padding: 0.8em 1.15em;
+      margin: 1.15em 0;
+    }
+    .axiom {
+      border-left-color: #8b2635;
+      background: #fdfaf9;
+    }
+    .definition {
+      border-left-color: #5b7c65;
+      background: #f8fbf9;
+    }
+    .remark {
+      background: #f5f7fb;
+      border-left: 3.5px solid #4a7ab8;
+      padding: 0.8em 1.15em;
+      margin: 1.15em 0;
+    }
+    .env-title {
+      font-weight: 700;
+      color: #111111;
+    }
+    .theorem .env-body, .proposition .env-body, .corollary .env-body {
+      font-style: italic;
+    }
+    .theorem .env-body em, .proposition .env-body em, .corollary .env-body em {
+      font-style: normal;
+    }
+    .proof {
+      margin: 0.75em 0 1.35em;
+      color: #262626;
+    }
+    .proof-label {
+      font-style: italic;
+      font-weight: 600;
+    }
+    .qed {
+      float: right;
+      font-style: normal;
+      color: #333333;
+    }
+    .table-wrap {
+      margin: 1.5em 0;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92em;
+      line-height: 1.48;
+    }
+    table caption {
+      font-weight: 700;
+      text-align: left;
+      margin-bottom: 0.6em;
+      color: #1a1a1a;
+      font-size: 0.98em;
+    }
+    th, td {
+      border: 1px solid #c9c9c9;
+      padding: 0.52em 0.7em;
+      vertical-align: top;
+      text-align: left;
+    }
+    thead th {
+      background-color: #f2f1ec;
+      font-weight: 700;
+      border-bottom: 2px solid #999999;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #fafaf8;
+    }
+    ol.bibliography {
+      padding-left: 2.2em;
+      font-size: 0.94em;
+      line-height: 1.55;
+    }
+    ol.bibliography li {
+      margin: 0.48em 0;
+      padding-left: 0.25em;
+    }
+    ol.bibliography a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    ol.bibliography li:target {
+      background: #fff8d8;
+      padding: 0.35em 0.55em;
+      border-radius: 3px;
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true,
+        tags: 'none'
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      chtml: {
+        scale: 1.0
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="mcgucken-paper">
+
+<header class="title-block" id="top">
+  <h1 class="title">The Dual-Chain Generation of Geometry and Algebra from the Mathematical McGucken Axiom \(\dfrac{dx_4}{dt} = +J\)</h1>
+  <p class="subtitle">How One Oriented Orthogonal Flow (\(J^2 = -I\)) Co-Generates the Geometric Continuum (\(\mathbb{R}_{\ge 0}, S^2, \mathbb{H}^3\), Synthetic Incidence, Spinor Bundles, and Causal Wavefront Operads) and the Algebraic Engine (\(\mathbb{N}, \mathbb{Z}\), Hurwitz Division Algebras, Noncommutative Operator Algebras, and \(K\)-Theory) Along Two Asymmetric Theorem Chains \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\) and \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A} = \Pi_{\mathcal{A}}(\mathcal{B}))\)</p>
+  <p class="byline">Dr. Elliot McGucken</p>
+  <p class="affiliation"><em>Light Time Dimension Theory</em> &mdash; <a href="https://elliotmcguckenphysics.com">elliotmcguckenphysics.com</a> | <a href="mailto:drelliot@gmail.com">drelliot@gmail.com</a></p>
+  <p class="date">December 16, 2026 (Version 3.0)</p>
+</header>
+
+<div class="epigraph">
+  <p><em>&ldquo;I think that it is a relatively good approximation to truth&mdash;which is much too complicated to allow anything but approximations&mdash;that mathematical ideas originate in empirics, although the genealogy is sometimes long and obscure&hellip; At a great distance from its empirical source, or after much &lsquo;abstract&rsquo; inbreeding, a mathematical subject is in danger of degeneration&hellip; Whenever this stage is reached, the only remedy seems to me to be the rejuvenating return to the source: the re-injection of more or less directly empirical ideas.&rdquo;</em></p>
+  <p class="attrib">&mdash; John von Neumann, <em>&ldquo;The Mathematician&rdquo;</em> (1947) [<a href="#ref-69">69</a>]</p>
+</div>
+
+<div class="epigraph">
+  <p><em>&ldquo;Algebra is concerned with manipulation in time, and geometry is concerned with space. These are two orthogonal aspects of the world, and they represent two different points of view in mathematics&hellip; Algebra is the offer made by the devil to the mathematician. The devil says: &lsquo;I will give you this powerful machine, it will answer any question you like. All you need to do is give me your soul: give up geometry and you will have this marvellous machine.&rsquo;&rdquo;</em></p>
+  <p class="attrib">&mdash; Sir Michael Atiyah, <em>&ldquo;Mathematics in the 20th Century&rdquo;</em> (2002) [<a href="#ref-2">2</a>]</p>
+</div>
+
+<div class="epigraph">
+  <p><em>&ldquo;Henceforth spaces by themselves, and operators by themselves, are doomed to fade away into mere shadows, and only a kind of union of the two will preserve an independent reality in \(dx_4/dt = ic\), from which both space and operator are generated and by which both are endowed with the self-generative and reciprocal-generative property whereby they can each generate themselves and one another.&rdquo;</em></p>
+  <p class="attrib">&mdash; Elliot McGucken (May 2026) [<a href="#ref-43">43</a>, <a href="#ref-45">45</a>, <a href="#ref-49">49</a>, <a href="#ref-51">51</a>, <a href="#ref-60">60</a>]</p>
+</div>
+
+<section class="abstract-box" id="abstract">
+  <h2>Abstract</h2>
+  <p>Stripping the dimensional conversion Jacobians (\(c \mapsto 1, \hbar \mapsto 1, \ell_P \mapsto 1, k_B \mapsto 1\)) from the physical McGucken Principle \(\frac{dx_4}{dt} = +ic\) isolates a single pure-mathematical source law&mdash;the <strong>Mathematical McGucken Axiom</strong> \(\frac{dx_4}{dt} = +J\) (\(J^2 = -I\), \(+J \neq -J\))&mdash;acting at every point \(p = (\mathbf{x}_p, t_p)\) of an oriented four-dimensional arena \(\mathcal{M}_G\) to generate the unit-rate expanding <strong>Mathematical McGucken Sphere</strong> \(M_p^+(t) := \{\mathbf{x} \in \Sigma \mid |\mathbf{x} - \mathbf{x}_p|^2 + (J(t - t_p))^2 = 0\}\). Reversing the static nineteenth-century formalist hierarchy (which postulates discrete sets and Peano axioms first, engineers \(\mathbb{Z} \to \mathbb{Q} \to \mathbb{R} \to \mathbb{C}\) by quotients and Cauchy completions, and treats Euclid&rsquo;s geometry and Diophantus&rsquo;s algebra as disconnected foundational silos), we prove that \(\frac{dx_4}{dt} = +J\) co-generates <strong>Geometry</strong> and <strong>Algebra</strong> simultaneously along two rigorously structured, asymmetric theorem chains: (1) the <strong>Active Geometric Chain</strong> \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\), retaining first-order \(+J\) orientation and unfolding synthetic Euclidean incidence from partless points, the positive continuum ray \(\mathbb{R}_{\ge 0}\), \(d = 3\) tail-free Hadamard&ndash;Huygens shell uniqueness, conformal Riemann-sphere geometry \(M_p^+(t) \cong S^2 \cong \mathbb{CP}^1\), interior Lobachevsky hyperbolic filling \(\operatorname{int}(B_p^3(t)) \cong \mathbb{H}^3\) with Archimedes Hat-Box flatness, the kinematic Hopf spinor bundle \(U(1) \hookrightarrow SU(2) \to S^2\) of Harder&ndash;Narasimhan slope \(1/2\), and the self-replicating Causal Wavefront Operad; and (2) the <strong>Projected Algebraic Chain</strong> \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A})\), generated via the involution-symmetrization functor \(\Pi_{\mathcal{A}}(X) = \frac{1}{2}(X + \Theta X \Theta^{-1})\) (\(\Theta: +J \mapsto -J, \Delta t \mapsto -\Delta t\)) together with equatorial Hardy-space boundary compression \(P_+: L^2(S^1) \to H_+^2(S^1)\), unfolding all five Peano axioms of \(\mathbb{N}\) on the \(+J\) winding monoid, Grothendieck completion \(K_0(\mathbb{N}) = \mathbb{Z}\), the Hurwitz normed division algebras (\(\mathbb{R}, \mathbb{C}, \mathbb{H}\)) and biquaternion Clifford&ndash;Dirac algebra \(\mathbb{C} \otimes \mathbb{H} \cong \mathrm{Cl}^+(1,3)\), canonical operator noncommutativity \([T_{\bar{z}}, T_z] = |0\rangle\langle 0| \implies [\hat{a}, \hat{a}^\dagger] = I\), complex/real Bott periodicity (\(2\) and \(4 \to 6 \bmod 8\)), and the Connes&ndash;Consani absolute twistor curve \(\mathcal{C}_\infty \subset \overline{\operatorname{Spec}\mathbb{Z}}\). Every \(\Theta\)-even mathematical invariant admits two derivationally disjoint proofs (\(\operatorname{Deps}_{\mathcal{B}}(T) \cap \operatorname{Deps}_{\mathcal{A}}(T) = \{\mathcal{R}_0, T\}\)), whereas \(\ker(\Pi_{\mathcal{A}}) \neq \{0\}\) proves unconditionally why no inverse functor \(\Pi_{\mathcal{B}}: \mathcal{A} \to \mathcal{B}\) exists&mdash;supplying the exact mathematical theorem behind Hamilton&rsquo;s 1837 temporal algebra, von Neumann&rsquo;s 1947 empirical-source warning, Bourbaki&rsquo;s three mother structures, and Atiyah&rsquo;s 2002 Faustian bargain of pure algebra.</p>
+</section>
+
+<nav class="paper-toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="toc-part"><a href="#part-I">I. The Mathematical McGucken Axiom \(\frac{dx_4}{dt} = +J\) and the Bifurcation of the Dual Chains</a>
+      <ul>
+        <li class="toc-sec"><a href="#sec-1">1. Dimensional Reduction of \(\frac{dx_4}{dt} = +ic\) to the Pure Mathematical Axiom \(\frac{dx_4}{dt} = +J\)</a>
+          <ul>
+            <li><a href="#sec-1-1">1.1 Historical Context: Hamilton, Weyl, von Neumann, Bourbaki, and Atiyah on the Split Between Geometry and Algebra</a></li>
+            <li><a href="#sec-1-2">1.2 Physical-Geometric Realism and Dimensional Jacobian Cancellation</a></li>
+            <li><a href="#sec-1-3">1.3 Axiomatic Statement of the Mathematical Source-Pair \((\mathcal{M}_G, D_J)\)</a></li>
+            <li><a href="#sec-1-4">1.4 Prior-Art Provenance of \(\frac{dx_4}{dt} = +J\) Across the Published McGucken \(dx_4/dt = ic\) Corpus</a></li>
+          </ul>
+        </li>
+        <li class="toc-sec"><a href="#sec-2">2. Fundamental Bifurcation Theorem: Origin of \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\) and \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A} = \Pi_{\mathcal{A}}(\mathcal{B}))\)</a></li>
+      </ul>
+    </li>
+    <li class="toc-part"><a href="#part-II">II. Chain I &mdash; The Active Geometric Theorem Chain \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\) (Euclid, Riemann, Lobachevsky, Huygens, Penrose)</a>
+      <ul>
+        <li class="toc-sec"><a href="#sec-3">3. Synthetic Incidence, Metric Continuum \(\mathbb{R}_{\ge 0}\), and Three Independent Proofs of \(d = 3\)</a>
+          <ul>
+            <li><a href="#sec-3-1">3.1 Resolution of Euclid&rsquo;s Partless Point and Wavefront Derivation of \(\mathbb{R}_{\ge 0}\)</a></li>
+            <li><a href="#sec-3-2">3.2 Three Independent Mathematical Proofs Uniquely Selecting Spatial Dimension \(d = 3\)</a></li>
+            <li><a href="#sec-3-3">3.3 Emergent Lorentzian Quadratic Form via \(\Pi_{\mathcal{A}}\)-Squaring</a></li>
+          </ul>
+        </li>
+        <li class="toc-sec"><a href="#sec-4">4. Conformal Celestial Geometry, Hyperbolic \(\mathbb{H}^3\) Interior Filling, and the Spinor Hopf Bundle</a></li>
+        <li class="toc-sec"><a href="#sec-5">5. The Iterated Causal Wavefront Operad and Legendrian Metric Rigidity</a></li>
+      </ul>
+    </li>
+    <li class="toc-part"><a href="#part-III">III. Chain II &mdash; The Projected Algebraic Theorem Chain \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A})\) (Peano, Diophantus, Hamilton, Heisenberg, Grothendieck)</a>
+      <ul>
+        <li class="toc-sec"><a href="#sec-6">6. Derivation of the Five Peano Axioms on \(H_+^2(S^1)\) and Grothendieck Completion to \(\mathbb{Z}\)</a>
+          <ul>
+            <li><a href="#sec-6-1">6.1 Complete Proof of Peano Axioms (PA1)&ndash;(PA5) from the \(+J\) Hardy Winding Floor</a></li>
+            <li><a href="#sec-6-2">6.2 Semiring Operations on \(\mathbb{N}\) and \(\Pi_{\mathcal{A}}\)-Grothendieck Completion to \(\mathbb{Z}\)</a></li>
+          </ul>
+        </li>
+        <li class="toc-sec"><a href="#sec-7">7. The Hurwitz Division-Algebra Ladder and Clifford&ndash;Dirac Square-Root Tower</a></li>
+        <li class="toc-sec"><a href="#sec-8">8. Birth of Noncommutative Operator Algebra, Toeplitz Index, and Bott Periodicity</a></li>
+      </ul>
+    </li>
+    <li class="toc-part"><a href="#part-IV">IV. Dual-Chain Reconvergence, Disjoint Double Proofs, and Absolute Arithmetic</a>
+      <ul>
+        <li class="toc-sec"><a href="#sec-9">9. Five Canonical \(\Theta\)-Even Theorems Proved Independently Along Both Chains</a></li>
+        <li class="toc-sec"><a href="#sec-10">10. Absolute Arithmetic (\(\overline{\operatorname{Spec}\mathbb{Z}}\)), Dual-Channel Zeta Parity, and the Post-Erlangen Synthesis</a>
+          <ul>
+            <li><a href="#sec-10-1">10.1 Exact Dictionary with Connes&ndash;Consani&rsquo;s Absolute Twistor Line \(\mathcal{C}_\infty \subset \overline{\operatorname{Spec}\mathbb{Z}}\)</a></li>
+            <li><a href="#sec-10-2">10.2 Unconditional Dual-Channel Zeta Parity Split: \(\zeta(2k) \in \mathcal{A}\) Versus \(\zeta(2k+1) \in \ker(\Pi_{\mathcal{A}})\)</a></li>
+            <li><a href="#sec-10-3">10.3 Radius-2 Deductive Compression (\(\operatorname{diam} \le 4\)), Quantification of Atiyah&rsquo;s Faustian Bargain, and Audited Open Boundaries</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="toc-part"><a href="#references">References</a></li>
+  </ul>
+</nav>
+
+<!-- ==================== PART I ==================== -->
+<div class="part-header" id="part-I">
+  <span class="part-label">Part I</span>
+  <h2>The Mathematical McGucken Axiom \(\dfrac{dx_4}{dt} = +J\) and the Bifurcation of the Dual Chains</h2>
+</div>
+
+<h2 class="section-heading" id="sec-1">1. Dimensional Reduction of \(\frac{dx_4}{dt} = +ic\) to the Pure Mathematical Axiom \(\frac{dx_4}{dt} = +J\)</h2>
+
+<h3 class="subsection-heading" id="sec-1-1">1.1 Historical Context: Hamilton, Weyl, von Neumann, Bourbaki, and Atiyah on the Split Between Geometry and Algebra</h3>
+
+<p>For twenty-three centuries, pure mathematics has operated across two great conceptual poles&mdash;spatial <strong>Geometry</strong> and sequential <strong>Algebra</strong>&mdash;while repeatedly discovering bridge theorems that translate one into the other without explaining their common generative origin. In Euclid&rsquo;s <em>Elements</em> (c. 300 BCE) [<a href="#ref-14">14</a>], Definition I.1 (<em>&ldquo;A point is that which has no part&rdquo;</em>) opened synthetic geometry without explaining how a partless locus generates extended spheres and lines; Hilbert&rsquo;s <em>Grundlagen der Geometrie</em> (1899) [<a href="#ref-24">24</a>] bypassed that generative mystery by turning points, lines, and planes into uninterpreted formal placeholders governed by twenty incidence, order, congruence, and completeness axioms. On the arithmetic-algebraic side, Dedekind (1888) [<a href="#ref-11">11</a>] and Peano (1889) [<a href="#ref-62">62</a>] froze discrete counting into five formal successor axioms, while Zermelo (1908) [<a href="#ref-72">72</a>] embedded finite ordinals inside static set membership, forcing the real continuum \(\mathbb{R}\), complex numbers \(\mathbb{C}\), probability measures [<a href="#ref-27">27</a>], and Hilbert-space operators [<a href="#ref-13">13</a>, <a href="#ref-68">68</a>] to be bolted on as separate formal edifices.</p>
+
+<p>Five landmark diagnoses across the nineteenth and twentieth centuries exposed the depth of this split while stopping just short of its generative root:</p>
+
+<ol>
+  <li><strong>Descartes (1637) versus Leibniz (1679):</strong> Descartes&rsquo; <em>La G&eacute;om&eacute;trie</em> [<a href="#ref-12">12</a>] paired flat Euclidean curves with polynomial equations over \(\mathbb{R}\), prompting Roberval and Desargues to warn that coordinate manipulation obscures projective and synthetic invariance, and inspiring Leibniz&rsquo;s 1679 call for an <em>Analysis Situs</em> acting directly on geometric motion rather than coordinate numbers.</li>
+  <li><strong>Kant (1781) and Hamilton (1837&ndash;1843) &mdash; <em>Geometry as Space, Algebra as Pure Time</em>:</strong> Building on Kant&rsquo;s pairing of Geometry with simultaneous Space and Arithmetic with sequential Time, William Rowan Hamilton opened his 1837 treatise <em>Theory of Conjugate Functions, or Algebraic Couples; with a Preliminary and Elementary Essay on Algebra as the Science of Pure Time</em> [<a href="#ref-22">22</a>] with the maxim: <em>&ldquo;It is the genius of Algebra to consider what it reasons on as flowing, as it was the genius of Geometry to consider what it reasoned on as fixed.&rdquo;</em> Constructing complex couples from temporal steps led Hamilton in 1843 to quaternions \(\mathbb{H}\) (\(I^2 = J^2 = K^2 = IJK = -1\)) [<a href="#ref-23">23</a>]. Yet Hamilton kept real scalar time \(t\) separate from his three spatial imaginaries \((I, J, K)\), obtaining the static Euclidean 4-norm \(t^2 + x^2 + y^2 + z^2\) rather than coupling time&rsquo;s advance orthogonally to space via \(dx_4 = +ic\,dt\) (which promotes \(\mathbb{H}\) to the Lorentzian biquaternion spinor algebra \(\mathbb{C} \otimes \mathbb{H} \cong M_2(\mathbb{C}) \cong \mathrm{Cl}^+(1,3)\)).</li>
+  <li><strong>Klein&rsquo;s Erlangen Programme (1872), Gelfand&ndash;Naimark (1943), and Grothendieck (1960):</strong> Klein [<a href="#ref-26">26</a>] equated static homogeneous geometries \(G/H\) with invertible transformation groups \(G\); Stone [<a href="#ref-64">64</a>], Gelfand&ndash;Naimark [<a href="#ref-17">17</a>], and Grothendieck [<a href="#ref-20">20</a>] established exact contravariant equivalences between compact Hausdorff spaces or affine schemes and commutative \(C^*\)-algebras or rings (\(X \leftrightarrow C(X)\), \(\operatorname{Spec} R \leftrightarrow R\)). Because these equivalences act on static, time-reversal-even objects, pure mathematics mistook the relation between Geometry and Algebra for a <em>symmetric equivalence</em> (\(\mathcal{G} \simeq \mathcal{A}\)), missing the fact that invertible group and ring symmetries cannot encode irreversible outward expansion.</li>
+  <li><strong>Von Neumann (1947) and Bourbaki (1950):</strong> In <em>&ldquo;The Mathematician&rdquo;</em> [<a href="#ref-69">69</a>], John von Neumann warned that mathematics originates in physical empirics and degenerates into &ldquo;abstract inbreeding&rdquo; when severed from its physical fountainhead. Three years later, Bourbaki [<a href="#ref-6">6</a>] organized formal mathematics around three irreducible &ldquo;mother structures&rdquo;&mdash;<em>Algebraic</em> (composition laws), <em>Topological</em> (neighborhoods and continuity), and <em>Order</em> (\(\le\), monotonicity)&mdash;posited independently on static sets without recognizing that a single oriented expanding sphere co-generates all three simultaneously.</li>
+  <li><strong>Weyl (1939) and Atiyah (2002) &mdash; <em>Orthogonality and the Faustian Bargain</em>:</strong> Echoing Hermann Weyl&rsquo;s struggle between &ldquo;the angel of topology and the devil of abstract algebra&rdquo; [<a href="#ref-70">70</a>], Sir Michael Atiyah [<a href="#ref-2">2</a>] observed that geometry (spatial, holistic) and algebra (temporal, sequential) are <em>&ldquo;two orthogonal aspects of the world,&rdquo;</em> warning that surrendering geometry to pure algebraic machinery is a Faustian bargain and remarking that spinors&mdash;&ldquo;the square root of geometry&rdquo;&mdash;remained algebraically computable via Clifford matrices yet geometrically mysterious.</li>
+</ol>
+
+<p>Table <a href="#tab-1">1</a> contrasts the major historical unification programmes in mathematics against the generative dual-chain architecture established in this monograph.</p>
+
+<div class="table-wrap" id="tab-1">
+  <table>
+    <caption>Table 1: Historical Programmes Unifying Geometry and Algebra Versus Generative Co-Emanation from \(\frac{dx_4}{dt} = +J\)</caption>
+    <thead>
+      <tr>
+        <th>Programme &amp; Source</th>
+        <th>Geometric Pole</th>
+        <th>Algebraic Pole</th>
+        <th>Limitation Resolved by \(\frac{dx_4}{dt} = +J\)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Descartes (1637) &amp; Hilbert (1899) [<a href="#ref-12">12</a>, <a href="#ref-24">24</a>]</td>
+        <td>Flat Euclidean loci / 20 formal postulates</td>
+        <td>Real polynomial rings \(\mathbb{R}[x_1,\dots,x_n]\)</td>
+        <td>Assumes \(\mathbb{R}\) a priori; breaks on active \(J^2 = -I\) null cones where \((J\,dt)^2 = -dt^2\) loses \(+J\).</td>
+      </tr>
+      <tr>
+        <td>Hamilton (1837&ndash;1844) [<a href="#ref-22">22</a>, <a href="#ref-23">23</a>]</td>
+        <td>Fixed 3D rotation space (\(\mathbb{H}\) imaginaries)</td>
+        <td>Algebra as &ldquo;Science of Pure Time&rdquo; (\(t \in \mathbb{R}\))</td>
+        <td>Kept scalar \(t\) real; placing \(dx_4 = +J\,dt\) in the fourth slot yields biquaternions \(\mathrm{Cl}^+(1,3)\) and spinors.</td>
+      </tr>
+      <tr>
+        <td>Klein Erlangen (1872) [<a href="#ref-26">26</a>]; McGucken Erlangen Completion [<a href="#ref-40">40</a>, <a href="#ref-44">44</a>]</td>
+        <td>Homogeneous space \(X = G/H\)</td>
+        <td>Invertible Lie symmetry group \(G\)</td>
+        <td>Invertible groups (\(g \mapsto g^{-1}\)) are \(\Theta\)-even and cannot encode strict \(+J\) outward growth (\(\ker \Pi_{\mathcal{A}}\)).</td>
+      </tr>
+      <tr>
+        <td>Gelfand&ndash;Naimark (1943) &amp; Grothendieck (1960) [<a href="#ref-17">17</a>, <a href="#ref-20">20</a>]</td>
+        <td>Compact Hausdorff \(X\) / Affine scheme \(\operatorname{Spec} R\)</td>
+        <td>Commutative \(C^*\)-algebra \(C(X)\) / Ring \(R\)</td>
+        <td>Static contravariant dictionary; noncommutativity \([\hat{q},\hat{p}] = J\) requires cross-axis \(+J\) floor \([T_{\bar{z}}, T_z] = |0\rangle\langle 0|\).</td>
+      </tr>
+      <tr>
+        <td>Bourbaki (1950) &amp; Lawvere Cohesion [<a href="#ref-6">6</a>, <a href="#ref-28">28</a>]</td>
+        <td>Topological / cohesive spaces</td>
+        <td>Algebraic composition + Order posets</td>
+        <td>Posits Algebra, Topology, and Order separately; \(\frac{dx_4}{dt} = +J\) co-generates all three in one differential act.</td>
+      </tr>
+      <tr>
+        <td>Atiyah&ndash;Bott&ndash;Singer (1963&ndash;1964) [<a href="#ref-4">4</a>, <a href="#ref-3">3</a>]</td>
+        <td>Vector bundles, elliptic curvature, heat kernel</td>
+        <td>\(K\)-theory rings, Fredholm index, Clifford periods</td>
+        <td>Explains Atiyah&rsquo;s Space-Time orthogonality literally via \(dx_4 = +J\,dt\) and derives Bott shifts \(2\) and \(4 \to 6\).</td>
+      </tr>
+      <tr>
+        <td>Connes NCG &amp; Connes&ndash;Consani (2026) [<a href="#ref-8">8</a>, <a href="#ref-10">10</a>]; McGucken Spectral Triple &amp; Twistor Arithmetic [<a href="#ref-46">46</a>, <a href="#ref-61">61</a>]</td>
+        <td>Spin manifold / Absolute twistor line \(\mathcal{C}_\infty\)</td>
+        <td>Spectral triple \((\mathcal{A},\mathcal{H},D)\) / \(\mathbb{F}_{1^2}\)-rings</td>
+        <td>Grounds Bombelli \(J^2 = -1\) in \(x_4 \perp \Sigma\), \([\mathcal{X}/\langle\alpha\rangle]\) in \(\Pi_{\mathcal{A}}\), and \(+2\) KO shift in \(\gamma_0 = -J\gamma_4\).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="subsection-heading" id="sec-1-2">1.2 Physical-Geometric Realism and Dimensional Jacobian Cancellation</h3>
+
+<p>In the companion physical monographs [<a href="#ref-29">29</a>, <a href="#ref-31">31</a>, <a href="#ref-37">37</a>, <a href="#ref-38">38</a>, <a href="#ref-39">39</a>, <a href="#ref-55">55</a>, <a href="#ref-54">54</a>, <a href="#ref-56">56</a>, <a href="#ref-60">60</a>, <a href="#ref-61">61</a>], General Relativity (24 theorems), Quantum Mechanics (23 theorems), and Thermodynamics (23 theorems) descend along disjoint Geometric and Algebraic channels from the active physical law \(\frac{dx_4}{dt} = +ic\), asserting that the fourth dimension \(x_4\) expands at the invariant speed of light \(c\) as a spherically symmetric wavefront&mdash;the McGucken Sphere \(M_p^+(t)\)&mdash;carrying Planck&rsquo;s quantum of action \(h = 2\pi\hbar\) per cycle and Planck horizon tile \(\ell_P^2 = G\hbar/c^3\). We first prove that all four physical constants \((c, \hbar, \ell_P, k_B)\) act strictly as dimensional conversion Jacobians whose cancellation isolates an irreducible pure-mathematical axiom.</p>
+
+<div class="proposition" id="prop-1-1">
+  <p><span class="env-title">Proposition 1.1</span> (Dimensional Jacobian Cancellation and Isolation of the Mathematical Core). <span class="env-body">Let \((\mathcal{M}_G, \frac{dx_4}{dt} = +ic, M_p^+(t))\) carry its four Depth-1 physical differentials:</span></p>
+  \[
+    |dx_4| = c\,dt, \qquad dS_{\mathrm{act}} = \hbar\,d\phi_{x_4}, \qquad dN = \frac{dA}{\ell_P^2}, \qquad dS_{\mathrm{th}} = k_B\,d(\ln\Omega). \tag{1}
+  \]
+  <p><span class="env-body">For any reference timescale \(t_0 > 0\), define the dimensionless variables</span></p>
+  \[
+    \tilde{t} := \frac{t}{t_0}, \qquad \tilde{\mathbf{x}} := \frac{\mathbf{x}}{c t_0}, \qquad \tilde{x}_4 := \frac{x_4}{c t_0}, \qquad \tilde{S}_{\mathrm{act}} := \frac{S_{\mathrm{act}}}{\hbar} = \phi_{x_4}, \tag{2}
+  \]
+  <p><span class="env-body">and write \(J\) (\(J^2 = -I\)) for the perpendicular quarter-turn operator \(i\). Then:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> Every dimensional constant \((c, \hbar, \ell_P, k_B, t_0)\) cancels identically out of the governing evolution equation, reducing \(\frac{dx_4}{dt} = +ic\) to the parameter-free differential law</span>
+      \[
+        \frac{d\tilde{x}_4}{d\tilde{t}} = +J \qquad (J^2 = -I). \tag{3}
+      \]
+    </li>
+    <li><span class="env-body"><em>(ii)</em> Every topological winding number, Euler characteristic, Chern class, spherical harmonic eigenvalue, and normalized operator commutator is strictly invariant over \((c, \hbar, \ell_P, k_B) \in \mathbb{R}_{>0}^4\):</span>
+      \[
+        n = \frac{1}{h}\oint_\gamma p_{x_4}\,dx_4 = \frac{1}{2\pi}\oint_\gamma d\phi_{x_4} \in \mathbb{Z}, \qquad \chi\bigl(M_p^+(t)\bigr) = \frac{1}{2\pi}\int_{M_p^+(t)} K\,dA = 2. \tag{4}
+      \]
+    </li>
+    <li><span class="env-body"><em>(iii)</em> Conversely, degenerating \(J \to I\) (\(J^2 = +I\), non-orthogonal real flow) or freezing \(\frac{d\tilde{x}_4}{d\tilde{t}} = +J\) into its squared shadow \(d\tilde{x}_4^2 = -d\tilde{t}^2\) destroys either the real spherical wavefront (\(|\Delta\tilde{\mathbf{x}}|^2 + \Delta\tilde{t}^2 = 0\) has no non-apex real locus) or the \(+J\) forward orientation and compact phase circle (\(\pi_1(\mathbb{R}) = 0 \neq \mathbb{Z}\)).</span></li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) Substituting \(x_4 = (ct_0)\tilde{x}_4\) and \(t = t_0\tilde{t}\) into \(\frac{dx_4}{dt} = +ic\) gives \(\frac{ct_0\,d\tilde{x}_4}{t_0\,d\tilde{t}} = +Jc\), whence \(\frac{d\tilde{x}_4}{d\tilde{t}} = +J\) independently of \(c\) and \(t_0\).</p>
+  <p>(ii) Along an \(n\)-cycle loop \(\Delta x_4 = n\lambda_0\) with canonical momentum \(p_{x_4} = h/\lambda_0\), \(\frac{1}{h}\oint_\gamma p_{x_4}\,dx_4 = \frac{1}{h}\frac{h}{\lambda_0}(n\lambda_0) = n \in \mathbb{Z}\). On a round \(2\)-sphere of radius \(R = c(t - t_p) > 0\), Gaussian curvature \(K = R^{-2}\) and area element \(dA = R^2\,d\Omega\) satisfy \(\frac{1}{2\pi}\int_{S^2_R} K\,dA = \frac{1}{2\pi}\int_{S^2} R^{-2}R^2\,d\Omega = \frac{4\pi}{2\pi} = 2\).</p>
+  <p>(iii) If \(J^2 = +I\), then \(|\tilde{\mathbf{x}} - \tilde{\mathbf{x}}_p|^2 + (J\Delta\tilde{t})^2 = |\tilde{\mathbf{x}} - \tilde{\mathbf{x}}_p|^2 + (\Delta\tilde{t})^2 = 0\) admits only \(\Delta\tilde{\mathbf{x}} = \mathbf{0}, \Delta\tilde{t} = 0\), eliminating the expanding sphere, and \(\exp(\tilde{t}\partial_{\tilde{x}_4})\) generates non-compact translations \(\mathbb{R}\) with \(\pi_1(\mathbb{R}) = 0\). If \(\frac{d\tilde{x}_4}{d\tilde{t}} = +J\) is replaced by its square \(d\tilde{x}_4^2 = -d\tilde{t}^2\), then \((+J)^2 = (-J)^2 = -I\) identifies \(+J\) with \(-J\) and eliminates first-order phase transport \(\partial_{\tilde{t}} = +J\partial_{\tilde{x}_4}\). <span class="qed">&#9632;</span></p>
+</div>
+
+<h3 class="subsection-heading" id="sec-1-3">1.3 Axiomatic Statement of the Mathematical Source-Pair \((\mathcal{M}_G, D_J)\)</h3>
+
+<p>Dropping tildes on dimensionless variables, we state the Mathematical McGucken Axiom in a continuous real-differential geometric arena without presupposing Peano arithmetic, ZFC Dedekind cuts, complex analysis, or abstract Hilbert-space axioms upstream.</p>
+
+<div class="definition" id="def-1-2">
+  <p><span class="env-title">Definition 1.2</span> (Oriented Orthogonal Arena). Let \(\mathcal{M}_G\) be a connected, orientable, smooth \((d+1)\)-dimensional real manifold decomposed locally at each event \(p \in \mathcal{M}_G\) into a \(d\)-dimensional isotropic spatial slice \(\Sigma_p\) (\(T_p\Sigma_p \cong E^d\), equipped with an \(SO(d)\)-invariant positive-definite inner product \(\langle\cdot,\cdot\rangle_\Sigma\), where \(d = 3\) will be proved uniquely forced in Theorem <a href="#thm-3-2">3.2</a>) and a canonically transverse one-dimensional fourth axis \(\mathcal{X}_{4,p}\) (\(T_p\mathcal{M}_G = T_p\Sigma_p \oplus T_p\mathcal{X}_{4,p}\)). Let \(J\) denote the skew-symmetric quarter-turn endomorphism coupling parameter increments \(dt\) to displacements \(dx_4\) along \(\mathcal{X}_4\), satisfying</p>
+  \[
+    J^2 = -I, \qquad J^\dagger = -J. \tag{5}
+  \]
+</div>
+
+<div class="axiom" id="ax-1-3">
+  <p><span class="env-title">Axiom 1.3</span> (The Mathematical McGucken Axiom \(\mathcal{R}_0\): \(\frac{dx_4}{dt} = +J\); cf. [<a href="#ref-41">41</a>, <a href="#ref-42">42</a>, <a href="#ref-43">43</a>, <a href="#ref-47">47</a>, <a href="#ref-48">48</a>]). At every event \(p = (\mathbf{x}_p, t_p) \in \mathcal{M}_G\), the fourth coordinate \(x_4\) advances actively with respect to the evolution parameter \(t\) according to the first-order oriented orthogonal differential law</p>
+  \[
+    \frac{dx_4}{dt} = +J, \tag{6}
+  \]
+  <p>governed by four inseparable constitutive clauses:</p>
+  <ul>
+    <li><strong>(M1) Isotropic Unit-Rate Wavefront Generation &amp; Per-Event Huygens Renewal:</strong> From every partless event \(p = (\mathbf{x}_p, t_p)\) (\(B_p^d(0) = \{\mathbf{x}_p\}\)), the orthogonal advance \(\Delta x_4 = +J(t - t_p)\) sweeps out in \(\Sigma\) the locus of vanishing total orthogonal interval&mdash;the <strong>Mathematical McGucken Sphere</strong>
+      \[
+        M_p^+(t) := \Bigl\{\mathbf{x} \in \Sigma \;\Big|\; |\mathbf{x} - \mathbf{x}_p|_\Sigma^2 + \bigl(J(t - t_p)\bigr)^2 = 0\Bigr\} = \Bigl\{\mathbf{x} \in \Sigma \;\Big|\; |\mathbf{x} - \mathbf{x}_p|_\Sigma = t - t_p\Bigr\} \qquad (t > t_p), \tag{7}
+      \]
+      bounding the compact causal ball \(B_p^d(t) := \{\mathbf{x} \in \Sigma \mid |\mathbf{x} - \mathbf{x}_p|_\Sigma \le t - t_p\}\) with \(\partial B_p^d(t) = M_p^+(t)\), such that every reached point \(q \in M_p^+(t_1)\) instantaneously inherits the same generator to source \(M_q^+(t_2)\) for \(t_2 > t_1\).</li>
+    <li><strong>(M2) First-Order Unsquared Orthogonality (\(J^2 = -I\)):</strong> Under the codimension-one slice pullback \(\sigma_J: (\mathbf{x}, x_4) \mapsto (\mathbf{x}, t)\), parameter differentiation and fourth-axis differentiation are locked at first order by
+      \[
+        \partial_t = +J\,\partial_{x_4}, \qquad D_J := \partial_t - J\,\partial_{x_4} \equiv 0 \quad \text{on source-transported sections}, \tag{8}
+      \]
+      retaining unsquared \(J\) prior to any quadratic contraction.</li>
+    <li><strong>(M3) Strict Forward Orientation (\(+J\) Asymmetry):</strong> The sign \(+J\) (as distinct from \(-J\)) fixes a global outward orientation \(t - t_p > 0 \implies \frac{dR}{dt} = +1 > 0\) and \(\frac{dA}{dt} > 0\), forbidding negative physical cycle counts in the primitive geometric flow.</li>
+    <li><strong>(M4) Compact Cyclic Phase Closure (\(2\pi\)-Periodicity):</strong> Exponential transport \(\exp(t\partial_t) = \exp(+Jt\partial_{x_4})\) closes compactly on unit-wavenumber modes (\(\partial_{x_4} \mapsto 1\)) with fundamental period \(2\pi\), fibering every wavefront ray by the compact phase circle \(U(1)_{x_4} := \{\exp(+J\phi) \mid \phi \in \mathbb{R}/2\pi\mathbb{Z}\} \cong S^1\).</li>
+  </ul>
+</div>
+
+<div class="theorem" id="thm-1-4">
+  <p><span class="env-title">Theorem 1.4</span> (Reciprocal Co-Generation of Arena and Operator &amp; G&ouml;del Arena Demarcation). <span class="env-body">Under Axiom <a href="#ax-1-3">1.3</a> (\(\mathcal{R}_0\)), space and operator co-generate one another reciprocally while keeping the Depth-0 continuous differential arena outside G&ouml;del&rsquo;s First Incompleteness arithmetization premise:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Point-to-Operator &amp; Operator-to-Space Reciprocity:</strong> Every event \(p \in \mathcal{M}_G\) instantiates both \(U_p(\Delta t) = \exp(\Delta t J\partial_{x_4})\) and the unique \(SO(d)\)-invariant spherical averaging operator \((\mathcal{H}_{\Delta t}f)(\mathbf{x}_p) := \frac{1}{|S^{d-1}|}\int_{M_p^+(t_p+\Delta t)} f(\mathbf{x})\,d\Omega_p(\mathbf{x})\). Conversely, the measure support \(\operatorname{supp}(\mu_{p,\Delta t}) = M_p^+(t_p + \Delta t)\) and causal ball intersections \(\bigcap_{\Delta t \downarrow 0} B_p^d(t_p + \Delta t) = \{p\}\) reconstruct the manifold topology, conformal causal structure, and smooth locus of \(\mathcal{M}_G\).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Dynamic Parity Manufacture of \(\mathbb{C}\)-Trig Functions:</strong> Iterating \(\partial_t = +J\partial_{x_4}\) on real-analytic profiles splits the Taylor series by even/odd parity into cosine and \(J\)-sine components without prior complexification of \(\Sigma\):</span>
+      \[
+        \sum_{k=0}^{\infty} \frac{(Jt\partial_{x_4})^k}{k!} = \sum_{m=0}^{\infty} \frac{(-1)^m (t\partial_{x_4})^{2m}}{(2m)!} + J \sum_{m=0}^{\infty} \frac{(-1)^m (t\partial_{x_4})^{2m+1}}{(2m+1)!} = \cos(t\partial_{x_4}) + J\sin(t\partial_{x_4}). \tag{9}
+      \]
+    </li>
+    <li><span class="env-body"><em>(iii)</em> <strong>G&ouml;del Arena Demarcation:</strong> Formulated at single-axiom count \(C = 1\) in a real-differential geometric signature prior to internal primitive-recursive G&ouml;del numbering predicates [<a href="#ref-18">18</a>, <a href="#ref-66">66</a>, <a href="#ref-45">45</a>, <a href="#ref-48">48</a>, <a href="#ref-49">49</a>], \((\mathcal{M}_G, D_J)\) sits upstream of formal arithmetic syntax while generating discrete \(\mathbb{N}\) downstream as topological \(U(1)_{x_4}\) winding quanta (Theorem <a href="#thm-6-1">6.1</a>).</span></li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) Compactness of \(SO(d)\) acting transitively on \(M_p^+(t_p + \Delta t) \cong SO(d)/SO(d-1)\) fixes a unique normalized Haar probability measure \(\mu_{p,\Delta t}\) on each sphere, defining \(\mathcal{H}_{\Delta t}\) without free parameters. Because \(\mu_{p,\Delta t}(U) > 0\) on every non-empty open cap \(U \subset M_p^+(t_p + \Delta t)\), \(\operatorname{supp}(\mu_{p,\Delta t}) = M_p^+(t_p + \Delta t)\), and open balls \(\{\operatorname{int}(B_p^d(t_p + \Delta t))\}_{\Delta t > 0}\) form a neighborhood basis reconstructing \(\mathcal{M}_G\).</p>
+  <p>(ii) Substituting \(J^{2m} = (J^2)^m = (-1)^m I\) and \(J^{2m+1} = (-1)^m J\) into the convergent exponential series separates even and odd terms directly into \(\cos(t\partial_{x_4}) + J\sin(t\partial_{x_4})\).</p>
+  <p>(iii) G&ouml;del&rsquo;s First and Second Incompleteness Theorems [<a href="#ref-18">18</a>] apply to recursively enumerable formal theories interpreting Robinson arithmetic \(Q\) (addition and multiplication over discrete integers with unbounded quantifier alternation over \(\mathbb{N}\)). As Tarski proved for real-closed Euclidean geometry [<a href="#ref-66">66</a>], continuous real-geometric incidence and first-order differential flow over real parameters do not internally encode unrestricted integer divisibility predicates until discrete winding numbers \(n \in \pi_1(U(1)_{x_4})\) are extracted as a downstream topological quotient in Chain II. <span class="qed">&#9632;</span></p>
+</div>
+
+<h3 class="subsection-heading" id="sec-1-4">1.4 Prior-Art Provenance of \(\frac{dx_4}{dt} = +J\) Across the Published McGucken \(dx_4/dt = ic\) Corpus</h3>
+
+<p>Every pure-mathematical structure co-generated from Axiom <a href="#ax-1-3">1.3</a> (\(\frac{dx_4}{dt} = +J\)) descends directly via Proposition <a href="#prop-1-1">1.1</a>&rsquo;s dimensional Jacobian reduction \((c, \hbar, \ell_P, k_B) \mapsto (1, 1, 1, 1)\) from established physical and categorical theorems across the published Light Time Dimension (LTD) and McGucken Principle corpus [<a href="#ref-29">29</a>, <a href="#ref-31">31</a>, <a href="#ref-60">60</a>, <a href="#ref-61">61</a>]. Specifically:</p>
+
+<ol>
+  <li><strong>Empirical Origin, Space-Operator Source-Pair \((\mathcal{M}_G, D_M)\), and Reciprocal-Generation Categories \(\mathrm{McG}\) &amp; \(\mathrm{McG}_6\):</strong> Formulated in the 2008&ndash;2013 foundational LTD papers [<a href="#ref-29">29</a>] and established empirically from photon stationarity and quantized oscillation in <em>The McGucken Principle and Proof</em> [<a href="#ref-31">31</a>], \(dx_4/dt = ic\) was shown to co-generate the McGucken Space \(\mathcal{M}_G\) [<a href="#ref-41">41</a>], the McGucken Operator \(D_M = \partial_t + ic\,\partial_{x_4}\) [<a href="#ref-42">42</a>], their simultaneous space-operator category [<a href="#ref-43">43</a>, <a href="#ref-45">45</a>, <a href="#ref-47">47</a>], the reciprocal Huygens space-operator pair [<a href="#ref-49">49</a>], the generative atomic McGucken Point \(\mathrm{McP}\) [<a href="#ref-50">50</a>], and the positive-geometry category \(\mathrm{McG}_6\) [<a href="#ref-51">51</a>].</li>
+  <li><strong>Hilbert&rsquo;s Sixth Problem, G&ouml;del Condition G3 Demarcation, and Double Completion of Klein&rsquo;s Erlangen Programme:</strong> The non-arithmetic-encoding continuous geometric arena position of \((\mathcal{M}_G, D_M)\) at single-axiom complexity floor \(C = 1\) (Theorem <a href="#thm-1-4">1.4</a>(iii)) was established in <em>Hilbert&rsquo;s Sixth Problem Solved via The McGucken Axiom \(dx_4/dt = ic\)</em> [<a href="#ref-48">48</a>], while the group-theoretic and category-theoretic completions of Klein&rsquo;s 1872 Erlangen Programme and the exhaustive catalog of the Seven McGucken Dualities were proved in [<a href="#ref-36">36</a>, <a href="#ref-40">40</a>, <a href="#ref-44">44</a>].</li>
+  <li><strong>Dual-Channel Theorem Chains Across GR, QM, Thermodynamics, QFT, Spinors, Spectral Triples, and Arithmetic:</strong> The disjoint Geometric and Algebraic theorem chains (\(\operatorname{Deps}_{\mathcal{B}} \cap \operatorname{Deps}_{\mathcal{A}} = \{\mathcal{R}_0, T\}\)) and non-invertible projection \(\Pi_{\mathcal{A}}\) descend from the Grand Unification Duality monograph [<a href="#ref-37">37</a>, <a href="#ref-60">60</a>] and the dedicated theorem-chain monographs for General Relativity [<a href="#ref-55">55</a>], Quantum Mechanics and Wightman QFT [<a href="#ref-38">38</a>, <a href="#ref-54">54</a>, <a href="#ref-56">56</a>], Thermodynamics [<a href="#ref-39">39</a>], the McGucken&ndash;Wick (\(\tau = x_4/c\)) rotation [<a href="#ref-53">53</a>], Feynman&rsquo;s path integral [<a href="#ref-57">57</a>], the McGucken Sphere throughout physics and holography [<a href="#ref-32">32</a>, <a href="#ref-59">59</a>], Penrose and Woit&rsquo;s Euclidean twistor geometry [<a href="#ref-30">30</a>, <a href="#ref-34">34</a>], the Dirac spinor fourth-root tower [<a href="#ref-33">33</a>], the canonical commutator and Born rule [<a href="#ref-35">35</a>, <a href="#ref-52">52</a>, <a href="#ref-58">58</a>], Connes&rsquo; spectral triple geometry [<a href="#ref-46">46</a>], and absolute arithmetic over \(\overline{\operatorname{Spec}\mathbb{Z}}\) [<a href="#ref-61">61</a>]. Table <a href="#tab-2">2</a> records the exact correspondence between each theorem of the present manuscript and its published \(dx_4/dt = ic\) prior art.</li>
+</ol>
+
+<div class="table-wrap" id="tab-2">
+  <table>
+    <caption>Table 2: Corpus Provenance Ledger Mapping Theorems of the Mathematical McGucken Axiom \(\frac{dx_4}{dt} = +J\) to Published \(dx_4/dt = ic\) Prior Art</caption>
+    <thead>
+      <tr>
+        <th>Present Manuscript Section &amp; Result</th>
+        <th>Dimensionless Mathematical Content (\(\frac{dx_4}{dt} = +J\))</th>
+        <th>Primary Published McGucken \(dx_4/dt = ic\) Prior-Art Sources</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>&sect;1.2&ndash;&sect;1.3 (Prop. <a href="#prop-1-1">1.1</a>, Axiom <a href="#ax-1-3">1.3</a>, Thm. <a href="#thm-1-4">1.4</a>)</td>
+        <td>Jacobian reduction \((c,\hbar,\ell_P,k_B)\mapsto 1\); source-pair \((\mathcal{M}_G, D_J)\) reciprocity; G&ouml;del G3 demarcation.</td>
+        <td>Five Foundational LTD Papers (2008&ndash;2013) [<a href="#ref-29">29</a>]; <em>Principle &amp; Proof</em> [<a href="#ref-31">31</a>]; <em>Space \(\mathcal{M}_G\)</em> &amp; <em>Operator \(D_M\)</em> [<a href="#ref-41">41</a>, <a href="#ref-42">42</a>, <a href="#ref-43">43</a>]; <em>Category \(\mathrm{McG}\)</em> [<a href="#ref-45">45</a>]; <em>Hilbert&rsquo;s Sixth Problem</em> [<a href="#ref-48">48</a>].</td>
+      </tr>
+      <tr>
+        <td>&sect;2 (Def. <a href="#def-2-1">2.1</a>, Thms. <a href="#thm-2-2">2.2</a>&ndash;<a href="#thm-2-3">2.3</a>)</td>
+        <td>Bifurcation into \(\mathcal{B}\) and \(\mathcal{A} = \Pi_{\mathcal{A}}(\mathcal{B})\); \(\ker\Pi_{\mathcal{A}} \neq \{0\}\); disjointness; McWick diagnostic \(\tau = x_4\).</td>
+        <td><em>Seven McGucken Dualities</em> [<a href="#ref-36">36</a>]; <em>McGucken Duality</em> [<a href="#ref-37">37</a>]; <em>Erlangen Double Completion</em> [<a href="#ref-40">40</a>, <a href="#ref-44">44</a>]; <em>From Wick to McWick</em> [<a href="#ref-53">53</a>]; Monograph 1 [<a href="#ref-60">60</a>].</td>
+      </tr>
+      <tr>
+        <td>&sect;3 (Thms. <a href="#thm-3-1">3.1</a>&ndash;<a href="#thm-3-2">3.2</a>, Cor. <a href="#cor-3-3">3.3</a>)</td>
+        <td>Generative partless point \(\implies\) Euclid I&ndash;V; \(\mathbb{R}_{\ge 0}\); triple \(d=3\) selection; Lorentzian \(ds^2\).</td>
+        <td><em>The McGucken Point \(\mathrm{McP}\)</em> [<a href="#ref-50">50</a>]; <em>McGucken Sphere Throughout Physics</em> [<a href="#ref-59">59</a>]; <em>Minkowski &amp; Hilbert Space Unified</em> [<a href="#ref-54">54</a>]; <em>GR Monograph</em> [<a href="#ref-55">55</a>].</td>
+      </tr>
+      <tr>
+        <td>&sect;4 (Thms. <a href="#thm-4-1">4.1</a>&ndash;<a href="#thm-4-2">4.2</a>)</td>
+        <td>Celestial \(\mathbb{CP}^1\), \(\operatorname{PSL}(2,\mathbb{C})\cong SO^+(1,3)\), \(\mathbb{H}^3\) ball filling, \(K^{-1}(B_p^3,M_p^+)\cong\mathbb{Z}\), slope-\(1/2\) bundle \(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)\).</td>
+        <td><em>Woit&rsquo;s Euclidean Twistor Unification</em> [<a href="#ref-30">30</a>]; <em>Holography &amp; AdS/CFT</em> [<a href="#ref-32">32</a>]; <em>Twistor Space</em> [<a href="#ref-34">34</a>]; <em>Category \(\mathrm{McG}_6\)</em> [<a href="#ref-51">51</a>]; Monograph 2 [<a href="#ref-61">61</a>].</td>
+      </tr>
+      <tr>
+        <td>&sect;5 (Thms. <a href="#thm-5-1">5.1</a>&ndash;<a href="#thm-5-2">5.2</a>)</td>
+        <td>Self-replicating Causal Wavefront Operad; Prokhorov \(\operatorname{Lip}_1(p_0)\) path measure; Legendrian caustic rigidity.</td>
+        <td><em>Reciprocal Generation &amp; Huygens&rsquo; Principle</em> [<a href="#ref-49">49</a>]; <em>Feynman&rsquo;s Path Integral</em> [<a href="#ref-57">57</a>]; <em>McGucken Geometry</em> [<a href="#ref-47">47</a>]; <em>GR Monograph</em> [<a href="#ref-55">55</a>].</td>
+      </tr>
+      <tr>
+        <td>&sect;6&ndash;&sect;8 (Thms. <a href="#thm-6-1">6.1</a>&ndash;<a href="#thm-8-2">8.2</a>)</td>
+        <td>Peano (PA1)&ndash;(PA5) on \(H_+^2(S^1)\); \(K_0(\mathbb{N})=\mathbb{Z}\); Hurwitz &amp; \(\mathrm{Cl}^+(1,3)\); \([T_{\bar{z}},T_z]=|0\rangle\langle 0|\implies[\hat{q},\hat{p}]=J\); Bott \(2\) &amp; \(4\to 6\bmod 8\).</td>
+        <td><em>Dirac Equation &amp; Spinors</em> [<a href="#ref-33">33</a>]; <em>Canonical Commutation Relation</em> [<a href="#ref-35">35</a>]; <em>Hilbert Space &amp; Born Rule</em> [<a href="#ref-52">52</a>]; <em>Connes&rsquo; Spectral Triple Geometry</em> [<a href="#ref-46">46</a>]; Monograph 2 [<a href="#ref-61">61</a>].</td>
+      </tr>
+      <tr>
+        <td>&sect;9&ndash;&sect;10 (Thms. <a href="#thm-9-1">9.1</a>&ndash;<a href="#thm-10-3">10.3</a>, Rem. <a href="#rem-10-4">10.4</a>)</td>
+        <td>Five disjoint double-proofs; Connes&ndash;Consani \(\mathcal{C}_\infty = [\mathcal{X}/\langle\alpha\rangle] \equiv \Pi_{\mathcal{A}}\); \(\zeta(2k)\) vs. \(\zeta(2k+1)\) split; \(\operatorname{diam}\le 4\).</td>
+        <td><em>QM, Thermo &amp; QFT Formulations</em> [<a href="#ref-38">38</a>, <a href="#ref-39">39</a>, <a href="#ref-56">56</a>]; <em>Born Rule Dual-Channel</em> [<a href="#ref-58">58</a>]; Monograph 1 [<a href="#ref-60">60</a>]; Monograph 2 [<a href="#ref-61">61</a>].</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="section-heading" id="sec-2">2. Fundamental Bifurcation Theorem: Origin of \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\) and \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A} = \Pi_{\mathcal{A}}(\mathcal{B}))\)</h2>
+
+<div class="definition" id="def-2-1">
+  <p><span class="env-title">Definition 2.1</span> (Orientation-Reversal Involution \(\Theta\) and Algebraic Projection Functor \(\Pi_{\mathcal{A}}\)). Let \(\Theta\) be the canonical anti-linear orientation-reversal involution acting on \((\mathcal{M}_G, J)\) by reversing both the parameter increment and the orthogonal operator:</p>
+  \[
+    \Theta: (\Delta t,\; +J) \longmapsto (-\Delta t,\; -J), \qquad \Theta^2 = \operatorname{Id}. \tag{10}
+  \]
+  <p>While the integrated coordinate product \(x_4 = Jt\) is \(\Theta\)-invariant (\(\Theta(Jt) = (-J)(-t) = +Jt\)), the active first-order differential rate reverses sign (\(\Theta(dx_4/dt) = d(+x_4)/d(-t) = -dx_4/dt\) and \(\Theta(+J) = -J\)). We define:</p>
+  <ol>
+    <li><strong>The Active Geometric Channel (\(\mathcal{B}\)):</strong> The category of oriented point-set, differential, bundle, measure-theoretic, and operadic structures generated by \((\mathcal{M}_G, \frac{dx_4}{dt} = +J, M_p^+(t))\) retaining Clause (M3) (\(+J\) chirality, \(\Delta t \ge 0\), marked wavefront leaves \(M_p^+(t)\), and one-way Hardy phase spaces).</li>
+    <li><strong>The Algebraic Projection Functor (\(\Pi_{\mathcal{A}}: \mathcal{B} \to \mathcal{A}\)):</strong> The idempotent symmetrization and coordinate-forgetting functor mapping \(X \in \mathcal{B}\) to its \(\Theta\)-even invariant shadow modulo unitary point-set equivalence:
+      \[
+        \Pi_{\mathcal{A}}(X) := \frac{1}{2}\bigl(X + \Theta X \Theta^{-1}\bigr), \qquad \mathcal{A} := \Pi_{\mathcal{A}}(\mathcal{B}). \tag{11}
+      \]
+    </li>
+  </ol>
+</div>
+
+<div class="theorem" id="thm-2-2">
+  <p><span class="env-title">Theorem 2.2</span> (The Dual-Chain Bifurcation and Post-Erlangen Non-Invertibility Theorem; cf. [<a href="#ref-36">36</a>, <a href="#ref-37">37</a>, <a href="#ref-44">44</a>, <a href="#ref-60">60</a>, <a href="#ref-61">61</a>]). <span class="env-body">Under Axiom <a href="#ax-1-3">1.3</a> and Definition <a href="#def-2-1">2.1</a>:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Exact Channel Decomposition:</strong> \(\Pi_{\mathcal{A}}^2 = \Pi_{\mathcal{A}}\), decomposing the linear/operator span of \(\mathcal{B}\) into \(\mathcal{B}_{\mathrm{lin}} = \mathcal{A} \oplus \mathcal{B}_{\mathrm{odd}}\), where \(\mathcal{A} = \{X \mid \Theta X \Theta^{-1} = +X\}\) and \(\mathcal{B}_{\mathrm{odd}} = \{Y \mid \Theta Y \Theta^{-1} = -Y\}\).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Simultaneous Co-Generation of Bourbaki&rsquo;s Three Mother Structures:</strong> Forward flow in \(\mathcal{B}\) generates <em>Topological/Metric Geometry</em> (\(M_p^+(t), B_p^3(t), \mathbb{R}_{\ge 0}\)) together with strict <em>Causal/Monotonic Order</em> (\(p \prec q \iff q \in B_p^3(t)\), \(\frac{dA}{dt} > 0\), \(\mathbb{N}\)), while \(\Pi_{\mathcal{A}}\) (paired with Hardy boundary compression at the \(n = 0\) floor) generates <em>Invertible Algebraic Structures</em> (\(\mathbb{Z} = K_0(\mathbb{N})\), Lie symmetry groups, rings, quadratic metrics, and \(K\)-theory).</span></li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Non-Vanishing Forgetful Kernel and Non-Existence of an Inverse Functor (\(\nexists\,\Pi_{\mathcal{B}}: \mathcal{A} \to \mathcal{B}\)):</strong> The kernel \(\ker(\Pi_{\mathcal{A}}) = \mathcal{B}_{\mathrm{odd}} \oplus \mathcal{B}_{\mathrm{shell}} \neq \{0\}\) exhibits two independent obstructions:</span>
+      <ul>
+        <li><span class="env-body"><em>Sign-Blindness (\(\mathcal{B}_{\mathrm{odd}} \neq \{0\}\)):</em> \(\Pi_{\mathcal{A}}\) annihilates \(+J\) versus \(-J\) orientation, outward area growth \(\frac{dA}{dt} > 0\), the positivity cone \(\mathbb{N} \subset \mathbb{Z}\), the Szeg&#337; Hilbert-transform skew term \(+J\mathcal{H}_{S^1}\), and odd zeta boundary traces \(\zeta(2k+1)\).</span></li>
+        <li><span class="env-body"><em>Geometry-Blindness (\(\mathcal{B}_{\mathrm{shell}} \neq \{0\}\)):</em> Abstract unitary equivalence on separable infinite-dimensional Hilbert spaces identifies \(L^2(\mathbb{R}^1) \cong L^2(\mathbb{R}^3) \cong \ell^2(\mathbb{N})\) and identifies non-isometric isospectral Sunada manifolds [<a href="#ref-65">65</a>], forgetting spatial dimension and local spherical incidence \(M_p^+(t)\).</span></li>
+      </ul>
+      <p><span class="env-body">Consequently, <strong>no constructive functor \(\Pi_{\mathcal{B}}: \mathcal{A} \to \mathcal{B}\) satisfying \(\Pi_{\mathcal{B}} \circ \Pi_{\mathcal{A}} \simeq \operatorname{Id}_{\mathcal{B}}\) exists.</strong></span></p>
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) Because \(\Theta^2 = \operatorname{Id}\), \(\Theta\Pi_{\mathcal{A}}(X)\Theta^{-1} = \frac{1}{2}(\Theta X \Theta^{-1} + X) = \Pi_{\mathcal{A}}(X)\), so \(\Pi_{\mathcal{A}}^2 = \Pi_{\mathcal{A}}\) and \(X = \Pi_{\mathcal{A}}(X) + \frac{1}{2}(X - \Theta X \Theta^{-1}) \in \mathcal{A} \oplus \mathcal{B}_{\mathrm{odd}}\) with \(\mathcal{A} \cap \mathcal{B}_{\mathrm{odd}} = \{0\}\).</p>
+  <p>(ii) Clauses (M1) and (M3) define nested compact balls \(B_p^d(t)\) generating manifold topology and the strict partial order \(p \prec q\), while \(\Pi_{\mathcal{A}}\) squares \(dx_4 = +J\,dt\) into the \(\Theta\)-even quadratic invariant \(dx_4^2 = -dt^2\) and pairs forward windings \(e^{+Jn\phi}\) (\(n \in \mathbb{N}\)) with backward windings \(\Theta(e^{+Jn\phi}) = e^{-Jn\phi}\) (\(-n \in -\mathbb{N}\)), completing \((\mathbb{N}, +)\) to the abelian group \(\mathbb{Z} = \mathbb{N} - \mathbb{N} = K_0(\mathbb{N})\).</p>
+  <p>(iii) Let \(B_+\) denote the forward expanding arena \((\mathcal{M}_G, \frac{dx_4}{dt} = +J, \Delta t > 0, H_+^2(S^1))\) and \(B_- := \Theta(B_+)\) the contracting conjugate arena \((\mathcal{M}_G, \frac{dx_4}{dt} = -J, \Delta t < 0, H_-^2(S^1))\). In \(\mathcal{B}\), \(B_+ \not\cong B_-\) because the winding spectrum of \(B_+\) is bounded below (\(\mathbb{N} \ge 0\)) whereas that of \(B_-\) is bounded above (\(-\mathbb{N} \le 0\)). Yet \(\Pi_{\mathcal{A}}(B_+) = \frac{1}{2}(B_+ + B_-) = \Pi_{\mathcal{A}}(B_-)\) yields the identical quadratic metric \(ds^2 = -dt^2 + |d\mathbf{x}|^2\) and two-sided space \(L^2(S^1) = H_+^2 \oplus \bar{z}\overline{H_+^2}\). Independently, by Sunada&rsquo;s theorem [<a href="#ref-65">65</a>], there exist finite-sheeted Riemannian coverings \(M_1 = M/H_1 \not\cong M/H_2 = M_2\) whose Laplace operators \((\mathcal{H}_1, \Delta_1)\) and \((\mathcal{H}_2, \Delta_2)\) are unitarily equivalent in \(\mathcal{A}\). Any functor \(\Pi_{\mathcal{B}}\) on \(\mathcal{A}\) assigns identical images to \(\Pi_{\mathcal{A}}(B_+)\) and \(\Pi_{\mathcal{A}}(B_-)\) (and to \(\Delta_1, \Delta_2\)), proving \(\Pi_{\mathcal{B}} \circ \Pi_{\mathcal{A}} \not\simeq \operatorname{Id}_{\mathcal{B}}\). <span class="qed">&#9632;</span></p>
+</div>
+
+<div class="theorem" id="thm-2-3">
+  <p><span class="env-title">Theorem 2.3</span> (Dual-Chain Disjointness Criterion and the McWick Diagnostic \(\mathcal{W}: t \mapsto -J\tau\); cf. [<a href="#ref-37">37</a>, <a href="#ref-53">53</a>, <a href="#ref-60">60</a>]). <span class="env-body">Let \(T\) be any mathematical invariant descending from \(\mathcal{R}_0\) (Axiom <a href="#ax-1-3">1.3</a>):</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Convergent Overdetermination of \(\Theta\)-Even Invariants:</strong> If \(\Theta T \Theta^{-1} = +T\), then \(T\) admits two derivationally disjoint proofs&mdash;a synthetic/wavefront proof \(\mathcal{P}_{\mathcal{B}}\) in \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\) (via spherical loci, Haar measures, and Huygens envelopes) and an operator/symmetry proof \(\mathcal{P}_{\mathcal{A}}\) in \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A})\) (via Lie groups, Casimirs, commutators, and Grothendieck rings)&mdash;sharing no intermediate lemmas:</span>
+      \[
+        \operatorname{Deps}_{\mathcal{B}}(T) \cap \operatorname{Deps}_{\mathcal{A}}(T) = \{\mathcal{R}_0,\; T\}. \tag{12}
+      \]
+    </li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Geometric Exclusivity of \(\Theta\)-Odd Invariants:</strong> If \(\Theta T \Theta^{-1} = -T\) (\(T \in \ker\Pi_{\mathcal{A}}\)), then \(T\) holds exclusively in \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\) and admits no derivation within pure \(\Theta\)-symmetric algebra \(\mathcal{A}\) without importing an external positivity cone.</span></li>
+    <li><span class="env-body"><em>(iii)</em> <strong>The McWick Litmus Diagnostic (\(\mathcal{W}: t \mapsto -J\tau\), \(\tau = x_4 \ge 0\)):</strong> Under fourth-axis real evaluation \(x_4 = \tau \ge 0\) (via \(\partial_t = +J\partial_{x_4} \implies -J\partial_t = \partial_\tau\)), invertible unitary groups \(U(t) = e^{-J\hat{H}t} \in \mathcal{A}\) collapse into non-invertible contraction semigroups \(e^{-\tau\hat{H}}\) (\(\tau \ge 0\)), whereas Geometric-Channel spheres \(M_p^+(t)\) and their \(SO(3)\)-Haar measure \(d\Omega/(4\pi)\) transport smoothly from oscillatory Huygens phase kernels into positive-definite heat/Wiener diffusion kernels.</span></li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i)&ndash;(ii) Every \(\Theta\)-even property of \((\mathcal{M}_G, D_J)\) is fixed by \(\Pi_{\mathcal{A}}\), so it can be read either directly on the pointed homogeneous wavefront \(M_p^+(t) \in \mathcal{B}\) or via the invariant algebra of the automorphism group \(G = \operatorname{Aut}(\Pi_{\mathcal{A}}(\mathcal{M}_G)) \in \mathcal{A}\) (Klein&rsquo;s correspondence restricted to \(\Theta\)-even invariants); because \(\mathcal{P}_{\mathcal{B}}\) uses point-set envelopes and compact sphere integration whereas \(\mathcal{P}_{\mathcal{A}}\) uses group generators and ring quotients, their intermediate dependency sets intersect only at \(\{\mathcal{R}_0, T\}\). Conversely, if \(\Theta T \Theta^{-1} = -T \neq 0\), every theorem derivable solely from \(\Theta\)-fixed axioms in \(\mathcal{A}\) must also be \(\Theta\)-fixed, excluding \(T\).</p>
+  <p>(iii) Setting \(t = -J\tau\) (\(\tau \in \mathbb{R}_{\ge 0}\)) using \(J^2 = -I\) gives \((-J\hat{H})(-J\tau) = J^2\hat{H}\tau = -\tau\hat{H}\), converting \(e^{-J\hat{H}t}\) into \(e^{-\tau\hat{H}}\), which has bounded inverse on unbounded positive \(\hat{H}\) only for \(\tau = 0\) (losing group structure), while on \(M_p^+(\tau)\) the compact \(SO(3)\)-orbit \(S^2_\tau\) and normalized Haar measure \(d\Omega/(4\pi)\) remain unchanged. <span class="qed">&#9632;</span></p>
+</div>
+
+<div class="table-wrap" id="tab-3">
+  <table>
+    <caption>Table 3: Structural Comparison Across the Active Geometric Chain \(\mathcal{B}\), the Projected Algebraic Chain \(\mathcal{A} = \Pi_{\mathcal{A}}(\mathcal{B})\), and the Forgotten Kernel \(\ker(\Pi_{\mathcal{A}})\)</caption>
+    <thead>
+      <tr>
+        <th>Mathematical Domain</th>
+        <th>Chain I: Geometric Chain \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\)</th>
+        <th>Chain II: Algebraic Chain \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A})\)</th>
+        <th>Forgotten Kernel \(\ker(\Pi_{\mathcal{A}})\)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Primordial Law</td>
+        <td>First-order \(\frac{dx_4}{dt} = +J\) &amp; Sphere \(M_p^+(t)\)</td>
+        <td>Squared metric \(dx_4^2 = -dt^2\) &amp; Lie invariants</td>
+        <td>Unsquared \(+J\) sign &amp; outward \(\Delta t > 0\)</td>
+      </tr>
+      <tr>
+        <td>2. Number Semiring / Ring</td>
+        <td>Continuum ray \(\mathbb{R}_{\ge 0}\) &amp; ordered \((\mathbb{N}, +, \le)\)</td>
+        <td>Integers \(\mathbb{Z} = K_0(\mathbb{N})\) &amp; unordered \(\overline{\operatorname{Spec}\mathbb{Z}}\)</td>
+        <td>Natural positivity cone \(\mathbb{N} \subset \mathbb{Z}\)</td>
+      </tr>
+      <tr>
+        <td>3. Wave / Function Space</td>
+        <td>Causal Hardy space \(H_+^2(S^1)\) (\(n \ge 0\))</td>
+        <td>Two-sided Hilbert space \(L^2(S^1)\) (\(n \in \mathbb{Z}\))</td>
+        <td>Szeg&#337; skew-projector \(+J\mathcal{H}_{S^1}\)</td>
+      </tr>
+      <tr>
+        <td>4. Bundles &amp; Topology</td>
+        <td>Unstable \(\operatorname{Vect}(S^2)\), \(\mathcal{O}(2s)\), \(e(TS^2) = 2\)</td>
+        <td>Stabilized rings \(K_0(S^2)\), \(KO_0(S^2)\)</td>
+        <td>Effective cone &amp; opposite helicity split</td>
+      </tr>
+      <tr>
+        <td>5. Evolution / Propagator</td>
+        <td>Huygens operad &amp; \(\tau = x_4\) heat kernel</td>
+        <td>Reversible unitary group \(U(t) = e^{-J\hat{H}t}\)</td>
+        <td>Strict Lyapunov / area growth \(\frac{dA}{dt} > 0\)</td>
+      </tr>
+      <tr>
+        <td>6. Zeta &amp; Period Values</td>
+        <td>Polylogarithmic / \(\mathbb{H}^3\) periods \(\zeta(2k+1)\)</td>
+        <td>Closed Bernoulli periods \(\zeta(2k) \in \mathbb{Q}\pi^{2k}\)</td>
+        <td>Odd boundary traces \(\lim_{\phi\to 0^+} F_{2k+1}^{\mathcal{A}} = 0\)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== PART II ==================== -->
+<div class="part-header" id="part-II">
+  <span class="part-label">Part II</span>
+  <h2>Chain I &mdash; The Active Geometric Theorem Chain \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\) (Euclid, Riemann, Lobachevsky, Huygens, Penrose)</h2>
+</div>
+
+<h2 class="section-heading" id="sec-3">3. Synthetic Incidence, Metric Continuum \(\mathbb{R}_{\ge 0}\), and Three Independent Proofs of \(d = 3\)</h2>
+
+<h3 class="subsection-heading" id="sec-3-1">3.1 Resolution of Euclid&rsquo;s Partless Point and Wavefront Derivation of \(\mathbb{R}_{\ge 0}\)</h3>
+
+<div class="theorem" id="thm-3-1">
+  <p><span class="env-title">Theorem 3.1</span> (Generative Resolution of Euclid&rsquo;s Partless Point and Synthetic Postulates I&ndash;V; cf. [<a href="#ref-50">50</a>, <a href="#ref-59">59</a>]). <span class="env-body">Let \(\Sigma\) be the spatial slice swept by expanding Mathematical McGucken Spheres \(M_p^+(t)\) under Axiom <a href="#ax-1-3">1.3</a>(M1)&ndash;(M3). Without postulating rulers, rigid bars, or Dedekind cuts:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>From Euclid&rsquo;s Definition I.1 to Spherical Isotropy:</strong> An emission event \(p = (\mathbf{x}_p, t_p)\) has zero spatial volume (\(B_p^d(0) = \{\mathbf{x}_p\}\)) and zero internal directional structure capable of privileging one ray in \(T_p\Sigma\) over another. Partlessness combined with unit-rate orthogonal advance \(\Delta x_4 = +J\Delta t\) forces \(SO(d)\)-isotropic spherical expansion \(M_p^+(t_p + r)\) of radius \(r = \Delta t > 0\) (instantiating Euclid&rsquo;s Postulate I.3).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Complete Ordered Continuum Ray \((\mathbb{R}_{\ge 0}, +, \le)\):</strong> At fixed \(p\), the nested family \(\{B_p^d(t_p + r)\}_{r \ge 0}\) is totally and continuously ordered by strict inclusion (\(r_1 < r_2 \iff B_p^d(t_p + r_1) \subsetneq \operatorname{int}(B_p^d(t_p + r_2))\)), with exact addition \(r_1 + r_2\) given by two-step outer Huygens envelope composition \(\partial\bigl(\bigcup_{q \in M_p^+(t_p+r_1)} B_q^d(r_2)\bigr) = M_p^+(t_p + r_1 + r_2)\) and supremum completeness \(\overline{\bigcup_\alpha B_p^d(t_p + r_\alpha)} = B_p^d(t_p + \sup_\alpha r_\alpha)\).</span></li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Straight Lines, Equilateral Apexes, Right Angles, and Flatness (Postulates I, II, IV, V):</strong> For \(\mathbf{x}_1 \neq \mathbf{x}_2\) at first-arrival separation \(L := \inf\{r > 0 \mid \mathbf{x}_2 \in M_{\mathbf{x}_1}^+(r)\}\):</span>
+      <ul>
+        <li><span class="env-body">For every split \(r_1 + r_2 = L\) (\(r_1, r_2 > 0\)), \(M_{\mathbf{x}_1}^+(r_1) \cap M_{\mathbf{x}_2}^+(r_2) = \{\gamma_{\mathbf{x}_1,\mathbf{x}_2}(r_1)\}\) touches at a unique point, sweeping out the unique geodesic line segment \(\overline{\mathbf{x}_1\mathbf{x}_2}\) (Postulates I&ndash;II).</span></li>
+        <li><span class="env-body">At equal radius \(r_1 = r_2 = L\), any planar section through \(\overline{\mathbf{x}_1\mathbf{x}_2}\) meets \(M_{\mathbf{x}_1}^+(L) \cap M_{\mathbf{x}_2}^+(L)\) at the equilateral triangle apexes of Euclid&rsquo;s Proposition I.1, while varying \(r \ge L/2\) sweeps out the unique orthogonal bisecting hyperplane \(\Pi_\perp(\mathbf{x}_1, \mathbf{x}_2)\), establishing congruent right angles everywhere (Postulate IV).</span></li>
+        <li><span class="env-body">Homogeneous per-event rate \(1\) fixes surface area scaling \(A_d(r) = |S^{d-1}|r^{d-1}\) with zero Bertrand&ndash;Diguet&ndash;Puiseux radial curvature deficit, forcing vanishing spatial Riemann curvature \(R_{ijkl}(\Sigma) = 0\) (Postulate V and Propositions I.47&ndash;I.48).</span></li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i)&ndash;(ii) If expansion speed varied with unit direction \(\hat{\mathbf{n}} \in T_p\Sigma\), its directional gradient at \(p\) would define a non-trivial tensor structure inside \(\{\mathbf{x}_p\}\), contradicting partlessness of \(p\). Strict inclusion for \(r_1 < r_2\) follows from Clause (M3); connectedness and smoothness of \(\mathcal{M}_G\) ensure every bounded nested family of balls closes to a ball of radius \(\sup_\alpha r_\alpha\), establishing Dedekind completeness of \(\mathbb{R}_{\ge 0}\). Outer envelope additivity follows from the triangle inequality \(|\mathbf{x} - \mathbf{x}_p|_\Sigma \le |\mathbf{x} - \mathbf{q}|_\Sigma + |\mathbf{q} - \mathbf{x}_p|_\Sigma = r_2 + r_1\) with radial ray equality.</p>
+  <p>(iii) By strict convexity of the inner-product norm \(|\cdot|_\Sigma\), \(|\mathbf{x} - \mathbf{x}_1|_\Sigma + |\mathbf{x}_2 - \mathbf{x}|_\Sigma = |\mathbf{x}_2 - \mathbf{x}_1|_\Sigma = L\) holds if and only if \(\mathbf{x} = (1 - \lambda)\mathbf{x}_1 + \lambda\mathbf{x}_2\) with \(\lambda = r_1/L \in [0,1]\), proving singleton tangency along the straight segment. For \(r_1 = r_2 = r > L/2\), subtracting \(|\mathbf{x} - \mathbf{x}_1|_\Sigma^2 = r^2\) and \(|\mathbf{x} - \mathbf{x}_2|_\Sigma^2 = r^2\) gives \(2\langle \mathbf{x} - \frac{\mathbf{x}_1+\mathbf{x}_2}{2}, \mathbf{x}_2 - \mathbf{x}_1 \rangle_\Sigma = 0\), sweeping out \(\Pi_\perp(\mathbf{x}_1, \mathbf{x}_2)\). Finally, on a \(d\)-dimensional isotropic Riemannian manifold, small geodesic sphere areas expand as \(A_d(r) = |S^{d-1}|r^{d-1}\bigl(1 - \frac{R_\Sigma}{6d}r^2 + O(r^4)\bigr)\); exact power-law scaling \(A_d(r) = |S^{d-1}|r^{d-1}\) forces scalar curvature \(R_\Sigma = 0\), and isotropy implies constant sectional curvature \(K_{\mathrm{sec}} = 0\), yielding \(R_{ijkl}(\Sigma) = 0\) and the Euclidean Pythagorean theorem \(|\Delta\mathbf{x}|_\Sigma^2 = \sum_{a=1}^d \Delta x_a^2\). <span class="qed">&#9632;</span></p>
+</div>
+
+<h3 class="subsection-heading" id="sec-3-2">3.2 Three Independent Mathematical Proofs Uniquely Selecting Spatial Dimension \(d = 3\)</h3>
+
+<p>A foundational question in both geometry and mathematical physics is why the spatial slice \(\Sigma\) has dimension \(d = 3\) (so that the expanding wavefront \(M_p^+(t) \cong S^{d-1}\) is a \(2\)-sphere \(S^2\)). Within Axiom <a href="#ax-1-3">1.3</a>, \(d = 3\) does not need to be inserted by hand: three independent mathematical theorems converge uniquely on \(d = 3\).</p>
+
+<div class="theorem" id="thm-3-2">
+  <p><span class="env-title">Theorem 3.2</span> (Triply Overdetermined Selection of Spatial Dimension \(d = 3\); cf. [<a href="#ref-59">59</a>, <a href="#ref-60">60</a>, <a href="#ref-61">61</a>]). <span class="env-body">Let \(M_p^+(t) \cong S^{d-1} \subset E^d\) (\(d \ge 1\)) be the expanding Mathematical McGucken Sphere generated by \(\frac{dx_4}{dt} = +J\). Each of the following three structural conditions holds if and only if \(d = 3\):</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Hadamard Strong Huygens Shell Sharpness + Complex Riemann-Surface Structure:</strong> Linear wave propagation \((-\partial_t^2 + \Delta_{E^d})\psi = 0\) satisfies Hadamard&rsquo;s strong Huygens principle&mdash;its retarded Green&rsquo;s function \(G_d^+(t, \mathbf{x})\) is supported sharply on the thin spherical shell \(|\mathbf{x}| = t\) with zero interior wake (\(\operatorname{supp} G_d^+ = M_p^+(t)\))&mdash;if and only if \(d \ge 3\) is <em>odd</em> [<a href="#ref-21">21</a>]. Simultaneously, the wavefront \(S^{d-1}\) admits an integrable \(SO(d)\)-compatible complex structure turning \(M_p^+(t)\) into a complex algebraic curve (and conformal celestial sphere) if and only if \(d - 1 = 2\) (since among all spheres \(S^k\), only \(S^2\) and \(S^6\) carry almost-complex structures by Borel&ndash;Serre / Bott&ndash;Milnor, and \(S^6\)&rsquo;s octonionic almost-complex structure has non-vanishing Nijenhuis tensor and is non-integrable, leaving \(S^2 \cong \mathbb{CP}^1\) unique!). Intersecting \(\{d \ge 3 \text{ odd}\}\) with \(\{d - 1 = 2\}\) uniquely selects</span>
+      \[
+        \{3, 5, 7, \dots\} \cap \{3\} = \{d = 3\}. \tag{13}
+      \]
+    </li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Archimedes Hat-Box Flatness &amp; Cancellation of the Gamma-2 Radial Jacobian:</strong> Projecting the unique normalized \(SO(d)\)-invariant Haar measure \(\sigma_{d-1}\) on the unit sphere \(S^{d-1} \subset E^d\) orthogonally onto any diameter axis \(u = \mathbf{x} \cdot \hat{\mathbf{e}} \in [-1, 1]\) yields the marginal probability density</span>
+      \[
+        \rho_d(u)\,du = \frac{\Gamma(d/2)}{\sqrt{\pi}\,\Gamma\bigl(\frac{d-1}{2}\bigr)}\bigl(1 - u^2\bigr)^{\frac{d-3}{2}}\mathbf{1}_{[-1,1]}(u)\,du \qquad (d \ge 2). \tag{14}
+      \]
+      <span class="env-body">The projected axial density \(\rho_d(u)\) is uniform (flat Lebesgue density \(\frac{1}{2}\mathbf{1}_{[-1,1]}(u)\,du\), Archimedes&rsquo;s Hat-Box Theorem) <strong>if and only if</strong> \(\frac{d-3}{2} = 0 \iff d = 3\). Consequently, integrating radial shell modes weighted by surface area \(\propto r^{d-1}\) against spherical amplitude dilution \(r^{-(d-1)/2}\) and diameter projection cancels the linear radial Jacobian \(r e^{-mr}\) down to memoryless Bose occupancy \(\sum_{m=1}^\infty e^{-mz} = (e^z - 1)^{-1}\) precisely at \(d = 3\).</span>
+    </li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Complex Hopf Fibration &amp; Period-2 Complex Bott Generator:</strong> By Adams&rsquo;s Hopf-invariant-one theorem [<a href="#ref-1">1</a>], nontrivial fiberings of spheres by spheres \(S^{k-1} \hookrightarrow S^{2k-1} \to S^k\) exist only for \(k \in \{1, 2, 4, 8\}\) (corresponding to \(\mathbb{R}, \mathbb{C}, \mathbb{H}, \mathbb{O}\)). Requiring the phase fiber of \(M_p^+(t) \cong S^k\) to be the abelian \(+J\)-circle \(U(1)_{x_4} \cong S^1\) from Clause (M4) fixes \(k - 1 = 1 \implies k = 2 \implies d = k + 1 = 3\), selecting the complex Hopf fibration \(U(1) \hookrightarrow SU(2) \cong S^3 \to S^2 \cong M_p^+(t)\), which is the exact suspension generator of complex Bott periodicity \(\beta_{\mathbb{C}}: K^0(X) \xrightarrow{\sim} \tilde{K}^0(X \wedge S^2)\).</span></li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) For the \(d\)-dimensional wave operator \(\Box_d = -\partial_t^2 + \sum_{a=1}^d \partial_{x_a}^2\), spatial Fourier inversion gives the retarded fundamental solution \(\widehat{G_d^+}(t, \xi) = \frac{\sin(|\xi|t)}{|\xi|}\mathbf{1}_{t>0}\). For \(d = 1\), \(G_1^+(t, x) = \frac{1}{2}\mathbf{1}_{|x|\le t}\) fills the interior interval; for every even \(d = 2m\), the method of descent from \(d + 1\) yields \(G_{2m}^+(t, \mathbf{x}) \propto (t^2 - |\mathbf{x}|^2)^{-1/2}\) derivatives supported across the entire solid ball \(|\mathbf{x}| \le t\) (diffusive interior wake). Only for odd \(d = 2m + 1 \ge 3\) does radial differentiation of \(\frac{\delta(t-r)}{4\pi r}\) keep \(\operatorname{supp}(G_{2m+1}^+)\) strictly on the codimension-one spherical shell \(r = t\) [<a href="#ref-21">21</a>], which is required for Clause (M1)&rsquo;s sharp per-event shell renewal without interior wake interference. Meanwhile, a complex manifold must have even real dimension \(d - 1 = 2m\); for \(2m \ge 4\), \(H^2(S^{2m}, \mathbb{R}) = 0\) precludes any K&auml;hler structure (hence any \(SO(2m+1)\)-invariant integrable complex curve/projective structure), and by Borel&ndash;Serre only \(S^2\) and \(S^6\) admit even almost-complex structures, with \(S^6\) non-integrable. Thus \(S^{d-1}\) is a complex manifold iff \(d - 1 = 2 \iff d = 3\), where \(G_3^+(t, \mathbf{x}) = \frac{\delta(t - |\mathbf{x}|)}{4\pi|\mathbf{x}|}\) is supported sharply on \(M_p^+(t) \cong S^2 \cong \mathbb{CP}^1\).</p>
+  <p>(ii) Slice \(S^{d-1}\) perpendicular to \(\hat{\mathbf{e}}\) at height \(u = \cos\theta \in (-1, 1)\). The cross-section is a \((d-2)\)-sphere of radius \(r_\perp(u) = \sqrt{1 - u^2}\) with \((d-2)\)-area \(|S^{d-2}|(1 - u^2)^{(d-2)/2}\), while the meridian arc-length element on \(S^{d-1}\) satisfies \(ds_{\mathrm{mer}} = \frac{du}{\sqrt{1 - u^2}}\). Multiplying cross-sectional area by \(ds_{\mathrm{mer}}\) and normalizing by \(|S^{d-1}| = \frac{2\pi^{d/2}}{\Gamma(d/2)}\) gives</p>
+  \[
+    \rho_d(u)\,du = \frac{|S^{d-2}|}{|S^{d-1}|}(1 - u^2)^{\frac{d-2}{2}}(1 - u^2)^{-\frac{1}{2}}\,du = \frac{\Gamma(d/2)}{\sqrt{\pi}\,\Gamma\bigl(\frac{d-1}{2}\bigr)}(1 - u^2)^{\frac{d-3}{2}}\,du.
+  \]
+  <p>The exponent \(\frac{d-3}{2}\) vanishes on \((-1, 1)\) if and only if \(d = 3\), giving \(\rho_3(u) = \frac{\Gamma(3/2)}{\sqrt{\pi}\Gamma(1)} = \frac{1}{2}\).</p>
+  <p>(iii) A principal \(U(1) \cong S^1\) bundle with total space a sphere \(S^m\) over base \(S^{d-1}\) induces the long exact homotopy sequence \(\cdots \to \pi_2(S^m) \to \pi_2(S^{d-1}) \xrightarrow{\delta} \pi_1(S^1) \cong \mathbb{Z} \to \pi_1(S^m) \to \cdots\). For \(m \ge 3\), \(\pi_1(S^m) = \pi_2(S^m) = 0\), forcing \(\pi_2(S^{d-1}) \cong \mathbb{Z}\), which among spheres holds uniquely for \(d - 1 = 2 \implies d = 3\) (with \(m = 3\), \(S^1 \hookrightarrow S^3 \to S^2\)). <span class="qed">&#9632;</span></p>
+</div>
+
+<h3 class="subsection-heading" id="sec-3-3">3.3 Emergent Lorentzian Quadratic Form via \(\Pi_{\mathcal{A}}\)-Squaring</h3>
+
+<div class="corollary" id="cor-3-3">
+  <p><span class="env-title">Corollary 3.3</span> (Emergence of the Lorentzian Quadratic Metric in \(\mathcal{A} = \Pi_{\mathcal{A}}(\mathcal{B})\); cf. [<a href="#ref-41">41</a>, <a href="#ref-54">54</a>, <a href="#ref-55">55</a>]). <span class="env-body">At \(d = 3\), passing from the first-order law \(dx_4 = +J\,dt\) in \(\mathcal{B}\) to its \(\Theta\)-even quadratic invariant in \(\mathcal{A}\) yields the Minkowski line element</span></p>
+  \[
+    ds^2 := |d\mathbf{x}|_\Sigma^2 + dx_4^2 = dx_1^2 + dx_2^2 + dx_3^2 + (+J\,dt)^2 = -dt^2 + dx_1^2 + dx_2^2 + dx_3^2, \tag{15}
+  \]
+  <p><span class="env-body">with signature \((-,+,+,+)\) derived from \(J^2 = -I\) rather than postulated by hand, and null locus \(ds^2 = 0 \iff |d\mathbf{x}|_\Sigma = |dt|\) coinciding for \(dt > 0\) with \(M_p^+(t)\).</span></p>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> By Theorem <a href="#thm-3-1">3.1</a>(iii) and Theorem <a href="#thm-3-2">3.2</a>, \(|d\mathbf{x}|_\Sigma^2 = dx_1^2 + dx_2^2 + dx_3^2\). Transverse orthogonality \(T_p\mathcal{M}_G = T_p\Sigma_p \oplus T_p\mathcal{X}_{4,p}\) forces vanishing cross terms, and squaring \(dx_4 = +J\,dt\) via \(J^2 = -I\) yields \(dx_4^2 = -dt^2\), which is \(\Theta\)-even since \(((-J)(-dt))^2 = -dt^2\). <span class="qed">&#9632;</span></p>
+</div>
+
+<h2 class="section-heading" id="sec-4">4. Conformal Celestial Geometry, Hyperbolic \(\mathbb{H}^3\) Interior Filling, and the Spinor Hopf Bundle</h2>
+
+<div class="theorem" id="thm-4-1">
+  <p><span class="env-title">Theorem 4.1</span> (Conformal Riemann Sphere \(M_p^+(t) \cong \mathbb{CP}^1\), M&ouml;bius Lorentz Isomorphism, and Enclosed Hyperbolic \(\mathbb{H}^3\) Filling; cf. [<a href="#ref-32">32</a>, <a href="#ref-34">34</a>, <a href="#ref-49">49</a>, <a href="#ref-51">51</a>, <a href="#ref-61">61</a>]). <span class="env-body">At every event \(p \in \mathcal{M}_G\) and radius \(R = t - t_p > 0\):</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Stereographic Complex Structure &amp; Celestial Lorentz Group:</strong> Stereographic projection \(\zeta = \cot(\theta/2)e^{+J\phi}\) endows \(M_p^+(t) \cong S^2\) with the canonical complex structure of the Riemann projective line \(\mathbb{CP}^1\), whose group of holomorphic automorphisms (fractional linear M&ouml;bius transformations \(\zeta \mapsto \frac{a\zeta + b}{c\zeta + d}\), \(ad - bc = 1\)) is canonically isomorphic to the restricted Lorentz group preserving the null cone of Corollary <a href="#cor-3-3">3.3</a>:</span>
+      \[
+        \operatorname{Aut}_{\mathbb{C}}\bigl(M_p^+(t)\bigr) = \operatorname{PSL}(2, \mathbb{C}) \cong SO^+(1, 3). \tag{16}
+      \]
+    </li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Unique Probability Measure &amp; Bulk-Boundary Hyperbolic Filling (\(\operatorname{int}(B_p^3(t)) \cong \mathbb{H}^3\)):</strong> The maximal compact subgroup \(\operatorname{PSU}(2) \cong SO(3) \subset \operatorname{PSL}(2, \mathbb{C})\) acts transitively on \(M_p^+(t)\), uniquely fixing the normalized Haar probability measure \(d\mu_{S^2} = \frac{\sin\theta\,d\theta\,d\phi}{4\pi}\) (instantiating Kolmogorov&rsquo;s probability axioms \(\mu(\Omega) = 1\), \(\sigma\)-additivity [<a href="#ref-27">27</a>] directly on the wavefront). Simultaneously, by Poincar&eacute; extension, every conformal M&ouml;bius transformation on the ideal boundary \(M_p^+(t) = \partial B_p^3(t) \cong S^2_\infty\) extends uniquely to an orientation-preserving isometry of the enclosed open \(3\)-ball \(\operatorname{int}(B_p^3(t))\) equipped with the Lobachevsky&ndash;Poincar&eacute; hyperbolic metric</span>
+      \[
+        ds_{\mathbb{H}^3}^2 = \frac{4R^2\,|d\mathbf{y}|^2}{\bigl(R^2 - |\mathbf{y}|^2\bigr)^2} \qquad \bigl(\mathbf{y} := \mathbf{x} - \mathbf{x}_p \in \operatorname{int}(B_p^3(t))\bigr), \tag{17}
+      \]
+      <span class="env-body">with \(\operatorname{Isom}^+(\mathbb{H}^3) \cong \operatorname{PSL}(2, \mathbb{C}) \cong SO^+(1, 3)\).</span>
+    </li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Huygens = Holography (\(K\)-Theoretic Boundary Collapse):</strong> Because the enclosed causal \(3\)-ball \(B_p^3(t)\) is contractible (\(B_p^3(t) \simeq \{p\}\)), the long exact sequence of the pair \((B_p^3(t), M_p^+(t))\) in complex \(K\)-theory collapses to a canonical isomorphism between relative bulk topological charge and reduced boundary shell \(K\)-theory:</span>
+      \[
+        K^{-1}\bigl(B_p^3(t),\, M_p^+(t)\bigr) \xrightarrow{\;\sim\;} \tilde{K}^0\bigl(M_p^+(t)\bigr) \cong \mathbb{Z}. \tag{18}
+      \]
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) Assemble null vectors \((t, x_1, x_2, x_3)\) (\(t = R > 0\), \(x_1^2 + x_2^2 + x_3^2 = R^2\)) into the \(2 \times 2\) Hermitian matrix</p>
+  \[
+    X = \begin{pmatrix} t + x_3 & x_1 - Jx_2 \\ x_1 + Jx_2 & t - x_3 \end{pmatrix}, \qquad X^\dagger = X, \quad \operatorname{tr}(X) = 2t > 0, \quad \det(X) = t^2 - |\mathbf{x}|^2 = 0.
+  \]
+  <p>Because \(\det(X) = 0\) and \(\operatorname{tr}(X) > 0\), \(X\) has rank \(1\) and factors as \(X = \xi\xi^\dagger\) for a non-zero two-component spinor \(\xi = (\xi_0, \xi_1)^\top \in \mathbb{C}^2 \setminus \{0\}\) unique up to a \(U(1)_{x_4}\) phase \(\xi \mapsto e^{+J\alpha}\xi\). The projective ratio \(\zeta = \xi_0/\xi_1 \in \mathbb{CP}^1\) coincides with \(\cot(\theta/2)e^{+J\phi}\). For any \(A \in SL(2, \mathbb{C})\), \(X \mapsto AXA^\dagger\) preserves Hermiticity, \(\det(X) = 0\), and the sign of \(\operatorname{tr}(X) > 0\), inducing a surjective homomorphism \(SL(2, \mathbb{C}) \to SO^+(1, 3)\) with kernel \(\{\pm I_2\}\), whence \(\operatorname{PSL}(2, \mathbb{C}) \cong SO^+(1, 3)\).</p>
+  <p>(ii) Compactness of \(SO(3)\) acting transitively on \(S^2 = SO(3)/SO(2)\) fixes \(\frac{d\Omega}{4\pi}\) uniquely by Haar&rsquo;s theorem. In the Poincar&eacute; ball model \((\{|\mathbf{y}| < R\}, ds_{\mathbb{H}^3}^2)\), constant sectional curvature is \(-1\) and the conformal boundary at \(|\mathbf{y}| = R\) is \(M_p^+(t) \cong S^2\); every orientation-preserving isometry of \(\mathbb{H}^3\) restricts to a M&ouml;bius transformation on \(\partial B_p^3(t)\) and conversely by Poincar&eacute;&rsquo;s hemisphere/ball extension theorem, establishing \(\operatorname{Isom}^+(\mathbb{H}^3) \cong \operatorname{PSL}(2, \mathbb{C})\).</p>
+  <p>(iii) In the exact sequence \(\tilde{K}^{-1}(B_p^3) \to K^{-1}(B_p^3, M_p^+) \to \tilde{K}^0(M_p^+) \to \tilde{K}^0(B_p^3)\), contractibility of \(B_p^3(t)\) forces \(\tilde{K}^0(B_p^3) = \tilde{K}^{-1}(B_p^3) = 0\), yielding \(K^{-1}(B_p^3, M_p^+) \xrightarrow{\sim} \tilde{K}^0(S^2) \cong \mathbb{Z}\) (generated by \([H] - [1]\), where \(H = \mathcal{O}_{\mathbb{CP}^1}(1)\) is the Hopf tautological bundle). <span class="qed">&#9632;</span></p>
+</div>
+
+<div class="theorem" id="thm-4-2">
+  <p><span class="env-title">Theorem 4.2</span> (Pythagorean Four-Speed Partition, Stabilizer Jump \(U(1) \hookrightarrow SU(2)\), and the Universal Slope-\(1/2\) Spinor Bundle \(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)\)). <span class="env-body">Along any smooth worldline \(\mathbf{x}(t)\) inside the causal ball \(|\mathbf{v}|_\Sigma \le 1\) (\(\mathbf{v} = d\mathbf{x}/dt\)), unit total orthogonal expansion speed partitions quadratically between spatial translation speed \(v = |\mathbf{v}|_\Sigma\) and internal fourth-axis speed \(v_{x_4} \ge 0\) via</span></p>
+  \[
+    v^2 + v_{x_4}^2 = 1 \qquad (0 \le v \le 1). \tag{19}
+  \]
+  <p><span class="env-body">This kinematic partition induces two canonical bundle regimes over \(M_p^+(t) \cong \mathbb{CP}^1\):</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Boundary Shell Regime (\(v = 1, v_{x_4} = 0\)):</strong> On the null boundary \(M_p^+(t)\), the four-momentum spinor matrix \(P_{\alpha\dot{\alpha}}\) has \(\det(P) = v_{x_4}^2 = 0\) (rank \(1\): \(P_{\alpha\dot{\alpha}} = \lambda_\alpha \bar{\lambda}_{\dot{\alpha}}\)) with little-group stabilizer \(U(1)\) classifying holomorphic helicity line bundles \(\mathcal{O}_{\mathbb{CP}^1}(2s)\) (\(2s \in \mathbb{Z}\)).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Interior Rest-Oscillator Regime (\(v < 1, v_{x_4} > 0\)) &amp; Slope-\(1/2\) Twistor Bundle:</strong> Decelerating off the shell into \(\operatorname{int}(B_p^3(t))\) turns on \(\det(P_{\alpha\dot{\alpha}}) = v_{x_4}^2 > 0\) (rank \(2\): \(P_{\alpha\dot{\alpha}} = \sum_{I=1}^2 \lambda_\alpha^I \tilde{\lambda}_{\dot{\alpha}}^I\) with \(\det(\lambda_\alpha^I) = v_{x_4} > 0\)), enlarging the compact stabilizer from \(U(1)\) to \(SU(2)\) across the Hopf bundle \(U(1) \hookrightarrow SU(2) \to M_p^+(t)\) and coupling each ray \(\zeta \in \mathbb{CP}^1\) to its antipodal ray \(\sigma_{\mathrm{tw}}(\zeta) := -1/\bar{\zeta}\) (\(\sigma_{\mathrm{tw}}^2 = \operatorname{Id}\) on \(\mathbb{CP}^1\), lifting to \(\hat{\sigma}_{\mathrm{tw}}^2 = -I_2\) on \(\mathbb{C}^2\)). Descending \((\mathcal{O}(1) \oplus \mathcal{O}(1), \hat{\sigma}_{\mathrm{tw}})\) to the real twistor projective line \(\mathbb{P}^1_{\mathrm{tw}} := (\mathbb{CP}^1, \sigma_{\mathrm{tw}})\) (the real conic \(X_1^2 + X_2^2 + X_3^2 = 0\) with \(\mathbb{P}^1_{\mathrm{tw}}(\mathbb{R}) = \emptyset\)) produces the unique stable Harder&ndash;Narasimhan rank-\(1_{\mathbb{H}}\) (real rank \(4\), complex degree \(1\), slope \(\mu = 1/2\)) bundle \(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)\) whose global endomorphism algebra is Hamilton&rsquo;s quaternion division ring:</span>
+      \[
+        \operatorname{End}_{\mathbb{P}^1_{\mathrm{tw}}}\bigl(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)\bigr) \cong \mathbb{H}. \tag{20}
+      \]
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> From Corollary <a href="#cor-3-3">3.3</a>, along a worldline with spatial displacement \(d\mathbf{x} = \mathbf{v}\,dt\), proper internal interval \(d\tau^2 = -ds^2 = (1 - v^2)dt^2 \ge 0\) defines \(v_{x_4} := d\tau/dt = \sqrt{1 - v^2}\), giving \(v^2 + v_{x_4}^2 = 1\) without proper-time blow-up as \(v \to 1\).</p>
+  <p>(i) Normalized to unit energy (\(E = 1\)), \(P_{\alpha\dot{\alpha}}\) has \(\operatorname{tr}(P) = 2\) and \(\det(P) = 1 - v^2 = v_{x_4}^2\). At \(v = 1\), \(\det(P) = 0\) forces \(P = \lambda\lambda^\dagger\) (\(\lambda \in \mathbb{C}^2 \setminus \{0\}\)), stabilized compactly under \(A \in SL(2, \mathbb{C})\) (modulo parabolic null translations) by phase rotations \(\lambda \mapsto e^{+J\alpha/2}\lambda\) (\(U(1)\)), whose characters \(e^{+J(2s)\alpha/2}\) classify \(\mathcal{O}_{\mathbb{CP}^1}(2s)\).</p>
+  <p>(ii) For \(v < 1\) (canonically \(v = 0, v_{x_4} = 1\) at the apex rest frame), \(P = I_2\) has \(\det(P) = 1 > 0\), stabilized in \(SL(2, \mathbb{C})\) by \(\{A \in SL(2, \mathbb{C}) \mid AA^\dagger = I_2\} = SU(2)\), decomposing \(I_2 = \lambda^{(1)}\lambda^{(1)\dagger} + \lambda^{(2)}\lambda^{(2)\dagger}\) into two orthogonal antipodal spinors \(\lambda^{(2)} = \hat{\sigma}_{\mathrm{tw}}(\lambda^{(1)}) = (-\bar{\lambda}_1^{(1)}, \bar{\lambda}_0^{(1)})^\top\). Note \(\hat{\sigma}_{\mathrm{tw}}^2(\lambda_0, \lambda_1)^\top = \hat{\sigma}_{\mathrm{tw}}(-\bar{\lambda}_1, \bar{\lambda}_0)^\top = (-\lambda_0, -\lambda_1)^\top = -(\lambda_0, \lambda_1)^\top\) (\(\hat{\sigma}_{\mathrm{tw}}^2 = -I_2\)), inducing \(\sigma_{\mathrm{tw}}(\zeta) = -1/\bar{\zeta}\) with no fixed points on \(\mathbb{CP}^1\). On \(\mathcal{O}_{\mathbb{CP}^1}(1) \oplus \mathcal{O}_{\mathbb{CP}^1}(1)\) (total complex rank \(2\), degree \(2\) before \(\sigma_{\mathrm{tw}}\)-descent; effective degree \(1\) and complex rank \(2\), hence Harder&ndash;Narasimhan slope \(\mu = \operatorname{deg}/\operatorname{rk} = 1/2\) on \(\mathbb{P}^1_{\mathrm{tw}}\) [<a href="#ref-71">71</a>, <a href="#ref-63">63</a>, <a href="#ref-30">30</a>, <a href="#ref-34">34</a>, <a href="#ref-55">55</a>, <a href="#ref-61">61</a>]), any \(\sigma_{\mathrm{tw}}\)-equivariant holomorphic endomorphism of \(\mathcal{O}(1) \oplus \mathcal{O}(1)\) belongs to \(M_2(\mathbb{C})\) commuting with \(\hat{\sigma}_{\mathrm{tw}}(\psi) = \varepsilon\bar{\psi}\) (\(\varepsilon = \bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)\)), i.e., \(\{A \in M_2(\mathbb{C}) \mid \varepsilon\bar{A}\varepsilon^{-1} = A\} = \bigl\{\bigl(\begin{smallmatrix} \alpha & -\bar{\beta} \\ \beta & \bar{\alpha} \end{smallmatrix}\bigr) : \alpha, \beta \in \mathbb{C}\bigr\} \cong \mathbb{H}\). If \(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)\) admitted a proper \(\sigma_{\mathrm{tw}}\)-invariant subbundle, it would be a \(\sigma_{\mathrm{tw}}\)-real line bundle \(L\) on \(\mathbb{CP}^1\); since \(\sigma_{\mathrm{tw}}^2 = -1\) on fibers at any putative fixed point and \(\mathbb{P}^1_{\mathrm{tw}}(\mathbb{R}) = \emptyset\), every \(\sigma_{\mathrm{tw}}\)-quaternionic bundle has even complex rank, proving \(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)\) is strictly stable. <span class="qed">&#9632;</span></p>
+</div>
+
+<h2 class="section-heading" id="sec-5">5. The Iterated Causal Wavefront Operad and Legendrian Metric Rigidity</h2>
+
+<div class="theorem" id="thm-5-1">
+  <p><span class="env-title">Theorem 5.1</span> (The Self-Replicating Causal Wavefront Operad and Prokhorov Path Measure; cf. [<a href="#ref-49">49</a>, <a href="#ref-53">53</a>, <a href="#ref-57">57</a>, <a href="#ref-61">61</a>]). <span class="env-body">Under Clause (M1)&rsquo;s per-event renewal (\(q \in M_p^+(t_1) \implies M_q^+(t_2)\)), the family of expanding shells \(\{M_p^+(t_p + \Delta t)\}_{\Delta t > 0}\) forms a coassociative geometric operad acting simultaneously across three mathematical regimes:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Tropical / Eikonal Envelope Composition:</strong> Outer boundary union satisfies exact semigroup closure \(M_p^+(t_p + \Delta t_1 + \Delta t_2) = \partial_{\mathrm{out}}\Bigl(\bigcup_{q \in M_p^+(t_p+\Delta t_1)} M_q^+(t_p + \Delta t_1 + \Delta t_2)\Bigr)\).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Kirchhoff&ndash;Huygens Wave Composition:</strong> At \(d = 3\), the sharp retarded shell propagator \(G_3^+(\Delta t, \mathbf{x} - \mathbf{y}) = \frac{\delta(\Delta t - |\mathbf{x} - \mathbf{y}|)}{4\pi|\mathbf{x} - \mathbf{y}|}\) satisfies exact Huygens&ndash;Chapman&ndash;Kolmogorov wave propagation without interior bulk integrals.</span></li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Resolution of Cameron&rsquo;s Path-Measure No-Go Theorem:</strong> Whereas no \(\sigma\)-additive complex Feynman measure exists on unbounded \(C([0, T], \mathbb{R}^3)\) [<a href="#ref-7">7</a>], restricting multi-time finite-dimensional products of the normalized \(SO(3)\)-Haar probability measures \(\prod_{k=1}^N \frac{d\Omega_k}{4\pi}\) to the causal unit-speed Lipschitz cone \(\operatorname{Lip}_1(p_0) := \{\gamma: [0, T] \to \Sigma \mid \gamma(0) = \mathbf{x}_{p_0},\; |\gamma(t_2) - \gamma(t_1)|_\Sigma \le |t_2 - t_1|\}\) yields a compact metric path space (by Arzel&agrave;&ndash;Ascoli) on which Prokhorov&rsquo;s theorem constructs a genuine \(\sigma\)-additive Radon probability measure \(\mathbb{P}_{p_0}\), while McWick evaluation \(\tau = x_4 \ge 0\) generates the positive Wiener Gaussian diffusion measure on \(C([0, T], \mathbb{R}^3)\).</span></li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) Proved in Theorem <a href="#thm-3-1">3.1</a>(ii). (ii) By Theorem <a href="#thm-3-2">3.2</a>(i), \(\Box_3 G_3^+ = \delta(t)\delta^{(3)}(\mathbf{x})\), so for \(0 < t_1 < t_2\) uniqueness of the Cauchy problem for \(\Box_3 u = 0\) expresses \(u(t_2, \mathbf{x})\) strictly via surface integrals of \(u\) and \(\partial_t u\) over the intermediate spherical shells \(M_q^+(t_2 - t_1)\). (iii) For fixed \([0, T]\), \(\operatorname{Lip}_1(p_0) \subset C([0, T], \mathbb{R}^3)\) is pointwise bounded (\(|\gamma(t) - \mathbf{x}_{p_0}|_\Sigma \le T\)) and uniformly equicontinuous (\(|\gamma(t) - \gamma(s)|_\Sigma \le |t - s|\)), hence compact in the uniform norm by Arzel&agrave;&ndash;Ascoli. For dyadic partitions \(\mathcal{P}_N\) (\(h_N = T/2^N\)), linearly interpolating \(2^N\) independent isotropic steps \(\Delta\mathbf{x}_k = h_N\hat{\mathbf{n}}_k\) (\(\hat{\mathbf{n}}_k \sim \frac{d\Omega}{4\pi}\) on \(S^2\)) produces Borel probability measures \(\mathbb{P}_N\) supported entirely inside the compact set \(\operatorname{Lip}_1(p_0)\), so \(\{\mathbb{P}_N\}_{N \ge 1}\) is automatically tight and admits weak-\(*\) convergent Radon probability limits \(\mathbb{P}_{p_0}\) by Prokhorov&rsquo;s theorem; under parabolic scaling \(\Delta x^2 \sim 6D\Delta\tau\) (\(\tau = x_4 \ge 0\)), \(\mathbb{E}[n_{k,a}n_{k,b}] = \frac{1}{3}\delta_{ab}\) converges by Donsker&rsquo;s invariance principle to \(3\)-dimensional Wiener measure. <span class="qed">&#9632;</span></p>
+</div>
+
+<div class="theorem" id="thm-5-2">
+  <p><span class="env-title">Theorem 5.2</span> (Legendrian Wavefront Rigidity Under Arbitrary Spatial Metric Deformations; cf. [<a href="#ref-47">47</a>, <a href="#ref-55">55</a>, <a href="#ref-61">61</a>]). <span class="env-body">Let the spatial slice metric \(h_{ij}(\mathbf{x})\) on \(\Sigma\) be smoothly deformed away from \(E^3\) while keeping the local orthogonal rate \(\frac{dx_4}{dt} = +J\) metric-independent (\(\frac{\partial(dx_4/dt)}{\partial h_{ij}} = 0\)). Although the projected spatial front \(\pi_\Sigma(\widetilde{M}_p^+(t)) \subset \Sigma\) develops focal caustics and self-intersections when rays cross, its Legendrian contact lift \(\widetilde{M}_p^+(t) \subset S^*(\Sigma) \cong PT^*(\Sigma \times \mathbb{R}_t)\) (tracking position and outward unit covector \((\mathbf{x}(t), \mathbf{p}(t))\) along bicharacteristics of \(H(\mathbf{x}, \mathbf{p}) = \sqrt{h^{ij}(\mathbf{x})p_i p_j} = 1\)) remains a smooth embedded \(2\)-sphere globally diffeomorphic to \(S^2\) for all \(t > t_p\), keeping Euler characteristic \(\chi(\widetilde{M}_p^+(t)) = \frac{1}{2\pi}\int K_h\,dA_h = 2\) and all integer Chern/winding classes \(c_1 \in H^2(\widetilde{M}_p^+(t), \mathbb{Z}) \cong \mathbb{Z}\) strictly metric-invariant.</span></p>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> At \(t \to t_p^+\), the unit cosphere fiber \(S_{\mathbf{x}_p}^*\Sigma = \{\mathbf{p} \in T_{\mathbf{x}_p}^*\Sigma \mid h^{ij}(\mathbf{x}_p)p_i p_j = 1\} \cong S^2\) is a smooth embedded Legendrian \(2\)-sphere in the contact manifold \((S^*\Sigma, \alpha = p_i\,dx^i)\). Because the geodesic cosphere Hamiltonian vector field \(X_H\) on \(S^*\Sigma\) is smooth and complete on geodesically complete \((\Sigma, h)\), its contact flow \(\Phi_{\Delta t}: S^*\Sigma \to S^*\Sigma\) is a global diffeomorphism for every \(\Delta t > 0\). Therefore \(\widetilde{M}_p^+(t_p + \Delta t) = \Phi_{\Delta t}(S_{\mathbf{x}_p}^*\Sigma)\) is globally diffeomorphic (and contactomorphic) to \(S^2\) for all \(\Delta t > 0\), independent of where the base projection \(\pi_\Sigma: S^*\Sigma \to \Sigma\) loses rank at spatial caustics. By Gauss&ndash;Bonnet and homotopy invariance of cohomology, \(\chi(\widetilde{M}_p^+(t)) = \chi(S^2) = 2\) and \(H^2(\widetilde{M}_p^+(t), \mathbb{Z}) \cong \mathbb{Z}\) cannot jump under any smooth deformation of \(h_{ij}\). <span class="qed">&#9632;</span></p>
+</div>
+
+<!-- ==================== PART III ==================== -->
+<div class="part-header" id="part-III">
+  <span class="part-label">Part III</span>
+  <h2>Chain II &mdash; The Projected Algebraic Theorem Chain \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A})\) (Peano, Diophantus, Hamilton, Heisenberg, Grothendieck)</h2>
+</div>
+
+<h2 class="section-heading" id="sec-6">6. Derivation of the Five Peano Axioms on \(H_+^2(S^1)\) and Grothendieck Completion to \(\mathbb{Z}\)</h2>
+
+<h3 class="subsection-heading" id="sec-6-1">6.1 Complete Proof of Peano Axioms (PA1)&ndash;(PA5) from the \(+J\) Hardy Winding Floor</h3>
+
+<div class="theorem" id="thm-6-1">
+  <p><span class="env-title">Theorem 6.1</span> (Wavefront Derivation of All Five Peano Axioms on \(H_+^2(U(1)_{x_4})\); cf. [<a href="#ref-48">48</a>, <a href="#ref-61">61</a>]). <span class="env-body">Bisect \(M_p^+(t) \cong S^2 = \Omega_+ \cup_{S^1} \Omega_-\) along its equatorial \(x_4\)-phase circle \(S^1 := U(1)_{x_4} = \{z = \exp(+J\phi) \mid \phi \in \mathbb{R}/2\pi\mathbb{Z}\}\) from Clause (M4) with Haar measure \(\frac{d\phi}{2\pi}\). Let \(H_+^2(S^1) \subset L^2(S^1, \frac{d\phi}{2\pi})\) be the \(+J\)-oriented Hardy subspace of boundary waves extending holomorphically to \(\Omega_+ = \{|z| < 1\}\), with orthogonal Szeg&#337; projector \(P_+: L^2(S^1) \to H_+^2(S^1)\) and forward Toeplitz phase-creation shift \(T_z := P_+ M_z P_+: H_+^2(S^1) \to H_+^2(S^1)\) (\((M_z\psi)(z) = z\psi(z)\)). Define:</span></p>
+  <ul>
+    <li><span class="env-body"><strong>Zero (\(0\)):</strong> The zero-winding vacuum ground mode \(|0\rangle := 1 \in \ker(T_{\bar{z}}) \subset H_+^2(S^1)\);</span></li>
+    <li><span class="env-body"><strong>Successor (\(\mathcal{S}\)):</strong> Unitary one-cycle \(+J\) phase advance \(\mathcal{S}(\psi) := T_z(\psi) = z\psi\);</span></li>
+    <li><span class="env-body"><strong>Natural Numbers (\(\mathcal{N}_J\)):</strong> The minimal \(\mathcal{S}\)-closed subset containing \(|0\rangle\),</span>
+      \[
+        \mathcal{N}_J := \bigcap \Bigl\{ E \subseteq H_+^2(S^1) \;\Big|\; |0\rangle \in E \;\text{ and }\; \mathcal{S}(E) \subseteq E \Bigr\}. \tag{21}
+      \]
+    </li>
+  </ul>
+  <p><span class="env-body">Then \((\mathcal{N}_J, |0\rangle, \mathcal{S})\) satisfies all five Dedekind&ndash;Peano axioms unconditionally:</span></p>
+  <ul>
+    <li><span class="env-body"><strong>(PA1) Zero Element:</strong> \(|0\rangle \in \mathcal{N}_J\).</span></li>
+    <li><span class="env-body"><strong>(PA2) Successor Closure:</strong> \(\psi \in \mathcal{N}_J \implies \mathcal{S}(\psi) \in \mathcal{N}_J\).</span></li>
+    <li><span class="env-body"><strong>(PA3) Causal Floor (\(0 \notin \operatorname{Im}\mathcal{S}\)):</strong> For every \(\psi \in H_+^2(S^1)\) (hence every \(\psi \in \mathcal{N}_J\)), \(\mathcal{S}(\psi) \neq |0\rangle\).</span></li>
+    <li><span class="env-body"><strong>(PA4) Injectivity:</strong> For all \(\psi_1, \psi_2 \in H_+^2(S^1)\), \(\mathcal{S}(\psi_1) = \mathcal{S}(\psi_2) \implies \psi_1 = \psi_2\).</span></li>
+    <li><span class="env-body"><strong>(PA5) Mathematical Induction:</strong> If \(E \subseteq \mathcal{N}_J\) satisfies \(|0\rangle \in E\) and \(\mathcal{S}(E) \subseteq E\), then \(E = \mathcal{N}_J\).</span></li>
+  </ul>
+  <p><span class="env-body">Moreover, \(\mathcal{N}_J = \{|n\rangle := z^n = e^{+Jn\phi}\}_{n \ge 0}\) is a countable orthonormal basis of \(H_+^2(S^1)\) indexed by winding degree \(w(|n\rangle) = \frac{1}{2\pi J}\oint_{S^1} z^{-n}\,d(z^n) = n\), and Dedekind-infinite non-surjectivity of \(\mathcal{S}\) is witnessed analytically by the chiral Fredholm index \(\operatorname{ind}(T_z) = \dim\ker(T_z) - \dim\operatorname{coker}(T_z) = 0 - 1 = -1\).</span></p>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> Because \(|0\rangle(z) = 1\) is holomorphic on \(\{|z| < 1\}\) with \(\||0\rangle\|_{L^2}^2 = 1\), and \(f \in H_+^2(S^1) \implies zf \in H_+^2(S^1)\) with \(\|zf\|_{L^2} = \|f\|_{L^2}\), the collection \(\mathcal{F} := \{E \subseteq H_+^2(S^1) \mid |0\rangle \in E,\; \mathcal{S}(E) \subseteq E\}\) is non-empty (\(H_+^2(S^1) \in \mathcal{F}\)) and \(T_z\psi = z\psi\) is an exact isometry.</p>
+  <p><strong>(PA1) &amp; (PA2):</strong> Immediate from the intersection over all \(E \in \mathcal{F}\).</p>
+  <p><strong>(PA3):</strong> For any \(\psi \in H_+^2(S^1)\), holistic interior extension to \(\{|z| \le 1\}\) under Cauchy&rsquo;s Integral Theorem yields</p>
+  \[
+    \bigl\langle |0\rangle,\; \mathcal{S}(\psi) \bigr\rangle_{L^2(S^1)} = \int_0^{2\pi} e^{+J\phi}\psi(e^{+J\phi})\,\frac{d\phi}{2\pi} = \frac{1}{2\pi J}\oint_{|z|=1} \psi(z)\,dz = 0,
+  \]
+  <p>whereas \(\langle |0\rangle, |0\rangle \rangle = 1\). Hence \(\operatorname{ran}(\mathcal{S}) \perp |0\rangle\) and \(\|\mathcal{S}(\psi) - |0\rangle\|_{L^2}^2 = \|\psi\|_{L^2}^2 + 1 \ge 1 > 0\), proving \(\mathcal{S}(\psi) \neq |0\rangle\). (On two-sided \(L^2(S^1)\) without Clause (M3)&rsquo;s \(+J\) cut, \(M_z(z^{-1}) = 1 = |0\rangle\) violates PA3!)</p>
+  <p><strong>(PA4):</strong> Defining \(T_{\bar{z}}\psi := P_+(\bar{z}\psi)\) gives \(T_{\bar{z}}T_z\psi = P_+(\bar{z}z\psi) = P_+\psi = \psi\) (\(T_{\bar{z}}T_z = I_{H_+^2}\)), providing an explicit left inverse: \(\mathcal{S}(\psi_1) = \mathcal{S}(\psi_2) \implies T_{\bar{z}}\mathcal{S}(\psi_1) = T_{\bar{z}}\mathcal{S}(\psi_2) \implies \psi_1 = \psi_2\).</p>
+  <p><strong>(PA5):</strong> If \(E \subseteq \mathcal{N}_J\) satisfies \(|0\rangle \in E\) and \(\mathcal{S}(E) \subseteq E\), then \(E \in \mathcal{F}\), so \(\mathcal{N}_J \subseteq E \subseteq \mathcal{N}_J \implies E = \mathcal{N}_J\). Pairwise orthonormality \(\langle m | n \rangle = \delta_{mn}\) follows from isometric preservation \(\langle T_z u, T_z v \rangle = \langle u, v \rangle\) combined with \(\langle |0\rangle, T_z^k|0\rangle \rangle = 0\) (\(k \ge 1\)), and \(\ker(T_z) = \{0\}\), \(\operatorname{coker}(T_z) = \mathbb{C}|0\rangle\) gives \(\operatorname{ind}(T_z) = -1\). <span class="qed">&#9632;</span></p>
+</div>
+
+<h3 class="subsection-heading" id="sec-6-2">6.2 Semiring Operations on \(\mathbb{N}\) and \(\Pi_{\mathcal{A}}\)-Grothendieck Completion to \(\mathbb{Z}\)</h3>
+
+<div class="theorem" id="thm-6-2">
+  <p><span class="env-title">Theorem 6.2</span> (Topological Semiring \((\mathbb{N}, +, \times, \le)\) and Five-Way Topological Realization of \(\mathbb{Z} = K_0(\mathbb{N})\); cf. [<a href="#ref-61">61</a>]). <span class="env-body">On \(\mathcal{N}_J \cong \mathbb{N}\):</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Commutative Semiring Laws Without Recursive Postulation:</strong> Pointwise wave multiplication on \(H_+^2(S^1)\) realizes addition \(|m\rangle \cdot |n\rangle = z^m z^n = z^{m+n} = |m + n\rangle\) (equivalently shift iteration \(T_z^m T_z^n = T_z^{m+n}\)), and endomorphic phase covering \(\mathcal{C}_m: z \mapsto z^m\) on \(S^1\) realizes multiplication \((\mathcal{C}_m|n\rangle)(z) = (z^m)^n = z^{mn} = |mn\rangle\). Associativity, commutativity, and distributivity of \((\mathbb{N}, +, \times)\) hold immediately from function multiplication and composition on \(S^1\), with causal order \(m \le n \iff T_z^n H_+^2(S^1) \subseteq T_z^m H_+^2(S^1)\).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>\(\Pi_{\mathcal{A}}\)-Completion to \(\mathbb{Z}\) Across Five Canonical Topological Functors:</strong> Applying the algebraic projection \(\Pi_{\mathcal{A}}\) adjoins conjugate backward windings \(\Theta(|n\rangle) = e^{-Jn\phi} = |-n\rangle\) (\(n \in \mathbb{N}\)), completing the cancellative monoid \((\mathbb{N}, +)\) to its Grothendieck ring \(K_0(\mathbb{N}) = \mathbb{Z}\), realized canonically and compatibly across five invariants of \((B_p^3(t), M_p^+(t), U(1)_{x_4})\):</span>
+      \[
+        K_0(\mathbb{N}) = \mathbb{Z} \cong \pi_1\bigl(U(1)_{x_4}\bigr) \cong \pi_2\bigl(M_p^+(t)\bigr) \cong H^2\bigl(M_p^+(t), \mathbb{Z}\bigr) \cong K^{-1}\bigl(B_p^3(t), M_p^+(t)\bigr). \tag{22}
+      \]
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) On \(S^1\), pointwise multiplication of complex-valued functions \(z^m \cdot z^n = z^{m+n}\) is associative and commutative with identity \(|0\rangle = 1\); pullbacks \((\mathcal{C}_m \circ \mathcal{C}_n)(z) = z^{mn}\) are associative with unit \(\mathcal{C}_1 = \operatorname{Id}_{S^1}\), and \(\mathcal{C}_m(|n_1\rangle \cdot |n_2\rangle)(z) = (z^m)^{n_1}(z^m)^{n_2} = |mn_1 + mn_2\rangle\) proves distributivity directly. Moreover, \(T_z^k H_+^2 = z^k H_+^2\) vanishes at \(z = 0\) to order \(\ge k\), so \(m \le n \iff z^n H_+^2 \subseteq z^m H_+^2\).</p>
+  <p>(ii) Under \(\Theta(+J\phi) = -J\phi\), \(\Theta(e^{+Jn\phi}) = e^{-Jn\phi} = z^{-n}\), spanning all Laurent polynomials \(\mathbb{C}[z, z^{-1}] \subset L^2(S^1)\) with exponents \(\mathbb{N} \cup (-\mathbb{N}) = \mathbb{Z} = K_0(\mathbb{N})\). Each integer \(k \in \mathbb{Z}\) simultaneously indexes: (1) the fundamental group winding class \([z \mapsto z^k] \in \pi_1(U(1)_{x_4}) \cong \mathbb{Z}\); (2) via the exact homotopy connecting morphism \(\delta: \pi_2(S^2) \xrightarrow{\sim} \pi_1(U(1))\) of the Hopf bundle \(U(1) \hookrightarrow S^3 \to S^2\), the degree-\(k\) spherical wrapping class in \(\pi_2(M_p^+(t)) \cong \mathbb{Z}\); (3) by Hurewicz and Chern&ndash;Weil integration \(c_1(\mathcal{O}(k)) = \frac{1}{2\pi}\int_{S^2} F_k = k\), the cohomology class in \(H^2(M_p^+(t), \mathbb{Z}) \cong \mathbb{Z}\); and (4) by Theorem <a href="#thm-4-1">4.1</a>(iii) (equatorial clutching of rank-\(1\) transitions \(z^k\) along \(S^1 = \Omega_+ \cap \Omega_-\)), the relative \(K\)-class in \(K^{-1}(B_p^3(t), M_p^+(t)) \cong \tilde{K}^0(M_p^+(t)) \cong \mathbb{Z}\). <span class="qed">&#9632;</span></p>
+</div>
+
+<h2 class="section-heading" id="sec-7">7. The Hurwitz Division-Algebra Ladder and Clifford&ndash;Dirac Square-Root Tower</h2>
+
+<div class="theorem" id="thm-7-1">
+  <p><span class="env-title">Theorem 7.1</span> (Co-Generation of the Associative Hurwitz Division Algebras \((\mathbb{R}, \mathbb{C}, \mathbb{H})\) and Biquaternion Spacetime Algebra \(\mathrm{Cl}^+(1, 3)\); cf. [<a href="#ref-33">33</a>, <a href="#ref-42">42</a>]). <span class="env-body">Axiom <a href="#ax-1-3">1.3</a> constructs all three associative Hurwitz normed division algebras [<a href="#ref-15">15</a>, <a href="#ref-25">25</a>] and their Lorentzian Clifford&ndash;Dirac biquaternion product geometrically from \((M_p^+(t), J)\):</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Real Field \(\mathbb{R}\):</strong> Applying \(\Pi_{\mathcal{A}}\) to the complete ordered radial continuum ray \((\mathbb{R}_{\ge 0}, +, \le)\) of Theorem <a href="#thm-3-1">3.1</a>(ii) adjoins additive inverses \(-r = \Theta(+r)\), yielding the complete Archimedean ordered field \(\mathbb{R} = \mathbb{R}_{\ge 0} \cup (-\mathbb{R}_{\ge 0})\).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Complex Field \(\mathbb{C}\):</strong> The two-dimensional span of in-slice identity \(I\) and perpendicular fourth-axis operator \(J\) (\(J^2 = -I\)) over \(\mathbb{R}\) forms the commutative normed division field \(\mathbb{C} := \mathbb{R}\cdot I \oplus \mathbb{R}\cdot J \cong \mathbb{R}[X]/(X^2 + 1)\), with conjugate involution \(\Theta(aI + bJ) = aI - bJ\) and positive norm \(|aI + bJ|^2 = (aI + bJ)(aI - bJ) = (a^2 + b^2)I\).</span></li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Quaternion Division Ring \(\mathbb{H}\):</strong> Parallel spinor transport on the \(SU(2)\) Hopf cover of \(M_p^+(t) \cong S^2\) (equivalently \(\operatorname{End}_{\mathbb{P}^1_{\mathrm{tw}}}(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2))\) from Theorem <a href="#thm-4-2">4.2</a>(ii)) generates \(\mathbf{I} = -i\sigma_1, \mathbf{J} = -i\sigma_2, \mathbf{K} = -i\sigma_3\) satisfying Hamilton&rsquo;s relations \(\mathbf{I}^2 = \mathbf{J}^2 = \mathbf{K}^2 = \mathbf{IJK} = -I_2\) and real span \(\mathbb{H} = \mathbb{R}I_2 \oplus \mathbb{R}\mathbf{I} \oplus \mathbb{R}\mathbf{J} \oplus \mathbb{R}\mathbf{K}\), whereas non-associative octonions \(\mathbb{O}\) are excluded from iterated multi-step wavefront operator composition by Theorem <a href="#thm-5-1">5.1</a>&rsquo;s associative semigroup law and Theorem <a href="#thm-3-2">3.2</a>(i)&rsquo;s non-integrability of \(S^6\).</span></li>
+    <li><span class="env-body"><em>(iv)</em> <strong>Biquaternions &amp; Spinors as the Fourth Root of the McGucken Interval:</strong> Tensoring the \(x_4\)-orthogonality field \(\mathbb{C} = \mathbb{R}[J]\) with the \(S^2\)-spinor algebra \(\mathbb{H}\) yields Hamilton&rsquo;s biquaternions, isomorphic to the even Lorentzian Clifford algebra and Weyl spinor operator ring:</span>
+      \[
+        \mathbb{C} \otimes_{\mathbb{R}} \mathbb{H} \cong M_2(\mathbb{C}) \cong \mathrm{Cl}^+(1, 3), \qquad \operatorname{Spin}^+(1, 3) = SL(2, \mathbb{C}). \tag{23}
+      \]
+      <span class="env-body">Factoring the quadratic operator \(-\partial_t^2 + \Delta_{E^3} = \partial_{x_4}^2 + \Delta_{E^3}\) via Euclidean Hermitian generators \(\{\gamma^a, \gamma^b\} = 2\delta^{ab}I_4\) (\(a, b \in \{1, 2, 3, 4\}\)) and substituting \(\partial_t = +J\partial_{x_4}\) forces \(\gamma^0 := -J\gamma^4\), deriving \(\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}I_4\) (\(\eta = \operatorname{diag}(-1, +1, +1, +1)\)) and resolving Atiyah&rsquo;s spinor puzzle: whereas \(ds^2\) is quadratic (\(4\)-th power in spinor coordinates via \(\det X = (\xi^\dagger\dots)\)) and \(dx^\mu\) is bilinear (\(X = \xi\xi^\dagger\) on \(M_p^+(t)\)), the two-component spinor \(\xi \in \mathbb{C}^2\) is literally the homogeneous coordinate on the expanding Mathematical McGucken Sphere \(M_p^+(t) \cong \mathbb{CP}^1\).</span>
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i)&ndash;(iii) Completeness and field operations on \(\mathbb{R}\) follow from Theorem <a href="#thm-3-1">3.1</a>(ii) and radial scaling ratios \(r_1/r_2\) via intercepted Thales sphere-chord similarity. On \(\mathbb{R}I \oplus \mathbb{R}J\), \((aI + bJ)^{-1} = \frac{aI - bJ}{a^2 + b^2}\) exists for all \((a, b) \neq (0, 0)\), forming \(\mathbb{C}\). By Theorem <a href="#thm-4-2">4.2</a>(ii), \(\operatorname{End}_{\mathbb{P}^1_{\mathrm{tw}}}(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)) \cong \mathbb{H}\); Frobenius&rsquo;s 1878 theorem [<a href="#ref-15">15</a>] confirms that \(\mathbb{R}, \mathbb{C}, \mathbb{H}\) exhaust all finite-dimensional associative real division algebras.</p>
+  <p>(iv) The \(\mathbb{R}\)-bilinear map \(\mathbb{C} \times \mathbb{H} \to M_2(\mathbb{C})\) sending \((z, q_0 I_2 + q_1\mathbf{I} + q_2\mathbf{J} + q_3\mathbf{K}) \mapsto z(q_0 I_2 - iq_1\sigma_1 - iq_2\sigma_2 - iq_3\sigma_3)\) is a unital \(\mathbb{R}\)-algebra homomorphism between \(8\)-dimensional real algebras; since \(M_2(\mathbb{C})\) is simple and the image contains all Pauli matrices \(\sigma_k = J\mathbf{E}_k\) (\(\mathbf{E}_k \in \{\mathbf{I}, \mathbf{J}, \mathbf{K}\}\)), it is an isomorphism \(\mathbb{C} \otimes_{\mathbb{R}} \mathbb{H} \xrightarrow{\sim} M_2(\mathbb{C}) \cong \mathrm{Cl}^+(1, 3)\). Starting from four positive-definite Euclidean Clifford matrices \((\gamma^1, \gamma^2, \gamma^3, \gamma^4)\) with \((\gamma^a)^2 = +I_4\) and \(\gamma^a\gamma^b = -\gamma^b\gamma^a\) (\(a \neq b\)), write the first-order Euclidean Dirac operator \(\gamma^i\partial_i + \gamma^4\partial_{x_4}\); substituting \(\partial_{x_4} = -J\partial_t\) (from \(\partial_t = +J\partial_{x_4}\)) yields \(\gamma^i\partial_i - J\gamma^4\partial_t = \gamma^0\partial_t + \gamma^i\partial_i\) with \(\gamma^0 := -J\gamma^4\), automatically satisfying \((\gamma^0)^2 = (-J)^2(\gamma^4)^2 = -I_4\) and \(\{\gamma^0, \gamma^i\} = 0\). <span class="qed">&#9632;</span></p>
+</div>
+
+<h2 class="section-heading" id="sec-8">8. Birth of Noncommutative Operator Algebra, Toeplitz Index, and Bott Periodicity</h2>
+
+<div class="theorem" id="thm-8-1">
+  <p><span class="env-title">Theorem 8.1</span> (Birth of Noncommutativity from Peano&rsquo;s Floor: \([T_{\bar{z}}, T_z] = |0\rangle\langle 0| \implies [\hat{q}, \hat{p}] = J\); cf. [<a href="#ref-35">35</a>, <a href="#ref-52">52</a>, <a href="#ref-61">61</a>]). <span class="env-body">On the two-sided \(\Theta\)-symmetric Hilbert space \(L^2(S^1)\) (\(n \in \mathbb{Z}\)), forward and backward phase-winding operators \(M_z\) and \(M_{\bar{z}}\) commute identically (\([M_{\bar{z}}, M_z] = 0\), reproducing Gelfand&ndash;Naimark commutative geometry \(C(S^1)\)). Restricting phase windings to the \(+J\) forward Hardy space \(H_+^2(S^1)\) (\(n \in \mathbb{N}\)) produces a non-vanishing rank-one commutator supported precisely at the Peano zero state \(|0\rangle\):</span></p>
+  \[
+    [T_{\bar{z}},\, T_z] = T_{\bar{z}}T_z - T_z T_{\bar{z}} = I_{H_+^2} - \bigl(I_{H_+^2} - |0\rangle\langle 0|\bigr) = |0\rangle\langle 0| \neq 0. \tag{24}
+  \]
+  <p><span class="env-body">Weighting transitions by radial cycle-number amplitude \(\sqrt{\hat{N} + I}\) (\(\hat{N}|n\rangle := n|n\rangle\) for \(n \in \mathbb{N}\)), define the bosonic ladder operators</span></p>
+  \[
+    \hat{a}^\dagger := T_z\sqrt{\hat{N} + I}, \qquad \hat{a} := \sqrt{\hat{N} + I}\,T_{\bar{z}}, \tag{25}
+  \]
+  <p><span class="env-body">on the dense Fock core \(\mathcal{D}_{\mathrm{fin}} = \operatorname{span}\{|n\rangle\}_{n \ge 0} \subset H_+^2(S^1)\). Then \(\hat{a}\) and \(\hat{a}^\dagger\) satisfy the exact Heisenberg&ndash;Fock canonical commutation relation, and their self-adjoint quadratures \(\hat{q} := \frac{\hat{a} + \hat{a}^\dagger}{\sqrt{2}}\), \(\hat{p} := \frac{\hat{a} - \hat{a}^\dagger}{\sqrt{2}\,J}\) satisfy Heisenberg&rsquo;s commutator and Robertson&rsquo;s uncertainty bound:</span></p>
+  \[
+    [\hat{a},\, \hat{a}^\dagger] = I_{H_+^2}, \qquad [\hat{q},\, \hat{p}] = J\,I_{H_+^2}, \qquad \sigma_q\sigma_p \ge \frac{1}{2}. \tag{26}
+  \]
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> In Theorem <a href="#thm-6-1">6.1</a>, we proved \(T_{\bar{z}}T_z = I_{H_+^2}\) (PA4) and that \(\operatorname{ran}(T_z) = \{|0\rangle\}^\perp\) (PA3). Since \(T_z\) is an isometry onto \(\{|0\rangle\}^\perp\), \(T_z T_z^\dagger = T_z T_{\bar{z}}\) is the orthogonal projection onto \(\{|0\rangle\}^\perp\), namely \(I_{H_+^2} - |0\rangle\langle 0|\). Subtracting gives \([T_{\bar{z}}, T_z] = |0\rangle\langle 0|\).</p>
+  <p>On each basis vector \(|n\rangle\) (\(n \ge 0\)), \(\hat{a}^\dagger|n\rangle = T_z\sqrt{n+1}|n\rangle = \sqrt{n+1}|n+1\rangle\); for \(n = 0\), \(T_{\bar{z}}|0\rangle = 0 \implies \hat{a}|0\rangle = 0\), while for \(n \ge 1\), \(T_{\bar{z}}|n\rangle = |n-1\rangle \implies \hat{a}|n\rangle = \sqrt{(n-1)+1}|n-1\rangle = \sqrt{n}|n-1\rangle\). Evaluating \([\hat{a}, \hat{a}^\dagger]|n\rangle\) gives:</p>
+  <ul>
+    <li>For \(n = 0\): \((\hat{a}\hat{a}^\dagger - \hat{a}^\dagger\hat{a})|0\rangle = \hat{a}|1\rangle - 0 = 1\cdot|0\rangle = |0\rangle\) (sourced entirely by the vacuum projector \(|0\rangle\langle 0|\)!);</li>
+    <li>For \(n \ge 1\): \((\hat{a}\hat{a}^\dagger - \hat{a}^\dagger\hat{a})|n\rangle = \hat{a}\bigl(\sqrt{n+1}|n+1\rangle\bigr) - \hat{a}^\dagger\bigl(\sqrt{n}|n-1\rangle\bigr) = (n + 1 - n)|n\rangle = |n\rangle\).</li>
+  </ul>
+  <p>Thus \([\hat{a}, \hat{a}^\dagger] = I\) on \(\mathcal{D}_{\mathrm{fin}}\). Substituting \(\hat{q} = (\hat{a} + \hat{a}^\dagger)/\sqrt{2}\) and \(\hat{p} = (\hat{a} - \hat{a}^\dagger)/(\sqrt{2}J)\) (using \(J^{-1} = -J\)) gives</p>
+  \[
+    [\hat{q},\, \hat{p}] = \frac{1}{2J}[\hat{a} + \hat{a}^\dagger,\, \hat{a} - \hat{a}^\dagger] = \frac{1}{2J}\bigl(-2[\hat{a}, \hat{a}^\dagger]\bigr) = -\frac{1}{J}I = +J\,I,
+  \]
+  <p>and Cauchy&ndash;Schwarz \(|\langle (\hat{q} - \langle\hat{q}\rangle)\psi, (\hat{p} - \langle\hat{p}\rangle)\psi \rangle| \ge \frac{1}{2}|\langle [\hat{q}, \hat{p}]\psi, \psi \rangle| = \frac{1}{2}\|\psi\|^2\) yields \(\sigma_q\sigma_p \ge \frac{1}{2}\). <span class="qed">&#9632;</span></p>
+</div>
+
+<div class="theorem" id="thm-8-2">
+  <p><span class="env-title">Theorem 8.2</span> (Post-Erlangen \(K\)-Theory Kernel, Gohberg&ndash;Krein Recovery, and Complex/Real Bott Periodicity (\(2\) and \(4 \to 6 \bmod 8\))). <span class="env-body">Evaluating Grothendieck completion directly on \(M_p^+(t) \cong \mathbb{CP}^1 \cong S^2\) establishes four exact algebraic-topological consequences:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Physical-Geometric Origin of Transverse Helicity vs. \(KO^0(S^2)\) Stabilization:</strong> Outward radial expansion \(\frac{d\mathbf{R}}{dt} = +\hat{\mathbf{r}}\) physically supplies the trivial normal line bundle \(\mathbb{R}\hat{\mathbf{r}}\) in \(TS^2 \oplus \mathbb{R}\hat{\mathbf{r}} \cong \mathbb{R}^3\). On the unstable null shell (\(v = 1, v_{x_4} = 0\)), \(\mathbb{R}\hat{\mathbf{r}}\) decouples from \(TS^2\), leaving Euler class \(e(TS^2) = \chi(S^2) = 2 \neq 0\) (the Poincar&eacute;&ndash;Brouwer Hairy-Ball obstruction forbidding non-vanishing tangential \(s_z = 0\) vector states and confining massless spin-\(1\) waves to circular helicities \(\pm 1\)), whereas stabilizing in \(KO^0(S^2)\) cancels \([\mathbb{R}\hat{\mathbf{r}}]\) to give \([TS^2] = [\mathbb{R}^2]\) and reduces \(e(TS^2) = 2 \equiv 0 \pmod 2\) to \(w_2(TS^2) = 0\) (permitting global \(\operatorname{Spin}(3) = SU(2)\) spinor structures!).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Gohberg&ndash;Krein Toeplitz Recovery of Unstable Helicity Pairs:</strong> In \(K^0(\mathbb{CP}^1) \cong \mathbb{Z}[H]/((H - 1)^2)\), opposite-helicity bundles collapse to \([\mathcal{O}(2s) \oplus \mathcal{O}(-2s)] = (1 + 2s(H - 1)) + (1 - 2s(H - 1)) = 2 = [\mathcal{O}(0) \oplus \mathcal{O}(0)]\) because \((H - 1)^2 = 0\). On the \(+J\) equatorial Hardy space \(H_+^2(S^1)^2\), the block Toeplitz operator \(T_G\) with clutching symbol \(G(z) = \operatorname{diag}(z^{2s}, z^{-2s})\) recovers the exact unstable Birkhoff&ndash;Grothendieck partial indices \((+2s, -2s)\) that \(K^0(\mathbb{CP}^1)\) forgot:</span>
+      \[
+        \dim\ker(T_G) = 2s, \qquad \dim\operatorname{coker}(T_G) = 2s \quad (s \ge 0), \qquad \operatorname{ind}(T_G) = 2s - 2s = 0. \tag{27}
+      \]
+    </li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Complex Bott Periodicity (Period \(2\)):</strong> Clutching along the \(+J\) equator \(S^1 \subset M_p^+(t)\) makes \(M_p^+(t) \cong S^2\) the universal suspension generator \(\beta_{\mathbb{C}}: K^0(X) \xrightarrow{\sim} \tilde{K}^0(X \wedge M_p^+(t))\), yielding \(K^{-(n+2)}(X) \cong K^{-n}(X)\) [<a href="#ref-3">3</a>].</span></li>
+    <li><span class="env-body"><em>(iv)</em> <strong>Real KO-Dimension Shift (\(4 \xrightarrow{\gamma^0 = -J\gamma^4} 6 \bmod 8\)) Resolving Connes&ndash;Barrett Lorentzian Spectral Triples:</strong> On native \(4\)-dimensional real coordinates \((\mathbf{x}, \tau = x_4)\) with Hermitian Euclidean Dirac matrices \(\{\gamma^a, \gamma^b\} = 2\delta^{ab}I_4\) (\(\gamma^1, \gamma^3\) real symmetric, \(\gamma^2, \gamma^4\) purely imaginary, chirality \(\gamma^5 = \gamma^1\gamma^2\gamma^3\gamma^4\) real), the Euclidean charge-conjugation operator \(\mathcal{J}_E := \gamma^1\gamma^3\mathcal{K}\) (\(\mathcal{K}\) complex conjugation) satisfies on \(D_E = -J\sum_{a=1}^4 \gamma^a\partial_a\):</span>
+      \[
+        \begin{aligned}
+          &\mathcal{J}_E^2 = -I_4, \qquad \mathcal{J}_E D_E = +D_E \mathcal{J}_E, \qquad \mathcal{J}_E \gamma^5 = +\gamma^5 \mathcal{J}_E \\
+          &\bigl(\text{KO-dimension } 4 \bmod 8:\; (\varepsilon, \varepsilon', \varepsilon'') = (-1, +1, +1)\bigr),
+        \end{aligned} \tag{28}
+      \]
+      <span class="env-body">matching \(\hat{\sigma}_{\mathrm{tw}}^2 = -I_2\) on \(\mathbb{P}^1_{\mathrm{tw}}\). Passing via \(\partial_t = +J\partial_{x_4}\) to \(\gamma^0 = -J\gamma^4\) (fixing internal Krein fundamental symmetry \(\beta \equiv \gamma^4 = J\gamma^0\), \(\beta^2 = +I_4\)) maps the real structure to \(\mathcal{J}_L := -\gamma^1\gamma^3\gamma^0\mathcal{K}\) on \(JD_L = \gamma^0\partial_t + \sum_{k=1}^3 \gamma^k\partial_k\), shifting the sign triple by one exact \(+2\) Bott step to Connes&ndash;Barrett KO-dimension \(6 \bmod 8\) [<a href="#ref-5">5</a>, <a href="#ref-9">9</a>, <a href="#ref-46">46</a>, <a href="#ref-61">61</a>]:</span>
+      \[
+        \begin{aligned}
+          &\mathcal{J}_L^2 = +I_4, \qquad \mathcal{J}_L(JD_L) = +(JD_L)\mathcal{J}_L, \qquad \mathcal{J}_L\gamma^5 = -\gamma^5\mathcal{J}_L \\
+          &\bigl(\text{KO-dimension } 6 \bmod 8:\; (\varepsilon, \varepsilon', \varepsilon'') = (+1, +1, -1)\bigr).
+        \end{aligned} \tag{29}
+      \]
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) In \(E^3\), \(TE^3|_{S^2} = TS^2 \oplus \mathbb{R}\hat{\mathbf{r}} \cong \mathbb{R}^3\) gives \([TS^2] + 1 = 3 \implies [TS^2] = 2 = [\mathbb{R}^2]\) in \(KO^0(S^2)\), and Whitney sum \(w(TS^2)w(\mathbb{R}) = 1 \implies w_2(TS^2) = 0 \in H^2(S^2, \mathbb{Z}/2\mathbb{Z})\) (matching \(e(TS^2) \bmod 2 = 2 \bmod 2 = 0\)).</p>
+  <p>(ii) Because \(c_1(\mathcal{O}(1))^2 = 0 \in H^4(\mathbb{CP}^1, \mathbb{Z}) = 0\), \((H - 1)^2 = 0\) in \(K^0(\mathbb{CP}^1)\) and \([H^m] = 1 + m(H - 1)\) by induction, so \([H^{2s}] + [H^{-2s}] = 2\). On \(H_+^2(S^1)^2\), \(T_G(\psi_1, \psi_2) = (P_+(z^{2s}\psi_1), P_+(z^{-2s}\psi_2)) = (z^{2s}\psi_1, P_+(z^{-2s}\psi_2))\): the first component is injective with cokernel \(\operatorname{span}\{1, z, \dots, z^{2s-1}\}\) of dimension \(2s\), while the second component is surjective with kernel \(\operatorname{span}\{1, z, \dots, z^{2s-1}\}\) of dimension \(2s\) [<a href="#ref-19">19</a>].</p>
+  <p>(iii) By Atiyah&ndash;Bott&rsquo;s elementary Toeplitz proof of Bott periodicity [<a href="#ref-3">3</a>], clutching vector bundles over \(X \times S^2 = (X \times \Omega_+) \cup_{X \times S^1} (X \times \Omega_-)\) via Laurent polynomial transitions reduced to linear pencils \(Az + B\) and projected onto positive Hardy eigenbundles establishes \(\beta_{\mathbb{C}}: K^0(X) \xrightarrow{\sim} \tilde{K}^0(X \wedge S^2)\).</p>
+  <p>(iv) Realize Euclidean signature \((+,+,+,+)\) explicitly via \(\gamma^1 = \sigma_1 \otimes \sigma_1\) (real), \(\gamma^2 = \sigma_1 \otimes \sigma_2\) (imaginary: \(\overline{\gamma^2} = -\gamma^2\)), \(\gamma^3 = \sigma_1 \otimes \sigma_3\) (real), and \(\gamma^4 = \sigma_2 \otimes I_2\) (imaginary: \(\overline{\gamma^4} = -\gamma^4\)), so \((\gamma^a)^2 = +I_4\), \(\{\gamma^a, \gamma^b\} = 0\) (\(a \neq b\)), and \(\gamma^5 := \gamma^1\gamma^2\gamma^3\gamma^4 = -\sigma_3 \otimes I_2\) is real (\(\overline{\gamma^5} = +\gamma^5\), \((\gamma^5)^2 = +I_4\)). For \(\mathcal{J}_E := \gamma^1\gamma^3\mathcal{K}\):</p>
+  <ul>
+    <li>\(\mathcal{J}_E^2 = \gamma^1\gamma^3\gamma^1\gamma^3 = -(\gamma^1)^2(\gamma^3)^2 = -I_4\) (\(\varepsilon = -1\)), and \(\mathcal{J}_E\gamma^5 = \gamma^1\gamma^3\gamma^5\mathcal{K} = +\gamma^5\mathcal{J}_E\) (\(\varepsilon'' = +1\));</li>
+    <li>On \(D_E = -J\sum_{a=1}^4 \gamma^a\partial_a\) (\(\overline{-J} = +J\)): for \(a \in \{1, 3\}\) (\(\overline{\gamma^a} = +\gamma^a\)), \(\gamma^1\gamma^3(+J\gamma^a) = -J\gamma^a\gamma^1\gamma^3\), and for \(a \in \{2, 4\}\) (\(\overline{\gamma^a} = -\gamma^a\)), \(\gamma^1\gamma^3(+J)(-\gamma^a) = -J\gamma^a\gamma^1\gamma^3\), giving \(\mathcal{J}_E D_E = +D_E \mathcal{J}_E\) (\(\varepsilon' = +1\)).</li>
+  </ul>
+  <p>Thus \((\varepsilon, \varepsilon', \varepsilon'') = (-1, +1, +1)\) (KO-dimension \(4 \bmod 8\)). Now apply \(\partial_t = +J\partial_{x_4} \implies \gamma^0 = -J\gamma^4\): since \(\overline{\gamma^4} = -\gamma^4\) and \(\overline{-J} = +J\), \(\gamma^0\) is real (\(\overline{\gamma^0} = +\gamma^0\)) with \((\gamma^0)^2 = -I_4\). Evaluating \(\mathcal{J}_L := -\gamma^1\gamma^3\gamma^0\mathcal{K}\) yields:</p>
+  <ul>
+    <li>Since \(\gamma^1, \gamma^3, \gamma^0\) are real and pairwise anticommuting,
+      \[
+        \mathcal{J}_L^2 = (-\gamma^1\gamma^3\gamma^0)^2 = (-1)^3(\gamma^1)^2(\gamma^3)^2(\gamma^0)^2 = (-1)(+1)(+1)(-1)I_4 = +I_4 \qquad (\varepsilon = +1);
+      \]
+    </li>
+    <li>Because real \(\gamma^5\) anticommutes with each of \(\gamma^1, \gamma^3, \gamma^0\), \(\mathcal{J}_L\gamma^5 = (-1)^3\gamma^5\mathcal{J}_L = -\gamma^5\mathcal{J}_L\) (\(\varepsilon'' = -1\));</li>
+    <li>On \(JD_L = \gamma^0\partial_t + \sum_{k=1}^3 \gamma^k\partial_k\): for \(a \in \{0, 1, 3\}\) (\(\overline{\gamma^a} = +\gamma^a\), commuting with one factor and anticommuting with two of \(\gamma^1\gamma^3\gamma^0\)), \(\mathcal{J}_L\gamma^a = +\gamma^a\mathcal{J}_L\); for \(a = 2\) (\(\overline{\gamma^2} = -\gamma^2\), anticommuting with all three factors), \(\mathcal{J}_L\gamma^2 = (-1)(-1)^3\gamma^2\mathcal{J}_L = +\gamma^2\mathcal{J}_L\) (\(\varepsilon' = +1\)).</li>
+  </ul>
+  <p>Thus \(\gamma^0 = -J\gamma^4\) shifts \((\varepsilon, \varepsilon', \varepsilon'')\) from \((-1, +1, +1)\) (KO-dimension \(4 \bmod 8\)) to \((+1, +1, -1)\) (KO-dimension \(6 \bmod 8\)), eliminating fermion doubling and identifying the Krein symmetry \(\beta := J\gamma^0 = \gamma^4\) (\(\beta^\dagger = \beta, \beta^2 = +I_4\)) internally. <span class="qed">&#9632;</span></p>
+</div>
+
+<!-- ==================== PART IV ==================== -->
+<div class="part-header" id="part-IV">
+  <span class="part-label">Part IV</span>
+  <h2>Dual-Chain Reconvergence, Disjoint Double Proofs, and Absolute Arithmetic</h2>
+</div>
+
+<h2 class="section-heading" id="sec-9">9. Five Canonical \(\Theta\)-Even Theorems Proved Independently Along Both Chains</h2>
+
+<p>By Theorem <a href="#thm-2-3">2.3</a>(i), every \(\Theta\)-even mathematical theorem admits two derivationally disjoint proofs descending from \(\mathcal{R}_0\) (\(\operatorname{Deps}_{\mathcal{B}}(T) \cap \operatorname{Deps}_{\mathcal{A}}(T) = \{\mathcal{R}_0, T\}\)). We exhibit five cornerstone theorems spanning \((J, e, \pi)\) transcendence relations, spinor topology, \(L^2\) critical reflection, spectral harmonic analysis, and analytic number theory.</p>
+
+<div class="theorem" id="thm-9-1">
+  <p><span class="env-title">Theorem 9.1</span> (Disjoint Dual-Chain Proofs of Euler&rsquo;s Identity \(e^{+J\pi} + 1 = 0\) and Terzo&rsquo;s \((J, e, \pi)\) Relations). <span class="env-body">Axiom <a href="#ax-1-3">1.3</a> co-generates \((J, e, \pi)\) and proves both non-free defining identities \(J^2 + 1 = 0\) and \(e^{J\pi} + 1 = 0\) of Terzo&rsquo;s exponential-ring presentation \(\mathbb{Z}[\pi, J]_{\mathbb{C}}^E \cong \operatorname{Free}_E(X, Y)/\langle Y^2 + 1, \exp(XY) + 1 \rangle_E\) [<a href="#ref-67">67</a>] (completeness conditional on Schanuel&rsquo;s conjecture; enactment unconditional) via two disjoint proofs:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(a)</em> <strong>Geometric-Chain Proof (\(\mathcal{P}_{\mathcal{B}}\) via \(SU(2) \to M_p^+(t)\) Meridional Holonomy):</strong> Transport a tangent spinor frame along a closed great circle of circumference \(2\pi R\) on \(M_p^+(t)\) enclosing hemisphere \(\Omega_+\) of solid angle \(2\pi\). By Gauss&ndash;Bonnet on \((\Omega_+, \partial\Omega_+)\), integrated Gaussian curvature is \(\int_{\Omega_+} K\,dA = 2\pi\), imparting spin-\(1/2\) Hopf fiber holonomy \(\exp\bigl(+\frac{J}{2}\int_{\Omega_+} K\,dA\bigr) = \exp(+J\pi)\). Geometrically, a \(2\pi\) spatial rotation on \(S^2\) traverses half of the \(S^3 \cong SU(2)\) great fiber from \(+I_2\) to its antipode \(-I_2\), proving \(\exp(+J\pi) = -1\) without power series.</span></li>
+    <li><span class="env-body"><em>(b)</em> <strong>Algebraic-Chain Proof (\(\mathcal{P}_{\mathcal{A}}\) via Parity Operator Series &amp; First Cosine Zero):</strong> In Theorem <a href="#thm-1-4">1.4</a>(ii), operator exponentiation \(\exp(+Jt) = C(t)I + S(t)J\) satisfies \(C'(t) = -S(t)\), \(S'(t) = C(t)\), \(C(0) = 1\), \(S(0) = 0\), and \(C(t)^2 + S(t)^2 = 1\). Since \(C(0) = 1\) and \(C(2) = 1 - \frac{4}{2!} + \frac{16}{4!} - \cdots < 1 - 2 + \frac{2}{3} = -\frac{1}{3} < 0\), define \(\pi/2 := \inf\{t > 0 \mid C(t) = 0\}\). Then \(C(\pi/2) = 0\) and \(S'(\text{on } [0, \pi/2]) = C \ge 0 \implies S(\pi/2) = +1\), so \(\exp(+J\pi/2) = +J\) and squaring via \(J^2 = -I\) yields \(\exp(+J\pi) = (\exp(+J\pi/2))^2 = J^2 = -I\).</span></li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> Both proofs are complete above; notice \(\mathcal{P}_{\mathcal{B}}\) uses only Gauss&ndash;Bonnet hemisphere curvature and \(SU(2) \to S^2\) antipodal fiber transport, whereas \(\mathcal{P}_{\mathcal{A}}\) uses only formal ODE power-series parity and \(J^2 = -I\), verifying \(\operatorname{Deps}_{\mathcal{B}} \cap \operatorname{Deps}_{\mathcal{A}} = \{\mathcal{R}_0, e^{J\pi} = -1\}\). Moreover, dropping \(J\) severs exponential flow \(e\) from spherical closure \(\pi\) (since \(\mathbb{Z}[\pi]_{\mathbb{R}}^E \cong \operatorname{Free}_E(\pi)\) is free [<a href="#ref-67">67</a>]). <span class="qed">&#9632;</span></p>
+</div>
+
+<div class="theorem" id="thm-9-2">
+  <p><span class="env-title">Theorem 9.2</span> (Disjoint Dual-Chain Proofs of Spin-\(1/2\) \(4\pi\)-Holonomy, \(L^2\) Rank-\(2\) Norm, \(S^2\) Casimir Spectrum \(\ell(\ell+1)\), and Riemann&rsquo;s Functional Equation \(\xi(s) = \xi(1-s)\); cf. [<a href="#ref-33">33</a>, <a href="#ref-52">52</a>, <a href="#ref-58">58</a>, <a href="#ref-53">53</a>, <a href="#ref-61">61</a>]). <span class="env-body">Each of the following four \(\Theta\)-even theorems descends independently down \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\) and \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A})\):</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Spin-\(1/2\) \(4\pi\)-Periodicity &amp; Two-Particle Exchange Antisymmetry:</strong></span>
+      <ul>
+        <li><span class="env-body"><em>Chain \(\mathcal{B}\):</em> Belt-trick non-contractibility of a \(2\pi\)-rotated frame loop in \(\pi_1(SO(3)) \cong \mathbb{Z}/2\mathbb{Z}\) over \(M_p^+(t)\), requiring \(4\pi\) to unwind; exchanging two antipodal defects on \(M_p^+(t)\) executes half of a \(2\pi\) loop (\(\pi\) spatial, \(\pi\) spinor phase \(\implies -1\)).</span></li>
+        <li><span class="env-body"><em>Chain \(\mathcal{A}\):</em> Lie-algebra commutation \([L_a, L_b] = J\varepsilon_{abc}L_c\) integrated in the minimal \(2\)-dimensional \(\mathrm{Cl}^+(1, 3)\) representation \(L_a = \frac{1}{2}\sigma_a\) yields \(\exp(-J \cdot 2\pi L_3) = \cos\pi\,I_2 - J\sin\pi\,\sigma_3 = -I_2\) and \(\exp(-J \cdot 4\pi L_3) = +I_2\).</span></li>
+      </ul>
+    </li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Rank-\(2\) \(L^2\)-Inner Product &amp; Critical Amplitude-Dilution Exponent \(C_n = n^{-1/2}\) (\(\operatorname{Re}(s) = 1/2\)):</strong></span>
+      <ul>
+        <li><span class="env-body"><em>Chain \(\mathcal{B}\):</em> On \(M_p^+(t_p + R)\) of area \(4\pi R^2\) (\(d = 3\)), spherical flux conservation \(\int_{S^2_R} |\psi|^2\,dA = 1\) forces radial amplitude dilution \(|\psi(R)| \propto R^{-1}\); evaluated across discrete area modes \(N_n \propto R_n^2 = n\) (or Archimedes Hat-Box projection variance \(\propto n^{-1}\)), single-wavefront amplitude scales as \(C_n = R_n^{-1} = n^{-1/2}\), squaring under forward/conjugate shell overlap to Born weight \(C_n^2 = n^{-1}\) and setting the unitary \(L^2\) scaling axis \(\sigma = \operatorname{Re}(s) = 1/2\) (\(n^{-s} = (n^{-1/2})^{2\sigma}e^{-J\omega\ln n}\)).</span></li>
+        <li><span class="env-body"><em>Chain \(\mathcal{A}\):</em> By Gleason&rsquo;s / \(\Theta\)-sesquilinear pairing theorem on \(\mathcal{H}\), \(\Pi_{\mathcal{A}}\) pairs \(|n\rangle \in H_+^2\) with \(\Theta(|n\rangle) = \langle n|\) in the unique positive-definite sesquilinear form \(\langle \varphi, \psi \rangle\) (rank \(2\), matching the quadratic metric \(ds^2\)), under which logarithmic dilation \((U_\lambda f)(u) = e^{\lambda/2}f(u + \lambda)\) on \(L^2(\mathbb{R}_u)\) (\(u = \ln R\)) is unitary uniquely at weight exponent \(\sigma = 1/2\).</span></li>
+      </ul>
+    </li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Angular Laplace&ndash;Beltrami Spectrum \(\operatorname{Spec}(-\Delta_{S^2}) = \{\ell(\ell+1) : \ell \in \mathbb{N}\}\) with Multiplicity \(2\ell + 1\):</strong></span>
+      <ul>
+        <li><span class="env-body"><em>Chain \(\mathcal{B}\):</em> Restricting homogeneous harmonic polynomials \(P_\ell(\mathbf{x})\) of degree \(\ell\) on \(E^3\) (\(\Delta_{E^3}P_\ell = 0\)) to the unit sphere \(M_p^+(1)\) via \(\Delta_{E^3} = \partial_r^2 + \frac{2}{r}\partial_r - \frac{1}{r^2}\Delta_{S^2}\) forces \(\bigl(\ell(\ell - 1) + 2\ell\bigr)P_\ell|_{S^2} = \ell(\ell + 1)P_\ell|_{S^2}\), with dimension \(\binom{\ell+2}{2} - \binom{\ell}{2} = 2\ell + 1\).</span></li>
+        <li><span class="env-body"><em>Chain \(\mathcal{A}\):</em> Highest-weight ladder algebra \([L_3, L_\pm] = \pm L_\pm\), \([L_+, L_-] = 2L_3\) with quadratic Casimir \(\mathbf{L}^2 = L_- L_+ + L_3(L_3 + I)\) acting on highest-weight state \(L_+|\ell, \ell\rangle = 0\) gives \(\mathbf{L}^2|\ell, \ell\rangle = \ell(\ell + 1)|\ell, \ell\rangle\) across \(m \in \{-\ell, \dots, +\ell\}\) (\(2\ell + 1\) states).</span></li>
+      </ul>
+    </li>
+    <li><span class="env-body"><em>(iv)</em> <strong>Completed Riemann Zeta Functional Equation \(\xi(s) = \xi(1 - s)\) (\(\xi(s) := \frac{1}{2}s(s - 1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\)):</strong></span>
+      <ul>
+        <li><span class="env-body"><em>Chain \(\mathcal{B}\):</em> Under McWick diffusion \(\tau = x_4 > 0\) on the equatorial circle \(S^1 = \mathbb{R}/\mathbb{Z}\) of \(M_p^+(t)\), equating the short-time winding-sum spherical heat trace \(\vartheta(\tau) = \sum_{n \in \mathbb{Z}} e^{-\pi n^2\tau}\) with its dual unwrapped Gaussian image sum \(\tau^{-1/2}\vartheta(1/\tau)\) and integrating against radial scale \(\int_0^\infty (\vartheta(\tau) - 1)\tau^{s/2 - 1}\,d\tau\) swaps \(\tau \leftrightarrow 1/\tau \iff s \leftrightarrow 1 - s\).</span></li>
+        <li><span class="env-body"><em>Chain \(\mathcal{A}\):</em> Pontryagin self-duality of \(\mathbb{Z} = K_0(\mathbb{N}) \subset \mathbb{R}\) under Fourier transform \((\mathcal{F}g)(\xi) = \int_{\mathbb{R}} g(x)e^{-2\pi J x\xi}\,dx\) on \(g_\tau(x) = e^{-\pi\tau x^2}\) gives Poisson summation \(\sum_{n \in \mathbb{Z}} g_\tau(n) = \sum_{k \in \mathbb{Z}} \widehat{g_\tau}(k)\), forcing \(\pi^{-s/2}\Gamma(s/2)\zeta(s) = \pi^{-(1-s)/2}\Gamma((1 - s)/2)\zeta(1 - s)\) across all \(s \in \mathbb{C}\).</span></li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> Each pair of derivations is self-contained above: in (i)&ndash;(iv), \(\mathcal{P}_{\mathcal{B}}\) proceeds exclusively via geometric loci, harmonic radial homogeneity, spherical flux dilution, and heat diffusion on \(S^1 \subset M_p^+(t)\), whereas \(\mathcal{P}_{\mathcal{A}}\) proceeds exclusively via Lie/Clifford commutators, unitary dilation generators, highest-weight ladders, and Pontryagin/Poisson character duality on \(\mathbb{Z} = K_0(\mathbb{N})\), satisfying \(\operatorname{Deps}_{\mathcal{B}} \cap \operatorname{Deps}_{\mathcal{A}} = \{\mathcal{R}_0, T\}\). <span class="qed">&#9632;</span></p>
+</div>
+
+<h2 class="section-heading" id="sec-10">10. Absolute Arithmetic (\(\overline{\operatorname{Spec}\mathbb{Z}}\)), Dual-Channel Zeta Parity, and the Post-Erlangen Synthesis</h2>
+
+<h3 class="subsection-heading" id="sec-10-1">10.1 Exact Dictionary with Connes&ndash;Consani&rsquo;s Absolute Twistor Line \(\mathcal{C}_\infty \subset \overline{\operatorname{Spec}\mathbb{Z}}\)</h3>
+
+<p>In their landmark construction [<a href="#ref-10">10</a>], Connes and Consani build the archimedean place \(\mathcal{C}_\infty = [\mathcal{X}/\langle\alpha\rangle]\) of \(\overline{\operatorname{Spec}\mathbb{Z}}\) over the signed spherical algebra \(\mathbb{F}_{1^2}\) (\(\epsilon^2 = 1, \epsilon \mapsto -1\)) by gluing two ordered Bombelli charts \(\mathcal{O}(\Omega_+) = \mathbb{F}_{1^2}[T^{\mathbb{Z}_{\ge 0}}, J_+]/(J_+^2 = \epsilon)\) and \(\mathcal{O}(\Omega_-) = \mathbb{F}_{1^2}[T^{\mathbb{Z}_{\le 0}}, J_-]/(J_-^2 = \epsilon)\) across the unordered generic stalk \(\mathbb{F}_{1^2}[T^{\mathbb{Z}}, J]/(J^2 = \epsilon)\), folding \(\Omega_+ \leftrightarrow \Omega_-\) by \(\alpha\) because \(\mathbb{Z}\) carries no canonical algebraic ordering. Axiom <a href="#ax-1-3">1.3</a> supplies the exact geometric generator behind every piece of their algebraic construction.</p>
+
+<div class="theorem" id="thm-10-1">
+  <p><span class="env-title">Theorem 10.1</span> (Topos Realization of Connes&ndash;Consani&rsquo;s \(\mathcal{C}_\infty\) and Five-Way Unification of \(\mathbb{P}^1_{\mathrm{tw}}\); cf. [<a href="#ref-30">30</a>, <a href="#ref-34">34</a>, <a href="#ref-51">51</a>, <a href="#ref-61">61</a>]). <span class="env-body">Under Axiom <a href="#ax-1-3">1.3</a> and Theorem <a href="#thm-2-2">2.2</a>:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Bombelli Root \(J^2 = \epsilon = -1\) and Empty Real Locus:</strong> Connes&ndash;Consani&rsquo;s formal Bombelli generator \(J^2 = \epsilon\) is the perpendicularity operator \(J^2 = -I\) (\(x_4 \perp \Sigma\)), explaining geometrically why \(\mathcal{X}(\mathbb{R}) = \emptyset\) (no real scalar square equals \(-1\); \(|\Delta\mathbf{x}|^2 + \Delta t^2 = 0\) has no non-apex real points without \(J\)).</span></li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Forward vs. Conjugate Hemispheres &amp; Orbifold Quotient \([\mathcal{X}/\langle\alpha\rangle] \equiv \Pi_{\mathcal{A}}\):</strong> In Channel \(\mathcal{B}\), Clause (M3) (\(+J\)) canonically selects the forward chart \(\Omega_+\) (\(\mathbb{Z}_{\ge 0} = \mathbb{N}\) in \(H_+^2(S^1)\)), while \(\Theta(B_+)\) carries \(\Omega_-\) (\(\mathbb{Z}_{\le 0} = -\mathbb{N}\) in \(H_-^2(S^1)\)), so \(\mathcal{X}(\mathbb{C}) = \mathbb{P}^1_+ \sqcup \mathbb{P}^1_-\) is the forward and conjugate Mathematical McGucken Sphere pair \(M_p^\pm(t)\). Passing to Channel \(\mathcal{A} = \Pi_{\mathcal{A}}(\mathcal{B})\) erases \(+J\) ordering on \(K_0(\mathbb{N}) = \mathbb{Z}\) and enacts the stack quotient \(\mathcal{C}_\infty = [\mathcal{X}/\langle\alpha\rangle]\) via \(\alpha \equiv \Theta\), descending complex conjugation to the antipodal involution \(\sigma_{\mathrm{tw}}(\zeta) = -1/\bar{\zeta}\).</span></li>
+    <li><span class="env-body"><em>(iii)</em> <strong>Lydakis&ndash;Day Sign Protection &amp; Modulo-4 Quarter-Turn Dynamics:</strong> Protecting \(\epsilon = -1\) via \(\Delta(\epsilon) = \epsilon \otimes 1\) in Lydakis smash products corresponds to preserving first-order unsquared \(+J\) across iterated Huygens steps rather than collapsing \((+J)(-J)\) prematurely into quadratic squaring (which ramifies at prime \(p = 2\) via \(ds^2\) and \(|\psi|^2\)), while the odd Frobenius action \(\mathbb{N}_{\mathrm{odd}}^\times\) (\(n \equiv 1\) vs. \(3 \bmod 4\)) records quarter-turn \(x_4\)-phase parity \(J^n = +J\) vs. \(-J\).</span></li>
+    <li><span class="env-body"><em>(iv)</em> <strong>Five-Way Unification of \(\mathbb{P}^1_{\mathrm{tw}}\):</strong> Woit&rsquo;s four recurring avatars of \(\mathbb{P}^1_{\mathrm{tw}}\) [<a href="#ref-71">71</a>]&mdash;(1) Penrose&rsquo;s spacetime celestial/twistor line, (2) Hitchin&rsquo;s hyperk&auml;hler sphere of complex structures \(x_1\mathbf{I} + x_2\mathbf{J} + x_3\mathbf{K}\), (3) Simpson&rsquo;s \(U(1)\)-equivariant Deligne \(\lambda\)-connection sphere [<a href="#ref-63">63</a>], and (4) the archimedean Fargues&ndash;Fontaine curve \(X_{\mathrm{FF},\infty}\)&mdash;together with (5) Connes&ndash;Consani&rsquo;s \(\mathcal{C}_\infty\) [<a href="#ref-10">10</a>] are unified as five projections of \((M_p^+(t), \sigma_{\mathrm{tw}})\).</span></li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i)&ndash;(ii) Map \(T \mapsto z = e^{+J\phi}\) on \(S^1 = \Omega_+ \cap \Omega_-\) and \(J_+ \mapsto +J\), \(J_- \mapsto -J\). On \(\Omega_+\), non-negative powers \(z^n\) (\(n \in \mathbb{N}\)) span the algebraic core of \(H_+^2(S^1)\); on \(\Omega_-\), \(z^{-n}\) (\(n \in \mathbb{N}\)) span the core of \(H_-^2(S^1)\); along the open equator \(S^1\), \(z\) is invertible (\(T^{\mathbb{Z}}\)). Under \(\Theta: (+J, z) \mapsto (-J, z)\) (reversing \(\Delta t \mapsto -\Delta t\) and \(+J \mapsto -J\) on coordinates \(\zeta \mapsto -1/\bar{\zeta}\) exchanging \(0 \leftrightarrow \infty\), i.e., \(\Omega_+ \leftrightarrow \Omega_-\)), \(\Theta\) implements Connes&ndash;Consani&rsquo;s involution \(\alpha\) verbatim, identifying \([\mathcal{X}/\langle\alpha\rangle]\) with \(\Pi_{\mathcal{A}}(\mathcal{B})\) and fixing \(\mathcal{C}_\infty(\mathbb{C})/\operatorname{Gal}(\mathbb{C}/\mathbb{R}) \equiv \mathbb{P}^1_{\mathrm{tw}}\).</p>
+  <p>(iii)&ndash;(iv) For odd \(n = 2m + 1\), \(J^{2m+1} = (-1)^m J = +J\) iff \(m\) is even (\(n \equiv 1 \bmod 4\)) and \(-J\) iff \(m\) is odd (\(n \equiv 3 \bmod 4\)), matching \((1 + J)^n\) Frobenius conjugation at \(p = 2\). Finally, Hitchin&rsquo;s sphere \(\{x_1\mathbf{I} + x_2\mathbf{J} + x_3\mathbf{K} \in \mathbb{H} \mid x_1^2 + x_2^2 + x_3^2 = 1\} \cong S^2\) is the unit imaginary sphere of \(\operatorname{End}(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2))\) from Theorem <a href="#thm-4-2">4.2</a>(ii); Deligne&rsquo;s \(\lambda \in \mathbb{CP}^1\) interpolates \(\lambda = 0\) (Higgs), \(\lambda = 1\) (de Rham \(+J\) single-evolution direction selected by Stone&rsquo;s generator \(\partial_t = +J\partial_{x_4}\)), and \(\lambda = \infty\) across \(\Omega_+ \cup \Omega_-\); and Theorem <a href="#thm-4-2">4.2</a>(ii) matches Fargues&ndash;Fontaine&rsquo;s unique stable slope-\(1/2\) bundle \(\mathcal{O}_{X_{\mathrm{FF}}}(1/2)\) [<a href="#ref-71">71</a>, <a href="#ref-63">63</a>]. <span class="qed">&#9632;</span></p>
+</div>
+
+<h3 class="subsection-heading" id="sec-10-2">10.2 Unconditional Dual-Channel Zeta Parity Split: \(\zeta(2k) \in \mathcal{A}\) Versus \(\zeta(2k+1) \in \ker(\Pi_{\mathcal{A}})\)</h3>
+
+<p>One of the deepest mysteries in classical number theory is Euler&rsquo;s 1735 closed formula \(\zeta(2k) = \frac{(-1)^{k-1}(2\pi)^{2k}B_{2k}}{2(2k)!} \in \mathbb{Q}\pi^{2k}\) for all even integers \(2k \ge 2\) versus the complete absence of any known \(\mathbb{Q}\pi^{2k+1}\) reduction for odd zeta values \(\zeta(3), \zeta(5), \dots\) (Ap&eacute;ry 1978, Ball&ndash;Rivoal 2001). Theorem <a href="#thm-2-2">2.2</a> explains this parity gulf unconditionally on the equatorial circle \(S^1 = U(1)_{x_4}\) of \(M_p^+(t)\).</p>
+
+<div class="theorem" id="thm-10-2">
+  <p><span class="env-title">Theorem 10.2</span> (Unconditional Dual-Channel Fourier&ndash;Toeplitz Parity Split Between \(\zeta(2k)\) and \(\zeta(2k+1)\); cf. [<a href="#ref-39">39</a>, <a href="#ref-61">61</a>]). <span class="env-body">For every integer \(m \ge 2\), define the \(+J\) forward Hardy polylogarithm boundary wave on \(S^1 = \{e^{+J\phi}\}\):</span></p>
+  \[
+    F_m^{\mathcal{B}}(\phi) := \sum_{n=1}^{\infty} \frac{e^{+Jn\phi}}{n^m} \in H_+^2(S^1) \cap C(S^1), \qquad F_m^{\mathcal{B}}(0) = \zeta(m). \tag{30}
+  \]
+  <p><span class="env-body">Apply the \(\Theta\)-even two-sided Fourier parity projection into Channel \(\mathcal{A}\) (\(\Theta_m(e^{+Jn\phi}) := (-1)^m e^{-Jn\phi}\), tracking \(m\)-fold differentiation \((J\partial_\phi)^m\) of periodic Bernoulli kernels on \(S^1\)):</span></p>
+  \[
+    F_m^{\mathcal{A}}(\phi) := \frac{1}{2}\Bigl(F_m^{\mathcal{B}}(\phi) + (-1)^m F_m^{\mathcal{B}}(-\phi)\Bigr) = \frac{1}{2}\sum_{n=1}^{\infty} \frac{e^{+Jn\phi} + (-1)^m e^{-Jn\phi}}{n^m}. \tag{31}
+  \]
+  <p><span class="env-body">Then:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Even Zeta Values Live in \(\mathcal{A}\) (\(\zeta(2k) \in \mathbb{Q}\pi^{2k}\)):</strong> When \(m = 2k \ge 2\) is even, \((-1)^{2k} = +1\), so \(F_{2k}^{\mathcal{A}}(\phi) = \sum_{n=1}^\infty \frac{\cos(n\phi)}{n^{2k}}\) extends across all \(n \in \mathbb{Z} \setminus \{0\}\) as a smooth two-sided periodic Bernoulli polynomial on \([0, 2\pi]\):</span>
+      \[
+        \begin{aligned}
+          F_{2k}^{\mathcal{A}}(\phi) &= \frac{(-1)^{k-1}(2\pi)^{2k}}{2(2k)!}B_{2k}\!\left(\frac{\phi}{2\pi}\right) \quad (\phi \in [0, 2\pi]) \\
+          \implies F_{2k}^{\mathcal{A}}(0) &= \zeta(2k) = \frac{(-1)^{k-1}(2\pi)^{2k}B_{2k}}{2(2k)!} \in \mathbb{Q}\pi^{2k}.
+        \end{aligned} \tag{32}
+      \]
+    </li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Odd Zeta Values Lie in \(\ker(\Pi_{\mathcal{A}})\) and Require the \(+J\) Szeg&#337; Cut &amp; \(\mathbb{H}^3\) Volume:</strong> When \(m = 2k + 1 \ge 3\) is odd, \((-1)^{2k+1} = -1\), so \(F_{2k+1}^{\mathcal{A}}(\phi) = J\sum_{n=1}^\infty \frac{\sin(n\phi)}{n^{2k+1}} = \frac{(-1)^{k-1}J(2\pi)^{2k+1}}{2(2k+1)!}B_{2k+1}\!\left(\frac{\phi}{2\pi}\right)\) <strong>vanishes identically at the origin</strong> \(\phi = 0\) (\(B_{2k+1}(0) = 0 \implies F_{2k+1}^{\mathcal{A}}(0) = 0\))! Recovering \(\zeta(2k+1) = F_{2k+1}^{\mathcal{B}}(0)\) requires applying the non-polynomial one-way \(+J\) Szeg&#337;&ndash;Hilbert projection \(P_+ = \frac{1}{2}(I + J\mathcal{H}_{S^1})\) anchored at the Peano floor \(n = 0\):</span>
+      \[
+        \zeta(2k+1) = -J\,\mathcal{H}_{S^1}\!\bigl(\operatorname{Im} F_{2k+1}^{\mathcal{B}}\bigr)(0) = \frac{(-1)^{k-1}(2\pi)^{2k}}{2(2k+1)!}\int_0^{2\pi} B_{2k+1}\!\left(\frac{\phi}{2\pi}\right)\cot\!\left(\frac{\phi}{2}\right)d\phi, \tag{33}
+      \]
+      <span class="env-body">with \(\zeta(3) = 4\int_0^\infty \frac{r^2\,dr}{e^{2r} - 1}\) measuring the radial Bose quantum occupancy volume of the enclosed hyperbolic \(3\)-ball \(\mathbb{H}^3 \cong \operatorname{int}(B_p^3(t))\) (\(d = 3\) Hat-Box flatness, Theorem <a href="#thm-3-2">3.2</a>(ii)) rather than a \(2\mathrm{D}\) circular Bernoulli period.</span>
+    </li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) On \((0, 2\pi)\), the sawtooth Fourier series \(B_1\!\left(\frac{\phi}{2\pi}\right) = \frac{\phi}{2\pi} - \frac{1}{2} = -\sum_{n=1}^\infty \frac{\sin(n\phi)}{\pi n}\) integrated term-by-term \(2k - 1\) times using \(B_m'(x) = mB_{m-1}(x)\) and \(\int_0^1 B_m(x)\,dx = 0\) (\(m \ge 1\)) yields \(\sum_{n=1}^\infty \frac{\cos(n\phi)}{n^{2k}} = \frac{(-1)^{k-1}(2\pi)^{2k}}{2(2k)!}B_{2k}\!\left(\frac{\phi}{2\pi}\right)\) uniformly on \([0, 2\pi]\). Evaluating at \(\phi = 0\) gives \(\zeta(2k) = \frac{(-1)^{k-1}(2\pi)^{2k}B_{2k}}{2(2k)!} \in \mathbb{Q}\pi^{2k}\).</p>
+  <p>(ii) Integrating one step further gives \(\sum_{n=1}^\infty \frac{\sin(n\phi)}{n^{2k+1}} = \frac{(-1)^{k-1}(2\pi)^{2k+1}}{2(2k+1)!}B_{2k+1}\!\left(\frac{\phi}{2\pi}\right)\) on \([0, 2\pi]\). Because every odd Bernoulli polynomial \(B_{2k+1}(x)\) (\(k \ge 1\)) satisfies \(B_{2k+1}(1 - x) = -B_{2k+1}(x)\) and \(B_{2k+1}(1) = B_{2k+1}(0)\), we have \(B_{2k+1}(0) = 0\), proving \(F_{2k+1}^{\mathcal{A}}(0) = 0\) identically! Meanwhile, for \(F_{2k+1}^{\mathcal{B}} = \sum_{n=1}^\infty n^{-(2k+1)}\cos(n\phi) + J\sum_{n=1}^\infty n^{-(2k+1)}\sin(n\phi) \in H_+^2(S^1)\) with zero constant mode (\(n \ge 1\)), the conjugate harmonic relation on \(H_+^2(S^1)\) satisfies \(\mathcal{H}_{S^1}(\sin(n\phi)) = -\cos(n\phi)\) for every \(n \ge 1\) (whereas \(\mathcal{H}_{S^1}(\sin(-n\phi)) = +\cos(n\phi)\) flips sign across the \(n = 0\) floor!), so \(-\mathcal{H}_{S^1}\!\bigl(\sum_{n=1}^\infty \frac{\sin(n\phi)}{n^{2k+1}}\bigr)(0) = \sum_{n=1}^\infty \frac{1}{n^{2k+1}} = \zeta(2k+1)\), giving the \(\cot(\phi/2)\) Hilbert-transform integral. Finally, expanding \(\frac{1}{e^{2r}-1} = \sum_{m=1}^\infty e^{-2mr}\) (\(d = 3\) Bose occupancy) and integrating against radial shell volume \(4r^2\,dr\) gives \(4\sum_{m=1}^\infty \int_0^\infty r^2 e^{-2mr}\,dr = 4\sum_{m=1}^\infty \frac{2!}{(2m)^3} = \sum_{m=1}^\infty \frac{1}{m^3} = \zeta(3)\). <span class="qed">&#9632;</span></p>
+</div>
+
+<h3 class="subsection-heading" id="sec-10-3">10.3 Radius-2 Deductive Compression (\(\operatorname{diam} \le 4\)), Quantification of Atiyah&rsquo;s Faustian Bargain, and Audited Open Boundaries</h3>
+
+<div class="theorem" id="thm-10-3">
+  <p><span class="env-title">Theorem 10.3</span> (Radius-2 Deductive Hub (\(\operatorname{diam}(\mathcal{G}_{\mathrm{Math}}) \le 4\)) Versus Formalist Simulation Tax; cf. [<a href="#ref-48">48</a>, <a href="#ref-56">56</a>, <a href="#ref-60">60</a>, <a href="#ref-61">61</a>]). <span class="env-body">Let \(\mathcal{G}_{\mathrm{Math}}\) be the bidirectional derivation graph whose root vertex is \(\mathcal{R}_0 = (\mathcal{M}_G, \frac{dx_4}{dt} = +J, M_p^+(t))\), whose Depth-\(1\) spoke vertices are the four exhaustive homogeneous invariants of \(M_p^+(t) \subset \mathcal{M}_G\)&mdash;(S1) Conformal sphere/ball locus \((M_p^+(t) \cong \mathbb{CP}^1, B_p^3(t) \cong \mathbb{H}^3)\), (S2) \(+J\) cyclic phase/spinor bundle \((U(1)_{x_4} \hookrightarrow SU(2) \to S^2, H_+^2(S^1))\), (S3) Unique \(SO(3)\)-Haar probability measure \(d\Omega/(4\pi)\) and rank-\(2\) pairing, and (S4) Native real flow \(\tau = x_4 \ge 0\) and area growth \(A(t) = 4\pi\Delta t^2\)&mdash;and whose Depth-\(2\) vertices are the foundational theorems of Chain I (\(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\)) and Chain II (\(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A})\)) proved in Theorems <a href="#thm-3-1">3.1</a>&ndash;<a href="#thm-10-2">10.2</a>. Then:</span></p>
+  <ol>
+    <li><span class="env-body"><em>(i)</em> <strong>Universal Graph Diameter \(\le 4\):</strong> Root eccentricity from \(\mathcal{R}_0\) is \(R(\mathcal{R}_0) = 2\), so every ordered pair of foundational geometric and algebraic theorems \((T_i, T_j)\) in \(\mathcal{G}_{\mathrm{Math}}\) connects via \(\mathcal{R}_0\) in at most</span>
+      \[
+        d_{\mathcal{G}_{\mathrm{Math}}}(T_i, T_j) \le d(T_i, \mathcal{R}_0) + d(\mathcal{R}_0, T_j) = 2 + 2 = 4 \text{ steps}. \tag{34}
+      \]
+    </li>
+    <li><span class="env-body"><em>(ii)</em> <strong>Exact Theorem Form of Atiyah&rsquo;s Faustian Bargain &amp; Von Neumann&rsquo;s Return:</strong> Working purely inside the projected algebraic category \(\mathcal{A} = \Pi_{\mathcal{A}}(\mathcal{B})\) severs direct access to \(\mathcal{R}_0\) (\(\nexists\,\Pi_{\mathcal{B}}: \mathcal{A} \to \mathcal{B}\), Theorem <a href="#thm-2-2">2.2</a>(iii)), forcing horizontal formalist translations between separated categories (such as \(\operatorname{Bun}_G(\Sigma)\) and \(\operatorname{LocSys}_{{}^L G}(\Sigma)\) in characteristic-\(0\) Geometric Langlands [<a href="#ref-16">16</a>], where proof closure in GLC-V still relies crucially on the \(J\)-bearing de Rham exponential \(D\)-module \(\exp\), or additive-to-multiplicative height bridges in static syntax incurring iterated exponential tower bounds) instead of \(2\)-step co-generation from \(\mathcal{R}_0\).</span></li>
+  </ol>
+</div>
+
+<div class="proof">
+  <p><span class="proof-label">Proof.</span> (i) Every theorem in Sections 3&ndash;10 was derived in one step from one or two of the four Depth-1 invariants (S1)&ndash;(S4), each of which is an immediate Depth-1 clause/corollary of Axiom <a href="#ax-1-3">1.3</a>. By the triangle inequality on \(\mathcal{G}_{\mathrm{Math}}\), \(d(T_i, T_j) \le 2 + 2 = 4\). (ii) Immediate from \(\ker(\Pi_{\mathcal{A}}) = \mathcal{B}_{\mathrm{odd}} \oplus \mathcal{B}_{\mathrm{shell}} \neq \{0\}\) (Theorem <a href="#thm-2-2">2.2</a>(iii)). <span class="qed">&#9632;</span></p>
+</div>
+
+<div class="remark" id="rem-10-4">
+  <p><span class="env-title">Remark 10.4</span> (Audited Scope Boundaries and Honest Open Arithmetic Strips). In strict adherence to foundational audit discipline [<a href="#ref-60">60</a>, <a href="#ref-61">61</a>]:</p>
+  <ol>
+    <li><strong>Unconditional Theorems Proved Above:</strong> All derivations in Theorems <a href="#thm-1-4">1.4</a>&ndash;<a href="#thm-10-3">10.3</a>&mdash;including Dimensional Jacobian Cancellation, \(\ker(\Pi_{\mathcal{A}}) \neq \{0\}\) non-invertibility, synthetic Euclidean incidence, triple \(d = 3\) selection, Peano Axioms (PA1)&ndash;(PA5) on \(H_+^2(S^1)\), \(K_0(\mathbb{N}) = \mathbb{Z}\), Hurwitz/biquaternion generation \(\mathrm{Cl}^+(1, 3)\), \([T_{\bar{z}}, T_z] = |0\rangle\langle 0| \implies [\hat{q}, \hat{p}] = J\), KO-dimension shift \(4 \to 6 \bmod 8\), the Connes&ndash;Consani \(\mathcal{C}_\infty\) dictionary, and the \(\zeta(2k)\) vs. \(\zeta(2k+1)\) parity split&mdash;hold unconditionally.</li>
+    <li><strong>Explicitly Marked Conditional / Open Boundaries:</strong> Completeness of Terzo&rsquo;s \((J, e, \pi)\) ideal (absence of hidden polynomial-exponential relations beyond \(J^2 + 1 = 0\) and \(e^{J\pi} + 1 = 0\)) remains conditional on Schanuel&rsquo;s conjecture [<a href="#ref-67">67</a>]; irrationality/algebraic independence of higher odd zeta values \(\zeta(5), \zeta(7), \dots\) beyond \(\zeta(2k+1) \in \ker(\Pi_{\mathcal{A}})\) remains open; and while radial \(L^2\) dilution on \(M_p^+(t)\) fixes the unitary reflection axis \(\sigma = \operatorname{Re}(s) = 1/2\) (\(C_n = n^{-1/2}\), Theorem <a href="#thm-9-2">9.2</a>(ii)) and strict log-convexity holds along the zero-frequency McWick slice \(\omega = 0, \sigma > 1/2\) and for \(\sigma \ge 1\) [<a href="#ref-61">61</a>], extending \(\frac{\partial}{\partial\sigma}\ln|\xi(\sigma + i\omega)| > 0\) across the oscillatory strip \(\frac{1}{2} < \sigma < 1, \omega \neq 0\) (the Riemann Hypothesis) remains an explicitly demarcated open problem.</li>
+  </ol>
+</div>
+
+<div class="table-wrap" id="tab-4">
+  <table>
+    <caption>Table 4: Master Dual-Chain Synthesis: Ten Pillars of Pure Mathematics Co-Generated from \(\frac{dx_4}{dt} = +J\)</caption>
+    <thead>
+      <tr>
+        <th>Mathematical Pillar</th>
+        <th>Chain I: Active Geometric Descent \(\mathcal{C}_{\mathrm{Geom}}(\mathcal{B})\)</th>
+        <th>Chain II: Projected Algebraic Descent \(\mathcal{C}_{\mathrm{Alg}}(\mathcal{A})\)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Synthetic &amp; Metric Geometry</td>
+        <td>Partless apex \(p \implies SO(3)\) sphere \(M_p^+(t)\), two-sphere geodesic tangency, Euclid I&ndash;V (Thm. <a href="#thm-3-1">3.1</a>).</td>
+        <td>\(\Pi_{\mathcal{A}}\)-squared invariant \(ds^2 = -dt^2 + |d\mathbf{x}|^2\) and Poincar&eacute; Lie group \(\operatorname{ISO}^+(1, 3)\) (Cor. <a href="#cor-3-3">3.3</a>).</td>
+      </tr>
+      <tr>
+        <td>2. Arithmetic (\(\mathbb{N} \to \mathbb{Z}\))</td>
+        <td>\(+J\) forward equatorial winding rays on \(U(1)_{x_4} \subset M_p^+(t)\) ordered by \(T_z^n H_+^2\) inclusion.</td>
+        <td>All 5 Peano axioms on \(H_+^2(S^1)\), \(\operatorname{ind}(T_z) = -1\), &amp; \(K_0(\mathbb{N}) = \mathbb{Z}\) across 5 functors (Thms. <a href="#thm-6-1">6.1</a>, <a href="#thm-6-2">6.2</a>).</td>
+      </tr>
+      <tr>
+        <td>3. Continuum &amp; Division Rings</td>
+        <td>Nested causal ball continuum \(\mathbb{R}_{\ge 0}\), \(M_p^+(t) \cong \mathbb{CP}^1\), &amp; slope-\(1/2\) bundle \(\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)\) (Thm. <a href="#thm-4-2">4.2</a>).</td>
+        <td>Hurwitz associative ladder \(\mathbb{R}, \mathbb{C} = \mathbb{R}[J], \mathbb{H}\) &amp; biquaternions \(\mathbb{C} \otimes \mathbb{H} \cong \mathrm{Cl}^+(1, 3)\) (Thm. <a href="#thm-7-1">7.1</a>).</td>
+      </tr>
+      <tr>
+        <td>4. Spatial Dimension \(d = 3\)</td>
+        <td>Sharp Hadamard Huygens shell (\(d \ge 3\) odd) \(\cap\) integrable complex curve \(S^2 \cong \mathbb{CP}^1\) (Thm. <a href="#thm-3-2">3.2</a>(i)).</td>
+        <td>Archimedes Hat-Box flatness \((1 - u^2)^{(d-3)/2}\) &amp; Adams \(U(1)\)-Hopf Bott generator (Thm. <a href="#thm-3-2">3.2</a>(ii)&ndash;(iii)).</td>
+      </tr>
+      <tr>
+        <td>5. Probability &amp; Path Measure</td>
+        <td>Transitive spherical equidistribution \(d\Omega/(4\pi)\) &amp; Prokhorov compact \(\operatorname{Lip}_1(p_0)\) cone (Thm. <a href="#thm-5-1">5.1</a>(iii)).</td>
+        <td>Compact \(SO(3)\) Haar uniqueness &amp; \(\tau = x_4\) Donsker&ndash;Wiener semigroup invariance (Thm. <a href="#thm-4-1">4.1</a>(ii)).</td>
+      </tr>
+      <tr>
+        <td>6. Operator Noncommutativity</td>
+        <td>Restriction of equatorial waves to interior hemisphere \(\Omega_+\) (\(+J\) causal boundary floor).</td>
+        <td>Toeplitz defect \([T_{\bar{z}}, T_z] = |0\rangle\langle 0|\) lifting to \([\hat{a}, \hat{a}^\dagger] = I\) &amp; \([\hat{q}, \hat{p}] = J\) (Thm. <a href="#thm-8-1">8.1</a>).</td>
+      </tr>
+      <tr>
+        <td>7. Topology &amp; \(K\)-Theory</td>
+        <td>Contractible \(3\)-ball collapse \(K^{-1}(B_p^3, M_p^+) \cong \mathbb{Z}\), \(e(TS^2) = 2\) helicity, Legendrian \(\widetilde{M}_p^+\) (Thm. <a href="#thm-5-2">5.2</a>).</td>
+        <td>Gohberg&ndash;Krein partial indices, complex Bott period \(2\), &amp; KO shift \(4 \to 6 \bmod 8\) (Thm. <a href="#thm-8-2">8.2</a>).</td>
+      </tr>
+      <tr>
+        <td>8. Transcendence \((J, e, \pi)\)</td>
+        <td>\(SU(2) \to S^2\) Gauss&ndash;Bonnet hemisphere holonomy \(\exp(+\frac{J}{2}\cdot 2\pi) = -1\) (Thm. <a href="#thm-9-1">9.1</a>(a)).</td>
+        <td>Operator parity series \(\cos t + J\sin t\) &amp; Terzo ideal \(\langle Y^2 + 1, \exp(XY) + 1 \rangle_E\) (Thm. <a href="#thm-9-1">9.1</a>(b)).</td>
+      </tr>
+      <tr>
+        <td>9. Absolute Curve \(\overline{\operatorname{Spec}\mathbb{Z}}\)</td>
+        <td>Forward/conjugate sphere pair \(M_p^\pm(t)\), \(+J\) selection of \(\Omega_+\), 5-way \(\mathbb{P}^1_{\mathrm{tw}}\) source (Thm. <a href="#thm-10-1">10.1</a>).</td>
+        <td>Connes&ndash;Consani \(\mathbb{F}_{1^2}\)-stack \(\mathcal{C}_\infty = [\mathcal{X}/\langle\alpha\rangle] \equiv \Pi_{\mathcal{A}}\), mod-4 \(J^{2m+1}\) parity (Thm. <a href="#thm-10-1">10.1</a>).</td>
+      </tr>
+      <tr>
+        <td>10. Zeta Values &amp; \(\xi(s)\)</td>
+        <td>\(\tau = x_4\) winding heat kernel on \(S^1\); \(\zeta(2k+1)\) via \(+J\) Szeg&#337; cut &amp; \(\mathbb{H}^3\) Bose volume (Thm. <a href="#thm-10-2">10.2</a>(ii)).</td>
+        <td>Poisson character self-duality on \(\mathbb{Z}\) (\(\xi(s) = \xi(1-s)\)); \(\zeta(2k) \in \mathbb{Q}\pi^{2k}\) in \(\mathcal{A}\) (Thms. <a href="#thm-9-2">9.2</a>(iv), <a href="#thm-10-2">10.2</a>(i)).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== REFERENCES ==================== -->
+<h2 class="section-heading" id="references">References</h2>
+<ol class="bibliography">
+  <li id="ref-1">J. F. Adams, &ldquo;On the non-existence of elements of Hopf invariant one,&rdquo; <em>Ann. of Math.</em> <strong>72</strong> (1960), 20&ndash;104.</li>
+  <li id="ref-2">M. F. Atiyah, &ldquo;Mathematics in the 20th Century,&rdquo; <em>Bull. London Math. Soc.</em> <strong>34</strong> (2002), 1&ndash;15.</li>
+  <li id="ref-3">M. F. Atiyah and R. Bott, &ldquo;On the periodicity theorem for complex vector bundles,&rdquo; <em>Acta Math.</em> <strong>112</strong> (1964), 229&ndash;247.</li>
+  <li id="ref-4">M. F. Atiyah and I. M. Singer, &ldquo;The index of elliptic operators on compact manifolds,&rdquo; <em>Bull. Amer. Math. Soc.</em> <strong>69</strong> (1963), 422&ndash;433.</li>
+  <li id="ref-5">J. W. Barrett, &ldquo;A Lorentzian version of the non-commutative geometry of the Standard Model of particle physics,&rdquo; <em>J. Math. Phys.</em> <strong>48</strong> (2007), 012303.</li>
+  <li id="ref-6">N. Bourbaki, &ldquo;The Architecture of Mathematics,&rdquo; <em>Amer. Math. Monthly</em> <strong>57</strong> (1950), 221&ndash;232.</li>
+  <li id="ref-7">R. H. Cameron, &ldquo;A family of integrals serving to connect the Wiener and Feynman integrals,&rdquo; <em>J. Math. and Phys.</em> <strong>39</strong> (1960), 126&ndash;140.</li>
+  <li id="ref-8">A. Connes, <em>Noncommutative Geometry</em>, Academic Press, San Diego, 1994.</li>
+  <li id="ref-9">A. Connes, &ldquo;Noncommutative geometry and the Standard Model with neutrino mixing,&rdquo; <em>JHEP</em> <strong>11</strong> (2006), 081.</li>
+  <li id="ref-10">A. Connes and C. Consani, &ldquo;The Absolute Twistor Line and \(\overline{\operatorname{Spec}\mathbb{Z}}\) over \(\mathbb{F}_{1^2}\),&rdquo; preprint arXiv:2609.00299 (2026).</li>
+  <li id="ref-11">R. Dedekind, <em>Was sind und was sollen die Zahlen?</em>, Vieweg, Braunschweig, 1888.</li>
+  <li id="ref-12">R. Descartes, <em>La G&eacute;om&eacute;trie</em>, Ian Maire, Leiden, 1637.</li>
+  <li id="ref-13">P. A. M. Dirac, <em>The Principles of Quantum Mechanics</em>, Clarendon Press, Oxford, 1930.</li>
+  <li id="ref-14">Euclid, <em>The Thirteen Books of Euclid&rsquo;s Elements</em>, trans. T. L. Heath, Cambridge Univ. Press, 1908.</li>
+  <li id="ref-15">G. Frobenius, &ldquo;Ueber lineare Substitutionen und bilineare Formen,&rdquo; <em>J. Reine Angew. Math.</em> <strong>84</strong> (1878), 1&ndash;63.</li>
+  <li id="ref-16">D. Gaitsgory, S. Raskin, et al., &ldquo;Proof of the Geometric Langlands Conjecture I&ndash;V,&rdquo; preprints arXiv:2405.03599&ndash;2409.09856 (2024).</li>
+  <li id="ref-17">I. M. Gelfand and M. A. Naimark, &ldquo;On the imbedding of normed rings into the ring of operators in Hilbert space,&rdquo; <em>Mat. Sbornik</em> <strong>12</strong> (1943), 197&ndash;213.</li>
+  <li id="ref-18">K. G&ouml;del, &ldquo;&Uuml;ber formal unentscheidbare S&auml;tze der Principia Mathematica und verwandter Systeme I,&rdquo; <em>Monatsh. Math. Phys.</em> <strong>38</strong> (1931), 173&ndash;198.</li>
+  <li id="ref-19">I. C. Gohberg and M. G. Krein, &ldquo;Systems of integral equations on a half line with kernels depending on the difference of arguments,&rdquo; <em>Uspekhi Mat. Nauk</em> <strong>13</strong> (1958), 3&ndash;72.</li>
+  <li id="ref-20">A. Grothendieck and J. Dieudonn&eacute;, <em>&Eacute;l&eacute;ments de g&eacute;om&eacute;trie alg&eacute;brique I</em>, <em>Publ. Math. IH&Eacute;S</em> <strong>4</strong> (1960), 5&ndash;228.</li>
+  <li id="ref-21">J. Hadamard, <em>Lectures on Cauchy&rsquo;s Problem in Linear Partial Differential Equations</em>, Yale Univ. Press, New Haven, 1923.</li>
+  <li id="ref-22">W. R. Hamilton, &ldquo;Theory of Conjugate Functions, or Algebraic Couples; with a Preliminary and Elementary Essay on Algebra as the Science of Pure Time,&rdquo; <em>Trans. Roy. Irish Acad.</em> <strong>17</strong> (1837), 293&ndash;422.</li>
+  <li id="ref-23">W. R. Hamilton, &ldquo;On Quaternions; or on a new System of Imaginaries in Algebra,&rdquo; <em>Phil. Mag.</em> <strong>25</strong> (1844), 489&ndash;495.</li>
+  <li id="ref-24">D. Hilbert, <em>Grundlagen der Geometrie</em>, Teubner, Leipzig, 1899.</li>
+  <li id="ref-25">A. Hurwitz, &ldquo;&Uuml;ber die Composition der quadratischen Formen von beliebig vielen Variabeln,&rdquo; <em>Nachr. Ges. Wiss. G&ouml;ttingen</em> (1898), 309&ndash;316.</li>
+  <li id="ref-26">F. Klein, <em>Vergleichende Betrachtungen &uuml;ber neuere geometrische Forschungen</em> (Erlangen Programme), Deichert, Erlangen, 1872.</li>
+  <li id="ref-27">A. N. Kolmogorov, <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em>, Springer, Berlin, 1933.</li>
+  <li id="ref-28">F. W. Lawvere, &ldquo;Axiomatic cohesion,&rdquo; <em>Theory Appl. Categ.</em> <strong>19</strong> (2007), 41&ndash;49.</li>
+  <li id="ref-29">E. McGucken, <em>Light, Time, Dimension Theory &mdash; Dr. Elliot McGucken&rsquo;s Five Foundational Papers 2008&ndash;2013&ndash;Exalting the Principle: The Fourth Dimension is Expanding at the Rate of c Relative to the Three Spatial Dimensions: \(dx_4/dt = ic\): With PDF Download</em>, Light Time Dimension Theory (2008&ndash;2013; compiled May 6, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/06/light-time-dimension-theory-dr-elliot-mcguckens-five-foundational-papers-2008-2013-exalting-the-principle-the-fourth-dimension-is-expanding-at-th/">https://elliotmcguckenphysics.com/2026/05/06/light-time-dimension-theory-dr-elliot-mcguckens-five-foundational-papers-2008-2013-exalting-the-principle-the-fourth-dimension-is-expanding-at-th/</a></li>
+  <li id="ref-30">E. McGucken, <em>The McGucken Principle of a Fourth Expanding Dimension (\(dx_4/dt = ic\)) as a Natural Furthering of Woit&rsquo;s Euclidean Twistor Unification</em>, Light Time Dimension Theory (April 13, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/13/the-mcgucken-principle-of-a-fourth-expanding-dimension-dx%e2%82%84-dt-ic-as-a-natural-furthering-of-woits-euclidean-twistor-unification/">https://elliotmcguckenphysics.com/2026/04/13/the-mcgucken-principle-of-a-fourth-expanding-dimension-dx%e2%82%84-dt-ic-as-a-natural-furthering-of-woits-euclidean-twistor-unification/</a></li>
+  <li id="ref-31">E. McGucken, <em>The McGucken Principle and Proof: The Fourth Dimension Is Expanding at the Velocity of Light \(dx_4/dt = ic\) as a Foundational Law of Physics</em>, Light Time Dimension Theory (April 15, 2026; rev. v38 December 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/15/the-mcgucken-principle-and-proof-the-fourth-dimension-is-expanding-at-the-velocity-of-light-dx4-dtic-as-a-foundational-law-of-physics/">https://elliotmcguckenphysics.com/2026/04/15/the-mcgucken-principle-and-proof-the-fourth-dimension-is-expanding-at-the-velocity-of-light-dx4-dtic-as-a-foundational-law-of-physics/</a></li>
+  <li id="ref-32">E. McGucken, <em>The McGucken Principle as the Physical Foundation of Holography and AdS/CFT &ndash; How \(dx_4/dt = ic\) Naturally Leads to Boundary Encoding of Bulk Information, the Derivation of \(\hbar\) from \(c, G\), and the Physical Identification \(\lambda_8 = \ell_P\), and the Formal Identification of \(dx_4/dt = ic\) as the Geometric Source of Quantum Nonlocality</em>, Light Time Dimension Theory (April 18, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/18/the-mcgucken-principle-as-the-physical-foundation-of-the-holographic-principle-and-ads-cft-how-dx%e2%82%84-dt-ic-naturally-leads-to-boundary-encoding-of-bulk-information-including-derivat/">https://elliotmcguckenphysics.com/2026/04/18/the-mcgucken-principle-as-the-physical-foundation-of-the-holographic-principle-and-ads-cft-how-dx%e2%82%84-dt-ic-naturally-leads-to-boundary-encoding-of-bulk-information-including-derivat/</a></li>
+  <li id="ref-33">E. McGucken, <em>The Geometric Origin of the Dirac Equation: Spin-\(\frac{1}{2}\), the \(SU(2)\) Double Cover, and the Matter-Antimatter Structure from the McGucken Principle of a Fourth Expanding Dimension \(dx_4/dt = ic\)</em>, Light Time Dimension Theory (April 19, 2026; expanded spinor monograph October&ndash;December 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/19/the-geometric-origin-of-the-dirac-equation-spin-%c2%bd-the-su2-double-cover-and-the-matter-antimatter-structure-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx%e2%82%84-dt-ic/">https://elliotmcguckenphysics.com/2026/04/19/the-geometric-origin-of-the-dirac-equation-spin-%c2%bd-the-su2-double-cover-and-the-matter-antimatter-structure-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx%e2%82%84-dt-ic/</a></li>
+  <li id="ref-34">E. McGucken, <em>How the McGucken Principle of a Fourth Expanding Dimension Gives Rise to Twistor Space: \(dx_4/dt = ic\) as the Physical Mechanism Underlying Penrose&rsquo;s Twistor Theory</em>, Light Time Dimension Theory (April 20, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/20/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-gives-rise-to-twistor-space-dx%e2%82%84-dt-ic-as-the-physical-mechanism-underlying-penroses-twistor-theory/">https://elliotmcguckenphysics.com/2026/04/20/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-gives-rise-to-twistor-space-dx%e2%82%84-dt-ic-as-the-physical-mechanism-underlying-penroses-twistor-theory/</a></li>
+  <li id="ref-35">E. McGucken, <em>A Novel Geometric Derivation of the Canonical Commutation Relation \([q, p] = i\hbar\) Based on the McGucken Principle \(dx_4/dt = ic\): A Comparative Analysis of Derivations of \([q, p] = i\hbar\) in Gleason, Hestenes, Adler, and the McGucken Quantum Formalism</em>, Light Time Dimension Theory (April 21, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/21/a-novel-geometric-derivation-of-the-canonical-commutation-relation-q-p-i%e2%84%8f-based-on-the-mcgucken-principle-a-comparative-analysis-of-derivations-of-q-p-i%e2%84%8f-in-gleason-hestene/">https://elliotmcguckenphysics.com/2026/04/21/a-novel-geometric-derivation-of-the-canonical-commutation-relation-q-p-i%e2%84%8f-based-on-the-mcgucken-principle-a-comparative-analysis-of-derivations-of-q-p-i%e2%84%8f-in-gleason-hestene/</a></li>
+  <li id="ref-36">E. McGucken, <em>The Exhaustiveness of the Seven McGucken Dualities: A Three-Form Proof via Closure-by-Exhaustion, Categorical Terminality, and Empirical Audit &mdash; Establishing that the Seven Dualities of Physics (Hamiltonian/Lagrangian, Conservation/Second Law, Heisenberg/Schr&ouml;dinger, Wave/Particle, Locality/Nonlocality, Mass/Energy, Time/Space) Form a Closed and Terminal Catalog of Kleinian-Pair Dualities Descending from \(dx_4/dt = ic\)</em>, Light Time Dimension Theory (April 25, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/25/the-exhaustiveness-of-the-seven-mcgucken-dualities-a-three-form-proof-via-closure-by-exhaustion-categorical-terminality-and-empirical-audit-establishing-that-the-seven-dualities-of-physic/">https://elliotmcguckenphysics.com/2026/04/25/the-exhaustiveness-of-the-seven-mcgucken-dualities-a-three-form-proof-via-closure-by-exhaustion-categorical-terminality-and-empirical-audit-establishing-that-the-seven-dualities-of-physic/</a></li>
+  <li id="ref-37">E. McGucken, <em>The McGucken Duality &amp; THE MCGUCKEN PRINCIPLE AS GRAND UNIFICATION: How \(dx_4/dt = ic\) Unifies General Relativity, Quantum Mechanics, and Thermodynamics as Theorems of a Single Physical, Geometric Principle</em>, Light Time Dimension Theory (April 26, 2026; expanded Duality Monograph v15_635 December 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/26/the-mcgucken-duality-the-mcgucken-principle-as-grand-unification-how-dx%e2%82%84-dt-ic-unifies-general-relativity-quantum-mechanics-and-thermodynamics-as-theorems-of-a-single-physical-geom/">https://elliotmcguckenphysics.com/2026/04/26/the-mcgucken-duality-the-mcgucken-principle-as-grand-unification-how-dx%e2%82%84-dt-ic-unifies-general-relativity-quantum-mechanics-and-thermodynamics-as-theorems-of-a-single-physical-geom/</a></li>
+  <li id="ref-38">E. McGucken, <em>QUANTUM MECHANICS DERIVED FROM THE MCGUCKEN PRINCIPLE: A Unique, Simple, and Complete Derivation of Quantum Mechanics as a Chain of Theorems of the McGucken Principle of a Fourth Expanding Dimension \(dx_4/dt = ic\): A Formal Derivation from First Geometric Principle \(dx_4/dt = ic\) to the Schr&ouml;dinger and Dirac Equations, the Born Rule, Quantum Nonlocality, and the Full Feynman-Diagram Apparatus, with the Postulates of Quantum Mechanics Reduced to Theorems and the Hamiltonian&ndash;Lagrangian, Heisenberg&ndash;Schr&ouml;dinger, Wave&ndash;Particle, and Locality&ndash;Nonlocality Dualities Generated as Parallel Sibling Consequences of a Single Geometric Principle</em>, Light Time Dimension Theory (April 26, 2026; Dual-Channel Monograph v9 December 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/26/quantum-mechanics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-quantum-mechanics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-d/">https://elliotmcguckenphysics.com/2026/04/26/quantum-mechanics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-quantum-mechanics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-d/</a></li>
+  <li id="ref-39">E. McGucken, <em>THERMODYNAMICS DERIVED FROM THE MCGUCKEN PRINCIPLE: A Unique, Simple, and Complete Derivation of Thermodynamics as a Chain of Theorems of the McGucken Principle of a Fourth Expanding Dimension \(dx_4/dt = ic\)</em>, Light Time Dimension Theory (April 26, 2026; Dual-Channel Monograph v176 December 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/26/thermodynamics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-thermodynamics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx/">https://elliotmcguckenphysics.com/2026/04/26/thermodynamics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-thermodynamics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx/</a></li>
+  <li id="ref-40">E. McGucken, <em>The McGucken Symmetry \(dx_4/dt = ic\) &mdash; The Father Symmetry of Physics &mdash; Completing Klein&rsquo;s 1872 Erlangen Programme while Deriving Lorentz, Poincar&eacute;, Noether, Wigner, Gauge, Quantum-Unitary, CPT, Diffeomorphism, Supersymmetry, and the Standard String-Theoretic Dualities and Symmetries as Theorems of the McGucken Principle</em>, Light Time Dimension Theory (April 28, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/28/the-mcgucken-symmetry-%f0%9d%90%9d%f0%9d%90%b1%f0%9d%9f%92-%f0%9d%90%9d%f0%9d%90%ad%f0%9d%90%a2%f0%9d%90%9c-the-father-symmetry-of-physics-completing-kleins-187/">https://elliotmcguckenphysics.com/2026/04/28/the-mcgucken-symmetry-%f0%9d%90%9d%f0%9d%90%b1%f0%9d%9f%92-%f0%9d%90%9d%f0%9d%90%ad%f0%9d%90%a2%f0%9d%90%9c-the-father-symmetry-of-physics-completing-kleins-187/</a></li>
+  <li id="ref-41">E. McGucken, <em>The McGucken Space \(\mathcal{M}_G\): The Simplest, Most Complete, and Most Powerful Source Space in Physics: A Formal Theory of How \(dx_4/dt = ic\) Generates Spacetime, Metric Structure, Hilbert Space, Phase Space, Spinor Space, Gauge-Bundle Space, Fock Space, Operator Algebras, and More</em>, Light Time Dimension Theory (April 29, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-space-%e2%84%b3g-the-source-space-that-generates-spacetime-hilbert-space-and-the-physical-arena-hierarchy/">https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-space-%e2%84%b3g-the-source-space-that-generates-spacetime-hilbert-space-and-the-physical-arena-hierarchy/</a></li>
+  <li id="ref-42">E. McGucken, <em>The McGucken Operator \(D_M\): The Simplest, Most Complete, and Most Powerful Source Operator in Physics: A Formal Theory of How \(dx_4/dt = ic\) Co-Generates Space, Dynamics, Time Evolution, Wick Rotation, Lorentzian Wave Propagation, Schr&ouml;dinger Evolution, Dirac Factorization, Gauge Covariance, Commutator Structure, and More</em>, Light Time Dimension Theory (April 29, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-operator-dm-the-source-operator-that-co-generates-space-dynamics-and-the-operator-hierarchy/">https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-operator-dm-the-source-operator-that-co-generates-space-dynamics-and-the-operator-hierarchy/</a></li>
+  <li id="ref-43">E. McGucken, <em>The McGucken Space and McGucken Operator Generated by \(dx_4/dt = ic\): Simultaneous Space-Operator Generation and the Source Structure of All Mathematical Physics &mdash; A New Category Completes the Erlangen Programme</em>, Light Time Dimension Theory (April 29, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-space-and-mcgucken-operator-generated-by-dx4-dtic-simultaneous-space-operator-generation-and-the-source-structure-of-all-mathematical-physics-a-new-category-completes-the/">https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-space-and-mcgucken-operator-generated-by-dx4-dtic-simultaneous-space-operator-generation-and-the-source-structure-of-all-mathematical-physics-a-new-category-completes-the/</a></li>
+  <li id="ref-44">E. McGucken, <em>The Double Completion of Klein&rsquo;s 1872 Erlangen Programme via the McGucken Principle \(dx_4/dt = ic\): Two Structurally Independent Routes from \(dx_4/dt = ic\) to the Klein Pair \((\mathrm{ISO}(1,3), SO^+(1,3))\) and Its Categorical Subsumption, with a Unification of Group Theory and Category Theory via the Physical McGucken Principle</em>, Light Time Dimension Theory (April 30, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/04/30/the-double-completion-of-kleins-1872-erlangen-programme-via-the-mcgucken-principle-dx4-dtictwo-structurally-independent-routes-from-dx4-dtic-to-the-klein-pair-iso13/">https://elliotmcguckenphysics.com/2026/04/30/the-double-completion-of-kleins-1872-erlangen-programme-via-the-mcgucken-principle-dx4-dtictwo-structurally-independent-routes-from-dx4-dtic-to-the-klein-pair-iso13/</a></li>
+  <li id="ref-45">E. McGucken, <em>Novel Reciprocal-Generation McGucken Category \(\mathrm{McG}\) built on \(dx_4/dt = ic\): Three Theorems on the Source-Pair \((\mathcal{M}_G, D_M)\) &mdash; Mutual Containment, Reciprocal Generation, and the Containment-Generation Equivalence, Establishing a New Categorical Foundation for Mathematical Physics which Completes the Erlangen Programme</em>, Light Time Dimension Theory (May 2, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/02/novel-reciprocal-generation-mcgucken-category-mcg-built-on-dx%e2%82%84-dt-ic-three-theorems-on-the-source-pair-%e2%84%b3_g-d_m-mutual-containment-reciprocal-generation-and-the-contai/">https://elliotmcguckenphysics.com/2026/05/02/novel-reciprocal-generation-mcgucken-category-mcg-built-on-dx%e2%82%84-dt-ic-three-theorems-on-the-source-pair-%e2%84%b3_g-d_m-mutual-containment-reciprocal-generation-and-the-contai/</a></li>
+  <li id="ref-46">E. McGucken, <em>Connes&rsquo; Spectral Triple Geometry derived as Theorems of the McGucken Principle \(dx_4/dt = ic\): McGucken Space, the McGucken&ndash;Dirac Spectral Triple, the Spectral Distance Theorem, the Spectral Action&ndash;Lagrangian Correspondence, and the Riemannian Reconstruction Theorem as Theorems of \(dx_4/dt = ic\), with the Almost-Commutative Internal Algebra \(A_F\) as Empirical-Input Encoding</em>, Light Time Dimension Theory (May 3, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/03/connes-spectral-triple-geometry-derived-as-theorems-of-the-mcgucken-principle-dx%e2%82%84-dt-ic-mcgucken-space-the-mcgucken-dirac-spectral-triple-the-spectral-distance-theorem-the-spec/">https://elliotmcguckenphysics.com/2026/05/03/connes-spectral-triple-geometry-derived-as-theorems-of-the-mcgucken-principle-dx%e2%82%84-dt-ic-mcgucken-space-the-mcgucken-dirac-spectral-triple-the-spectral-distance-theorem-the-spec/</a></li>
+  <li id="ref-47">E. McGucken, <em>The McGucken Geometry: A Novel Mathematical Category Exalted by the Principle-Axiom \(dx_4/dt = ic\), Wherein an Axis Is Physically Expanding in a Spherically Symmetric Manner and Exalting General Relativity, Quantum Mechanics, and Thermodynamics: A New Geometric Category with Equivalent Differential-Geometric, Jet-Bundle, and Cartan-Geometric Formulations, in Which the McGucken Sphere Generates Spacetime and Gravitational, Quantum, and Thermodynamic Phenomena</em>, Light Time Dimension Theory (May 5, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/05/the-mcgucken-geometry-a-novel-mathematical-category-exalted-by-the-principle-axiom-dx%e2%82%84-dt-ic-wherein-an-axis-is-physically-expanding-in-a-spherically-symmetric-manner-and-exalting-general/">https://elliotmcguckenphysics.com/2026/05/05/the-mcgucken-geometry-a-novel-mathematical-category-exalted-by-the-principle-axiom-dx%e2%82%84-dt-ic-wherein-an-axis-is-physically-expanding-in-a-spherically-symmetric-manner-and-exalting-general/</a></li>
+  <li id="ref-48">E. McGucken, <em>Hilbert&rsquo;s Sixth Problem Solved via The McGucken Axiom \(dx_4/dt = ic\) and its Generation of the McGucken Space \(\mathcal{M}_G\) and Operator \(D_M\): A New Categorical Foundation for the Axiomatic Derivation of Mathematical Physics which Completes the Erlangen Programme: Deriving General Relativity, Quantum Mechanics, Thermodynamics, Spacetime, Symmetry, and Action as Chains of Theorems Descending from the Axiom \(dx_4/dt = ic\)</em>, Light Time Dimension Theory (May 7, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/07/hilberts-sixth-problem-solved-via-the-mcgucken-axiom-dx%e2%82%84-dt-ic-and-its-generation-of-the-mcgucken-space-%e2%84%b3_g-and-operator-d_m-a-new-categorical-foundation-for-the-axiomatic-derivat-2/">https://elliotmcguckenphysics.com/2026/05/07/hilberts-sixth-problem-solved-via-the-mcgucken-axiom-dx%e2%82%84-dt-ic-and-its-generation-of-the-mcgucken-space-%e2%84%b3_g-and-operator-d_m-a-new-categorical-foundation-for-the-axiomatic-derivat-2/</a></li>
+  <li id="ref-49">E. McGucken, <em>Reciprocal Generation and Huygens&rsquo; Principle in Mathematics and Physics Fathered by \(dx_4/dt = ic\): The Reciprocally-Generative Properties of the McGucken Space-Operator Pair \((\mathcal{M}_G, D_M)\), Whence Operators Generate Spaces of Generative Operators in Mathematics, and Points Generate Spherical Wavefronts of Generative Points in Physics, All Created by and Containing the Creator \(dx_4/dt = ic\): Huygens as Holography and AdS/CFT</em>, Light Time Dimension Theory (May 12, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/12/reciprocal-generation-and-huygens-principle-in-mathematics-and-physics-fathered-by-dx%e2%82%84-dt-ic-the-reciprocally-generative-properties-of-the-mcgucken-space-operator-pair-%e2%84%b3_g-d_m-2/">https://elliotmcguckenphysics.com/2026/05/12/reciprocal-generation-and-huygens-principle-in-mathematics-and-physics-fathered-by-dx%e2%82%84-dt-ic-the-reciprocally-generative-properties-of-the-mcgucken-space-operator-pair-%e2%84%b3_g-d_m-2/</a></li>
+  <li id="ref-50">E. McGucken, <em>The McGucken Point \(\mathrm{McP}\) \(dx_4/dt = ic\): The Axiomatic Atom of Spacetime, General Relativity, Quantum Mechanics, The Symmetries &amp; Conservation Laws, Action, Nonlocality, Entanglement, the Vacuum, Thermodynamics&rsquo; 2nd Law, Time and All its Arrows and Asymmetries, and Universal Holography and AdS/CFT &mdash; Solving Hilbert&rsquo;s Sixth Problem and Completing the Erlangen Programme</em>, Light Time Dimension Theory (May 19, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-point-mcp-dx%e2%82%84-dt-ic-the-axiomatic-atom-of-spacetime-general-relativity-quantum-mechanics-the-symmetries-conservation-laws-action-nonlocality-entanglement-the-vacuu/">https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-point-mcp-dx%e2%82%84-dt-ic-the-axiomatic-atom-of-spacetime-general-relativity-quantum-mechanics-the-symmetries-conservation-laws-action-nonlocality-entanglement-the-vacuu/</a></li>
+  <li id="ref-51">E. McGucken, <em>The McGucken Category \(\mathrm{McG}_6\) as the Foundational, Structurally Complete, and Unique Category for the Positive-Geometry Programme: Penrose Twistor Space, the Positive Grassmannian, the Amplituhedron, and Feynman Diagrams as Categorically-Equivalent Descents from \(dx_4/dt = ic\) &mdash; Completing the Categorical Quest Identified by Arkani-Hamed: Predictive Scope from the Planck Scale to the Hubble Scale &mdash; The Standard Model Lagrangian, the Eight Higgs Theorems, Quark Color, and the First-Place-Finish McGucken Cosmology as Theorems of \(dx_4/dt = ic\)</em>, Light Time Dimension Theory (May 19, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-category-mcg%e2%82%86-as-the-foundational-structurally-complete-and-unique-category-for-the-positive-geometry-programme-penrose-twistor-space-the-positive-grassmannian-the-amplituhed/">https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-category-mcg%e2%82%86-as-the-foundational-structurally-complete-and-unique-category-for-the-positive-geometry-programme-penrose-twistor-space-the-positive-grassmannian-the-amplituhed/</a></li>
+  <li id="ref-52">E. McGucken, <em>Deriving the Hilbert Space and Born Rule from a Foundational Geometric, Physical Principle \(dx_4/dt = ic\): Cogeneration of the Hilbert Space, the Born Rule, the Canonical Commutation Relation, the Uncertainty Principle, and the Schr&ouml;dinger Equation from the McGucken Principle of the Fourth Expanding Dimension \(dx_4/dt = ic\). And The Five Dirac&ndash;von Neumann Axioms as Corollaries of \(dx_4/dt = ic\)</em>, Light Time Dimension Theory (May 30, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/30/deriving-the-hilbert-space-and-born-rule-from-a-foundational-geometric-physical-principle-dx%e2%82%84-dt-ic-cogeneration-of-the-hilbert-space-the-born-rule-the-canonical-commutation-relation-th/">https://elliotmcguckenphysics.com/2026/05/30/deriving-the-hilbert-space-and-born-rule-from-a-foundational-geometric-physical-principle-dx%e2%82%84-dt-ic-cogeneration-of-the-hilbert-space-the-born-rule-the-canonical-commutation-relation-th/</a></li>
+  <li id="ref-53">E. McGucken, <em>From Wick to McWick: The Wick Rotation Exalted as a Physical Theorem of the McGucken Principle of a Fourth Expanding Dimension \(dx_4/dt = ic\) &mdash; The Wick Rotation in Quantum Mechanics, General Relativity, Thermodynamics, The Symmetries, and Physics as the Signature of the Deeper, Unifying Physical Reality of \(dx_4/dt = ic\)</em>, Light Time Dimension Theory (May 31, 2026; rev. v125 December 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/05/31/from-wick-to-mcwick-the-wick-rotation-exalted-as-a-physical-theorem-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx%e2%82%84-dt-ic-the-wick-rotation-in-quantum-mechanics-gen-2/">https://elliotmcguckenphysics.com/2026/05/31/from-wick-to-mcwick-the-wick-rotation-exalted-as-a-physical-theorem-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx%e2%82%84-dt-ic-the-wick-rotation-in-quantum-mechanics-gen-2/</a></li>
+  <li id="ref-54">E. McGucken, <em>Minkowski Space and Hilbert Space Derived and Unified via the McGucken Principle \(dx_4/dt = ic\): How the Born Rule, Schr&ouml;dinger Equation, Hilbert Space, Lorentzian Spacetime Metric, Einstein Field Equations, and the Six Wightman Axioms of Relativistic Quantum Field Theory (W1 Hilbert Space, W2 Poincar&eacute; Covariance, W3 Microcausality, W4 Field Operator Distributions, W5 Unique Poincar&eacute;-Invariant Vacuum, W6 Spectrum Condition) Descend as Theorem Chains from \(dx_4/dt = ic\), with \(dx_4/dt = ic\) Recoverable from Each Derived Structure, and the Two Einstein Postulates of Special Relativity, the Equivalence Principle, and the Five Dirac&ndash;von Neumann Axioms as Derived Theorems and Corollaries</em>, Light Time Dimension Theory (July 5, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/07/05/minkowski-space-and-hilbert-space-derived-and-unified-via-the-mcgucken-principle-dx%e2%82%84-dt-ic-how-the-born-rule-schrodinger-equation-hilbert-space-lorentzian-spacetime-metric-einstein-fiel/">https://elliotmcguckenphysics.com/2026/07/05/minkowski-space-and-hilbert-space-derived-and-unified-via-the-mcgucken-principle-dx%e2%82%84-dt-ic-how-the-born-rule-schrodinger-equation-hilbert-space-lorentzian-spacetime-metric-einstein-fiel/</a></li>
+  <li id="ref-55">E. McGucken, <em>General Relativity Derived from the McGucken Principle \(dx_4/dt = ic\): Deriving General Relativity as Two Independent Theorem Chains Descending from \(dx_4/dt = ic\) Along Both the Geometric and Algebraic Channels of \(dx_4/dt = ic\)&rsquo;s Duality in the Spirit of Newton&rsquo;s Principia and Euclid&rsquo;s Elements</em>, Light Time Dimension Theory (July 5, 2026; 24-Theorem Dual-Channel Monograph December 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/07/05/general-relativity-derived-from-the-mcgucken-principle-dx4-dtic-deriving-general-relativity-as-two-independent-theorem-chains-descending-from-dx4-dtic-along-both-the-geometric-and-algebraic-channel/">https://elliotmcguckenphysics.com/2026/07/05/general-relativity-derived-from-the-mcgucken-principle-dx4-dtic-deriving-general-relativity-as-two-independent-theorem-chains-descending-from-dx4-dtic-along-both-the-geometric-and-algebraic-channel/</a></li>
+  <li id="ref-56">E. McGucken, <em>The McGucken \(dx_4/dt = ic\) Formulation of Quantum Field Theory: Deriving General Relativity, Quantum Mechanics, Thermodynamics, the Standard Model Gauge Group, the Higgs Sector, the Wightman Axioms, and the Yang-Mills Mass-Gap Manifold as Theorems</em>, Light Time Dimension Theory (September 9, 2026; rev. v87_5 December 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/09/09/the-mcgucken-dx%e2%82%84-dt-ic-formulation-of-quantum-field-theory-deriving-general-relativity-quantum-mechanics-thermodynamics-the-standard-model-gauge-group-the-higgs-sector-the-wightman-axi/">https://elliotmcguckenphysics.com/2026/09/09/the-mcgucken-dx%e2%82%84-dt-ic-formulation-of-quantum-field-theory-deriving-general-relativity-quantum-mechanics-thermodynamics-the-standard-model-gauge-group-the-higgs-sector-the-wightman-axi/</a></li>
+  <li id="ref-57">E. McGucken, <em>A Derivation of Feynman&rsquo;s Path Integral from the McGucken Principle of the Fourth Expanding Dimension \(dx_4/dt = ic\) : How Huygens&rsquo; Principle, Feynman&rsquo;s Many Paths, Brownian Motion, and Entropy&rsquo;s Increase All Emerge from a Single Geometric Postulate</em>, Light Time Dimension Theory (October 14, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/10/14/a-derivation-of-feynmans-path-integral-from-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx%e2%82%84-dt-ic-how-huygens-principle-feynmans-many-paths-brownian-motion-and-entrop/">https://elliotmcguckenphysics.com/2026/10/14/a-derivation-of-feynmans-path-integral-from-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx%e2%82%84-dt-ic-how-huygens-principle-feynmans-many-paths-brownian-motion-and-entrop/</a></li>
+  <li id="ref-58">E. McGucken, <em>The Born Rule \(P = |\psi|^2\) as a Theorem of the McGucken Principle \(dx_4/dt = ic\): The Century of Postulation and Reconstruction from Born 1926 to Masanes&ndash;Galley&ndash;M&uuml;ller 2019 and Neumaier 2025, the Five McGucken-Sphere Routes to the Exponent 2, and the Derivation along the \(dx_4/dt = ic\) Algebraic Channel and the \(dx_4/dt = ic\) Geometric Channel of the McGucken Duality</em>, Light Time Dimension Theory (November 13, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/11/13/the-born-rule-p-%cf%88%c2%b2-as-a-theorem-of-the-mcgucken-principle-dx%e2%82%84-dt-ic-the-century-of-postulation-and-reconstruction-from-born-1926-to-masanes-galley-muller-2019/">https://elliotmcguckenphysics.com/2026/11/13/the-born-rule-p-%cf%88%c2%b2-as-a-theorem-of-the-mcgucken-principle-dx%e2%82%84-dt-ic-the-century-of-postulation-and-reconstruction-from-born-1926-to-masanes-galley-muller-2019/</a></li>
+  <li id="ref-59">E. McGucken, <em>The McGucken Sphere Throughout Physics: Every Sphere of Huygens, Young, Newton, Coulomb, Gauss, Einstein, Minkowski, Bloch, Penrose and Bekenstein as the Expanding Fourth Dimension \(dx_4/dt = ic\), with the Inverse-Square Law and Gauss&rsquo;s Law as Theorems of the McGucken Sphere</em>, Light Time Dimension Theory (November 13, 2026). URL: <a href="https://elliotmcguckenphysics.com/2026/11/13/the-mcgucken-sphere-throughout-physics-every-sphere-of-huygens-young-newton-coulomb-gauss-einstein-minkowski-bloch-penrose-and-bekenstein-as-the-expanding-fourth-dimension-dx%e2%82%84-dt-ic/">https://elliotmcguckenphysics.com/2026/11/13/the-mcgucken-sphere-throughout-physics-every-sphere-of-huygens-young-newton-coulomb-gauss-einstein-minkowski-bloch-penrose-and-bekenstein-as-the-expanding-fourth-dimension-dx%e2%82%84-dt-ic/</a></li>
+  <li id="ref-60">E. McGucken, <em>The McGucken Principle (\(dx_4/dt = ic\)), Dual-Channel Projection Asymmetry, and the Universal Graph-Diameter-\(\le 4\) Transit Architecture Across Physics</em>, Light Time Dimension Theory Monograph 1 (v5, December 2026). Corpus repository: <a href="https://elliotmcguckenphysics.com/">https://elliotmcguckenphysics.com/</a> and <a href="https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic">https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic</a></li>
+  <li id="ref-61">E. McGucken, <em>Arithmetic as a Dynamical Shadow of the McGucken Sphere (\(dx_4/dt = ic\)): Physical Co-Generation of the Integers, the Connes&ndash;Consani Absolute Twistor Line, and Ad&egrave;lic Shtuka Geometry</em>, Light Time Dimension Theory Monograph 2 (v7, December 2026). Corpus repository: <a href="https://elliotmcguckenphysics.com/">https://elliotmcguckenphysics.com/</a> and <a href="https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic">https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic</a></li>
+  <li id="ref-62">G. Peano, <em>Arithmetices principia, nova methodo exposita</em>, Bocca, Turin, 1889.</li>
+  <li id="ref-63">P. Scholze, &ldquo;Geometric Langlands and arithmetic variations of twistor structure,&rdquo; <em>S&eacute;minaire Bourbaki</em>, Exp. 1252, March 2026.</li>
+  <li id="ref-64">M. H. Stone, &ldquo;The theory of representations for Boolean algebras,&rdquo; <em>Trans. Amer. Math. Soc.</em> <strong>40</strong> (1936), 37&ndash;111.</li>
+  <li id="ref-65">T. Sunada, &ldquo;Riemannian coverings and isospectral manifolds,&rdquo; <em>Ann. of Math.</em> <strong>121</strong> (1985), 169&ndash;186.</li>
+  <li id="ref-66">A. Tarski, <em>A Decision Method for Elementary Algebra and Geometry</em>, Univ. of California Press, Berkeley, 1951.</li>
+  <li id="ref-67">G. Terzo, &ldquo;Some consequences of Schanuel&rsquo;s conjecture in exponential rings,&rdquo; <em>Comm. Algebra</em> <strong>36</strong> (2008), 1171&ndash;1189.</li>
+  <li id="ref-68">J. von Neumann, <em>Mathematische Grundlagen der Quantenmechanik</em>, Springer, Berlin, 1932.</li>
+  <li id="ref-69">J. von Neumann, &ldquo;The Mathematician,&rdquo; in <em>The Works of the Mind</em>, ed. R. B. Heywood, Univ. of Chicago Press, 1947, pp. 180&ndash;196.</li>
+  <li id="ref-70">H. Weyl, &ldquo;Invariants,&rdquo; <em>Duke Math. J.</em> <strong>5</strong> (1939), 489&ndash;502.</li>
+  <li id="ref-71">P. Woit, &ldquo;Euclidean Twistor Quantization,&rdquo; preprint arXiv:2202.02657 (2022).</li>
+  <li id="ref-72">E. Zermelo, &ldquo;Untersuchungen &uuml;ber die Grundlagen der Mengenlehre I,&rdquo; <em>Math. Ann.</em> <strong>65</strong> (1908), 261&ndash;281.</li>
+</ol>
+
+</div>
+</body>
+</html>

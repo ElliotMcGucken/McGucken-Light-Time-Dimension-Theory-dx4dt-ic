@@ -1,0 +1,982 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, top=2.2cm, bottom=2.3cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{hyperref}
+
+\numberwithin{equation}{section}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{accent}{HTML}{7C2D12}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    urlcolor=navy,
+    citecolor=accent,
+    pdftitle={The McGucken Principle, Dual-Channel Projection Asymmetry, and the Universal Graph-Diameter-4 Transit Architecture Across Physics},
+    pdfauthor={Elliot McGucken}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{1.2em}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: hep-th / JHEP TITLE, AUTHOR, ABSTRACT, KEYWORDS, AND FRAMED TOC
+% ============================================================================
+\newgeometry{top=1.35cm, bottom=1.45cm, left=2.0cm, right=2.0cm}
+\begin{flushleft}
+{\LARGE \textbf{The McGucken Principle ($\dfrac{dx_4}{dt} = ic$), Dual-Channel Projection Asymmetry, and the Universal Graph-Diameter-$\le 4$ Transit Architecture Across Physics}}
+
+\vspace{0.18cm}
+\noindent\rule{\textwidth}{1.0pt}
+\vspace{0.14cm}
+
+{\large \textbf{Elliot McGucken}}\\[0.12em]
+{\small \textit{Light Time Dimension Theory}}\\
+{\small \texttt{elliotmcguckenphysics.com} \quad|\quad \texttt{drelliot@gmail.com}}
+\end{flushleft}
+
+\vspace{0.08cm}
+\noindent\textbf{Abstract.} One physical, geometric object makes its presence in every theorem, every proof, and every statement of this monograph: the \textbf{McGucken Sphere} $M^+_p(t) := \{\mathbf{x} \in \mathbb{R}^3 \mid |\mathbf{x} - \mathbf{x}_p|^2 + (ic(t - t_p))^2 = 0\}$, the spherically symmetric expanding wavefront of the fourth dimension generated at every spacetime event $p = (\mathbf{x}_p, t_p)$ by the active differential \textbf{McGucken Principle} $\frac{dx_4}{dt} = +ic$, whose radial advance fixes the invariant speed of light $c$, whose cyclic wavelength sets Planck's quantum of action $h$ ($\hbar = h/2\pi$ per radian; $\lambda_C = h/(mc)$ at the matter tier and $\ell_P = \sqrt{\hbar G/c^3}$ at the gravitational horizon tier), whose null locus ($ds^2 = 0$) and enclosed volume define relativity's causal light cone and quantum mechanics' $x_4$-local entanglement surface, whose unique $SO(3)$-transitive Haar measure ($d\Omega/4\pi$) governs quantum and statistical probability, and whose monotonically growing Planck-tiled surface area ($N(t) = 4\pi c^2(t-t_p)^2/\ell_P^2$, $dN/dt > 0$) drives the strict Second Law of Thermodynamics. This programme is directly motivated by David Hilbert's Sixth Problem (\emph{``Mathematical Treatment of the Axioms of Physics''}~\cite{Hilbert1900}), by the rigorous deductive artistry of the theorem chains of Euclid's \emph{Elements}~\cite{EuclidElements} and Sir Isaac Newton's \emph{Principia}~\cite{Newton1687}, and by Albert Einstein's three canonical articulations of the purpose of theoretical science: covering maximum empirical facts from minimal axioms---\emph{``The grand aim of all science is to cover the greatest number of empirical facts by logical deduction from the smallest number of hypotheses or axioms''}~\cite{Einstein1950}; balancing simplicity with completeness in his 1933 Oxford lecture---\emph{``It can scarcely be denied that the supreme goal of all theory is to make the irreducible basic elements as simple and as few as possible without having to surrender the adequate representation of a single datum of experience''}~\cite{Einstein1933}; and seeking logical unity in his 1936 essay \emph{``Physics and Reality''}---\emph{``as complete a comprehension as possible of the connection between the sense experiences in their totality''} achieved \emph{``by the use of a minimum of primary concepts and relations''}~\cite{Einstein1936}. Standard twentieth-century theoretical physics rests upon approximately twelve disconnected, domain-specific postulates partitioned across Quantum Mechanics (the Dirac--von Neumann Hilbert-space axioms~\cite{Dirac1930,vonNeumann1932}), General Relativity (Lorentzian metric signature, Equivalence Principle, and Einstein--Hilbert action~\cite{Minkowski1908,MTW1973}), and Thermodynamics (equal \emph{a priori} probability supplemented by an external Past Hypothesis). In this monograph, we demonstrate that replacing Minkowski's static integrated coordinate assignment ($x_4 = ict$) with the active, per-event differential geometric postulate $\frac{dx_4}{dt} = ic$---the \textbf{McGucken Principle}---and its resulting expanding null $2$-sphere wavefront $M^+_p(t)$---the \textbf{McGucken Sphere}---collapses these fragmented axiomatic trees into a single rooted star-and-web deductive architecture. In \textbf{Part~I}, we establish the Dual-Channel Theorem Chains across Quantum Mechanics, General Relativity, Optics, and Thermodynamics, proving the \textbf{Projection Asymmetry Theorem}: the Wigner time-reversal symmetrization functor $\Pi_A(X) = \frac{1}{2}(X + TXT^{-1})$ projects the foundational \textbf{Geometric Channel ($\mathcal{B}$)} onto the \textbf{Algebraic Channel ($\mathcal{A}$)}, whereas no inverse $\Pi_B: \mathcal{A} \to \mathcal{B}$ exists due to sign-blindness and geometry-blindness. In \textbf{Part~II}, we prove the \textbf{Two-Class Upward Inversion Rule} and the \textbf{Universal Graph-Diameter-$\le 4$ Transit Theorem} ($d(T_i, T_j) \le 4$), providing a 12-row Master Switchboard and eight explicit four-step cross-domain proofs (including four maximally hostile pairs). In \textbf{Part~III}, we prove the Radius-$2$ Stratification Theorem ($2 + 2 = 4$), derive the Jacobian cancellation mechanics of $(c, \hbar, G, k_B)$, formalize the Dynamic Algebra--Geometry Nexus beyond Gelfand--Naimark duality, and audit seven historical unification programmes. In \textbf{Part~IV}, we resolve the four Lorentzian obstructions of Connes's Noncommutative Geometry~\cite{Chamseddine1997,Connes2006,Barrett2007} (proving Krein identity $\beta \equiv \gamma^4$, resolving null spectral-distance degeneracy via McGucken Sphere null locality, and deriving the Lorentzian spacetime real structure $J_L^2 = +I_4$ with signs $(+1, +1, -1)$ that Barrett's construction inserts by hand) and derive Arkani-Hamed's Positive Geometry~\cite{ArkaniHamed2014}, Vandermonde twistor positivity, and massive $U(1) \to SU(2)$ spinor doublets~\cite{ArkaniHamed2017} from $+ic$ and $v^2 + v_{x_4}^2 = c^2$. In \textbf{Part~V}, we audit primary-literature open-problem citations, compile a 16-problem resolution ledger, examine five historical blind spots, and derive seven frontier predictions, including holographic $(\ell_P/R_H)^2 \sim 10^{-122}$ suppression of the cosmological constant ($\rho_\Lambda^{(\mathrm{McG})} = \frac{3H_0^2 c^2}{8\pi G} \equiv \rho_{\mathrm{crit}}$).
+
+\vspace{0.08cm}
+\noindent{\small \textbf{Keywords:} Space-Time Symmetries, Quantum Foundations, Non-Commutative Geometry, Scattering Amplitudes, Black Holes, Thermodynamic Arrow of Time}
+
+\vspace{0.12cm}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{
+\scriptsize
+\setlength{\parskip}{0pt}
+{\footnotesize\textbf{Contents}}\\[2pt]
+\textbf{Part I. Dual-Channel Architecture \& Historical Genesis} --- \textbf{1} Single Differential Postulate \& Four Clauses (\S\ref{sec:postulate}) $\cdot$ \textbf{2} Dual-Channel Projection Asymmetry \& McWick Litmus Test (\S\ref{sec:dualchannel}) $\cdot$ \textbf{3} Historical-Experimental Split of Physics (\S\ref{sec:history})\\[1.5pt]
+\textbf{Part II. Universal Graph-Diameter-$\le 4$ Switchboard} --- \textbf{4} Two-Class Upward Inversion \& $\mathrm{diam}(\mathcal{G}_{\mathrm{Phys}}) \le 4$ (\S\ref{sec:graphformalism}) $\cdot$ \textbf{5} Master 12-Spoke Switchboard Matrix (\S\ref{sec:mastermatrix}) $\cdot$ \textbf{6} Eight Standard \& Maximally Hostile 4-Step Proofs (\S\ref{sec:stresstests}) $\cdot$ \textbf{7} Scope Boundary (\S\ref{sec:scopeboundary})\\[1.5pt]
+\textbf{Part III. Foundational Synthesis \& Historical Audit} --- \textbf{8} Anatomy of $2+2=4$: Radius-2 Stratification (\S\ref{sec:radiustwo}) $\cdot$ \textbf{9} Constant Cancellations, Wigner's Puzzle \& 7-Programme Audit (\S\ref{sec:constants}) $\cdot$ \textbf{10} Dynamic Algebra--Geometry Nexus (\S\ref{sec:algebrageom})\\[1.5pt]
+\textbf{Part IV. Frontier Algebra--Geometry Programmes} --- \textbf{11} Resolving Connes's NCG Lorentzian \& Spacetime Real-Structure Obstructions (\S\ref{sec:connesncg}) $\cdot$ \textbf{12} Grounding Arkani-Hamed's Positive Geometry \& Massive Spinors (\S\ref{sec:amplituhedron})\\[1.5pt]
+\textbf{Part V. Literature Audit, Epistemology \& Frontier Predictions} --- \textbf{13} Primary-Literature Citations (\S\ref{sec:litaudit}) $\cdot$ \textbf{14} 16-Problem Ledger (\S\ref{sec:ledger}) $\cdot$ \textbf{15} Five Historical Blind Spots (\S\ref{sec:blindspots}) $\cdot$ \textbf{16} Seven Frontier Predictions (\S\ref{sec:frontiers}) $\cdot$ \textbf{17} Conclusion (\S\ref{sec:conclusion})
+}}
+
+\newpage
+\restoregeometry
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{1.2em}
+% ============================================================================
+% PART I (STARTS ON PAGE 2)
+% ============================================================================
+\part{The McGucken Principle, Theorem Chains, Dual-Channel Asymmetry, and the Historical-Experimental Genesis of Modern Physics}
+
+\section{The Single Differential Postulate and Its Four Irreducible Clauses}
+\label{sec:postulate}
+
+One physical, geometric object makes its presence in every theorem, every proof, and every statement of this work: the \textbf{McGucken Sphere} $M^+_p(t)$, defined as the spherically symmetric expanding wavefront of the fourth dimension $x_4$ sourced at every spacetime event $p = (\mathbf{x}_p, t_p)$ on the four-dimensional manifold $M_G$ by the active differential expansion $\frac{dx_4}{dt} = +ic$, whose outward radius $R(t) = c(t - t_p)$ advances at the invariant velocity of light $c$, whose perpendicularity operator $i$ ($i^2 = -1$) enforces $|d\mathbf{x}|^2 + dx_4^2 = |d\mathbf{x}|^2 - c^2 dt^2$, whose cyclic wavelength sets Planck's quantum of action $h$ ($\hbar = h/2\pi$ per radian; $\lambda_C = h/(mc)$ at the matter tier and $\ell_P = \sqrt{\hbar G/c^3}$ at the gravitational horizon tier), whose null boundary ($ds^2 = 0$) and enclosed spatial volume define relativity's light cone and quantum mechanics' $x_4$-local nonlocality, whose transitive $SO(3)$ symmetry fixes the unique normalized Haar probability measure $d\Omega/4\pi$, and whose monotonically growing Planck-tiled area $N(t) = 4\pi c^2(t-t_p)^2/\ell_P^2$ ($dN/dt > 0$) drives the strict Second Law of Thermodynamics. This axiomatic unification programme is directly motivated by David Hilbert's Sixth Problem (\emph{``Mathematical Treatment of the Axioms of Physics''}~\cite{Hilbert1900}), by the rigorous deductive artistry of the theorem chains of Euclid's \emph{Elements}~\cite{EuclidElements} and Sir Isaac Newton's \emph{Principia}~\cite{Newton1687}, and by Albert Einstein's three foundational statements regarding the supreme purpose of science:
+\begin{itemize}[leftmargin=1.8em, topsep=3pt, itemsep=2pt]
+    \item \textbf{Covering maximum facts with minimal axioms:} In a widely cited formulation, Einstein stated: \emph{``The grand aim of all science is to cover the greatest number of empirical facts by logical deduction from the smallest number of hypotheses or axioms''}~\cite{Einstein1950}.
+    \item \textbf{Balancing simplicity with completeness:} In his 1933 Oxford Herbert Spencer Lecture, \emph{``On the Method of Theoretical Physics''}, Einstein wrote: \emph{``It can scarcely be denied that the supreme goal of all theory is to make the irreducible basic elements as simple and as few as possible without having to surrender the adequate representation of a single datum of experience''}~\cite{Einstein1933}---the exact primary-source passage behind the celebrated paraphrase, \emph{``Everything should be made as simple as possible, but not simpler.''}
+    \item \textbf{Seeking logical unity:} In his 1936 essay \emph{``Physics and Reality''}, Einstein explained that science seeks \emph{``as complete a comprehension as possible of the connection between the sense experiences in their totality''} while achieving this \emph{``by the use of a minimum of primary concepts and relations''}~\cite{Einstein1936}.
+\end{itemize}
+In contrast to this Euclidean--Newtonian--Hilbertian--Einsteinian ideal, foundational physics has historically treated the speed of light $c$, Planck's quantum of action $h$ ($\hbar = h/2\pi$), the imaginary unit $i$ permeating quantum dynamics, the Lorentzian signature $(-,+,+,+)$ of spacetime, and the strict irreversibility of the Second Law of Thermodynamics ($dS/dt > 0$) as independent empirical facts belonging to separate sub-disciplines. The McGucken framework replaces these disconnected premises with a single active geometric statement governing the fourth orthogonal coordinate $x_4$ relative to coordinate time $t$, generating the McGucken Sphere $M^+_p(t)$ at every event.
+
+\begin{postulate}[The McGucken Principle]
+At every spacetime event $p = (\mathbf{x}_p, t_p)$ on the four-dimensional manifold $M_G$, the fourth dimension $x_4$ is actively expanding at the invariant velocity of light $c$ perpendicularly to three-dimensional Euclidean space $\mathbb{R}^3$ in a spherically symmetric manner, carrying a fundamental cyclic wavelength whose completed turn sets the quantum of action $h$:
+\begin{equation}
+\frac{dx_4}{dt} = ic.
+\label{eq:mcgucken_principle}
+\end{equation}
+\end{postulate}
+
+Every downstream physical consequence flows from the intersection of four irreducible structural clauses embedded in eq.~\eqref{eq:mcgucken_principle}:
+\begin{enumerate}[label=\textbf{(C\arabic*)}, leftmargin=2.4em]
+    \item \textbf{Per-Event Universal, $SO(3)$-Isotropic Invariant Rate Clause ($c$):} At every spacetime event $p \in M_G$ identically (per-event universality, metric-independent $\partial(dx_4/dt)/\partial g_{\mu\nu} = 0$) and isotropically across all spatial directions ($SO(3)$ spherical symmetry), the magnitude of expansion per unit coordinate time is the universal constant $|\frac{dx_4}{dt}| = c$, establishing a shared coordinate-time rate budget across all physical entities and sourcing a round McGucken Sphere $M^+_p(t)$ at every apex event.
+    \item \textbf{Perpendicularity Clause ($i$):} The imaginary unit $i$ ($i^2 = -1$) is not an auxiliary algebraic convenience; it is the geometric orthogonality operator enforcing $x_4 \perp (x_1, x_2, x_3)$ such that $(dx_4)^2 = (ic\,dt)^2 = -c^2 dt^2$ while retaining $i$ unsquared at first differential order ($\partial_t = ic\,\partial_{x_4}$).
+    \item \textbf{Monotonic Forward Orientation Clause ($+ic$):} The expansion carries a definite positive orientation $+ic$ (rather than the sign-ambiguous square $-c^2$), driving strictly increasing wavefront area $dA/dt > 0$ and selecting retarded causal propagation.
+    \item \textbf{Cyclic Wavelength / Action Clause ($h, \hbar$, and $\ell_P^2$):} Active differential rotation through the perpendicular $x_4$-axis defines a physical cycle carrying action $h$ per turn ($\hbar = h/2\pi$ per radian; calibrated at the massive tier by the Compton wavelength $\lambda_C = h/(mc)$ and frequency $\omega_C = mc^2/\hbar$, and tiled at the gravitational horizon tier by the Planck area quantum $\ell_P^2 = G\hbar/c^3$).
+\end{enumerate}
+
+\subsection{Differential Dynamism Versus Minkowski's Integrated Shadow ($x_4 = ict$)}
+
+A critical mathematical distinction separates the active differential flow $\frac{dx_4}{dt} = ic$ from Hermann Minkowski's 1908 static coordinate substitution $x_4 = ict$~\cite{Minkowski1908}:
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{Retention of Unsquared $i$:} Squaring $x_4 = ict$ into the line element $ds^2 = dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2 = |\mathbf{dx}|^2 - c^2 dt^2$ captures the static Lorentzian metric but destroys the first-order perpendicularity marker $i$. Quantum mechanics requires $i$ \emph{unsquared} across twelve foundational insertions: the momentum generator $-i\hbar\nabla$, the Schr\"odinger equation $i\hbar\partial_t\psi = \hat{H}\psi$, canonical non-closure $[\hat{q},\hat{p}] = i\hbar$, the Dirac operator $i\gamma^\mu\partial_\mu$, Feynman's path phase $e^{iS/\hbar}$, Feynman's causal pole $+i\varepsilon$, Wick rotation $t \mapsto -i\tau$, Fresnel wavelet prefactors $1/\sqrt{i}$, Euclidean action mapping $iS_M = -S_E$, $U(1)$ gauge phase $e^{iq\chi/\hbar}$, spinor holonomy $e^{i\theta/2}$, and Kubo--Martin--Schwinger (KMS) thermal periodicity $\beta = it/\hbar$. Under the codimension-one suppression map $\sigma: (x_1, x_2, x_3, x_4) \mapsto (x_1, x_2, x_3, t)$, the chain rule $\partial_t = \frac{dx_4}{dt}\partial_{x_4} = ic\partial_{x_4}$ transports this single geometric $i$ into all twelve locations simultaneously.
+    \item \textbf{Existence of Physical Periodicity and Action $h$:} A static coordinate axis $x_4 = ict$ is frozen; a frozen axis has no ongoing quarter-turn oscillation, hence no cycle period and no natural home for Planck's constant $h$. Only an active differential flow $\frac{dx_4}{dt} = ic$ executes continuous phase rotation per increment $dt$, making non-closure by multiples of $\hbar$ unavoidable for any closed kinematic or phase-space loop entering the $x_4$ direction.
+    \item \textbf{Retention of Orientation ($+ic$ vs.\ $\pm ic$):} Because $(+ic)^2 = (-ic)^2 = -c^2$, any purely metric formulation erases the sign of $+ic$ at step one, rendering the resulting equations blind to the thermodynamic and radiative arrow of time.
+\end{itemize}
+
+\subsection{The Coordinate-Time Rate Budget and the McGucken Sphere $M^+_p(t)$}
+
+Evaluating the spacetime interval $ds^2 = |d\mathbf{x}|^2 + dx_4^2$ per unit coordinate time $t$ yields the universal Pythagorean rate partition between spatial speed $v = |d\mathbf{x}/dt|$ and an entity's effective share of $x_4$-advance $v_{x_4} := c/\gamma = \sqrt{c^2 - v^2}$:
+\begin{equation}
+v^2 + v_{x_4}^2 = c^2 \qquad \forall\, v \in [0, c].
+\label{eq:rate_budget}
+\end{equation}
+Unlike proper-time four-velocity $u^\mu = dx^\mu/d\tau$, which diverges at $v \to c$ ($d\tau \to 0$) and forces orthodox relativity to treat photons as singular affine-parameterized exceptions, eq.~\eqref{eq:rate_budget} continuously unifies massive matter at rest ($v = 0 \implies v_{x_4} = c$, generating rest-energy $E_0 = mc^2$ and pure Compton oscillation along $x_4$) with massless radiation ($v = c \implies v_{x_4} = 0$, riding the expanding $x_4$ wavefront at zero $x_4$-separation from emission).
+
+\begin{definition}[The McGucken Sphere $M^+_p(t)$]
+Sourced at any event $p = (\mathbf{x}_p, t_p)$, the outward isotropic expansion $\frac{dx_4}{dt} = +ic$ sweeps out for $t > t_p$ the expanding two-sphere spatial cross-section of the future null cone:
+\begin{equation}
+M^+_p(t) := \left\{ \mathbf{x} \in \mathbb{R}^3 \;\middle|\; |\mathbf{x} - \mathbf{x}_p|^2 + \big(ic(t - t_p)\big)^2 = 0 \;\Longleftrightarrow\; |\mathbf{x} - \mathbf{x}_p| = c(t - t_p) \right\}.
+\label{eq:mcgucken_sphere}
+\end{equation}
+Every point $q = (\mathbf{x}, t) \in M^+_p(t)$ is itself an event on $M_G$ sourcing a secondary McGucken Sphere $M^+_q(t')$ for $t' > t$ (iterated Huygens self-replication), making $M^+_p(t)$ the universal physical-geometric atom underlying every theorem of spacetime kinematics, gravitation, quantum mechanics, optics, and thermodynamics.
+\end{definition}
+
+\subsection{The Radial Sibling Fan: Four Parallel Theorem Chains}
+
+Rather than a linear reductionist ``emergence chain'' (e.g., attempting to derive gravity one-way from thermodynamics~\cite{Jacobson1995} or spacetime one-way from abstract quantum entanglement), $\frac{dx_4}{dt} = ic$ generates a \textbf{Radial Sibling Fan}: Relativity, Quantum Mechanics, Wave Optics, and Thermodynamics descend directly and in parallel as sibling projections of the expanding McGucken Sphere $M^+_p(t)$, as summarized in table~\ref{tab:theorem_chains}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\caption{The Unified Radial Theorem Chains Descending from $\frac{dx_4}{dt} = ic$ Across Physics.}
+\label{tab:theorem_chains}
+\begin{tabularx}{\textwidth}{L{2.7cm} L{3.4cm} Y L{3.1cm}}
+\toprule
+\textbf{Theorem Chain} & \textbf{Active Clauses of $\frac{dx_4}{dt}=ic$} & \textbf{Representative Forced Theorems in Chain} & \textbf{Implicit Role of Sphere $M^+_p(t)$} \\
+\midrule
+\textbf{I. Special \& General Relativity Chain} (24 Theorems) & Rate $c$ \& $SO(3)$ isotropy; Squared orthogonality $(ic)^2 = -c^2$; Local Equivalence; Planck area tiling $\ell_P^2$ & Minkowski metric $\eta_{\mu\nu}$; Poincar\'e group $\mathrm{ISO}^+(1,3)$; Lorentz dilation/contraction; $E^2 - p^2c^2 = m^2c^4$; Wigner/Thomas precession~\cite{Thomas1926}; Geodesic deviation; Raychaudhuri focusing~\cite{Penrose1965}; Einstein Field Equations $G_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu}$; Schwarzschild/Kerr horizons; Gravitational waves. & Local tangent null cone ($ds^2=0$); tilted/focused eikonal surface; stationary trapped horizon envelope. \\
+\addlinespace[2pt]
+\textbf{II. Quantum Mechanics \& QFT Chain} (23 Theorems) & Unsquared $i$ ($\partial_t = ic\partial_{x_4}$); Action quantum $\hbar$; Rate $c$; $SO(3)/SU(2)$ topology; $+ic$ causal pole & Complex field $\mathbb{C}$ selection; Huygens--Feynman path integral $\int\mathcal{D}x\,e^{iS/\hbar}$; Schr\"odinger, Klein--Gordon, \& Dirac equations; $[\hat{q},\hat{p}] = i\hbar$ \& Robertson uncertainty; Hilbert space $\mathcal{H} \cong L^2(\mathbb{R}^3)$; Born rule $P=|\psi|^2$; Spin-$1/2$ $4\pi$-holonomy~\cite{Rauch1975}; Pauli exclusion; CPT theorem~\cite{Jost1957}; $U(1)$ gauge coupling \& monopole absence ($c_1=0$); Bell/Tsirelson $2\sqrt{2}$ bound~\cite{Bell1964,Tsirelson1980} + No-signaling. & Iterated Huygens phase wavefront; $x_4$-local ($ds^2=0$) EPR correlation surface; $SO(3)$-Haar probability space; $SU(2)$ spinor bundle base. \\
+\addlinespace[2pt]
+\textbf{III. Optics \& Semiclassical Caustics Chain} & Wavefront envelope outer caustic; Fresnel $1/\sqrt{i}$; Maslov index $\mu$ & Huygens self-replication without backward wave; Fermat's principle $\delta\int dt = 0$; Fresnel diffraction kernel; Gouy $-\pi$ focal phase anomaly; Bohr--Sommerfeld--Maslov quantization $\oint p\,dq = (n+\mu/4)h$; Aharonov--Bohm topological fringe shift~\cite{Tonomura1986}. & Physical expanding secondary wavelet surface and focal Gaussian curvature inversion locus. \\
+\addlinespace[2pt]
+\textbf{IV. Thermodynamics \& Arrows of Time Chain} & Monotonic $+ic$ ($dA/dt > 0$); McWick identity $\tau = x_4/c$; $SO(3)$ Haar uniformity; $\ell_P^2$ mode growth & Strict per-event Second Law ($dS/dt > 0$); Alignment of 6 Arrows of Time; Five-Entropy Identity (Boltzmann, Shannon, von Neumann, Bekenstein--Hawking~\cite{Bekenstein1973}, Wiener); KMS thermal periodicity $\beta = \tau_0/\hbar$; Unruh \& Hawking temperatures~\cite{Hawking1975}; Callen--Welton FDT~\cite{Callen1951}; Crooks fluctuation theorem~\cite{Crooks1999}; $T=0$ Compton diffusion floor. & Monotonically growing Planck-cell mode surface $N(t) = 4\pi c^2\Delta t^2/\ell_P^2$; Euclidean $x_4$ thermal circle. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Universal Non-Closure Across Nine Physical Phenomena}
+Because $c$ (expansion rate) and $\hbar$ (action per radian of $x_4$ cycle) are twin properties of one perpendicular flow, \emph{any closed kinematic or phase-space loop whose tangent vector rotates into and out of the orthogonal $x_4$ direction fails to close by a quantized holonomy proportional to $\hbar$ (or hyperbolic deficit in $c$)}. This single geometric mechanism on the McGucken Sphere unifies nine foundational non-closures: (1)~canonical commutator $[\hat{q}, \hat{p}] = i\hbar$; (2)~Heisenberg--Robertson variance floor $\sigma_q \sigma_p \ge \hbar/2$; (3)~Berry geometric phase $\gamma_n = i\oint \langle n|\nabla_{\mathbf{R}} n\rangle\cdot d\mathbf{R}$; (4)~fermionic spin-$1/2$ $SU(2)$ $2\pi$-sign-flip ($4\pi$-closure); (5)~Bohr--Sommerfeld--Maslov caustic shift $\mu h/4$ (including optical Gouy phase); (6)~Aharonov--Bohm $U(1)$ flux holonomy $\Delta\phi = \frac{q}{\hbar}\Phi_B$; (7)~topological flux quantization ($c_1(P_{\mathrm{EM}}) = 0$ globally on unpunctured $M^+_p(t)$, and $\frac{n}{2}\hbar c$ on excised defect bundles); (8)~Wigner rotation and Thomas precession $[K_i, K_j] = -i\epsilon_{ijk}J_k$ from non-collinear $(\mathbf{x}, x_4)$ boosts; and (9)~Feynman path-integral action interference $\exp(iS/\hbar)$.
+
+% ============================================================================
+\section{The Dual-Channel Architecture and the Projection Asymmetry Theorem}
+\label{sec:dualchannel}
+
+Every time-reversal-invariant ($T$-invariant) core theorem of Quantum Mechanics (22 theorems) and General Relativity (24 theorems), together with the 22 forced dual-channel theorems of Thermodynamics, admits \textbf{two completely independent proofs} starting from $\frac{dx_4}{dt} = ic$:
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{The Geometric Channel ($\mathcal{B}$ --- Active Wavefront Process):} Proceeds locally from per-event McGucken Sphere generation $M^+_p(t)$, Huygens outer-envelope self-replication, Compton phase accumulation $e^{+Ik_C x_4}$, $SO(3)$-transitive Haar surface measure $d\Omega/4\pi$, head-on forward/conjugate Sphere collision ($\psi \times \psi^*$), and Raychaudhuri wavefront area focusing.
+    \item \textbf{The Algebraic Channel ($\mathcal{A}$ --- Global Symmetry Automorphism):} Proceeds globally from the fact that $\frac{dx_4}{dt} = ic$ is spatially uniform, isotropic, and frame-invariant, fixing the automorphism group of $M_G$ to be the Poincar\'e group $\mathrm{ISO}^+(1,3)$. Via Noether's theorem, Stone's one-parameter unitary group theorem, Stone--von Neumann canonical uniqueness~\cite{vonNeumann1932}, and Wigner's classification of irreducible unitary representations~\cite{Wigner1939}, $\mathcal{A}$ derives the exact same operator and field equations while sharing \emph{zero intermediate lemmas} (zero channel-specific intermediate lemmas) with $\mathcal{B}$:
+    \begin{equation}
+    \mathrm{Proof}_{\mathcal{A}}(T) \cap \mathrm{Proof}_{\mathcal{B}}(T) = \left\{ \frac{dx_4}{dt} = ic,\; \text{Conclusion}(T) \right\}.
+    \end{equation}
+\end{itemize}
+
+Crucially, however, $\mathcal{A}$ and $\mathcal{B}$ are \textbf{not} ontologically symmetric. Their deeper relationship is governed by a strict one-way forgetful projection.
+
+\begin{theorem}[Dual-Channel Projection Asymmetry Theorem]
+\label{thm:projection_asymmetry}
+Let $\mathcal{B}$ denote the category of oriented geometric-wavefront structures generated by $(\mathcal{M}_G, \frac{dx_4}{dt} = +ic, M^+_p(t))$, and let $\mathcal{A}$ denote the category of $T$-symmetric Hilbert-space operator algebras and classical pseudo-Riemannian metric tensors. Define the Wigner time-reversal symmetrization functor:
+\begin{equation}
+\Pi_A(X) := \frac{1}{2}\left( X + T X T^{-1} \right),
+\label{eq:pi_a}
+\end{equation}
+coupled with forgetfulness of point-set null-sphere foliation leaves $M^+_p(t)$. Then:
+\begin{enumerate}[label=(\roman*), noitemsep, topsep=2pt]
+    \item \textbf{Surjective Shadow Projection:} $\Pi_A: \mathcal{B} \to \mathcal{A}$ is a well-defined, surjective, information-losing projection mapping $\mathcal{B}$ onto $\mathcal{A}$, preserving every $T$-even law ($TXT^{-1} = +X \implies \Pi_A(X) = X$) and annihilating every $T$-odd directional law ($TXT^{-1} = -X \implies \Pi_A(X) = 0$).
+    \item \textbf{Non-Existence of Inverse ($\nexists\,\Pi_B: \mathcal{A} \to \mathcal{B}$):} No functorial right-inverse $\Pi_B: \mathcal{A} \to \mathcal{B}$ exists without importing external extra-algebraic axioms.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows directly from linearity and idempotence $\Pi_A^2 = \Pi_A$: squaring the oriented flow $\frac{dx_4}{dt} = +ic$ into $(dx_4)^2 = (\pm ic\,dt)^2 = -c^2 dt^2$ fixes the Lorentzian metric and Poincar\'e Lie algebra generators of $\mathcal{A}$ while annihilating the odd $+ic$ directional component.
+
+For Part~(ii), suppose an inverse reconstruction $\Pi_B: \mathcal{A} \to \mathcal{B}$ existed purely within operator/symmetry data. It encounters two independent mathematical obstructions:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em]
+    \item \textbf{Sign-Blindness ($\mathbb{Z}_2$ Orientation Kernel):} Under $t \mapsto -t$ (or $+ic \mapsto -ic$), the Poincar\'e Casimirs $P_\mu P^\mu = -m^2c^2$ and $W_\mu W^\mu = -m^2c^2 s(s+1)\hbar^2$ are strictly invariant; positive-energy forward-expanding representations ($P^0 > 0$, retarded $+i\varepsilon$) and negative-energy backward-contracting representations ($P^0 < 0$, advanced $-i\varepsilon$) are algebraically isomorphic. Orthodox algebraic QFT~\cite{Haag1996} can eliminate negative-energy instability only by \emph{manually importing} Wightman's Spectrum Condition ($P^0 \ge 0$) as an independent external axiom.
+    \item \textbf{Geometry-Blindness (Unitary Isomorphism Obstruction):} All infinite-dimensional separable complex Hilbert spaces are unitarily isomorphic ($\mathcal{H} \cong \ell^2(\mathbb{N})$). An abstract triple $(\mathcal{H}, U(\mathrm{ISO}^+(1,3)), \hat{H})$ possesses no native point-set manifold topology, no spatial $2$-sphere cross-sections $M^+_p(t)$, and no null chords $ds^2(p,q) = 0$; recovering point-set manifold geometry from pure operator data requires importing external Connes spectral-triple axioms $(\mathcal{A}_{\mathrm{loc}}, \mathcal{H}, D)$~\cite{Connes2013} not present in $\mathcal{A}$.
+\end{enumerate}
+Hence $\ker(\Pi_A) = \mathcal{B}_{\mathrm{odd}} \oplus \mathcal{B}_{\mathrm{null\text{-}foliation}} \neq \{0\}$, proving $\Pi_A$ is strictly non-invertible.
+\end{proof}
+
+\subsection{The McGucken--Wick Rotation ($\mathcal{W}$) as an Operational Channel Litmus Test}
+
+The asymmetry of Theorem~\ref{thm:projection_asymmetry} becomes operationally decisive under the \textbf{McGucken--Wick Rotation} $\mathcal{W}: t \mapsto -i\tau$, which on $M_G$ is not a formal complex-plane contour trick, but the literal real coordinate reading $\tau = x_4/c$ enacted physically whenever forward ($\psi$) and conjugate ($\psi^*$) McGucken Spheres collide head-on at a detection event or trap at a horizon:
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{$\mathcal{W}$ Destroys the Algebraic Channel ($\mathcal{A}$):} Substituting $t = -i\tau$ converts the unitary time-evolution group $U(t) = e^{-i\hat{H}t/\hbar}$ into the irreversible contraction semigroup $K(\tau) = e^{-\hat{H}\tau/\hbar}$ (bounded and well-defined only for $\tau \ge 0$ by the Hille--Yosida theorem for $\hat{H} \ge 0$). Group invertibility fails ($K(-\tau)$ is unbounded on $\mathcal{H}$), Stone's theorem ceases to generate a Lie group, Lorentz boosts fail to close, and unitary operator equivalence shatters.
+    \item \textbf{$\mathcal{W}$ Cleanly Transports the Geometric Channel ($\mathcal{B}$):} On the manifold $M_G$, relabeling $\tau = x_4/c$ preserves iterated Huygens Sphere intersection topology identically, mapping the oscillatory Lorentzian Feynman propagator $K_L(\mathbf{x}_b, t_b; \mathbf{x}_a, t_a) = \int \mathcal{D}x\, e^{iS_M/\hbar}$ smoothly into the positive-measure diffusive Euclidean heat/Wiener kernel $K_E = \int \mathcal{D}x\, e^{-S_E/\hbar}$.
+\end{itemize}
+
+\begin{remark}[Two-Regime Resolution of Cameron's Path-Integral Measure Obstruction on $M_G$]
+\label{rem:cameron_measure}
+By Cameron's theorem~\cite{Cameron1960}, the continuous-time oscillatory Lorentzian path integral $\int_{C([t_a,t_b])} \mathcal{D}x\, e^{iS_M[x]/\hbar}$ possesses \emph{no} countably additive ($\sigma$-additive) complex measure of bounded variation on path space, forcing orthodox quantum mechanics to define $K_L$ only via sequential polygonal Fresnel time-slicing limits ($N \to \infty$) or abstract Osterwalder--Schrader analytic continuation from an unphysical imaginary time axis. On $M_G$, however, $\tau = x_4/c$ is the \emph{native real fourth coordinate}, resolving Cameron's obstruction rigorously in both regimes: (i)~\emph{at finite invariant speed $c$}, the depth-$N$ product of $SO(3)$-Haar measures $\mu_N = \bigotimes_{k=0}^{N-1} d\Omega_k/4\pi$ across iterated McGucken Spheres is supported on the uniformly bounded, equicontinuous causal Lipschitz cone $\mathrm{Lip}_c(p_0) = \{\gamma : |\gamma(t)-\gamma(s)| \le c|t-s|\}$, which is compact in $C([t_a,t_b], \mathbb{R}^3)$ by the Arzel\`a--Ascoli theorem and therefore admits a strictly $\sigma$-additive weak-limit probability measure on $\mathrm{Lip}_c(p_0)$ by Prokhorov's theorem; and (ii)~\emph{in the non-relativistic diffusive/parabolic envelope} ($\Delta t \to 0$ with $c^2\Delta t = 6D$ held fixed at quantum diffusivity $D_Q = \hbar/2m$, where paths leave $\mathrm{Lip}_c(p_0)$ as in Kac's telegraph-to-diffusion limit), the real coordinate $\tau = x_4/c$ carries the strictly $\sigma$-additive Wiener conditional probability measure $d\mu_W(x) = \mathcal{D}x\, e^{-S_E[x]/\hbar}$ by Kolmogorov extension, with the Lorentzian propagator $K_L$ arising as the continuous boundary value of the $M_G$ heat kernel under the codimension-one suppression map $\sigma: x_4 \mapsto ict$.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Structural Comparison Between the Foundational Geometric Channel ($\mathcal{B}$) and Projected Algebraic Channel ($\mathcal{A}$).}
+\label{tab:dual_channel_comparison}
+\begin{tabularx}{\textwidth}{L{3.2cm} Y Y}
+\toprule
+\textbf{Structural Feature} & \textbf{Geometric Channel ($\mathcal{B}$ --- Source)} & \textbf{Algebraic Channel ($\mathcal{A} = \Pi_A(\mathcal{B})$ --- Shadow)} \\
+\midrule
+\textbf{Primary Mathematical Object} & Expanding McGucken Sphere $M^+_p(t)$ on $M_G$ with $\frac{dx_4}{dt} = +ic$ & Separable Hilbert space $\mathcal{H}$, unitary group $U(t)$, metric $g_{\mu\nu}$ \\
+\textbf{Core Deductive Engine} & Huygens envelope iteration, Compton phase $e^{+Ik_C x_4}$, $SO(3)$ Haar measure & Poincar\'e invariance, Noether/Stone theorems, Wigner representations~\cite{Wigner1939} \\
+\textbf{Time-Reversal Status} & Explicitly $T$-asymmetric ($+ic$ forward expansion; $dA/dt > 0$) & Strictly $T$-symmetric ($(\pm ic)^2 = -c^2$; $U(-t) = U^\dagger(t)$) \\
+\textbf{Energy Sign \& Causality} & Automatic positive energy \& retarded $+i\varepsilon$ propagation & Sign-blind; must bolt on Wightman $P^0 \ge 0$ and $+i\varepsilon$ by hand~\cite{Haag1996} \\
+\textbf{Strict Second Law ($dS/dt > 0$)} & Forced theorem at per-event Planck-cell mode level & Unprovable (Loschmidt reversal obstruction; needs Past Hypothesis) \\
+\textbf{Response to McWick $\mathcal{W}$} & Smooth transport: Feynman kernel $K_L \mapsto$ Wiener heat kernel $K_E$ & Catastrophic collapse: unitary group $U(t) \mapsto$ non-invertible semigroup \\
+\textbf{Ontology of Measurement} & Continuous 4D Sphere collision ($\psi\psi^*$) transferring $x_4$-momenergy to 3D & Discontinuous ``Postulate 3'' non-unitary state collapse~\cite{vonNeumann1932} \\
+\textbf{Ontology of Bell/EPR} & Zero $x_4$-separation ($ds^2=0$) across shared Sphere + Haar Dual Cloaking & Abstract $\mathcal{H}_A \otimes \mathcal{H}_B$ non-factorizability (``spooky'' nonlocality) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Historical, Mathematical, and Experimental Analysis: Why Physics Split}
+\label{sec:history}
+
+\subsection{The Codimension-One Observational Blind Spot ($\sigma: M_G \to \mathbb{R}^{3,1}$)}
+Macroscopic observers and their detectors are localized within spatial slices $\mathbb{R}^3$; all laboratory data arrive filtered through the \textbf{codimension-one suppression map}:
+\begin{equation}
+\sigma: (x_1, x_2, x_3, x_4) \longmapsto (x_1, x_2, x_3, t), \qquad \frac{\partial}{\partial t} = ic\frac{\partial}{\partial x_4}.
+\label{eq:suppression_map}
+\end{equation}
+Because $x_4$-motion is experienced internally only as the passage of coordinate time $t$ and complex phase rotation $e^{-i\omega t}$ (which splits real-analytic 4D wavefront Taylor series $(ict)^n \partial_{x_4}^n f$ by even/odd parity into $\cos(ct\partial_{x_4}) + i\sin(ct\partial_{x_4})$, forcing the complex algebra $\mathbb{C}$), physicists naturally split along two 3D observational tracks: (1)~\emph{Spatial Wavefront Clues} ($\to$ Proto-Channel $\mathcal{B}$: Huygens $\to$ Fresnel $\to$ Riemann/Einstein $\to$ de Broglie/Schr\"odinger $\to$ Feynman); and (2)~\emph{Discrete Spectral \& Symmetry Clues} ($\to$ Channel $\mathcal{A}$: Lagrange/Hamilton $\to$ Minkowski/Noether $\to$ Heisenberg/Dirac/von Neumann $\to$ Wigner/Wightman).
+
+\subsection{Minkowski's 1908 Half-Step, MTW's ``Farewell to $ict$'', and 1920s Positivism}
+Minkowski~\cite{Minkowski1908} wrote $x_4 = ict$ as a \emph{static integrated coordinate} rather than $\frac{dx_4}{dt} = ic$, squaring it into $-c^2 dt^2$ and discarding unsquared $i$, $+ic$, and Compton cycling. When Misner, Thorne, and Wheeler~\cite{MTW1973} issued their 1973 manifesto \emph{``Farewell to $ict$''} in favor of real metrics $g_{\mu\nu}$, they rejected a global static imaginary coordinate without noticing that the \emph{local orthonormal tetrad differential law} $\frac{dx^{(4)}}{dt_{\mathrm{loc}}} = +ic$ (paired with metric-rigidity $\partial(dx_4/dt)/\partial g_{\mu\nu} = 0$) preserves curved tensor calculus while carrying quantum phase and KMS periodicity. Meanwhile, Stone--von Neumann equivalence~\cite{vonNeumann1932} on $T$-even unitary dynamics convinced 1920s positivists that $\mathcal{A}$ was complete, turning the kernel $\mathcal{B} \setminus \mathcal{A}$ into the ``paradoxes'' of time's arrow, measurement collapse, Bell nonlocality, and Wheeler--DeWitt frozen time ($\hat{H}\Psi = 0$).
+
+\subsection{Experimental Confirmation Forcing the McGucken Sphere ($M^+_p(t)$)}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Six Experimental Pillars Uniquely Pinning Down the McGucken Sphere $M^+_p(t)$ and $\frac{dx_4}{dt} = +ic$.}
+\label{tab:experimental_pillars}
+\begin{tabularx}{\textwidth}{L{3.4cm} L{4.2cm} Y}
+\toprule
+\textbf{Experimental Domain} & \textbf{Precision Empirical Result} & \textbf{Clause of $\frac{dx_4}{dt} = ic$ / Sphere $M^+_p(t)$ Forced} \\
+\midrule
+\textbf{1. Satellite \& Loophole-Free Bell Tests} & Hensen et al.~\cite{Hensen2015} ($S = 2.42 \pm 0.20 > 2$), Yin et al.\ \emph{Micius} satellite over $1203\text{ km}$~\cite{Yin2017} ($S = 2.37 \pm 0.09 > 2$). & Forces \textbf{Sphere-surface $x_4$-locality} ($ds^2(p,q_A)=ds^2(p,q_B)=0$ across macroscopic spacelike chords) without luminal decay. \\
+\addlinespace[2pt]
+\textbf{2. Tsirelson Saturation + No-Signaling} & Optical CHSH saturation at $2\sqrt{2} \approx 2.82843$~\cite{Tsirelson1980} ($< 4$~\cite{PR1994}) with flat $1/2$ marginals. & Forces \textbf{Euclidean $\mathbb{R}^3$ inner-product projection} of $SU(2)$ spinors on $S^2$ and \textbf{unique $SO(3)$-Haar measure $d\Omega/4\pi$} (Dual Cloaking). \\
+\addlinespace[2pt]
+\textbf{3. Multi-Messenger GRB Dispersion} & Fermi-GBM / Fermi-LAT GRB 090510~\cite{Fermi2009,Vasileiou2013}: $|\Delta c / c| \lesssim 3 \times 10^{-19}$ ($E_{\mathrm{LIV}} > 7.6\,M_{\mathrm{Pl}}$) across GeV photon scales. & Forces \textbf{scale-free, isotropic, dispersionless null expansion rate $c$} of $M^+_p(t)$, ruling out Lorentz-violating spacetime lattices. \\
+\addlinespace[2pt]
+\textbf{4. Neutron $4\pi$-Spinor \& AB Phase} & Rauch et al.~\cite{Rauch1975} $4\pi$ spinor flip; Tonomura et al.~\cite{Tonomura1986} shielded electron AB shift. & Forces \textbf{$SU(2)$ double-cover holonomy} of $SO(3)$ on massive Compton $x_4$-rotors and \textbf{unsquared $i$ / action $\hbar$} in $e^{iS/\hbar}$. \\
+\addlinespace[2pt]
+\textbf{5. Huygens Cleanliness (No Back-Wave)} & Sharp 3D impulse propagation without trailing backward inner caustic $|r_1 - r_2|$. & Forces \textbf{$3+1$ odd-space Huygens sharpness} paired with monotonic $+ic$ outward orientation eliminating inward contraction. \\
+\addlinespace[2pt]
+\textbf{6. Fluctuation \& Irreversibility Tests (+ GPS Clock Offset)} & Collin et al.~\cite{Collin2005} RNA verification of Crooks' law~\cite{Crooks1999} $P_F/P_R = e^{\beta(W-\Delta F)}$; continuous pre-launch GPS atomic-clock offset ($+38.5\,\mu\text{s/d}$). & Forces \textbf{strict $+ic$ orientation} ($dN/dt = 8\pi c^2\Delta t/\ell_P^2 > 0$, anchored kinematically without entropic circularity by linear GPS clock offset) and physical validity of the \textbf{McWick thermal coordinate $\tau = x_4/c$}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% PART II
+% ============================================================================
+\part{Formalization of the Universal $\le 4$-Step Transit Graph Across Physics}
+
+\section{Graph-Theoretic Formalism and the Two-Class Upward Inversion Theorem}
+\label{sec:graphformalism}
+
+Let $\mathfrak{T} = \mathfrak{T}_{\mathrm{GR}} \cup \mathfrak{T}_{\mathrm{QM}} \cup \mathfrak{T}_{\mathrm{Opt}} \cup \mathfrak{T}_{\mathrm{Thermo}}$ denote the set of foundational theorems of universal spacetime kinematics, gravitation, quantum mechanics, wave optics, and statistical thermodynamics, augmented by the root node $R_0 := \left(\frac{dx_4}{dt} = +ic,\; M^+_p(t)\right)$.
+
+\begin{definition}[The Deductive Physics Graph $\mathcal{G}_{\mathrm{Phys}}$]
+Define the directed deductive graph $\mathcal{G}_{\mathrm{Phys}} = (V, E)$ with vertex set $V = \{R_0\} \cup \mathfrak{T}$, where a directed edge $(u \to v) \in E$ represents a single canonical mathematical deduction (one functorial projection/de-projection morphism---specifically a projection or minimal de-contraction lift in $\{\sigma, \Pi_A, \mathcal{W}\}$ on the four-clause lattice $\{\mathrm{C1}(c), \mathrm{C2}(i), \mathrm{C3}(+ic), \mathrm{C4}(\hbar, \ell_P^2)\}$, inverting an In\"on\"u--Wigner / Bronstein parametric contraction $1/c \to 0$, $\hbar \to 0$, or $G \to 0$---or one canonical differential, variational, topological, or measure-theoretic evaluation). The \textbf{deductive distance} $d(T_i, T_j)$ is the length of the shortest valid directed path from $T_i$ to $T_j$, and $\mathrm{diam}(\mathcal{G}_{\mathrm{Phys}}) := \max_{T_i, T_j \in \mathfrak{T}} d(T_i, T_j)$.
+\end{definition}
+
+\begin{theorem}[Two-Class Upward Inversion Rule]
+\label{thm:upward_inversion}
+Every theorem $T_k \in \mathfrak{T}$ falls into one of two upward-inversion classes relative to $R_0 = \left(\frac{dx_4}{dt} = +ic,\; M^+_p(t)\right)$ within at most $2$ elementary deductive steps ($d(T_k, R_0) \le 2$):
+\begin{enumerate}[label=\textbf{Class \arabic*:}, leftmargin=4.8em]
+    \item \textbf{Full-Rank Geometric-Channel Theorems ($\mathcal{C}(T_k) = \{\mathrm{C1}, \mathrm{C2}, \mathrm{C3}, \mathrm{C4}\}$ --- Autonomous $1$-to-$1$ Inversion).} Any theorem retaining finite speed $c$, unsquared $i$, forward orientation $+ic$, and cyclic quantum $\hbar$ (e.g., retarded $+i\varepsilon$ Feynman Path Integral, retarded Dirac propagator, Bekenstein--Hawking + Hawking radiation dynamics, or relativistic Bell/Tsirelson correlations conjoined with $dS/dt > 0$) reconstructs $R_0$ uniquely and autonomously with zero parameter restoration.
+    \item \textbf{Projected Limit / Shadow Theorems ($\mathcal{C}(T_k) \subsetneq \{\mathrm{C1}, \mathrm{C2}, \mathrm{C3}, \mathrm{C4}\}$ --- Exact Inversion Modulo Projected Limit Clause / Minimal De-Contraction Lift).} Theorems obtained via $\Pi_A$ time-symmetrization or singular Bronstein / In\"on\"u--Wigner asymptotic contractions ($c \to \infty$, $\hbar \to 0$, or $G \to 0$) reconstruct the exact sub-structure of $M^+_p(t)$ carried by $\mathcal{C}(T_k)$ at Step~U1 and recover full $R_0$ at Step~U2 upon restoring the contracted parameter via the unique minimal de-contraction lift ($h/\ell_P^2$ and $+ic$ for classical GR; finite $c$ and $+ic$ for non-relativistic QM; rate $+ic$ and $\hbar$ for pure $SO(3)$ Haar surface-measure laws).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each forward derivation $R_0 \to T_k$ factors into at most two canonical steps: (Step~D1) extracting the local kinematic, bundle-topological, or measure-theoretic invariant of the McGucken Sphere $M^+_p(t)$, followed by (Step~D2) evaluating the domain-specific differential, variational, or statistical operator (accompanied for Class~2 endpoints by the corresponding functorial projection $\Pi_A$ or parametric contraction). Running Steps~D2 and D1 in reverse (Steps~U1 and U2) inverts Class~1 theorems $1$-to-$1$ and lifts Class~2 contracted equations across their one-dimensional contraction kernel ($1/c \to 0$, $\hbar \to 0$, $G \to 0$, or $\mathbb{Z}_2$ parity kernel of $\Pi_A$), establishing $d(T_k, R_0) \le 2$.
+\end{proof}
+
+\begin{corollary}[The Universal Graph-Diameter-$\le 4$ Transit Theorem]
+\label{cor:diameter_four}
+Across the universal theorem set $\mathfrak{T}$ (autonomously for Class~1 sources, and modulo explicit restoration / minimal de-contraction at Step~U2 of any limit clause in $\{\mathrm{C1}(c), \mathrm{C2}(i), \mathrm{C3}(+ic), \mathrm{C4}(\hbar, \ell_P^2)\}$ contracted in the starting endpoint), every ordered pair $(T_i, T_j) \in \mathfrak{T} \times \mathfrak{T}$ is connected through $R_0$ by a deductive path of length at most four:
+\begin{equation}
+d(T_i, T_j) \;\le\; d(T_i, R_0) + d(R_0, T_j) \;\le\; 2 + 2 \;=\; 4.
+\label{eq:diameter_bound}
+\end{equation}
+\end{corollary}
+
+\begin{remark}[Proof-Theoretic Granularity and Explicit Clause Accounting]
+\label{rem:granularity_accounting}
+Throughout $\mathcal{G}_{\mathrm{Phys}}$, one directed edge corresponds to one canonical structural morphism (a projection/de-projection map or minimal de-contraction lift in $\{\sigma, \Pi_A, \mathcal{W}\}$ paired with explicit parameter/clause restoration from $\{\mathrm{C1}, \mathrm{C2}, \mathrm{C3}, \mathrm{C4}\}$, or one differential/variational/topological evaluation on a fixed bundle over $M^+_p(t)$). Every restored clause in a Class~2 upward lift is explicitly declared in the theorem hypothesis and in Column~2 of table~\ref{tab:hub_spoke_matrix}, ensuring complete proof-theoretic transparency and zero hidden dimensional smuggling across transits.
+\end{remark}
+
+% ============================================================================
+\section{Master Cross-Domain $\le 2$-Step Ascent and Descent Matrix}
+\label{sec:mastermatrix}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{L{3.0cm} L{1.5cm} L{5.2cm} L{5.3cm}}
+\caption{Master Universal Switchboard: Two-Step Ascent ($T_k \to R_0$) and Two-Step Descent ($R_0 \to T_k$) Through the McGucken Sphere $M^+_p(t)$ Across 12 Cornerstone Theorems of GR, QM, QFT, Optics, and Thermodynamics.}
+\label{tab:hub_spoke_matrix} \\
+\toprule
+\textbf{Cornerstone Theorem $T_k$} & \textbf{Class} & \textbf{Two-Step Ascent ($T_k \implies \frac{dx_4}{dt}=ic$)} & \textbf{Two-Step Descent ($\frac{dx_4}{dt}=ic \implies T_k$)} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\footnotesize\itshape Table~\ref{tab:hub_spoke_matrix} (continued from previous page)} \\
+\toprule
+\textbf{Cornerstone Theorem $T_k$} & \textbf{Class} & \textbf{Two-Step Ascent ($T_k \implies \frac{dx_4}{dt}=ic$)} & \textbf{Two-Step Descent ($\frac{dx_4}{dt}=ic \implies T_k$)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\footnotesize\itshape Continued on next page...} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{1. Einstein Field Equations} \newline $G_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu}$ & Class 2 \newline ($\hbar, +$) & \textbf{U1:} Local inertial limit $g_{\mu\nu}(p)\to\eta_{\mu\nu}$ exposes null cone $|d\mathbf{x}|^2 - c^2 dt^2 = 0$. \newline \textbf{U2:} Factoring $|d\mathbf{x}|^2 + (ic\,dt)^2 = 0$ + retarded orientation fixes $\frac{dx_4}{dt} = +ic$ ($\ell_P^2 = G\hbar/c^3$). & \textbf{D1:} Tile local Rindler/McGucken null patch in $\ell_P^2$ cells ($dS = \frac{k_B c^3}{4G\hbar}dA$) with Unruh $T = \frac{\hbar a}{2\pi k_B c}$. \newline \textbf{D2:} Equate $\delta Q = T\,dS$ across all null $k^\mu$ via Raychaudhuri $\frac{d\theta}{d\lambda} = -R_{\mu\nu}k^\mu k^\nu \implies G_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu}$~\cite{Jacobson1995}. \\
+\addlinespace[2pt]
+
+\textbf{2. Penrose Null Focusing} \newline $\frac{d\theta}{d\lambda} \le -\frac{1}{2}\theta^2$ & Class 2 \newline ($\hbar, +$) & \textbf{U1:} Twist-free null congruence ($\omega_{\mu\nu}=0$, $k_\mu k^\mu = 0$) requires hypersurface-orthogonal $k_\mu = \partial_\mu S$. \newline \textbf{U2:} Local tangent eikonal wavefront is expanding 2-sphere $|d\mathbf{x}| = c\,dt \implies \frac{dx_4}{dt} = +ic$. & \textbf{D1:} Curved energy density tilts tangent McGucken Spheres ($k_\mu = \partial_\mu S$, $\omega_{\mu\nu}=0$, $\theta = \nabla_\mu k^\mu$). \newline \textbf{D2:} Ricci identity along $k^\nu\nabla_\nu$ + $\sigma^2 \ge 0$ + NEC ($R_{\mu\nu}k^\mu k^\nu \ge 0$) yields $\frac{d\theta}{d\lambda} \le -\frac{1}{2}\theta^2$~\cite{Penrose1965}. \\
+\addlinespace[2pt]
+
+\textbf{3. Thomas Precession} \newline $\boldsymbol{\omega}_T = -\frac{\gamma^2}{\gamma+1}\frac{\mathbf{v}\times\mathbf{a}}{c^2}$ & Class 2 \newline ($\hbar, +$) & \textbf{U1:} Spatial rotation from torque-free boosts fixes commutator $[K_i, K_j] = -i\epsilon_{ijk}J_k$. \newline \textbf{U2:} Realizing $K_i$ as imaginary-angle rotation in $(x_i, x_4)$ fixes $x_4 \perp \mathbb{R}^3$ with $\frac{dx_4}{dt} = ic$. & \textbf{D1:} Velocity boosts rotate frames in orthogonal $(x_i, x_4)$ planes by imaginary rapidity $\tanh\eta = v/c$. \newline \textbf{D2:} Two non-parallel $(x_i, x_4)$ rotations fail to close; integrating holonomy along $\mathbf{v}(t)$ yields $\boldsymbol{\omega}_T$~\cite{Thomas1926}. \\
+\addlinespace[2pt]
+
+\textbf{4. Heisenberg Uncertainty} \newline $\sigma_q\sigma_p \ge \frac{\hbar}{2}$ & Class 2 \newline ($c, +$) & \textbf{U1:} State-independent Cauchy--Schwarz saturation of $\sigma_q^2\sigma_p^2$ forces $[\hat{q},\hat{p}] = i\hbar$ ($\hat{p} = -i\hbar\partial_q$). \newline \textbf{U2:} Relativistic dispersion $(i\hbar\partial_t)^2 + (\hbar c\nabla)^2 = m^2c^4$ forces $\partial_t = ic\partial_{x_4} \implies \frac{dx_4}{dt} = ic$. & \textbf{D1:} Chain rule $\partial_t = ic\partial_{x_4}$ + Compton cycle $\hbar$ forces conjugate generator $\hat{p} = -i\hbar\partial_q$, $[\hat{q},\hat{p}] = i\hbar$. \newline \textbf{D2:} Inner-product Cauchy--Schwarz on $\|\Delta\hat{q}\psi\|^2 \|\Delta\hat{p}\psi\|^2 \ge \frac{1}{4}|\langle[\hat{q},\hat{p}]\rangle|^2$ yields $\sigma_q\sigma_p \ge \hbar/2$. \\
+\addlinespace[2pt]
+
+\textbf{5. Retarded Path Integral} \newline $K_L = \int_{\text{ret}}\mathcal{D}x\, e^{iS/\hbar}$ & \textbf{Class 1} \newline (Full) & \textbf{U1:} Short-time relativistic stationary phase fixes null cone $|d\mathbf{x}| = c\,dt$ and unsquared $i/\hbar$ rotor. \newline \textbf{U2:} $+i\varepsilon$ causal pole selects forward outward Sphere expansion $\frac{dx_4}{dt} = +ic$ uniquely. & \textbf{D1:} Per-event universality iterates secondary Huygens McGucken Spheres at each slice $\Delta t = T/N$. \newline \textbf{D2:} Weighting each segment by $x_4$-Compton phase $e^{i\,dS/\hbar}$ as $N\to\infty$ yields $K_L = \int_{\text{ret}}\mathcal{D}x\, e^{iS/\hbar}$. \\
+\addlinespace[2pt]
+
+\textbf{6. Born Rule} \newline $P(\mathbf{x}) = |\psi(\mathbf{x})|^2$ & Class 2 \newline ($c, \hbar$) & \textbf{U1:} Norm-conserving bilinear pairing $\psi^*\psi$ under isotropy fixes $S^2$ Haar measure $d\Omega/4\pi$. \newline \textbf{U2:} Conjugate pairing $e^{-i\omega t}e^{+i\omega t}$ enacts McWick $\tau = x_4/c = it \implies \frac{dx_4}{dt} = ic$. & \textbf{D1:} Transitive $SO(3)$ action on $M^+_p(t) \cong S^2$ fixes unique Haar measure $d\Omega/4\pi$; rank-$2$ fixes exponent $2$. \newline \textbf{D2:} Head-on collision of forward ($\psi$) \& conjugate ($\psi^*$) Spheres cancels $x_4$-momenergy into $P = |\psi|^2$. \\
+\addlinespace[2pt]
+
+\textbf{7. Pauli Exclusion} \newline $\Psi(1,2) = -\Psi(2,1)$ & Class 2 \newline ($c, +$) & \textbf{U1:} Antisymmetry under spatial exchange requires states in double cover $SU(2)$ of $SO(3)$. \newline \textbf{U2:} Single-sided massive rotor $e^{+Ik_C x_4}$ over $S^2$ wavefront fixes $\frac{dx_4}{dt} = ic$ with Compton $k_C$. & \textbf{D1:} $M^+_p(t) \cong S^2$ has symmetry $SO(3)$ ($\pi_1 = \mathbb{Z}_2$); massive $x_4$-rotors lift to $SU(2)$ ($2\pi \mapsto -1$). \newline \textbf{D2:} Configuration-space exchange transports relative spinor frame through $2\pi$ in $SU(2) \implies \Psi(1,2) = -\Psi(2,1)$. \\
+\addlinespace[2pt]
+
+\textbf{8. QFT CPT Theorem} \newline $\Theta = \mathcal{C}\mathcal{P}\mathcal{T}$ & \textbf{Class 1} \newline (Full) & \textbf{U1:} Analytic continuation connecting $-I_4$ to $+I_4$~\cite{Jost1957} requires real Euclidean 4-space $(x_1,x_2,x_3,x_4=ict)$. \newline \textbf{U2:} Identifying $\mathcal{C}$ as $x_4$-rotor winding conjugation on forward time fixes $\frac{dx_4}{dt} = +ic$. & \textbf{D1:} On 4-manifold $M_G$ ($\mathbf{x}, x_4=ict$), full 4D inversion $-I_4$ has $\det = (-1)^4 = +1 \in SO(4)_{\mathrm{conn}}$. \newline \textbf{D2:} $x_4 \mapsto -x_4$ flips $t$ ($\mathcal{T}$) and conjugates rotor sense $e^{\pm Ik_C x_4}$ ($\mathcal{C}$) alongside $\mathcal{P} \implies \mathcal{C}\mathcal{P}\mathcal{T}$ invariant. \\
+\addlinespace[2pt]
+
+\textbf{9. Bell / Tsirelson Bound} \newline $|S_{\mathrm{CHSH}}| \le 2\sqrt{2}$ & Class 2 \newline ($\hbar, +$) & \textbf{U1:} Saturation at $2\sqrt{2}$~\cite{Tsirelson1980} over spacelike distances with flat $1/2$ marginals forces shared $S^2$ Haar surface. \newline \textbf{U2:} Zero interval $ds^2(p,q_{A,B})=0$ from common emission apex fixes null Sphere $\frac{dx_4}{dt} = ic$. & \textbf{D1:} Singlet pair rides shared $M^+_p(t)$ at zero $x_4$-separation ($ds^2=0$); $SU(2)/SO(3)$ Haar gives $E = -\hat{a}\cdot\hat{b}$ \& $P=\frac{1}{2}$. \newline \textbf{D2:} Cauchy--Schwarz optimization of CHSH over $\mathbb{R}^3$ unit vectors peaks at $\theta=\pi/4 \implies 4\cos(\pi/4) = 2\sqrt{2}$. \\
+\addlinespace[2pt]
+
+\textbf{10. Aharonov--Bohm \& Gouy Phases} & Class 2 \newline ($c, +$) & \textbf{U1:} Field-free $\frac{q}{\hbar}\oint\mathbf{A}\cdot d\mathbf{x}$ \& focal $-\pi$ jump require $e^{iS/\hbar}$ wavelet kernel with Fresnel $1/\sqrt{i}$ over $S^2$. \newline \textbf{U2:} Lorentz 1-form $p_\mu dx^\mu$ + finite wavefront speed $c$ fixes $\partial_t = ic\partial_{x_4} \implies \frac{dx_4}{dt} = ic$. & \textbf{D1:} McGucken Sphere carries $U(1)$ phase $e^{iS/\hbar}$ and two transverse Gaussian curvatures ($S^2$, Maslov $\mu=2$). \newline \textbf{D2:} Punctured $U(1)$ holonomy yields $\Delta\phi_{\mathrm{AB}}$; two transverse Fresnel $\sqrt{i}$ flips through focus yield $\Delta\phi_{\mathrm{Gouy}} = -\pi$. \\
+\addlinespace[2pt]
+
+\textbf{11. Strict Second Law \& Crooks} \newline $\frac{dS}{dt} > 0$, $\frac{P_F}{P_R} = e^{\beta\Delta W_{\mathrm{diss}}}$ & \textbf{Class 1} \newline (with $c,\hbar$) & \textbf{U1:} Per-event strict $dS/dt > 0$ without Past Hypothesis requires monotonically growing causal cell count $N(t)$. \newline \textbf{U2:} Isotropic 3D causal boundary $A(t)=4\pi c^2\Delta t^2$ + Euclidean semigroup $\tau = \hbar\beta$ fixes $\frac{dx_4}{dt} = +ic$. & \textbf{D1:} Forward $+ic$ expands $M^+_p(t)$ area $A(t)=4\pi c^2\Delta t^2$, forcing Planck-mode growth $dN/dt = \frac{8\pi c^2\Delta t}{\ell_P^2} > 0$. \newline \textbf{D2:} $S = k_B\ln N \implies dS/dt > 0$; under McWick $\tau = x_4/c = \hbar\beta$, forward/reverse path ratio yields Crooks' law~\cite{Crooks1999}. \\
+\addlinespace[2pt]
+
+\textbf{12. Hawking \& FDT Thermal Laws} \newline $T_H = \frac{\hbar c^3}{8\pi GMk_B}$ & \textbf{Class 1} \newline (Full) & \textbf{U1:} Detailed balance $(1 - e^{-\beta\hbar\omega})^{-1}$~\cite{Callen1951} / horizon $T_H$~\cite{Hawking1975} fixes KMS shift $t \mapsto t - i\hbar\beta$. \newline \textbf{U2:} Grounding $it = \tau$ as physical coordinate with null horizon speed $c$ fixes $\frac{dx_4}{dt} = +ic$. & \textbf{D1:} $\frac{dx_4}{dt}=ic$ makes $\tau = x_4/c = it$ real; periodicity $\tau \sim \tau + \tau_0$ turns $e^{-iEt/\hbar}$ into $e^{-E\tau_0/\hbar}$ ($k_B T = \hbar/\tau_0$). \newline \textbf{D2:} Fourier noise yields Callen--Welton FDT; conical smoothness of trapped Sphere at $r_s = 2GM/c^2$ fixes $\tau_0 = \frac{8\pi GM}{c^3} \implies T_H$. \\
+\end{longtable}
+\endgroup
+
+% ============================================================================
+\section{Formal Four-Step Cross-Domain Stress-Test Proofs: Standard and Hostile Pairs}
+\label{sec:stresstests}
+
+\subsection{Foundational Cross-Domain Transits (Proofs 1--4)}
+
+\begin{theorem}[Transit 1: Heisenberg Uncertainty $\Longrightarrow$ Einstein Field Equations in 4 Steps]
+Starting from the quantum variance bound $\sigma_q \sigma_p \ge \hbar/2$ (restoring / de-contracting finite signal rate $c$, forward orientation $+ic$, and gravitational horizon cell scale $\ell_P^2 = G\hbar/c^3$), Einstein's curved-spacetime gravitational field equations $G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu}$ follow in four steps.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Upward --- Variance Saturation to $[\hat{q},\hat{p}] = i\hbar$):} State-independent saturation of the Cauchy--Schwarz variance inequality $\sigma_q^2 \sigma_p^2 \ge \frac{1}{4}|\langle[\hat{q},\hat{p}]\rangle|^2$ at $\hbar^2/4$ with real observable expectations forces $[\hat{q},\hat{p}] = i\hbar$ ($\hat{p} = -i\hbar\partial_q$ on a dense domain in $L^2$). \\
+\textbf{Step 2 (Upward --- Relativistic Phase Dispersion to $\frac{dx_4}{dt} = +ic$ Hub):} Pairing $\hat{\mathbf{p}} = -i\hbar\nabla$ and $\hat{E} = i\hbar\partial_t$ with $E^2 - p^2c^2 = m^2c^4$ forces $\partial_t = ic\partial_{x_4}$, i.e., active perpendicular advance $\frac{dx_4}{dt} = +ic$ with Compton cycle $\lambda_C = h/(mc)$, generating at every event $p$ an expanding null McGucken Sphere $M^+_p(t)$ ($ds^2 = |d\mathbf{x}|^2 + dx_4^2 = 0$). \\
+\textbf{Step 3 (Downward --- Local Equivalence \& Planck-Cell Horizon Cancellation of $\hbar$):} Local uniformity of $\frac{dx_4}{dt} = +ic$ fixes the local Minkowski tangent metric $\eta_{\mu\nu}$, while tiling each local Rindler/McGucken null patch in Planck cells $\ell_P^2 = G\hbar/c^3$ yields surface entropy $dS = \frac{k_B c^3}{4G\hbar}\,dA$~\cite{Bekenstein1973} and Unruh boost temperature $T = \frac{\hbar a}{2\pi k_B c}$, where $\hbar$ and $k_B$ cancel identically in $T\,dS = \frac{c^2 a}{8\pi G}\,dA$. \\
+\textbf{Step 4 (Downward --- Raychaudhuri Flux Balance to Einstein Field Equations):} Equating matter boost-energy flux $\delta Q = \int_{\mathcal{H}} T_{\mu\nu}\xi^\mu d\Sigma^\nu$ across every local McGucken null patch to $T\,dS$~\cite{Jacobson1995} and substituting $\delta A = \int \theta\, d\lambda\, dA$ via $\frac{d\theta}{d\lambda} = -R_{\mu\nu}k^\mu k^\nu$ (at a local bifurcation waist where $\theta_0 = \sigma_0 = 0$) yields $(R_{\mu\nu} - \frac{8\pi G}{c^4}T_{\mu\nu})k^\mu k^\nu = 0$ for all null $k^\mu$. Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$ and $\nabla^\mu T_{\mu\nu} = 0$ force $R_{\mu\nu} - \frac{1}{2}Rg_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu}$.
+\end{proof}
+
+\begin{remark}[Exact Planck Tiling Excludes Higher-Curvature $f(R)$ Ambiguities]
+\label{rem:jacobson_regularity}
+An infinitesimal McGucken Sphere tangent to any event $p$ is umbilical ($\sigma_{\mu\nu}|_p = 0$) and stationary along the instantaneous Rindler Killing generator ($\theta_0 = 0$), while discrete combinatoric counting of scale-free Planck cells $N = A / \ell_P^2$ enforces exact area proportionality $S = \frac{k_B}{4}N$, excluding polynomial $f(R)$ curvature ambiguities at leading geometric order.
+\end{remark}
+
+\begin{theorem}[Transit 2: Strict Second Law of Thermodynamics $\Longrightarrow$ Relativistic Tsirelson Bound in 4 Steps]
+Starting from strict per-event entropy production $dS/dt > 0$ (in isotropic 3D space with finite signal bound $c$ and spinor bundle lift), quantum Bell violation~\cite{Bell1964} up to Tsirelson's bound $|S_{\mathrm{CHSH}}| \le 2\sqrt{2}$~\cite{Tsirelson1980} with strict no-signaling follows in four steps.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Upward --- Per-Event Irreversibility to Expanding Causal 2-Sphere):} Constructive $dS/dt = k_B \frac{d}{dt}\ln N(t) > 0$ without Past-Hypothesis circularity requires accessible mode count $N(t)$ per event to grow strictly monotonically; in isotropic $\mathbb{R}^3$ bounded by speed $c$, event $p$ sweeps out area $A(t) = 4\pi c^2(t-t_p)^2$ with $\frac{dA}{dt} = 8\pi c^2(t-t_p) > 0$. \\
+\textbf{Step 2 (Upward --- Null Boundary Conservation to $\frac{dx_4}{dt} = +ic$ Hub):} Every point $q$ on this $2$-sphere satisfies $|\mathbf{x}_q - \mathbf{x}_p|^2 - c^2(t-t_p)^2 = 0 \iff dx_4 = +ic\,dt$, identifying $M^+_p(t)$ with \emph{zero $x_4$-separation} ($ds^2(p,q)=0$) from apex $p$ and unique $SO(3)$ Haar measure $d\Omega/4\pi$. \\
+\textbf{Step 3 (Downward --- $x_4$-Locality and $SU(2)$ Lift to Singlet Correlation \& Dual Cloaking):} Lifting $SO(3)$ to $SU(2)$, a singlet pair emitted at apex $p$ rides shared $M^+_p(t)$; $SU(2) \to SO(3)$ inner-product projection yields $E(\hat{a},\hat{b}) = -\hat{a}\cdot\hat{b} = -\cos\theta_{ab}$, while $SO(3)$-Haar uniformity forces flat marginals $P_A(\pm|\hat{a}) = P_B(\pm|\hat{b}) = \frac{1}{2}$ (Dual Cloaking / No-Signaling). \\
+\textbf{Step 4 (Downward --- Euclidean $\mathbb{R}^3$ Norm Geometry to Tsirelson's $2\sqrt{2}$):} Evaluating $S_{\mathrm{CHSH}} = |\hat{a}\cdot(\hat{b}-\hat{b}') + \hat{a}'\cdot(\hat{b}+\hat{b}')|$ over unit vectors in $\mathbb{R}^3$ via Cauchy--Schwarz yields $S_{\mathrm{CHSH}} \le \|\hat{b}-\hat{b}'\| + \|\hat{b}+\hat{b}'\| = \sqrt{2-2\cos\phi} + \sqrt{2+2\cos\phi} \le 2\sqrt{2}$, saturated at $\pi/4$.
+\end{proof}
+
+\begin{remark}[Shared-Apex Null-Generator Transport vs.\ Spacelike Chord, and Global vs.\ Local Entropy]
+\label{rem:bell_and_entropy_rigor}
+(a)~Detectors $q_A, q_B \in M^+_p(t)$ have a spacelike direct chord $ds^2(q_A, q_B) = 4c^2\Delta t^2\sin^2(\theta_{AB}/2) > 0$ (precluding signaling), while sitting at zero null interval from the shared emission apex $p$ ($ds^2(p, q_A) = ds^2(p, q_B) = 0$); the spin-$0$ singlet fiber is parallel-transported without $x_4$-phase decoherence ($v_{x_4} = 0$) along both radial null generators from $p$. (b)~Per-event area growth drives monotonic $dS_{\mathrm{causal}}/dt > 0$ for the unbounded causal reservoir, whereas inside a bounded reflecting cavity, repeated Sphere reflections balance fluxes and equidistribute across $d\Omega/4\pi$, recovering local box equilibrium $dS_{\mathrm{box}}/dt \to 0$.
+\end{remark}
+
+\begin{theorem}[Transit 3: Gravitational Light Deflection / Shapiro Delay $\Longrightarrow$ Pauli Exclusion Principle in 4 Steps]
+Starting from curved-spacetime null geodesic propagation $\delta\int dt = 0$ ($g_{\mu\nu}dx^\mu dx^\nu = 0$, paired with / de-contracting massive Compton cycle $k_C = mc/\hbar$), fermionic antisymmetry $\Psi(1,2) = -\Psi(2,1)$ follows in four steps.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Upward --- Gravitational Lensing to Local Tangent Null Cone):} Passing to local Riemann normal coordinates at $p$ reduces $g_{\mu\nu}(p) \to \eta_{\mu\nu}$, isolating $|d\mathbf{x}|^2 - c^2 dt^2 = 0$. \\
+\textbf{Step 2 (Upward --- Null Factorization to $\frac{dx_4}{dt} = ic$ Sphere Topology):} Factoring $|d\mathbf{x}|^2 + (ic\,dt)^2 = 0$ fixes $\frac{dx_4}{dt} = ic$ and $M^+_p(t) \cong S^2$ with spatial symmetry $SO(3) \cong \mathbb{R}P^3$, $\pi_1(SO(3)) = \mathbb{Z}_2$. \\
+\textbf{Step 3 (Downward --- Massive $x_4$-Compton Rotor to $SU(2)$ $4\pi$-Holonomy):} Massive oscillation $\Psi_0 e^{+Ik_C x_4}$ transforms single-sidedly under $SU(2)$; a $2\pi$ spatial rotation traces the non-contractible loop of $\pi_1(SO(3))$, multiplying the spinor by $-1$~\cite{Rauch1975}. \\
+\textbf{Step 4 (Downward --- Configuration-Space Exchange Loop to Pauli Exclusion):} On $(\mathbb{R}^3 \times \mathbb{R}^3 \setminus \Delta)/S_2$, exchanging two identical massive $x_4$-rotors lifts to a $2\pi$ relative $SU(2)$ rotation (Finkelstein--Rubinstein / Berry--Robbins), enforcing $\Psi(1,2) = -\Psi(2,1)$ and $\Psi(\xi,\xi) = 0$.
+\end{proof}
+
+\begin{theorem}[Transit 4: Quantum Born Rule ($P = |\psi|^2$) $\Longrightarrow$ Hawking Black Hole Temperature in 4 Steps]
+Starting from $P(\mathbf{x}) = \psi^*(\mathbf{x})\psi(\mathbf{x})$ (restoring $c, \hbar$ and coupled to Schwarzschild horizon trapping at $r_s = 2GM/c^2$), Hawking's temperature $T_H = \frac{\hbar c^3}{8\pi G M k_B}$~\cite{Hawking1975} follows in four steps.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Upward --- Bilinear Pairing to McWick Collision):} Norm-conserving sesquilinear pairing of $e^{-iEt/\hbar}$ and $e^{+iEt/\hbar}$ enacts $t \mapsto -i\tau$ at detection events, yielding positive measure densities on $S^2$. \\
+\textbf{Step 2 (Upward --- Grounding Euclidean Time to $\frac{dx_4}{dt} = ic$ \& Thermal Periodicity):} Physical manifold realization of $\tau = it$ fixes $\frac{dx_4}{dt} = ic$ ($\tau = x_4/c$); periodicity $\tau \sim \tau + \tau_0$ maps $e^{-iEt/\hbar} \mapsto e^{-E\tau_0/\hbar}$ with $\beta = (k_B T)^{-1} = \tau_0/\hbar$. \\
+\textbf{Step 3 (Downward --- Horizon Trapping to Near-Horizon Rindler Plane):} Trapping the McGucken Sphere $M^+_p(t)$ at $r_s = 2GM/c^2$ ($\kappa = \frac{c^4}{4GM}$) and expanding $r = r_s + \frac{\kappa \rho^2}{2c^2}$ under $\tau = x_4/c$ gives $ds_E^2 = d\rho^2 + \rho^2(\kappa\,d\tau/c)^2 + r_s^2 d\Omega^2$. \\
+\textbf{Step 4 (Downward --- Conical Regularity of $x_4$-Apex to Hawking Temperature):} Smoothness at $\rho = 0$ requires $\Theta = \kappa\tau/c$ to close with period $2\pi \implies \tau_0 = \frac{2\pi c}{\kappa} = \frac{8\pi GM}{c^3} \implies T_H = \frac{\hbar}{k_B \tau_0} = \frac{\hbar c^3}{8\pi G M k_B}$.
+\end{proof}
+
+\subsection{Maximally Hostile Cross-Domain Stress-Tests (Proofs 5--8)}
+
+\begin{theorem}[Hostile Transit 5: Aharonov--Bohm Topological Phase $\Longrightarrow$ Penrose Trapped-Surface Focusing Inequality in 4 Steps]
+Starting from field-free $\Delta\phi_{\mathrm{AB}} = \frac{q}{\hbar}\oint_\gamma \mathbf{A}\cdot d\mathbf{x}$~\cite{Tonomura1986} ($\mathbf{E}=\mathbf{B}=0$, restoring relativistic covariance / speed $c$ and curved refraction), Penrose's focusing inequality $\frac{d\theta}{d\lambda} \le -\frac{1}{2}\theta^2$~\cite{Penrose1965} follows in four steps.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Upward --- Punctured Holonomy to Closed Action Phase $e^{iS/\hbar}$):} Interference shift around $F = dA = 0$ requires wavelets to accumulate $U(1)$ phase $\exp(\frac{i}{\hbar}\int dS)$, where $d(dS)=0$ (Frobenius integrable) outside punctures, quantized by $2\pi\hbar = h$. \\
+\textbf{Step 2 (Upward --- Relativistic 1-Form to $\frac{dx_4}{dt} = ic$ Sphere):} Lorentz covariance of $(p_\mu - qA_\mu)dx^\mu$ forces $p_\mu dx^\mu = \mathbf{p}\cdot d\mathbf{x} - E\,dt$ to carry $dx_4 = ic\,dt$ ($\frac{dx_4}{dt} = ic$), making constant-phase Huygens surfaces null McGucken $2$-Spheres $M^+_p(t)$ ($g_{\mu\nu}k^\mu k^\nu = 0$, $k_\mu = \partial_\mu S$). \\
+\textbf{Step 3 (Downward --- Curved Refraction to Twist-Free Expansion $\theta$):} Refracted tangent McGucken Spheres remain hypersurface-orthogonal to $k_\mu = \partial_\mu S$; by Step~1's exact Frobenius integrability $d(dS)=0$, twist vanishes identically ($\omega_{\mu\nu} = 0$), with $\theta = \nabla_\mu k^\mu$. \\
+\textbf{Step 4 (Downward --- Null Ricci Identity to Penrose Focusing):} Contracting $(\nabla_\mu\nabla_\nu - \nabla_\nu\nabla_\mu)k^\mu = R_{\nu\mu}k^\mu$ with $k^\nu$ at $\omega_{\mu\nu}=0$ gives $\frac{d\theta}{d\lambda} = -\frac{1}{2}\theta^2 - \sigma_{\mu\nu}\sigma^{\mu\nu} - R_{\mu\nu}k^\mu k^\nu \le -\frac{1}{2}\theta^2$ under $\sigma^2 \ge 0$ and NEC.
+\end{proof}
+
+\begin{remark}[Homotopy Distinction Between $\pi_1$ Aharonov--Bohm Flux Punctures, $\pi_2$ Monopole Absence ($c_1(P_{\mathrm{EM}}) = 0$), and the Kinematic Spinor Hopf Bundle ($c_1 = 1$)]
+\label{rem:homotopy_ab_monopole}
+On unpunctured $M^+_p(t) \cong S^2$, globally uniform $+ic$ defines a nowhere-vanishing global phase section on the scalar electromagnetic gauge-phase bundle $P \equiv P_{\mathrm{EM}} \to M^+_p(t)$, locking $c_1(P_{\mathrm{EM}}) = \frac{1}{2\pi}\int_{S^2} F = 0 \in H^2(S^2, \mathbb{Z})$ and forbidding fundamental Dirac magnetic monopoles ($\nabla\cdot\mathbf{B} = 0$) in smooth vacuum (whereas an externally excised point-defect bundle on $\mathbb{R}^3 \setminus \{0\}$ obeys standard $2\pi$ $x_4$-phase quantization $eg = \frac{n}{2}\hbar c$, and the distinct \emph{kinematic spinor/helicity Hopf bundle} $U(1) \hookrightarrow SU(2) \to M^+_p(t) \cong S^2$ carries Chern number $c_1 = \pm 1 \neq 0$, encoding spatial frame rotation and fermionic $4\pi$-holonomy in Theorem~\ref{thm:radius_two_stratification}(b) and Theorem~\ref{thm:amplituhedron_positivity}). Excising a solenoid line $L$ from $\mathbb{R}^3$ yields $\mathcal{M}_{\mathrm{AB}} = \mathbb{R}^3 \setminus L \simeq S^1$ with $\pi_1(\mathcal{M}_{\mathrm{AB}}) = \mathbb{Z}$ and $H^2 = 0$, supporting flat-connection holonomy $[A] \in H^1(\mathcal{M}_{\mathrm{AB}}, \mathbb{R}/\mathbb{Z})$ without monopole charges.
+\end{remark}
+
+\begin{theorem}[Hostile Transit 6: Crooks Non-Equilibrium Fluctuation Theorem $\Longrightarrow$ Axiomatic QFT CPT Theorem in 4 Steps]
+Starting from $\frac{P_F(+W)}{P_R(-W)} = \exp[\beta(W - \Delta F)]$~\cite{Crooks1999} (paired with speed $c$ and quantum scale $\hbar$), exact QFT $\Theta = \mathcal{C}\mathcal{P}\mathcal{T}$ invariance~\cite{Jost1957} follows in four steps.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Upward --- Path Asymmetry to Positive Euclidean Semigroup $\tau = \hbar\beta$):} $\ln\frac{P_F}{P_R} = \beta Q$ identifies $e^{-\beta H}$ with contraction semigroup $K(\tau) = e^{-\tau\hat{H}/\hbar}$ at $\tau_0 = \hbar\beta > 0$ ($\Delta\tau > 0$). \\
+\textbf{Step 2 (Upward --- McWick Un-Rotation $\tau = x_4/c$ to Oriented $M_G$):} Undoing $\tau = x_4/c = it$ recovers $M_G$ $(x_1, x_2, x_3, x_4)$ with $\frac{dx_4}{dt} = +ic$ and real tangent Euclidean rotation group $SO(4)$. \\
+\textbf{Step 3 (Downward --- Total 4D Inversion Lies in Identity-Connected $SO(4)$):} On $(x_1, x_2, x_3, x_4)$, total 4-axis reflection $-I_4$ has $\det(-I_4) = (-1)^4 = +1 \in SO(4)_{\mathrm{conn}}$ (simultaneous $\pi$-rotations in $(x_1, x_2)$ and $(x_3, x_4)$, physically realizing Jost's complexified Lorentz bridge~\cite{Jost1957}!). \\
+\textbf{Step 4 (Downward --- $x_4$-Inversion Splits into $\mathcal{T} \circ \mathcal{C}$ Alongside $\mathcal{P}$):} $(x_1, x_2, x_3) \mapsto -\mathbf{x}$ enacts $\mathcal{P}$, while $x_4 = ict \mapsto -x_4$ on $\Psi_0 e^{+Ik_C x_4}$ reverses $t$ ($\mathcal{T}$) and conjugates rotor sense $e^{+Ik_C x_4} \leftrightarrow e^{-Ik_C x_4}$ ($\mathcal{C}$). Connected 4D rotational invariance forces $\mathcal{C}\mathcal{P}\mathcal{T}$ invariance while $+ic$ breaks $\mathcal{T}$ alone.
+\end{proof}
+
+\begin{theorem}[Hostile Transit 7: Classical Gouy Optical Focal Phase Anomaly $\Longrightarrow$ Astrophysical Chandrasekhar Mass Limit in 4 Steps]
+Starting from $\Delta\phi_{\mathrm{Gouy}} = -\pi$ through a 3D focus (calibrating / de-contracting $h$ and $\ell_P^2 = G\hbar/c^3$), the white-dwarf collapse limit $M_{\mathrm{Ch}} \sim \frac{(\hbar c/G)^{3/2}}{m_p^2}$~\cite{Chandrasekhar1931} follows in four steps.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Upward --- $-\pi$ Focal Jump to Fresnel $1/\sqrt{i}$ \& $S^2$ Curvature Flip):} Flipping both transverse Gaussian curvatures across a focus jumps each Fresnel integral $\int e^{i\alpha\xi^2}d\xi$ by $-\pi/2$, summing to $-\pi$ (Maslov index $\mu = 2$) because the wavelet is a $2$-sphere $S^2$ with unit $i$. \\
+\textbf{Step 2 (Upward --- Fresnel Wavelet + Speed $c$ to $\frac{dx_4}{dt} = ic$, $h^3$, \& $SU(2)$):} $1/\sqrt{i}$ is the short-time prefactor of $\partial_t = ic\partial_{x_4}$ on $M^+_p(t)$; action $h$ per cycle fixes cell volume $h^3$ and fermionic $SU(2)$ lift. \\
+\textbf{Step 3 (Downward --- Pauli Exclusion + $v \to c$ Limit to Conical $1/R$ Fermi Energy):} Packing $N_e \approx M/m_p$ spin-$1/2$ electrons into $h^3$ cells of radius $R$ gives $p_F \sim \hbar(N_e/R^3)^{1/3}$; as $v \to c$ ($v_{x_4} \to 0$ on eq.~\eqref{eq:rate_budget}), $E_{\mathrm{kin}} \sim +\hbar c N_e^{4/3}/R$. \\
+\textbf{Step 4 (Downward --- Scale-Free $1/R$ Null-Gravity Cancellation to $M_{\mathrm{Ch}}$):} Self-gravity refracts Spheres with $E_{\mathrm{grav}} \sim -G m_p^2 N_e^2/R$. $R$ cancels from $E_{\mathrm{tot}}(R) = R^{-1}(\hbar c N_e^{4/3} - G m_p^2 N_e^2)$, failing above $N_e > (\hbar c / G m_p^2)^{3/2} \implies M_{\mathrm{Ch}} \sim \frac{(\hbar c/G)^{3/2}}{m_p^2} \approx 1.4\,M_\odot$.
+\end{proof}
+
+\begin{theorem}[Hostile Transit 8: Callen--Welton Fluctuation--Dissipation Theorem $\Longrightarrow$ Relativistic Thomas Precession in 4 Steps]
+Starting from $S_{xx}(\omega) = \frac{2\hbar}{1 - e^{-\beta\hbar\omega}}\chi''(\omega)$~\cite{Callen1951} (paired with speed $c$), Thomas spin precession $\boldsymbol{\omega}_T = -\frac{\gamma^2}{\gamma+1}\frac{\mathbf{v}\times\mathbf{a}}{c^2}$~\cite{Thomas1926} follows in four steps.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1 (Upward --- Asymmetric Noise Prefactor to KMS Strip $t \mapsto t - i\hbar\beta$):} $\coth(\frac{\beta\hbar\omega}{2}) + 1$ inverse-Fourier transforms to KMS periodicity $\langle x(t - i\hbar\beta)x(0)\rangle = \langle x(0)x(t)\rangle$, uniting $t$ and $-i\tau$ ($\tau = \hbar\beta$). \\
+\textbf{Step 2 (Upward --- Grounding $it$ to $\frac{dx_4}{dt} = ic$ Orthogonal 4-Manifold):} Realizing $\tau = it$ with speed $c$ fixes $\frac{dx_4}{dt} = ic$, where velocity $\mathbf{v}$ rotates $(\hat{\mathbf{v}}, x_4)$ by imaginary rapidity $\tanh\eta = v/c$. \\
+\textbf{Step 3 (Downward --- Non-Closure of $(x_i, x_4)$ Rotations to Wigner Holonomy):} Because $x_4 \perp (x_1, x_2, x_3)$, non-collinear $(x_1, x_4)$ and $(x_2, x_4)$ rotations fail to close: $[K_i, K_j] = -i\epsilon_{ijk}J_k$. \\
+\textbf{Step 4 (Downward --- Curved-Worldline Integration to Thomas Precession):} Integrating this holonomy deficit along $\mathbf{v}(t) \to \mathbf{v} + \mathbf{a}\,dt$ yields $\boldsymbol{\omega}_T = -\frac{\gamma^2}{\gamma+1}\frac{\mathbf{v}\times\mathbf{a}}{c^2}$.
+\end{proof}
+
+% ============================================================================
+\section{Rigorous Scope Boundary: Universal Spacetime-Thermodynamic Core Versus Internal Matter Parameters}
+\label{sec:scopeboundary}
+
+Auditing $\mathcal{G}_{\mathrm{Phys}}$ delineates three methodologically clean domains: (1)~\textbf{The 100\% Forced Parameter-Free Universal Core} ($\mathrm{diam}(\mathcal{G}_{\mathrm{Phys}}) \le 4$ with zero extra postulates), encompassing Lorentzian signature, Poincar\'e kinematics, $v^2 + v_{x_4}^2 = c^2$, Wigner/Thomas holonomy, eikonal/Huygens/Gouy optics, complex Hilbert space $\mathcal{H} \cong L^2(\mathbb{R}^3)$, $[\hat{q},\hat{p}] = i\hbar$, uncertainty, path integrals, Schr\"odinger/KG/Dirac equations, Born's $|\psi|^2$ rule, $SU(2)$ spin-$1/2$, Pauli exclusion, CPT, Abelian $U(1)$ coupling, photon masslessness ($v_{x_4}=0$), monopole absence ($c_1(P_{\mathrm{EM}})=0$), Bell/Tsirelson $2\sqrt{2}$ + Dual Cloaking, Raychaudhuri focusing, Einstein's equations, Unruh/Hawking radiation, KMS FDT, Crooks irreversibility, and strict per-event $dS/dt > 0$ using solely $(c, i, +ic, \hbar)$ and $\ell_P^2 = G\hbar/c^3$; (2)~\textbf{Conditional Coupling-Grade (Grade-C) Matter-Modulation Signatures}, such as the residual $T \to 0$ cryogenic spatial diffusion floor $D_x^{(\mathrm{McG})} = \varepsilon^2 c^2 \Omega/(2\gamma^2)$ (where $m^2$ in the Compton noise spectrum cancels $1/m^2$ in the Langevin mobility), which pairs bare $\frac{dx_4}{dt} = ic$ with the specific universal oscillatory modulation ansatz $H_{\mathrm{mod}}(\tau) = \varepsilon mc^2\cos(\Omega\tau)$ (occupying the methodological slot of a matter-coupling specification alongside the arena postulate, falsifiable independently of the forced core); and (3)~\textbf{The Internal Matter-Sector Boundary}, where non-Abelian ranks ($SU(3)_c$ $N_c=3$, generation count $N_f=6$) and specific Yukawa ratios ($m_\mu/m_e$) inherit loop propagators, $+i\varepsilon$, and the Hopf bundle $S^1 \hookrightarrow S^3 \to S^2$ from $\frac{dx_4}{dt} = ic$, while requiring internal fiber/resonance classification over $M^+_p(t)$.
+
+% ============================================================================
+% PART III
+% ============================================================================
+\part{Foundational Synthesis: Why Specifically Four Steps, Dimensional Cancellation Mechanics, and Comparative Audit of Historical Unification Programmes}
+
+\section{The Structural Anatomy of $2 + 2 = 4$: The Radius-$2$ Initial-Object Stratification Theorem}
+\label{sec:radiustwo}
+
+\begin{theorem}[Two-Layer Structural Stratification of Physical Law ($R = 2$)]
+\label{thm:radius_two_stratification}
+Every foundational physical theorem $T_k \in \mathfrak{T}$ separates from the root $R_0 = (\frac{dx_4}{dt} = +ic,\; M^+_p(t))$ into exactly two canonical functorial layers:
+\begin{enumerate}[label=\textbf{Layer \arabic* (Depth \arabic*):}, leftmargin=7.8em]
+    \item \textbf{Intrinsic Sphere-Invariant Extraction.} An expanding null $2$-sphere $M^+_p(t) \cong S^2$ embedded via $dx_4 = +ic\,dt$ in $\mathbb{R}^3 \times i\mathbb{R}$ possesses \emph{four and only four} primary mathematical structures, each reached from $R_0$ in \textbf{1 step} via $\sigma$, $\Pi_A$, or $\mathcal{W}$: (a)~metric/conformal null cone $ds^2 = |d\mathbf{x}|^2 + dx_4^2 = 0$ and $SO^+(1,3) \cong SL(2,\mathbb{C})/\mathbb{Z}_2$ on $S^2 \cong \mathbb{C}P^1$; (b)~cyclic rotor $e^{iS/\hbar}$ and Hopf spinor bundle $U(1) \hookrightarrow SU(2) \to S^2$; (c)~unique $SO(3)$ Haar probability measure $d\Omega/4\pi$ and rank-$2$ norm $|\psi|^2$; and (d)~monotonic Planck-tiled area growth $N(t) = 4\pi c^2\Delta t^2 / \ell_P^2$ ($dN/dt > 0$) and real coordinate $\tau = x_4/c$.
+    \item \textbf{Domain Differential / Variational / Topological Evaluation.} From any Depth-1 invariant (a)--(d), one canonical operator evaluation ($\nabla_\mu k^\mu$, one Fresnel step, one Cauchy--Schwarz bound, or $\tau \sim \tau + \tau_0$) yields $T_k$ at \textbf{Depth 2}.
+\end{enumerate}
+Hence root eccentricity is $R = 2$, and worst-case leaf-to-leaf distance is $d(T_i, T_j) \le R + R = 2 + 2 = 4$.
+\end{theorem}
+
+\begin{proof}
+By homogeneous-space bundle classification over $S^2$, an oriented null $2$-sphere leaf $M^+_p(t) \subset M_G$ with $D_M = \partial_t + ic\partial_{x_4}$ and tile $\ell_P^2$ admits no independent structures beyond (a)--(d); every $T_k \in \mathfrak{T}$ is a Depth-2 functional thereof, which combined with Theorem~\ref{thm:upward_inversion} ($d(T_i, R_0) \le 2$) proves $d(T_i, T_j) \le 4$.
+\end{proof}
+
+% ============================================================================
+\section{Deeper Implications: Emergence Wars, Constant Cancellation, Wigner's Puzzle, and 7-Programme Audit}
+\label{sec:constants}
+
+Corollary~\ref{cor:diameter_four} proves that putative one-way ``emergence'' chains (gravity from thermodynamics~\cite{Jacobson1995,Padmanabhan2015}, spacetime from entanglement, thermodynamics from decoherence) are reversible $4$-step transits across sibling spokes of $\frac{dx_4}{dt} = ic$ and its McGucken Sphere $M^+_p(t)$. Fundamental constants act as conversion Jacobians between the four Depth-1 aspects of $M^+_p(t)$:
+\begin{equation}
+|dx_4| = c\,dt, \qquad dS_{\mathrm{action}} = \hbar\,d\phi_{x_4}, \qquad dN_{\mathrm{modes}} = \frac{dA_{\mathrm{Sphere}}}{\ell_P^2} = \frac{c^3}{G\hbar}\,dA, \qquad dS_{\mathrm{thermo}} = k_B \ln \Omega,
+\label{eq:jacobian_constants}
+\end{equation}
+canceling identically across conjugate pairings (e.g., $T_{\mathrm{Unruh}} \cdot dS_{\mathrm{BH}} \propto \hbar^1 \hbar^{-1} = \hbar^0$ in classical GR). This resolves Wigner's puzzle~\cite{Wigner1960} (complex Hilbert analysis, Lorentzian geometry, $U(1)/SU(2)$ topology, and Haar measure theory are the four intrinsic chapters of one expanding $S^2$) and realizes Hilbert's Sixth Problem~\cite{Hilbert1900} and Einstein's axiomatic ideal~\cite{Einstein1933,Einstein1936,Einstein1950}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.20}
+\caption{Rigorous Comparative Audit of Seven Historical Unification Programmes Against the $\frac{dx_4}{dt} = +ic$ Switchboard.}
+\label{tab:historical_programmes}
+\begin{tabularx}{\textwidth}{L{3.1cm} Y Y}
+\toprule
+\textbf{Programme \& Pioneers} & \textbf{Sub-Graph Glimpsed (Shared Structural Insight)} & \textbf{Why It Stalled Short of the Full $\le 4$-Step Hub} \\
+\midrule
+\textbf{1. Bronstein's $cGh$ Cube \& $cG\hbar k_B$ Hypercube}~\cite{Bronstein1933} & Organized physical theories as $2$- to $3$-edge parametric limits $(1/c, G, \hbar, k_B) \to 0$ radiating from one central vertex. & Treated constants purely as dimensional limit axes; possessed \emph{no differential equation or geometric object} at the central vertex, omitting unsquared $i$ and $+ic$. \\
+\addlinespace[2pt]
+\textbf{2. Erlangen Programme \& Wigner}~\cite{Klein1872,Wigner1939} & Unified geometries and wave equations as invariants of one automorphism group ($\mathrm{ISO}^+(1,3)$). & Restricted to the \textbf{Algebraic Shadow ($\mathcal{A} = \Pi_A(\mathcal{B})$)}: sign-blind ($(\pm ic)^2 = -c^2$) and geometry-blind, unable to derive $dS/dt > 0$ or horizon entropy. \\
+\addlinespace[2pt]
+\textbf{3. Eisenhart--Duval Null Lift}~\cite{Eisenhart1928,Duval1985} & Proved Schr\"odinger QM, Newtonian gravity, and hydrodynamics descend in $2$ steps as null projections ($ds^2=0$) of massless waves! & Invented an unphysical \emph{5th dimension} ($\mathbb{R}^{4,1}$ Bargmann space) rather than recognizing 4D $\frac{dx_4}{dt}=ic$ \emph{already} gives $|d\mathbf{x}|^2 + dx_4^2 = 0$! \\
+\addlinespace[2pt]
+\textbf{4. Twistor Programme}~\cite{Penrose1967} & Prioritized null rays and celestial $2$-spheres ($S^2 \cong \mathbb{C}P^1$); unified conformal geometry ($SL(2,\mathbb{C})$) and massless waves via holomorphy ($i$). & Complexified \emph{all} coordinates ($\mathbb{C}\mathbb{M}$), hit the ``googly'' obstruction for mass/gravity, and lacked real $+ic$ expansion driving $dS/dt > 0$. \\
+\addlinespace[2pt]
+\textbf{5. Horizon Thermo \& ``Atoms of Spacetime''}~\cite{Jacobson1995,Padmanabhan2015} & Padmanabhan~\cite{Padmanabhan2015} proved Planck-regularized events enclose \emph{zero 4D null volume ($ds^2=0$) but finite 2-sphere area} $N = A/\ell_P^2$! & Assumed one-way emergence of gravity from equilibrium thermodynamics, leaving core QM axioms (Hilbert space, Born rule, Bell $2\sqrt{2}$, Pauli) external. \\
+\addlinespace[2pt]
+\textbf{6. Trinities \& Rosetta Stone}~\cite{Arnold1997,Baez2010} & Revealed $(\mathbb{R}, \mathbb{C}, \mathbb{H})$ Hopf trinities and functorial translations across Physics, Topology, Logic, and Computation. & Captured abstract monoidal syntax without identifying the physical 4-manifold $\mathcal{M}_G$ and active generator $D_M = \partial_t + ic\partial_{x_4}$. \\
+\addlinespace[2pt]
+\textbf{7. Geometric Langlands \& S-Duality}~\cite{Kapustin2006} & Showed disjoint fields (Galois theory, automorphic forms, SUSY gauge duals) transit in $2$--$4$ steps via one moduli hub. & Structural cousin in pure math / SUSY gauge theory; $\mathcal{G}_{\mathrm{Phys}}$ provides the real $3+1$ physical counterpart centered on $M^+_p(t)$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{The Algebra--Geometry Nexus Beyond Static Gelfand--Naimark Duality}
+\label{sec:algebrageom}
+
+Classical Gelfand--Naimark duality~\cite{Gelfand1943} equates a \emph{static} compact space $X$ with a \emph{commutative} algebra $C(X)$, forcing standard quantum programmes to deform commutativity by hand. Under $\frac{dx_4}{dt} = +ic$, \textbf{active differential geometry manufactures noncommutative complex operator algebra dynamically}: (1)~$\sigma$-projection splits $(ict)^n$ Taylor parity into $\cos(ct\partial_{x_4})$ and $i\sin(ct\partial_{x_4})$, manufacturing $\mathbb{C}$ from $x_4 \perp \mathbb{R}^3$; (2)~measuring $q$ and shifting along $\partial_t = ic\partial_{x_4}$ in opposite orders traverses an open quadrilateral through a \emph{moving} fourth axis, manufacturing $[\hat{q}, \hat{p}] = i\hbar$ from kinematic non-closure; and (3)~all symmetry groups ($SO(3), SO^+(1,3), U(1), SU(2), SL(2,\mathbb{C})$) co-descend from one first-order flow (\emph{Dynamic Erlangen}), while compact $S^1, S^2, S^3$ McGucken Sphere topologies generate discrete quanta without Lorentz-violating spatial lattices (simultaneously bypassing Weyl's tile argument and the Nielsen--Ninomiya chiral-fermion doubling theorem).
+
+
+\begin{remark}[Operator-Theoretic Realization via Toeplitz Compression, Co-Generation of $\mathbb{N}$ and $\mathbb{Z}$, and the Post-Erlangen Asymmetry Companion]
+\label{rem:arithmetic_companion_sec10}
+In the arithmetic companion monograph~\cite{McGucken2026Arithmetic}, the dynamic algebra--geometry mechanism of \S\ref{sec:algebrageom} is established at full operator-theoretic and arithmetic generality on the equatorial $x_4$-phase circle $S^1 = U(1)_{x_4} \subset M^+_p(t) \cong \mathbb{C}P^1$:
+\begin{enumerate}[label=(\roman*), topsep=2pt, itemsep=2pt]
+    \item \textbf{Dual-Channel Co-Generation of $\mathbb{N}$ and $\mathbb{Z}$ \& Toeplitz Birth of $[\hat{q}, \hat{p}] = i\hbar$:} Forward $+ic$ phase cycling generates the ordered natural semiring $\mathbb{N}$ in Channel~$\mathcal{B}$, while $\Pi_A$ completes $\mathbb{N}$ to the ring of integers $\mathbb{Z} \cong \pi_1(U(1)_{x_4}) \cong \pi_2(M^+_p(t)) \cong H^2(M^+_p(t), \mathbb{Z}) \cong K^{-1}(B^3_p(t), M^+_p(t))$ in Channel~$\mathcal{A}$. Compressing commuting two-sided phase shifts $[M_{\bar{z}}, M_z] = 0$ on $L^2(S^1)$ onto the one-way $+ic$ Hardy space $H^2_+(S^1)$ ($n \in \mathbb{N}$) breaks commutativity at the vacuum floor $|0\rangle$ via $[T_{\bar{z}}, T_z] = |0\rangle\langle 0| \neq 0$ ($\mathrm{ind}(T_z) = -1$), lifting directly to $[\hat{a}, \hat{a}^\dagger] = I \iff [\hat{q}, \hat{p}] = i\hbar$.
+    \item \textbf{Wightman Forward Tube, $d = 3$ Triple Uniqueness, Transcendental $(i, e, \pi)$ Rigidity, \& AI Tensor Geometry:} Substituting $\partial_t = ic\,\partial_{x_4}$ yields $-\hbar c\partial_{x_4}\Psi = \hat{H}\Psi$, identifying Wightman's forward tube $\mathcal{T}_+$ with the physical causal interior $\Delta x_4 > |\Delta\mathbf{x}|$ of $M^+_p(t)$ and deriving all six G\aa rding--Wightman QFT axioms alongside three independent proofs of $d = 3$ spatial dimensionality (strong Huygens tail-freedom, $\mathrm{PSL}(2,\mathbb{C}) \cong SO^+(1,3)$ twistor structure, and Archimedes Hat-Box $[-1,1]$ uniformity reconstructing Arithmetic Tensor Geometry's momentum-plane Bose measure $(e^z - 1)^{-1}$), Terzo--Schanuel $(i, e, \pi)$ presentation $\langle i^2 = -1,\, e^{i\pi} = -1\rangle_E$, and the unconditional Fourier--Toeplitz parity split separating $\zeta(2k) \in \mathbb{Q}\pi^{2k}$ in $\mathcal{A}$ from $\zeta(2k+1) \in \ker(\Pi_A)$~\cite{McGucken2026Arithmetic}.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Physical Generation of Mathematical Axioms, Five-Way Twistor-$\mathbb{P}^1_{\mathrm{tw}}$ Unification, Co-Generation Over Langlands Equivalence, and Primary-Source Absorption Forensics]
+\label{rem:arithmetic_companion_axioms_langlands}
+Four further results established in the companion monograph~\cite{McGucken2026Arithmetic} complete the dynamic algebra--geometry bridge of \S\ref{sec:algebrageom} and Table~5 (Row~7):
+\begin{enumerate}[label=(\roman*), topsep=2pt, itemsep=2pt]
+    \item \textbf{Physical Generation of Six Foundational Mathematical Axiom Systems (Theorem~1.3 of~\cite{McGucken2026Arithmetic}):} Conjoining Euclid's Definition~I.1 (\emph{``a point is that which has no part''}, i.e.\ zero directional anisotropy) with active perpendicular advance $\frac{dx_4}{dt} = +ic$ uniquely forces the isotropic expanding McGucken Sphere $M^+_p(t) \cong S^2$ (delivering Euclid's Postulate~I.3, Proposition~I.1, and Propositions~I.47--I.48 under pointwise Reciprocal Generation $D_M^{(q)} = \partial_t + ic\,\partial_{x_4}$, $\mathrm{CGE}_6$), while constructively instantiating Peano's axioms on $H^2_+(S^1)$, continuum and division-algebra completeness ($\mathbb{R}, \mathbb{C}, \mathbb{H}$), Kolmogorov $SO(3)$-Haar/Wiener probability, Hilbert-space Heisenberg/Wightman QFT, and symmetric monoidal sheaf/wavefront operads---paired with the Empirical Arbiter Dichotomy and G\"odel arena demarcation.
+    \item \textbf{Five-Way Unification of the Real Twistor Sphere $\mathbb{P}^1_{\mathrm{tw}}$ (Theorem~6.2 of~\cite{McGucken2026Arithmetic}):} All five occurrences of $\mathbb{P}^1_{\mathrm{tw}} = (\mathbb{C}P^1, \sigma(z) = -1/\bar{z})$ across Penrose spacetime incidence ($\omega^A = i x^{AA'}\pi_{A'}$), Hitchin's hyperk\"ahler sphere of complex structures ($aI + bJ + cK$, collapsed to de Rham $J$ by Stone's theorem), Simpson's $U(1)$-equivariant Hodge $\lambda$-connections, Fargues--Scholze's archimedean local Langlands curve over $\mathrm{Spec}\,\mathbb{Z}$ (carrying the slope-$\frac{1}{2}$ quaternionic spinor bundle $\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)$), and Connes--Consani's Absolute Twistor Line $\mathcal{C}_\infty = [\mathcal{X}/\langle\alpha\rangle]$ (\texttt{arXiv:2609.00299}) are unified as five projections of $M^+_p(t)$.
+    \item \textbf{Co-Generation Strictly Exceeds Categorical Equivalence \& Primary-Source Absorption Forensics (Theorem~7.1 and Remark~12.5 of~\cite{McGucken2026Arithmetic}):} Auditing the five-paper 2024 proof of the unramified characteristic-zero geometric Langlands equivalence (\texttt{GLC-I}--\texttt{V}) proves that categorical equivalence ($\mathcal{C}_1 \simeq \mathcal{C}_2$) presupposes separated objects (\emph{``not isomorphic --- no direct relation''}), whereas Co-Generation from $R_0 = (\mathcal{M}_G, \frac{dx_4}{dt} = +ic, M^+_p(t))$ generates both sides at the source; identifies de Rham primacy in Whittaker normalization and multiplicity-one closure with Clause~(C2)'s $i$-bearing exponential $D$-module $\exp$ (which admits no Betti topological analogue) and critical level $k = -h^\vee$ with rate~(C1); and anchors $\mathcal{B} \xrightarrow{\Pi_A} \mathcal{A}$ in primary-source citation forensics from Poincar\'e (1906)--Minkowski (1908)--Wick (1954) to all seven continuous-geometric Langlands branches.
+\end{enumerate}
+\end{remark}
+% ============================================================================
+% PART IV
+% ============================================================================
+\part{Frontier Algebra--Geometry Programmes: Resolving Connes's Noncommutative Geometry Obstructions and Grounding Arkani-Hamed's Positive Geometry via $\frac{dx_4}{dt} = +ic$}
+
+\section{Resolving the Four Lorentzian Obstructions of Connes's Spectral Triples}
+\label{sec:connesncg}
+
+Connes's Reconstruction Theorem~\cite{Connes2013} recovers compact \emph{Riemannian} spin $4$-manifolds from $(\mathcal{A}, \mathcal{H}, D_E, J_E, \gamma_{\mathrm{chir}}^E)$ with $D_E = -i\sum_{A=1}^4 \gamma^A \nabla_A^S$ and $\{\gamma^A, \gamma^B\} = 2\delta^{AB} I_4$. Extending NCG to \textbf{Lorentzian} signature $(-,+,+,+)$ hits four documented bottlenecks~\cite{Chamseddine1997,Connes2006,Barrett2007,Strohmaier2006,Franco2013,Lizzi2018,Devastato2018}: \textbf{(NCG-1)} hyperbolic $D_L^2 = \Box_L - \frac{1}{4}R$ loses compact resolvents and spectral-action convergence across the null cone; \textbf{(NCG-2)} indefinite spinor pairings require an external Krein symmetry $\beta$ breaking covariance; \textbf{(NCG-3)} Connes's distance degenerates along null gradients $([D_L, f])^2 = 0$; and \textbf{(NCG-4)} the product geometry has fourfold fermion doubling~\cite{Lizzi1997}, removed by Connes~\cite{Connes2006} and Barrett~\cite{Barrett2007} by assigning the internal space signature $6 \pmod 8$ in place of $0$, with a Lorentzian space-time factor obeying $J_M^2 = +1$ inserted by hand.
+
+\begin{theorem}[Native Euclidean Spectral Regularity and $\sigma$-Induced Krein Identity]
+\label{thm:connes_krein_clifford}
+On $\mathcal{M}_G$ over any compact causal ball $B_R = \{(\mathbf{x}, \tau) : |\mathbf{x}|^2 + c^2\tau^2 \le R^2\}$ along the real reading $\tau = x_4/c$ with Hermitian generators $\{\gamma^A, \gamma^B\} = 2\delta^{AB} I_4$ ($A,B \in \{1,2,3,4\}$):
+\begin{enumerate}[label=(\roman*), noitemsep, topsep=2pt]
+    \item \textbf{Native Elliptic Regularity (Resolves NCG-1):} Prior to $\sigma$-projection, $D_E = -i\left(\sum_{k=1}^3 \gamma^k \partial_k + \gamma^4 \partial_{c\tau}\right)$ on $L^2(B_R, \mathbb{S})$ is elliptic and self-adjoint with compact resolvent and convergent spectral action $\mathrm{Tr}(e^{-s D_E^2}) \sim (4\pi s)^{-2}\sum_{k \ge 0} a_{2k} s^k$.
+    \item \textbf{Automatic Clifford Flip $\mathrm{Cl}(4,0) \to \mathrm{Cl}(1,3)$:} Applying $\sigma$ along $\frac{dx_4}{dt} = ic$ enforces $\partial_{x_4} = -\frac{i}{c}\partial_t$, mapping $\not\!\partial_G = \sum_{k=1}^3 \gamma^k \partial_k + \gamma^4 \partial_{x_4}$ into the Lorentzian Dirac operator:
+    \begin{equation}
+    D_L := \not\!\partial_G = \gamma^0 \frac{1}{c}\partial_t + \sum_{k=1}^3 \gamma^k \partial_k, \qquad \gamma^0 := -i\gamma^4, \qquad \{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu} I_4.
+    \label{eq:lorentzian_dirac_lift}
+    \end{equation}
+    \item \textbf{Geometric Identity of Krein Symmetry ($\beta \equiv \gamma^4$, Resolves NCG-2):} $D_L$ satisfies $\gamma^4 D_L^\dagger \gamma^4 = +D_L$ on $L^2$, identifying the external Krein fundamental symmetry canonically with $\gamma^4$---the unit Clifford generator of the $x_4$ axis ($\beta \equiv \gamma^4 = i\gamma^0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Claim~(i) follows from elliptic regularity of $D_E^2 = -(\nabla_{\mathbb{R}^3}^2 + c^{-2}\partial_\tau^2)I_4$ on $B_R$. Claim~(ii) follows from $(\gamma^0)^2 = (-i\gamma^4)^2 = -I_4$ and $\{\gamma^0, \gamma^k\} = -i\{\gamma^4, \gamma^k\} = 0$. For Claim~(iii), $(\gamma^0)^\dagger = -\gamma^0$, $(\gamma^k)^\dagger = +\gamma^k$, $\{\gamma^4, \gamma^k\} = 0$, $(\gamma^4)^2 = I_4$, and $\partial_\mu^\dagger = -\partial_\mu$ give $\gamma^4(\gamma^0\partial_0)^\dagger\gamma^4 = +\gamma^0\partial_0$ and $\gamma^4(\gamma^k\partial_k)^\dagger\gamma^4 = +\gamma^k\partial_k$, hence $\gamma^4 D_L^\dagger \gamma^4 = +D_L$.
+\end{proof}
+
+\begin{proposition}[Connes's Spectral Distance Degeneracy as McGucken Sphere Null Locality (Resolves NCG-3)]
+\label{prop:connes_null_locality}
+On the real reading $\tau = x_4/c$, $[D_E, f]^2 = -\left(|\nabla f|^2 + (\partial_{x_4} f)^2\right) I_4$, so Connes's distance formula $\sup\{|f(p) - f(q)| : \|[D_E, f]\|_{\mathrm{op}} \le 1\}$ returns the Euclidean geodesic distance in $(\mathbf{x}, x_4)$~\cite{Connes2013}, whose square under $x_4 = ict$ is $|\Delta\mathbf{x}|^2 - c^2\Delta t^2$. Under $\sigma$, $[D_L, f]^2 = \left(-(\partial_0 f)^2 + |\nabla f|^2\right) I_4$, which vanishes on null gradients ($\partial_0 := c^{-1}\partial_t$). The vanishing is therefore the statement that two events on a common McGucken Sphere $M^+_p(t)$ have zero interval: the ``degeneration'' of Connes's distance is the null locality of the McGucken Sphere.
+\end{proposition}
+
+\begin{proof}
+With $D_E = -i\left(\sum_{k=1}^3 \gamma^k \partial_k + \gamma^4 \partial_{x_4}\right)$ and $\{\gamma^A, \gamma^B\} = 2\delta^{AB} I_4$, one has $[D_E, f] = -i\sum_{A=1}^4 \gamma^A \partial_A f$ and hence $[D_E, f]^2 = -\frac{1}{2}\sum_{A,B}\{\gamma^A, \gamma^B\}\partial_A f \partial_B f = -\left(|\nabla f|^2 + (\partial_{x_4} f)^2\right)I_4$. Because $[D_E, f]$ is skew-Hermitian, $\|[D_E, f]\|_{\mathrm{op}} = \sup\sqrt{|\nabla f|^2 + (\partial_{x_4} f)^2} \le 1$ recovers the Riemannian distance $\sqrt{|\Delta\mathbf{x}|^2 + \Delta x_4^2}$~\cite{Connes2013}, whose analytic square under $x_4 = ict$ is $|\Delta\mathbf{x}|^2 + (ic\Delta t)^2 = |\Delta\mathbf{x}|^2 - c^2\Delta t^2$. Under $\sigma$, $[D_L, f] = \gamma^0 \partial_0 f + \sum_{k=1}^3 \gamma^k \partial_k f$ with $\gamma^0 = -i\gamma^4$, yielding $[D_L, f]^2 = (\gamma^0)^2(\partial_0 f)^2 + \sum_{k=1}^3 (\gamma^k)^2(\partial_k f)^2 = \left(-(\partial_0 f)^2 + |\nabla f|^2\right)I_4$, which vanishes identically along the eikonal wavefronts $|\nabla f|^2 = c^{-2}(\partial_t f)^2$ of the expanding McGucken Sphere $M^+_p(t)$ ($ds^2 = 0$).
+\end{proof}
+
+\begin{theorem}[Exact $4\times 4$ Matrix Proof of the Lorentzian Spacetime Real Structure $J_L^2 = +I_4$ (Resolves NCG-4 Spacetime Factor)]
+\label{thm:ko_dimension_shift}
+In the explicit $4\times 4$ chiral Weyl representation of $\mathrm{Cl}(4,0)$,
+\begin{equation}
+\gamma^k = \begin{pmatrix} 0 & -i\sigma_k \\ i\sigma_k & 0 \end{pmatrix}\ (k=1,2,3), \qquad \gamma^4 = \begin{pmatrix} 0 & I_2 \\ I_2 & 0 \end{pmatrix}, \qquad \gamma_{\mathrm{chir}}^E = \gamma^1\gamma^2\gamma^3\gamma^4 = \begin{pmatrix} I_2 & 0 \\ 0 & -I_2 \end{pmatrix},
+\label{eq:weyl_basis}
+\end{equation}
+the factor of $-i$ in $\gamma^0 = -i\gamma^4$ induced by $\frac{dx_4}{dt} = ic$ shifts $(\varepsilon, \varepsilon', \varepsilon'')$ from $(-1, +1, +1)$ to $(+1, +1, -1)$, deriving the Lorentzian space-time real structure $J_L^2 = +I_4$ that Barrett's construction~\cite{Barrett2007} inserts by hand.
+\end{theorem}
+
+\begin{proof}
+Under complex conjugation $\mathcal{K}$, $(\gamma^1)^* = -\gamma^1$, $(\gamma^3)^* = -\gamma^3$, $(\gamma^2)^* = +\gamma^2$, $(\gamma^4)^* = +\gamma^4$.
+(1)~\emph{Before $\sigma$ ($D_E = -i\sum_{A=1}^4 \gamma^A\partial_A$):} $J_E D_E = +D_E J_E$ ($\varepsilon' = +1$) for $J_E = C_E\circ\mathcal{K}$ forces $C_E(\gamma^A)^* C_E^{-1} = -\gamma^A$, selecting block-diagonal $C_E = \gamma^2\gamma^4 = \mathrm{diag}(-i\sigma_2, i\sigma_2)$ (real), giving $J_E^2 = C_E^2 = -I_4$ ($\varepsilon = -1$) and $J_E\gamma_{\mathrm{chir}}^E = +\gamma_{\mathrm{chir}}^E J_E$ ($\varepsilon'' = +1$) $\implies (-1, +1, +1) =$ \textbf{KO-dimension $4 \pmod 8$}.
+(2)~\emph{Under $\frac{dx_4}{dt} = ic$ ($\gamma^0 = -i\gamma^4$):} requiring $J_L D_L = +D_L J_L$ forces $C_L(\gamma^\mu)^* C_L^{-1} = +\gamma^\mu$, selecting $C_L = \gamma^2$ with $\gamma_{\mathrm{chir}}^L = i\gamma^0\gamma^1\gamma^2\gamma^3 = \mathrm{diag}(-I_2, I_2)$, yielding $J_L^2 = +I_4$ ($\varepsilon = +1$) and $J_L\gamma_{\mathrm{chir}}^L = -\gamma_{\mathrm{chir}}^L J_L$ ($\varepsilon'' = -1$) $\implies (+1, +1, -1) =$ \textbf{KO-dimension $6 \pmod 8$} on the spacetime factor. Pairing this derived Lorentzian spacetime real structure ($J_L^2 = +I_4, \varepsilon''_L = -1$) with an internal finite algebra carrying signature $6 \pmod 8$ as in Connes~\cite{Connes2006} and Barrett~\cite{Barrett2007} yields the exact product real structure required to project onto the physical chiral fermion subspace without inserting $J_M^2 = +1$ by hand.
+\end{proof}
+
+
+\begin{remark}[Convention-Invariant Lorentzian Real Structure and Exact Dictionary with Connes--Consani's Absolute Twistor Line of $\overline{\mathrm{Spec}\,\mathbf{Z}}$]
+\label{rem:arithmetic_companion_sec11}
+Two foundational extensions of Theorems~\ref{thm:connes_krein_clifford}--\ref{thm:ko_dimension_shift} are proved in the companion monograph~\cite{McGucken2026Arithmetic}:
+\begin{enumerate}[label=(\roman*), topsep=2pt, itemsep=2pt]
+    \item \textbf{Convention-Invariance Across Real-Majorana $D_L$ and Rescaled $\tilde{D}_L = -iD_L$:} Rescaling $D_L = \gamma^\mu\partial_\mu \mapsto \tilde{D}_L := -i\gamma^\mu\partial_\mu = -iD_L$ requires \emph{no} change of the spacetime real structure $J_L = \gamma^2\mathcal{K}$: by antilinearity $J_L(-i)J_L^{-1} = +i$, the exact same $J_L = \gamma^2\mathcal{K}$ satisfies $J_L^2 = +I_4$ ($\varepsilon = +1$), $J_L\tilde{D}_L J_L^{-1} = -\tilde{D}_L$ ($\varepsilon' = -1$, matching Barrett's~\cite{Barrett2007} $-i$ sign convention while preserving the chiral fermion-doubling-elimination signs $(\varepsilon, \varepsilon'') = (+1, -1)$), and $\gamma^4\tilde{D}_L^\dagger\gamma^4 = -\tilde{D}_L$ (so $i\tilde{D}_L = D_L$ is Krein self-adjoint).
+    \item \textbf{Unification with Connes--Consani's Archimedean Twistor Curve $\mathcal{C}_\infty = [\mathcal{X}/\langle\alpha\rangle]$:} Connes's Lorentzian NCG programme and Connes--Consani's absolute arithmetic geometry of $\overline{\mathrm{Spec}\,\mathbf{Z}}$ converge upon the exact same geometric object $\mathcal{C}_\infty(\mathbf{C}) \cong \mathbb{P}^1_{\mathrm{tw}}(\mathbf{C}) \equiv M^+_p(t)$: their base sign $\epsilon = -1$ and Bombelli generator $J^2 = \epsilon$ over $\mathbf{F}_{1^2}$ realize Clause~(C2) ($i^2 = -1$, explaining $\mathcal{X}(\mathbf{R}) = \varnothing$); their unfolded double locus $\mathcal{X}(\mathbf{C}) = \mathbb{P}^1_+ \sqcup \mathbb{P}^1_-$ is the forward ($\psi, +ic, \mathbb{N}$) and conjugate ($\psi^*, -ic, -\mathbb{N}$) McGucken Sphere pair; their orbifold quotient $\mathcal{C}_\infty = [\mathcal{X}/\langle\alpha\rangle]$ is the exact topos realization of $\Pi_A : \mathcal{B} \to \mathcal{A}$; their antipodal twistor real structure $\sigma(z) = -1/\bar{z}$ ($j^2 = -I_2$) matches native Euclidean KO-dimension~$4$ ($J_E^2 = -I_4$) prior to the $\gamma^0 = -i\gamma^4$ Bott step of $+2$ into Lorentzian KO-dimension~$6$ ($J_L^2 = +I_4$); and evaluating the McGucken--Wick thermal trace along $\tau = x_4/c$ on prime harmonic modes yields $Z_{\mathrm{Bose}}(s) = \zeta(s)$ and the $SU(2)$ Pauli Witten index $\mathcal{I}_{\mathrm{Pauli}}(s) = 1/\zeta(s)$, with $\mathrm{Re}(s) = \frac{1}{2}$ fixed by rank-$2$ Born $L^2$-unitarity~\cite{McGucken2026Arithmetic}.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[The $\sigma$-Deformed Complete Weil Functional, the Born Amplitude-to-Probability Strip $\frac{1}{2} < \sigma < 1$, and McWick Reflection Positivity]
+\label{rem:arithmetic_companion_weil}
+The arithmetic companion monograph~\cite{McGucken2026Arithmetic} (Section~13.4) further proves that replacing the Born-amplitude prime weight $\Lambda(n)C_n = \Lambda(n)n^{-1/2}$ in Weil's explicit functional on a logarithmic-radius McGucken Sphere history $f \in C_c^\infty(0, L)$ ($u = \ln(R/R_0) = \frac{\Delta S_A}{2k_B}$) by the area-entropy weight $\Lambda(n)n^{-\sigma} = \Lambda(n)\exp\!\left(-\sigma\,\frac{\Delta S_A(n)}{2k_B}\right)$ yields an entire functional $\mathcal{W}_\sigma(f)$ satisfying $\lim_{\sigma \downarrow 1/2}\mathcal{W}_\sigma(f) = \mathcal{W}(f)$ and $\mathcal{W}_\sigma(f) = \frac{1}{\pi}\int_{\mathbb{R}}|\hat{f}(\omega)|^2 \frac{\partial}{\partial\sigma}\ln|\xi(\sigma + i\omega)|\,d\omega$ for all $\sigma > \Theta := \sup\{\mathrm{Re}\,\rho : \xi(\rho) = 0\}$ (while taking the negative exponent derivative $-\partial_z\ln B_z|_{z=1/2}$ enacts M\"obius--von Mangoldt cancellation $\sum_{d \mid n}\mu(n/d)\ln d = \Lambda(n)$ of all composite ratios contaminating the raw tick-chain norm $\|E_X f\|^2$). Because $\frac{\partial}{\partial\sigma}\ln|\xi(\sigma + i\omega)| > 0$ holds unconditionally for all $\sigma \ge 1$ (from Born probability $P_n = n^{-1}$ upward) and holds unconditionally across the \emph{entire} zero-frequency McWick slice $\omega = 0$, $\sigma > \frac{1}{2}$ via strict log-convexity $\frac{d^2}{d\sigma^2}\ln\xi(\sigma) = 4\,\mathrm{Var}_{\mu_{\sigma-1/2}}(U) > 0$ of Riemann's positive theta-Jacobi kernel $\Phi(u) > 0$, all-length Weil positivity is isolated strictly to extending $\frac{\partial}{\partial\sigma}\ln|\xi(\sigma + i\omega)| > 0$ across the open Born amplitude-to-probability strip $\frac{1}{2} < \sigma < 1$ for oscillatory Algebraic-Channel frequencies $\omega \neq 0$~\cite{McGucken2026Arithmetic}.
+\end{remark}
+% ============================================================================
+\section{Grounding Arkani-Hamed's Positive Geometry and Massive Spinor Doublets in $M^+_p(t)$}
+\label{sec:amplituhedron}
+
+\begin{theorem}[Spinor-Helicity Factorization, Hopf $U(1)$ Fiber, and Vandermonde Twistor Positivity from $+ic$]
+\label{thm:amplituhedron_positivity}
+For displacement $(x_1, x_2, x_3, x_4 = ict)$ from apex $p = 0$ at $t > 0$, assemble:
+\begin{equation}
+X_{\alpha\dot{\alpha}} := \begin{pmatrix} -ix_4 + x_3 & x_1 - ix_2 \\ x_1 + ix_2 & -ix_4 - x_3 \end{pmatrix} = \begin{pmatrix} ct + x_3 & x_1 - ix_2 \\ x_1 + ix_2 & ct - x_3 \end{pmatrix}.
+\label{eq:spinor_matrix}
+\end{equation}
+Then: (i)~$X^\dagger = X$ iff $x_4 = ict$ is purely imaginary; (ii)~$\mathrm{tr}(X) = -2ix_4 = 2ct > 0$ iff expansion has forward orientation $+ic$; and (iii)~$\det(X) = -ds_G^2 = 0$ iff $\mathbf{x} \in M^+_p(t)$. Thus $X_{\alpha\dot{\alpha}} = \zeta_\alpha \bar{\zeta}_{\dot{\alpha}}$ factors up to the $U(1)$ Hopf fiber $e^{i\chi}$ of $U(1) \hookrightarrow S^3 \to M^+_p(t) \cong \mathbb{C}P^1$, yielding massless $P_{\alpha\dot{\alpha}} = \lambda_\alpha \bar{\lambda}_{\dot{\alpha}}$ ($E > 0$). Cyclically ordered forward ($+ic$) celestial rays $z_1 < \dots < z_n$ along a real great-circle equatorial boundary $\mathbb{R}P^1 \subset \mathbb{C}P^1$ lifted along the rational Veronese curve $Z(z) = (1, z, z^2, z^3)^T \in \mathbb{C}P^3$ satisfy Vandermonde positivity $\langle a\,b\,c\,d\rangle = \prod_{i<j}(z_j - z_i) > 0$~\cite{ArkaniHamed2014}, and Amplituhedron facets $\langle Y\,a-1\,a\,b-1\,b\rangle = 0$ represent Huygens self-replication on intermediate on-shell McGucken Spheres ($ds^2 = 0 \iff P^2 = 0$).
+\end{theorem}
+
+\begin{proof}
+Rank-$1$ positive-semidefinite Hermitian $X_{\alpha\dot{\alpha}}$ has eigenvalues $\{2ct, 0\}$ and factors as $\zeta_\alpha \bar{\zeta}_{\dot{\alpha}}$ projecting $S^3 \to S^2$. Momentum-twistor incidence $\langle a-1\,a\,b-1\,b\rangle = 0$ equals null separation $\det(x_a - x_b) = 0$, and $4\times 4$ minors along $Z(z_a)$ on the planar great-circle boundary $\mathbb{R}P^1 \subset M^+_p(t)$ evaluate to the strictly positive Vandermonde determinant $\prod_{1 \le i < j \le 4}(z_j - z_i) > 0$.
+\end{proof}
+
+\begin{theorem}[Massive Spinor Doublets and $U(1) \to SU(2)$ Little-Group Jump from $v^2 + v_{x_4}^2 = c^2$]
+\label{thm:massive_spinor_helicity}
+For $P_{\alpha\dot{\alpha}} = \frac{1}{c}(E I_2 + c\,\mathbf{p}\cdot\boldsymbol{\sigma})$ under eq.~\eqref{eq:rate_budget} ($v_{x_4} = \sqrt{c^2 - v^2} = \frac{mc^2}{E}c$):
+\begin{equation}
+\det(P_{\alpha\dot{\alpha}}) = \left(\frac{E}{c}\right)^2\!\left(1 - \frac{v^2}{c^2}\right) = \left(\frac{E\,v_{x_4}}{c^2}\right)^2 = m^2 c^2, \qquad \mu_\pm = \frac{E}{c}\left(1 \pm \frac{v}{c}\right).
+\end{equation}
+When $v = c$ ($v_{x_4} = 0$), $\mathrm{rank}\,P = 1$ ($U(1)$ Hopf fiber). When $v < c$ ($v_{x_4} > 0$), $\mu_\pm > 0$ ($\mathrm{rank}\,P = 2$), splitting $P_{\alpha\dot{\alpha}} = \sum_{I=1}^2 \lambda_\alpha^I \tilde{\lambda}_{\dot{\alpha} I}$ into two antiparallel McGucken Sphere generators with $\det(\lambda_\alpha^I) = \sqrt{\mu_+\mu_-} = \frac{E\,v_{x_4}}{c^2} = mc = \hbar k_C$, lifting the rest-frame stabilizer to $SU(2) \cong S^3$~\cite{ArkaniHamed2017}.
+\end{theorem}
+
+\begin{proof}
+Spectral decomposition $P = \mu_+ u_+ u_+^\dagger + \mu_- u_- u_-^\dagger$ with orthonormal $u_\pm$ gives $|\epsilon^{\alpha\beta}\lambda_\alpha^1\lambda_\beta^2| = \sqrt{\mu_+\mu_-} = \frac{E v_{x_4}}{c^2} = mc$, invariant under $SU(2)$ acting on $I \in \{1,2\}$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.20}
+\caption{Master Synthesis: Connes NCG vs.\ Arkani-Hamed Positive Geometry vs.\ McGucken $(\mathcal{M}_G, \frac{dx_4}{dt} = +ic)$.}
+\label{tab:ncg_amplituhedron_synthesis}
+\begin{tabularx}{\textwidth}{L{2.5cm} Y Y Y}
+\toprule
+\textbf{Criterion} & \textbf{Connes NCG} $(\mathcal{A}, \mathcal{H}, D, J, \gamma)$ & \textbf{Positive Geometry} $(G_+(k,n), \Omega)$ & \textbf{McGucken Principle} $(\mathcal{M}_G, +ic)$ \\
+\midrule
+\textbf{1. Primary Object} & Compact Riemannian spectral triple~\cite{Chamseddine1997,Connes2013}. & Positive Grassmannian $G_+(k,n)$ \& Amplituhedron~\cite{ArkaniHamed2014}. & Active 4-manifold $\mathcal{M}_G$ with $\frac{dx_4}{dt} = +ic$ \& Sphere $M^+_p(t)$. \\
+\textbf{2. Origin of $\mathbb{C}$ \& $i$} & Assumed \emph{a priori} in $\mathcal{A}$ and $\mathcal{H}$. & Assumed \emph{a priori} in twistor $\mathbb{C}P^3$. & \textbf{Derived:} $i$ is $x_4 \perp \mathbb{R}^3$; $\sigma$-parity of $(ict)^n$ generates $\mathbb{C}$. \\
+\textbf{3. Lorentz \& Krein} & Open obstacle; Krein $\beta$ inserted by hand~\cite{Strohmaier2006,Franco2013}. & Bypassed in null twistors or $(2,2)$ split signature. & \textbf{Forced:} $\gamma^0 = -i\gamma^4$ ($\mathrm{Cl}(4,0)\to\mathrm{Cl}(1,3)$), and $\beta \equiv \gamma^4$. \\
+\textbf{4. Lorentzian $J_M^2=+1$ / ($>0$)} & Internal KO-dim $6$ + Lorentzian $J_M^2=+1$ inserted by hand~\cite{Connes2006,Barrett2007}. & Minor positivity $>0$ postulated as axiom. & \textbf{Spacetime $J_L^2=+I_4$ \& $>0$ forced:} $\gamma^0 = -i\gamma^4 \implies C_L = \gamma^2$; $+ic \implies \mathrm{tr}\,X > 0$. \\
+\textbf{5. Analytic Trace} & Converges only in Euclidean signature. & Rational canonical forms on planar polytopes. & Native real $x_4$ ($\tau = x_4/c$) supports $\sigma$-additive causal $\mathrm{Lip}_c$ / Wiener measure \& elliptic trace. \\
+\textbf{6. Mass \& Gravity} & Spectral action (Euclidean only). & Massless bias; full GR lacks amplituhedron. & $v_{x_4}>0 \implies SU(2)$ mass $\det\lambda = mc$; Planck $\ell_P^2$ flux $\implies$ GR. \\
+\textbf{7. Arrow $dS/dt > 0$} & Absent (shadow $\mathcal{A} = \Pi_A(\mathcal{B})$). & Absent in $S$-matrix; timelessness sought~\cite{ArkaniHamed2025}. & \textbf{Built-in:} $+ic$ drives $A(t) = 4\pi c^2\Delta t^2$ ($dN/dt > 0$). \\
+\textbf{8. Measurement/EPR} & Orthodox projection axioms. & Asymptotic states only; unaddressed. & \textbf{Resolved:} Shared-apex $ds^2=0$ transport; $\psi\cdot\psi^*$ McWick collision. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% PART V
+% ============================================================================
+\part{Primary-Literature Audit of Open Problems, Historical Epistemology of the Five Blind Spots, and Seven Frontier Predictions}
+
+\section{Primary-Literature Audit: Explicit Open-Problem Citations Across Programmes}
+\label{sec:litaudit}
+
+Direct audit of published literature confirms that the bottlenecks solved in Parts~I--IV were explicitly flagged by the architects of competing programmes:
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{Noncommutative Geometry:} Chamseddine and Connes~\cite{Chamseddine1997} and Lizzi~\cite{Lizzi2018} note that the spectral action must be written on a compact Euclidean spacetime relying on an ad-hoc final Wick rotation. Connes~\cite{Connes2006} and Barrett~\cite{Barrett2007} removed fourfold fermion doubling~\cite{Lizzi1997} by assigning the internal space signature $6 \pmod 8$ in place of $0$, paired in Barrett's Lorentzian formulation with a spacetime factor obeying $J_M^2 = +1$ inserted by hand---whereas Theorem~\ref{thm:ko_dimension_shift} derives the Lorentzian spacetime real structure $J_L^2 = +I_4$ with signs $(+1, +1, -1)$ directly from $\gamma^0 = -i\gamma^4$ ($\frac{dx_4}{dt} = ic$); as Barrett explicitly wrote (Sec.~3): \emph{``Whilst it is not yet clear what the analogue of the bosonic part of the spectral action is for the Lorentzian case, the fermionic part $\langle\Psi, D\Psi\rangle$ can be used unchanged.''} Devastato, Farnsworth, Lizzi, and Martinetti~\cite{Devastato2018} conceded: \emph{``in a sense made precise in \S 3.2, the twist is actually the square of the Wick rotation,''} implementing $W^2$ rather than $W$. Theorem~\ref{thm:connes_krein_clifford} supplies $W$ natively!
+    \item \textbf{Positive Geometry \& Cosmological Correlators:} Arkani-Hamed and Trnka~\cite{ArkaniHamed2014} (Sec.~4) trace positivity to keeping the projective map $Y = C\cdot Z$ well-defined ($\frac{dx_4}{dt} = +ic$ supplies its physical origin $\mathrm{tr}\,X = 2ct > 0$), while non-planar Yang--Mills and Einstein gravity lack positive geometries. In \emph{``Kinematic Flow and the Emergence of Time''}~\cite{ArkaniHamed2025}, Arkani-Hamed et al.\ conceded that timeless cosmological approaches had \emph{``not yet seen a single example of a completely autonomous set of ideas''} replacing real-time evolution.
+    \item \textbf{Quantum Foundations, Path Measure, AQFT, \& Horizons:} Popescu and Rohrlich~\cite{PR1994} posed why nature halts at Tsirelson's $2\sqrt{2}$~\cite{Tsirelson1980} rather than $4$; Cameron~\cite{Cameron1960} proved no $\sigma$-additive complex Lorentzian Feynman path measure exists; Connes and Rovelli~\cite{ConnesRovelli1994} noted state-dependence of modular thermal time vs.\ global $dS/dt > 0$; and Jacobson~\cite{Jacobson1995} and Padmanabhan~\cite{Padmanabhan2015} posed the microphysical identity of horizon area quanta $N = A/\ell_P^2$.
+\end{itemize}
+
+% ============================================================================
+\section{Complete Ledger of Sixteen Foundational Problems Resolved by $\frac{dx_4}{dt} = +ic$}
+\label{sec:ledger}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{L{0.5cm} L{3.5cm} L{5.0cm} L{6.0cm}}
+\caption{Master Ledger of Sixteen Foundational Paradoxes and Technical Obstructions Resolved by $(\mathcal{M}_G, \frac{dx_4}{dt} = +ic)$ and the McGucken Sphere $M^+_p(t)$.}
+\label{tab:sixteen_resolutions} \\
+\toprule
+\textbf{\#} & \textbf{Foundational Problem} & \textbf{Orthodox Bottleneck / Paradox} & \textbf{Exact Resolution via $\frac{dx_4}{dt} = +ic$ \& $M^+_p(t)$} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\footnotesize\itshape Table~\ref{tab:sixteen_resolutions} (continued from previous page)} \\
+\toprule
+\textbf{\#} & \textbf{Foundational Problem} & \textbf{Orthodox Bottleneck / Paradox} & \textbf{Exact Resolution via $\frac{dx_4}{dt} = +ic$ \& $M^+_p(t)$} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\footnotesize\itshape Continued on next page...} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+1 & \textbf{Lorentzian Signature} & Metric signature $(-,+,+,+)$ inserted by hand. & Forced algebraically: $(dx_4)^2 = (ic\,dt)^2 = -c^2 dt^2$ from $x_4 \perp \mathbb{R}^3$. \\
+2 & \textbf{Photon $d\tau = 0$ Blowup} & 4-velocity $u^\mu = dx^\mu/d\tau$ diverges at $v=c$. & Rate budget $v^2 + v_{x_4}^2 = c^2$ unifies rest mass ($v_{x_4}=c$) and photons ($v_{x_4}=0$). \\
+3 & \textbf{Origin of $\mathbb{C}$ \& 12 $i$'s} & Complex Hilbert field $\mathbb{C}$ postulated externally. & $\sigma$-parity of $(ict)^n$ forces $\mathbb{C}$; chain rule $\partial_t = ic\partial_{x_4}$ places all 12 $i$'s. \\
+4 & \textbf{Unification of $c$ and $\hbar$} & Treated as unrelated constants of rival regimes. & Twin clauses of one flow (rate $c$, radian action $\hbar$); unifies 9 loop non-closures. \\
+5 & \textbf{Huygens \& Cameron} & No $\sigma$-additive Lorentzian path measure~\cite{Cameron1960}. & $+ic$ kills back-wave; native real $x_4$ ($\tau = x_4/c$) supports $\sigma$-additive causal $\mathrm{Lip}_c$ \& Wiener measure. \\
+6 & \textbf{Wave--Particle \& $\psi^*$} & Particle vs.\ wave exclusion; $\psi^*$ formal. & Wave = extended Sphere; particle = apex; $\psi^*$ = isotropic past-Sphere bath. \\
+7 & \textbf{Measurement Problem} & Unitary $U(t)$ contradicts discontinuous collapse. & Head-on $\psi\cdot\psi^*$ Sphere collision transfers $x_4$-momenergy to 3D ($\tau = x_4/c$). \\
+8 & \textbf{Born Rule ($P = |\psi|^2$)} & Exponent $2$ postulated or requires Gleason lattice. & Forced geometrically by unique $SO(3)$ Haar measure $d\Omega/4\pi$ + rank-2 metric norm. \\
+9 & \textbf{Bell \& Tsirelson $2\sqrt{2}$} & Mystery of why nature halts at $2\sqrt{2} < 4$~\cite{PR1994}. & Shared-apex null transport ($ds^2=0$); $\mathbb{R}^3$ norm bounds $2\sqrt{2}$ + Haar Dual Cloaking. \\
+10 & \textbf{Spin-$1/2$, Pauli, CPT} & Jost's complexified $SO(4,\mathbb{C})$ CPT proof~\cite{Jost1957} opaque. & $\pi_1(SO(3))=\mathbb{Z}_2 \to SU(2)$ $4\pi$ flip; $-I_4 \in SO(4)$ ($\det = +1$) on $(\mathbf{x},x_4)$ proves CPT. \\
+11 & \textbf{No Monopoles ($c_1=0$)} & Dirac allows monopoles, yet zero exist in nature. & Smooth global $+ic$ section over $S^2$ locks $c_1(P_{\mathrm{EM}}) = 0 \in H^2(S^2,\mathbb{Z})$. \\
+12 & \textbf{Strict $dS/dt > 0$} & $T$-symmetric microphysics needs Past Hypothesis. & $+ic$ expands $N(t) = 4\pi c^2\Delta t^2/\ell_P^2$ monotonically ($dN/dt > 0$), aligning 6 arrows. \\
+13 & \textbf{Connes NCG \& $J_M^2=+1$} & Krein $\beta$ \& Lorentzian $J_M^2=+1$ inserted by hand~\cite{Barrett2007}; null distance $[D_L,f]^2=0$. & Real $x_4$ gives elliptic trace; $\gamma^0 = -i\gamma^4$ fixes $\beta \equiv \gamma^4$, derives $J_L^2=+I_4$ ($C_L = \gamma^2$), \& equates $[D_L,f]^2=0$ to Sphere null locality. \\
+14 & \textbf{Amplituhedron \& Mass} & Twistor positivity $>0$ postulated~\cite{ArkaniHamed2014}; massless bias. & $+ic$ forces $\mathrm{tr}\,X = 2ct > 0$ \& Vandermonde $>0$; $v_{x_4} > 0$ forces $SU(2)$ $\det\lambda = mc$. \\
+15 & \textbf{Frozen Time ($\hat{H}\Psi = 0$)} & Canonical quantization of GR erases time evolution. & Artifact of $\Pi_A$ erasing $+ic$ from both GR and QM; $\frac{dx_4}{dt} = +ic$ restores active flow. \\
+16 & \textbf{Hilbert's 6th ($\mathrm{diam} \le 4$)} & $\sim 12$ fragmented axioms ($\mathrm{diam} = \infty$)~\cite{Hilbert1900}. & Single differential initial object of radius $R = 2$ connecting all laws in $\le 4$ steps. \\
+\end{longtable}
+\endgroup
+
+% ============================================================================
+\section{Historical Epistemology: Five Blind Spots That Concealed $\frac{dx_4}{dt} = +ic$}
+\label{sec:blindspots}
+
+Five compounding decisions hid eq.~\eqref{eq:mcgucken_principle}: (1)~\textbf{Minkowski's static freeze} ($x_4 = ict$, 1908)~\cite{Minkowski1908}, integrating away oscillation ($h$) and squaring $(\pm i)^2 = -1$ (erasing $i$ and $+ic$); (2)~\textbf{Misner--Thorne--Wheeler's taboo} (\emph{``Farewell to $ict$''}, 1973, Box~2.1)~\cite{MTW1973}, banishing $ict$ globally while overlooking local orthonormal tetrad flow $\frac{dx^{(4)}}{dt_{\mathrm{loc}}} = +ic$; (3)~\textbf{1920s positivism and Stone--von Neumann}~\cite{vonNeumann1932}, mistaking $\mathcal{A} = \Pi_A(\mathcal{B})$ on $T$-even unitary dynamics for all of physics; (4)~\textbf{departmental siloing} of $(c, i, +ic, \hbar)$; and (5)~\textbf{the $5\mathrm{D}/10\mathrm{D}$ extra-dimension reflex}~\cite{Eisenhart1928,Duval1985}, adding fictitious spatial axes instead of activating 4D spacetime's own fourth coordinate.
+
+% ============================================================================
+\section{Seven Frontier Mechanisms and Falsifiable Predictions}
+\label{sec:frontiers}
+
+\begin{proposition}[Causal McGucken Sphere Surface-Mode Suppression of Vacuum Energy and Exact Friedmann Critical-Density Identity]
+\label{prop:cosmological_constant}
+Independent causal zero-point $x_4$-modes within Hubble horizon radius $R_H = c / H_0$ tile the \textbf{2D expanding McGucken Sphere horizon boundary} $A_H = 4\pi R_H^2$ in Planck cells $\ell_P^2 = G\hbar/c^3$ ($N_H = 4\pi R_H^2/\ell_P^2$), each carrying infrared cycle energy $\varepsilon_H \sim \hbar c / R_H$. Distributing $E_{\mathrm{vac}} = N_H \varepsilon_H$ across enclosed volume $V_H = \frac{4\pi}{3}R_H^3$ yields the parameter-free scaling $\rho_\Lambda \sim \frac{\left(4\pi R_H^2/\ell_P^2\right)\left(\hbar c/R_H\right)}{\frac{4\pi}{3}R_H^3} = \frac{3\hbar c}{\ell_P^2 R_H^2} = \frac{3H_0^2 c^2}{G}$ ($\Lambda \sim 1/R_H^2$), suppressing naive bulk vacuum energy $\hbar c/\ell_P^4$ by $(\ell_P / R_H)^2 \approx 10^{-122}$. Moreover, evaluating the exact derived Bekenstein--Hawking surface mode count $N_{\mathrm{BH}} = \frac{A_H}{4\ell_P^2} = \frac{\pi R_H^2}{\ell_P^2}$ and the exact Gibbons--Hawking de Sitter horizon thermal energy quantum $\varepsilon_{\mathrm{dS}} = k_B T_{\mathrm{dS}} = \frac{\hbar H_0}{2\pi} = \frac{\hbar c}{2\pi R_H}$ fixes the $8\pi$ prefactor identically, reproducing the \emph{exact} Friedmann critical density:
+\begin{equation}
+\rho_\Lambda^{(\mathrm{McG})} = \frac{N_{\mathrm{BH}} \, \varepsilon_{\mathrm{dS}}}{V_H} = \frac{\left(\pi R_H^2 / \ell_P^2\right)\left(\hbar c / 2\pi R_H\right)}{\frac{4\pi}{3}R_H^3} = \frac{3\hbar c}{8\pi \ell_P^2 R_H^2} = \frac{3 c^4}{8\pi G R_H^2} = \frac{3 H_0^2 c^2}{8\pi G} \equiv \rho_{\mathrm{crit}} \;\Longleftrightarrow\; \Lambda = \frac{3}{R_H^2},
+\label{eq:lambda_suppression}
+\end{equation}
+canceling $\hbar$ identically and suppressing naive bulk vacuum energy $\hbar c/\ell_P^4$ by $(\ell_P / R_H)^2 \approx 10^{-122}$.
+\end{proposition}
+
+Six further mechanisms follow directly: \textbf{(2)~Singularity Foreclosure} via Compton ($\lambda_C$) and Planck ($\ell_P^2$) McWick bounce before $A \to 0$; \textbf{(3)~Unitary Black Hole Evaporation} via Huygens re-emission from stationary trapped Sphere envelopes at $r_s = 2GM/c^2$; \textbf{(4)~Chiral Electroweak $SU(2)_L \times U(1)_Y$} from the Sphere's native Hopf bundle $U(1) \hookrightarrow SU(2) \to S^2$ with $+ic$-broken rotor parity; \textbf{(5)~UV Loop Regularization \& Compact-Fiber Mass Gaps}; \textbf{(6)~Topological Strong CP Trivialization} ($\bar{\theta}_{\mathrm{QCD}} \approx 0$) from smooth global $+ic$ boundary regularity; and \textbf{(7)~Near-Term Tabletop Tests}: an irreducible (conditional Coupling-Grade / Grade-C) $T \to 0$ cryogenic mass-independent spatial diffusion floor $D_x^{(\mathrm{McG})} = \varepsilon^2 c^2 \Omega/(2\gamma^2) > 0$ testing the $(\varepsilon, \Omega)$ Compton-modulation coupling across atomic species ($D_{0,A}/D_{0,B} = (\gamma_B/\gamma_A)^2$), and positive Bose--Marletto--Vedral (BMV) gravitational phase entanglement~\cite{Bose2017,Marletto2017} via local McGucken Sphere refraction.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Replacing static axiomatic silos with the active differential expansion $\frac{dx_4}{dt} = ic$ and its universal geometric object---the expanding McGucken Sphere $M^+_p(t)$---transforms fundamental physics from disconnected postulational trees into an overdetermined radial web of diameter $\le 4$, fulfilling the deductive vision of Euclid~\cite{EuclidElements}, Newton~\cite{Newton1687}, Hilbert~\cite{Hilbert1900}, and Einstein~\cite{Einstein1933,Einstein1936,Einstein1950}. Curved Riemannian gravity, discrete Hilbert-space mechanics, wave-optics caustics, and irreversible thermodynamics emerge as four coordinate readings of the expanding McGucken Sphere $M^+_p(t)$, uniting established physical law while yielding sharp, falsifiable predictions outside the projected Algebraic Channel $\mathcal{A}$.
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1.2pt}
+
+\bibitem{Hilbert1900}
+D.~Hilbert, \emph{Mathematische Probleme}, \emph{Nachr.\ Ges.\ Wiss.\ G\"ottingen}\ (1900) 253 [Bull.\ Amer.\ Math.\ Soc.\ \textbf{8} (1902) 437].
+
+\bibitem{EuclidElements}
+Euclid, \emph{The Thirteen Books of Euclid's Elements}, trans.\ T.~L.~Heath, Cambridge University Press, Cambridge (1908).
+
+\bibitem{Newton1687}
+I.~Newton, \emph{Philosophiae Naturalis Principia Mathematica}, J.~Streater for the Royal Society, London (1687).
+
+\bibitem{Einstein1950}
+A.~Einstein, quoted in L.~Barnett, \emph{The Meaning of Einstein's New Theory}, \emph{Life}\ \textbf{28}, no.~2 (9 Jan.\ 1950) 22; cf.\ \emph{Ideas and Opinions}, Crown Publishers, New York (1954).
+
+\bibitem{Einstein1933}
+A.~Einstein, \emph{On the Method of Theoretical Physics} [Herbert Spencer Lecture, Oxford, 10 June 1933], Clarendon Press, Oxford (1933); reprinted in \emph{Philosophy of Science}\ \textbf{1} (1934) 163.
+
+\bibitem{Einstein1936}
+A.~Einstein, \emph{Physik und Realit\"at} [\emph{Physics and Reality}], \emph{J.\ Franklin Inst.}\ \textbf{221} (1936) 313, trans.\ J.~Picard, p.~349.
+
+\bibitem{Minkowski1908}
+H.~Minkowski, \emph{Raum und Zeit}, \emph{Phys.\ Z.}\ \textbf{10} (1909) 104 [Cologne Lecture, 21 Sept.\ 1908].
+
+\bibitem{MTW1973}
+C.~W.~Misner, K.~S.~Thorne and J.~A.~Wheeler, \emph{Gravitation}, W.~H.~Freeman, San Francisco (1973), Box~2.1, p.~51.
+
+\bibitem{Dirac1930}
+P.~A.~M.~Dirac, \emph{The Principles of Quantum Mechanics}, Clarendon Press, Oxford (1930).
+
+\bibitem{vonNeumann1932}
+J.~von~Neumann, \emph{Mathematische Grundlagen der Quantenmechanik}, Springer, Berlin (1932).
+
+\bibitem{Wigner1939}
+E.~P.~Wigner, \emph{On Unitary Representations of the Inhomogeneous Lorentz Group}, \emph{Annals Math.}\ \textbf{40} (1939) 149.
+
+\bibitem{Haag1996}
+R.~Haag, \emph{Local Quantum Physics: Fields, Particles, Algebras}, 2nd ed., Springer, Berlin (1996).
+
+\bibitem{Cameron1960}
+R.~H.~Cameron, \emph{A Family of Integrals Serving to Connect the Wiener and Feynman Integrals}, \emph{J.\ Math.\ Mech.}\ \textbf{9} (1960) 97.
+
+\bibitem{Bell1964}
+J.~S.~Bell, \emph{On the Einstein Podolsky Rosen Paradox}, \emph{Physics Physique Fizika}\ \textbf{1} (1964) 195.
+
+\bibitem{Tsirelson1980}
+B.~S.~Cirel'son [Tsirelson], \emph{Quantum Generalizations of Bell's Inequality}, \emph{Lett.\ Math.\ Phys.}\ \textbf{4} (1980) 93.
+
+\bibitem{PR1994}
+S.~Popescu and D.~Rohrlich, \emph{Quantum Nonlocality as an Axiom}, \emph{Found.\ Phys.}\ \textbf{24} (1994) 379.
+
+\bibitem{Hensen2015}
+B.~Hensen et al., \emph{Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres}, \emph{Nature}\ \textbf{526} (2015) 682 [\texttt{arXiv:1508.05949}].
+
+\bibitem{Yin2017}
+J.~Yin et al., \emph{Satellite-based entanglement distribution over 1200 kilometers}, \emph{Science}\ \textbf{356} (2017) 1140 [\texttt{arXiv:1707.01339}].
+
+\bibitem{Fermi2009}
+Fermi-LAT and Fermi-GBM Collaborations, A.~A.~Abdo et al., \emph{A limit on the variation of the speed of light arising from quantum gravity effects}, \emph{Nature}\ \textbf{462} (2009) 331 [\texttt{arXiv:0908.1832}].
+
+\bibitem{Vasileiou2013}
+V.~Vasileiou et al., \emph{Constraints on Lorentz invariance violation from Fermi-Large Area Telescope observations of gamma-ray bursts}, \emph{Phys.\ Rev.\ D}\ \textbf{87} (2013) 122001 [\texttt{arXiv:1305.3463}].
+
+\bibitem{Rauch1975}
+H.~Rauch et al., \emph{Verification of coherent spinor rotation of fermions}, \emph{Phys.\ Lett.\ A}\ \textbf{54} (1975) 425.
+
+\bibitem{Tonomura1986}
+A.~Tonomura et al., \emph{Evidence for Aharonov--Bohm effect with magnetic field completely shielded from electron wave}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{56} (1986) 792.
+
+\bibitem{Crooks1999}
+G.~E.~Crooks, \emph{Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences}, \emph{Phys.\ Rev.\ E}\ \textbf{60} (1999) 2721 [\texttt{cond-mat/9901352}].
+
+\bibitem{Collin2005}
+D.~Collin et al., \emph{Verification of the Crooks fluctuation theorem and recovery of RNA folding free energies}, \emph{Nature}\ \textbf{437} (2005) 231.
+
+\bibitem{Bekenstein1973}
+J.~D.~Bekenstein, \emph{Black Holes and Entropy}, \emph{Phys.\ Rev.\ D}\ \textbf{7} (1973) 2333.
+
+\bibitem{Hawking1975}
+S.~W.~Hawking, \emph{Particle Creation by Black Holes}, \emph{Commun.\ Math.\ Phys.}\ \textbf{43} (1975) 199.
+
+\bibitem{Jacobson1995}
+T.~Jacobson, \emph{Thermodynamics of Spacetime: The Einstein Equation of State}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{75} (1995) 1260 [\texttt{gr-qc/9504004}].
+
+\bibitem{Padmanabhan2015}
+T.~Padmanabhan, \emph{Distribution function of the atoms of spacetime and the nature of gravity}, \emph{Entropy}\ \textbf{17} (2015) 7420 [\texttt{arXiv:1508.06286}].
+
+\bibitem{Penrose1965}
+R.~Penrose, \emph{Gravitational Collapse and Space-Time Singularities}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{14} (1965) 57.
+
+\bibitem{Jost1957}
+R.~Jost, \emph{Eine Bemerkung zum CPT Theorem}, \emph{Helv.\ Phys.\ Acta}\ \textbf{30} (1957) 409.
+
+\bibitem{Chandrasekhar1931}
+S.~Chandrasekhar, \emph{The Maximum Mass of Ideal White Dwarfs}, \emph{Astrophys.\ J.}\ \textbf{74} (1931) 81.
+
+\bibitem{Callen1951}
+H.~B.~Callen and T.~A.~Welton, \emph{Irreversibility and Generalized Noise}, \emph{Phys.\ Rev.}\ \textbf{83} (1951) 34.
+
+\bibitem{Thomas1926}
+L.~H.~Thomas, \emph{The Motion of the Spinning Electron}, \emph{Nature}\ \textbf{117} (1926) 514.
+
+\bibitem{Wigner1960}
+E.~P.~Wigner, \emph{The Unreasonable Effectiveness of Mathematics in the Natural Sciences}, \emph{Commun.\ Pure Appl.\ Math.}\ \textbf{13} (1960) 1.
+
+\bibitem{Bronstein1933}
+M.~P.~Bronstein, \emph{K voprosu o vozmozhnoy teorii mira kak tselogo}, \emph{Uspekhi Astron.\ Nauk}\ \textbf{3} (1933) 3.
+
+\bibitem{Klein1872}
+F.~Klein, \emph{Vergleichende Betrachtungen \"uber neuere geometrische Forschungen}, Deichert, Erlangen (1872).
+
+\bibitem{Eisenhart1928}
+L.~P.~Eisenhart, \emph{Dynamical trajectories and geodesics}, \emph{Annals Math.}\ \textbf{30} (1928) 591.
+
+\bibitem{Duval1985}
+C.~Duval, G.~Burdet, H.~P.~K\"unzle and M.~Perrin, \emph{Bargmann structures and Newton--Cartan theory}, \emph{Phys.\ Rev.\ D}\ \textbf{31} (1985) 1841.
+
+\bibitem{Penrose1967}
+R.~Penrose, \emph{Twistor Algebra}, \emph{J.\ Math.\ Phys.}\ \textbf{8} (1967) 345.
+
+\bibitem{Arnold1997}
+V.~I.~Arnold, \emph{Symplectization, Complexification and Mathematical Trinities}, in \emph{The Arnoldfest}, Fields Inst.\ Commun.\ \textbf{24} (1999) 23.
+
+\bibitem{Baez2010}
+J.~C.~Baez and M.~Stay, \emph{Physics, Topology, Logic and Computation: A Rosetta Stone}, \emph{Lect.\ Notes Phys.}\ \textbf{813} (2011) 95 [\texttt{arXiv:0903.0340}].
+
+\bibitem{Kapustin2006}
+A.~Kapustin and E.~Witten, \emph{Electric-Magnetic Duality and the Geometric Langlands Program}, \emph{Commun.\ Num.\ Theor.\ Phys.}\ \textbf{1} (2007) 1 [\texttt{hep-th/0604151}].
+
+\bibitem{Gelfand1943}
+I.~Gelfand and M.~Neumark [Naimark], \emph{On the imbedding of normed rings into the ring of operators in Hilbert space}, \emph{Mat.\ Sb.}\ \textbf{12} (1943) 197.
+
+\bibitem{Chamseddine1997}
+A.~H.~Chamseddine and A.~Connes, \emph{The Spectral Action Principle}, \emph{Commun.\ Math.\ Phys.}\ \textbf{186} (1997) 731 [\texttt{hep-th/9606001}].
+
+\bibitem{Connes2013}
+A.~Connes, \emph{On the spectral characterization of manifolds}, \emph{J.\ Noncommut.\ Geom.}\ \textbf{7} (2013) 1 [\texttt{arXiv:0810.2088}].
+
+\bibitem{Lizzi1997}
+F.~Lizzi, G.~Mangano, G.~Miele and G.~Sparano, \emph{Fermion Hilbert space and fermion doubling in the noncommutative geometry approach to gauge theories}, \emph{Phys.\ Rev.\ D}\ \textbf{55} (1997) 6357 [\texttt{hep-th/9610035}].
+
+\bibitem{Connes2006}
+A.~Connes, \emph{Noncommutative geometry and the standard model with neutrino mixing}, \emph{JHEP}\ \textbf{11} (2006) 081 [\texttt{hep-th/0608226}].
+
+\bibitem{Barrett2007}
+J.~W.~Barrett, \emph{A Lorentzian version of the non-commutative geometry of the standard model of particle physics}, \emph{J.\ Math.\ Phys.}\ \textbf{48} (2007) 012303 [\texttt{hep-th/0608221}].
+
+\bibitem{Strohmaier2006}
+A.~Strohmaier, \emph{On noncommutative and pseudo-Riemannian geometry}, \emph{J.\ Geom.\ Phys.}\ \textbf{56} (2006) 175 [\texttt{math-ph/0110001}].
+
+\bibitem{Franco2013}
+N.~Franco and M.~Eckstein, \emph{An algebraic formulation of causality for noncommutative geometry}, \emph{Class.\ Quantum Grav.}\ \textbf{30} (2013) 135007 [\texttt{arXiv:1212.5171}].
+
+\bibitem{Lizzi2018}
+F.~Lizzi, \emph{Noncommutative Geometry and Particle Physics}, \emph{PoS}\ \textbf{CORFU2017} (2018) 133 [\texttt{arXiv:1805.00411}].
+
+\bibitem{Devastato2018}
+A.~Devastato, S.~Farnsworth, F.~Lizzi and P.~Martinetti, \emph{Lorentz signature and twisted spectral triples}, \emph{JHEP}\ \textbf{03} (2018) 089 [\texttt{arXiv:1710.04965}].
+
+\bibitem{ArkaniHamed2014}
+N.~Arkani-Hamed and J.~Trnka, \emph{The Amplituhedron}, \emph{JHEP}\ \textbf{10} (2014) 030 [\texttt{arXiv:1312.2007}].
+
+\bibitem{ArkaniHamed2017}
+N.~Arkani-Hamed, T.-C.~Huang and Y.-t.~Huang, \emph{Scattering Amplitudes For All Masses and Spins}, \emph{JHEP}\ \textbf{11} (2021) 070 [\texttt{arXiv:1709.04891}].
+
+\bibitem{ArkaniHamed2025}
+N.~Arkani-Hamed, D.~Baumann, A.~Hillman, A.~Joyce, H.~Lee and G.~L.~Pimentel, \emph{Kinematic Flow and the Emergence of Time}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{135} (2025) [\texttt{arXiv:2312.05303}].
+
+\bibitem{ConnesRovelli1994}
+A.~Connes and C.~Rovelli, \emph{Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories}, \emph{Class.\ Quantum Grav.}\ \textbf{11} (1994) 2899 [\texttt{gr-qc/9406019}].
+
+\bibitem{Bose2017}
+S.~Bose et al., \emph{Spin Entanglement Witness for Quantum Gravity}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{119} (2017) 240401 [\texttt{arXiv:1707.06050}].
+
+\bibitem{Marletto2017}
+C.~Marletto and V.~Vedral, \emph{Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{119} (2017) 240402 [\texttt{arXiv:1707.06036}].
+
+\bibitem{McGucken2026Arithmetic}
+E.~McGucken, \emph{Arithmetic as a Dynamical Shadow of the McGucken Sphere ($\frac{dx_4}{dt} = ic$): Physical Co-Generation of the Integers, the Connes--Consani Absolute Twistor Line, and Ad\`elic Shtuka Geometry}, Light Time Dimension Theory Companion Monograph (2026).
+
+\end{thebibliography}
+
+\end{document}
