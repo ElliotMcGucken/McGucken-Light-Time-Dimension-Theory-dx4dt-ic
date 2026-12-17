@@ -1,0 +1,746 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.38cm,right=2.38cm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,longtable,array,ragged2e,fancyhdr,tikz,microtype,xurl}
+\usepackage[hidelinks,bookmarksopen,pdftitle={Null locality, spin and arithmetic on the McGucken Sphere}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily MCGUCKEN SPHERE\quad / \quad RESEARCH REVIEW}
+\fancyhead[R]{\small\sffamily 16 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily NULL LOCALITY, SPIN AND ARITHMETIC}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.49em}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\renewcommand{\arraystretch}{1.31}\setlength{\tabcolsep}{4pt}
+\begin{document}
+\pdfbookmark[1]{Null locality, spin and arithmetic on the McGucken Sphere}{p1}
+\section*{Null locality, spin and arithmetic on the McGucken Sphere}
+\textit{A theorem-by-theorem review and mathematical extension of Arithmetic as a Dynamical Shadow V7 and Quantum Mechanics V9. Prepared as a separate study, 16 December 2026.}
+
+\subsection*{What the front selects}
+The McGucken Principle assigns an expanding spherical front to every event. Its unusually productive feature is that one can ask the same geometric object for a continuous flow, a rule for comparing directions and a discrete algebra of repeated operations. The strongest test is to calculate the same quantity in two different ways and identify exactly what has to be supplied to each calculation.
+
+\paragraph{Spin.}
+On the unit-spinor Hopf bundle used by McGucken, rotational invariance selects exactly one angular principal connection. There is a separate operational route. Preserving total and axial first moments in a calibrated two-output measurement forces the transition probabilities. A coherent rank-one realization then reconstructs the spinor rays up to unitary or antiunitary equivalence. Successive coherent filters yield an exact octant phase, even at finite subdivision. These statements distinguish selecting a transport law from selecting which physical excitations occupy its bundle.
+
+\paragraph{Arithmetic.}
+Keep the Gaussian integer operations on the tangent plane. Remove unit and scalar choices, retain residues at powers of two and allow conjugation. The first noncommutative symmetry group in this specified sequence appears modulo eight. It is the dihedral group of order eight. Its faithful character pair on the rotation subgroup produces one weight-one cuspidal newform of level 256. In explicit notation,
+\[
+\boxed{f(\tau)=\frac12\sum_{x,y\in\mathbb Z}
+ \left(q^{x^2+64y^2}-q^{4x^2+4xy+17y^2}\right),\quad q=e^{2\pi i\tau}.}
+\]
+We prove equality of its Euler factors with those of an irreducible two-dimensional Galois representation for $X^4-2$. This supplies the automorphic side of the quartic test left at the level of matrices in V7, Section 24.B.
+
+\paragraph{Locality.} Sections 19--31 connect null intervals, singlet amplitudes and vacuum correlations. They prove local cyclicity under explicit conditions and test the spectral argument of V9.
+
+\paragraph{Scope.}
+The correspondence is a classical dihedral instance. The contribution investigated here is its selection within a specific family motivated by spherical operations. The physical expansion law alone does not prescribe that arithmetic family. A uniqueness theorem inside a family and a law of nature selecting that family are different claims.
+
+\clearpage
+\pdfbookmark[1]{1. The physical source and the logical tests}{p2}
+\section*{1. The physical source and the logical tests}
+Work in a marked local observer frame. The real spatial location is $\mathbf x=R\mathbf n$, $|\mathbf n|=1$, $R=c(t-t_0)>0$. McGucken's active statement $\dot x_4=ic$ is interpreted as spherical advance from each event. The integrated coordinate $x_4(t)-x_4(t_0)=ic(t-t_0)$ records the advance. The physical model also assigns action $h_{\rm P}$ to a wavelength $\lambda$, giving the dimensionless phase $2\pi\ell/\lambda$ along a marked interval of length $\ell$.
+
+The companion Dirac manuscript [1, Theorem 5A.3, PDF pp. 75--76] identifies the unit spinor, the Hopf fiber and the phase of the Compton advance. Its discussion on pp. 143--146 separates algebraic results and additional generator claims. The arithmetic manuscript's Sections 2.B--E, 13.A, 16.A--B, 19.A--B and 24.A--D are the starting points of this review. The following table makes the dependencies explicit.
+\begingroup\hfuzz=.3pt\small\RaggedRight\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.20\linewidth}>{\RaggedRight\arraybackslash}p{.34\linewidth}>{\RaggedRight\arraybackslash}p{.38\linewidth}@{}}
+\toprule
+Input & What follows & What still requires a physical choice\\\midrule
+Round oriented fronts & Canonical tangent quarter-turn, invariant tangent transport & Which matter or radiation variable is transported\\
+Unit-spinor Hopf phase [1] & Unique rotationally invariant angular connection on that bundle & Fidelity of the physical phase to the primitive fiber\\
+Two calibrated moments & A unique two-output probability law & Whether the apparatus transfers longitudinal momentum\\
+Rank-one complex filters & Spin reconstruction, projection transport and finite loop phase & Coherence and absence of path-dependent detector phases\\
+Integral tangent operations & The ring $\mathbb Z[i]$ and a distinguished prime above two & Which operations on amplitudes are observable\\
+Dyadic projective reduction and conjugation & A minimal dihedral quotient and an explicit modular pair & Why nature should use this reduction and a prime-indexed action\\
+\bottomrule
+\end{longtable}\endgroup
+An implication is called necessary here only if every model of the stated inputs satisfies it. A countermodel with the same expanding front and different phase weight is therefore as informative as a construction. This criterion protects the physical content from being confused with a freely chosen representation.
+
+\clearpage
+\pdfbookmark[1]{2. The sphere chooses an angular comparison}{p3}
+\section*{2. The sphere chooses an angular comparison}
+\paragraph{Proposition 1.}
+On the oriented round sphere the positive quarter-turn is $J_{\mathbf n}v=\mathbf n\times v$ for $v\perp\mathbf n$. It is intrinsic, commutes with radial identification and satisfies $J_{Q\mathbf n}Qv=QJ_{\mathbf n}v$ for $Q\in SO(3)$. There is exactly one rotationally invariant metric connection on its oriented tangent frame bundle.
+
+\paragraph{Proof.}
+The vector triple product gives $J^2v=\mathbf n(\mathbf n\cdot v)-v=-v$. Preservation of the cross product by rotations proves equivariance. The tangential projection of the ordinary derivative is a metric connection and is invariant under rotations. Any other metric connection differs by an endomorphism-valued one-form. Metric compatibility makes the endomorphisms skew. In oriented real dimension two every skew endomorphism is a multiple of $J$, so the difference is $\alpha J$ for a real one-form $\alpha$. At a point the half-turn about the radial axis fixes the point and negates every tangent vector. Invariance would give $\alpha(v)=\alpha(-v)$, forcing zero. This proves uniqueness even without imposing torsion freedom separately.
+
+\paragraph{A measurable return angle.}
+Choose $a$ a unit tangent at $\mathbf n$ and $b=J_{\mathbf n}a$. Transport on the shorter geodesic triangle $\mathbf n\to a\to b\to\mathbf n$. On a great circle from $x$ to $y$ with $x\perp y$, the parallel tangent $y$ at $x$ becomes $-x$ at $y$. The vector $x\times y$ stays fixed. This follows by differentiating $x\cos u+y\sin u$, whose second derivative is normal. The two initial vectors therefore evolve as
+\[
+ a\longmapsto-\mathbf n\longmapsto-\mathbf n\longmapsto b,\qquad
+ b\longmapsto b\longmapsto-a\longmapsto-a.
+\]
+Thus the return is precisely $J_{\mathbf n}$ for every initial meridian. This standard calculation [3] is a geometric source for the operation used in the arithmetic paper.
+
+\paragraph{Physical limit.}
+The same proof holds at every radius. The angular result uses the symmetry and orientation of a McGucken front. It cannot by itself measure its velocity. In particular an orthogonal complex structure on this plane need never rotate a three-dimensional spatial slice into one axis. Such a map would violate injectivity since $J^2=-I$ implies $J^{-1}=-J$.
+
+\clearpage
+\pdfbookmark[1]{3. Selection of the primitive spin bundle}{p4}
+\section*{3. Selection of the primitive spin bundle}
+Let $F$ be the oriented orthonormal frame bundle of the sphere. An oriented tangent frame together with the outward normal is an oriented orthonormal three-frame. Hence $F=SO(3)$. On unit quaternions the map $u\mapsto(v\mapsto uvu^{-1})$ acts on imaginary quaternions as a rotation. A unit $\cos(\theta/2)+a\sin(\theta/2)$ rotates about the unit axis $a$ by $\theta$, by quaternion multiplication. The kernel is $\{\pm1\}$. Since $S^3$ is simply connected, this is the universal connected double cover.
+
+\paragraph{Theorem 2.}
+A spin structure on the oriented two-sphere is unique up to isomorphism. Its spin frame bundle is the Hopf circle bundle. Requiring the physical pure phase to represent this circle faithfully leaves just its two conjugate line characters.
+
+\paragraph{Proof.}
+A spin structure double covers $F$ and restricts on each frame circle to the connected degree-two cover. It is connected since the base and fibers are connected. The preceding universal cover identifies its total space with $S^3$. Rotations fixing the outward direction lift to a circle on which the angle doubles upon projection. Sending $u$ to $u\mathbf k u^{-1}$ realizes $S^3\to S^2$ with precisely that stabilizer. The circle action is fixed by path lifting from the identity, proving uniqueness as a spin structure, not only as a cover.
+
+Write the lifted circle parameter as $e^{i\phi}$. A continuous unitary line character lifts to a continuous argument on $\mathbb R$. Its additive defect is a continuous multiple of $2\pi$ vanishing at zero, so the lift is linear. Single-valuedness requires integer slope $m$. The kernel of $e^{im\phi}$ has order $|m|$ for $m\ne0$. Faithfulness gives $m=\pm1$. Its square is a weight-two character, the tangent representation or its conjugate. A physical $2\pi$ rotation produces the central element $-1$ and acts on this line by $-1$.
+
+\paragraph{What a rotation experiment determines.}
+Observing a minus sign after $2\pi$ selects odd $m$, including $3,5,\ldots$. It does not alone select $|m|=1$. A complete cycle of measured phase must distinguish the primitive circle, or an independent minimality or transition experiment is needed. This is a precise way to read the physical identification of the Compton phase in [1]. The spin bundle theorem concerns geometry. Its occupation is a separate assertion about a mode.
+
+\clearpage
+\pdfbookmark[1]{4. Uniqueness of spin transport}{p5}
+\section*{4. Uniqueness of spin transport}
+\paragraph{Theorem 3.}
+On the Hopf phase bundle there is exactly one smooth principal $U(1)$ connection invariant under the lifted $SU(2)$ rotations of the McGucken Sphere. Its dual phase around the positive octant is $e^{i\pi/4}$. Its square gives the tangent rotation in the same convention. This is a direct special case of invariant connection theory [4,5].
+
+\paragraph{Existence.}
+For $z^\dagger z=1$ set $\alpha=-i z^\dagger dz$ on $S^3$. Differentiating the norm shows $\alpha$ is real. It is invariant under constant $SU(2)$ and constant right circle action. It evaluates to one on the vertical vector $iz$. Under a local rephasing $z\mapsto e^{i\chi}z$ its pullback becomes $\alpha+d\chi$. Thus $\ker\alpha$ is the invariant horizontal space.
+
+\paragraph{Uniqueness.}
+A difference of principal connections annihilates vertical vectors and is circle invariant since the adjoint action of a circle is trivial. It descends to a rotation-invariant one-form on the base. The half-turn argument of Proposition 1 makes it zero. This also proves uniqueness on each fixed associated line with its specified group action.
+
+\paragraph{Phase and sign.}
+In the northern section $z_N=(\cos(\theta/2),e^{i\varphi}\sin(\theta/2))$ one obtains
+\[
+ A_N=-iz_N^\dagger dz_N=\tfrac12(1-\cos\theta)d\varphi,\quad
+ F=dA_N=\tfrac12\sin\theta\,d\theta\wedge d\varphi .
+\]
+The horizontal lift of the state $e^{i\gamma}z_N$ has $d\gamma=-A_N$. State transport has phase $e^{-i\Omega/2}$, and the dual convention of arithmetic V7 has $e^{+i\Omega/2}$ for oriented solid angle $\Omega$. The difference of complementary spanning surfaces is an integer number of spheres with flux $2\pi$, leaving both phases well defined. On an octant $\Omega=\pi/2$. Squaring the dual phase gives $i$. Equivalently the projected angle doubles because the frame map is the spin double cover. Its invariant projection must equal the tangent connection by Proposition 1.
+
+\paragraph{A consequence for the selection question.}
+If the McGucken mode is the primitive Hopf phase of [1] and its angular transport is a rotation-covariant principal connection, there are zero adjustable angular coefficients. An unrelated external field, a phase that depends on path history, or a detector that breaks rotational covariance changes the problem.
+
+\clearpage
+\pdfbookmark[1]{5. How a physical analyzer can select the mode}{p6}
+\section*{5. How a physical analyzer can select the mode}
+There is a second route that starts with a measurement rather than the spin bundle. Let a preparation be specified by a direction $\mathbf n$. A two-output instrument along $\mathbf m$ releases fluxes $I_\pm$ calibrated to longitudinal responses $\pm1$. Suppose the total flux $I>0$ and the incoming normalized axial first moment are preserved:
+\[
+ I_++I_-=I,\qquad I_+-I_-=I\,\mathbf n\cdot\mathbf m.
+\]
+Then $p_+=I_+/I=(1+\mathbf n\cdot\mathbf m)/2$. The second equality is a physical condition on the instrument. It would fail if an unrecorded apparatus degree of freedom took longitudinal impulse. It can alternatively be imposed on a calibrated internal directional observable. The transverse momentum balance is a separate matter.
+
+\paragraph{Theorem 4.}
+Suppose these transitions are realized by normalized complex rays with $p(\mathbf m|\mathbf n)=|\langle z_{\mathbf m},z_{\mathbf n}\rangle|^2$. The rays span exactly two complex dimensions and are the Hopf rays up to a unitary or antiunitary identification. No assumption on the initial ambient dimension is needed.
+
+\paragraph{Proof.}
+North and south are orthogonal. The sum of squared overlaps with them is one for every preparation. The norm of the orthogonal complement of each state therefore vanishes. In their basis write $z_{\mathbf n}=(u,v)$ and associate the unit vector
+\[
+ r(\mathbf n)=(2\Re\bar u v,2\Im\bar u v,|u|^2-|v|^2).
+\]
+Direct expansion yields $2|\langle z_{\mathbf m},z_{\mathbf n}\rangle|^2-1=r(\mathbf n)\cdot r(\mathbf m)$. Thus $r$ preserves all dot products. The images of three orthonormal axes form an orthonormal frame. Dotting against that frame shows $r(\mathbf n)=Q\mathbf n$ with one fixed $Q\in O(3)$. Proper rotations lift by Theorem 2. Complex conjugation reflects the second coordinate and supplies the improper component. Finally $zz^\dagger=(I+r\cdot\sigma)/2$ determines the ray, where $\sigma$ denotes the three Pauli matrices. This proves the claim.
+
+The squared overlap is a substantive premise. In V7 Section 9, invariance of total response under balanced splitting supplies the calibrated quadratic rule. In the present argument the apparatus must also realize the probabilities by coherent rank-one transitions. Ordinary probabilities alone do not specify a loop phase. Directional reconstructions and charge-helicity relations have close precedents [6,7].
+
+\clearpage
+\pdfbookmark[1]{6. Finite measurements of the octant phase}{p7}
+\section*{6. Finite measurements of the octant phase}
+For $P_{\mathbf n}=(I+\mathbf n\cdot\sigma)/2$, the cyclic comparison is
+\[
+ \operatorname{tr}(P_aP_bP_c)=
+ \frac{1+a\cdot b+b\cdot c+c\cdot a+i\,a\cdot(b\times c)}4 .
+\]
+Indeed $\sigma_j\sigma_k=\delta_{jk}I+i\sum_l\epsilon_{jkl}\sigma_l$ and the individual Pauli traces vanish. For the right-handed octant the result is $(1+i)/4$. The orientation-reversed experiment gives $(1-i)/4$. The normalized complex number is $(1+i)/\sqrt2$. The unnormalized magnitude contains the survival probability. This is a three-vertex Bargmann invariant [8].
+
+\paragraph{Theorem 5.}
+Divide each of the three arcs into $M$ equal angular steps. In the positive cyclic convention, the product of successive overlaps is exactly
+\[
+ \boxed{B_M=e^{i\pi/4}\cos^{3M}\!\left(\frac{\pi}{4M}\right).}
+\]
+The physical sequence of projectors with the opposite inner-product order gives its conjugate. The ideal transmission probability $|B_M|^2$ tends to one.
+
+\paragraph{Proof.}
+Take the north pole, positive $x$ and positive $y$ axes in that order. In the northern section the two meridians give $2M$ real positive factors $\cos(\pi/(4M))$. On the equator each factor is $(1+e^{i\pi/(2M)})/2=e^{i\pi/(4M)}\cos(\pi/(4M))$. The endpoint is the initial state. Rephasings telescope. Multiplication proves the formula. Since $\log\cos u=-u^2/2+O(u^4)$, the logarithm of the transmission is $-3\pi^2/(16M)+O(M^{-3})$.
+
+\begingroup\hfuzz=.3pt\small\RaggedRight\begin{longtable}{@{}lll@{}}
+\toprule
+Steps per arc & Positive cyclic phase & Ideal transmission\\\midrule
+1 & $\pi/4$ & $0.125000$\\
+4 & $\pi/4$ & $0.627732$\\
+16 & $\pi/4$ & $0.890737$\\
+64 & $\pi/4$ & $0.971498$\\
+1,024 & $\pi/4$ & $0.998194$\\\bottomrule
+\end{longtable}\endgroup
+A reference arm is required to measure the phase. These numbers are calculations, not laboratory observations. Berry, Simon and the geometric quantum Zeno literature [9--11] are direct antecedents. The octant phase is independent of the subdivision even before taking the limit.
+
+\clearpage
+\pdfbookmark[1]{7. The degree of freedom left by expansion}{p8}
+\section*{7. The degree of freedom left by expansion}
+On the punctured family of round fronts $(0,\infty)\times S^2$ the invariant connection of Theorem 3 may be extended by a term $a(t)\,dt$. This is the entire freedom on the pullback Hopf bundle: the difference of two connections is a basic one-form, its angular part vanishes by isotropy and its remaining coefficient is constant over each sphere. On a time interval that term is exact and can be removed by a change of section. Comparing clocks requires a fixed phase reference in the apparatus.
+
+For a marked cycle with $S=h_{\rm P}\ell/\lambda$, $\ell=c\Delta t$ and constant $\lambda$, one has $S/\hbar=2\pi c\Delta t/\lambda$. Thus a calibrated model with commuting phase and spin transport gives
+\[
+ U_\pm=\exp\left(i\,2\pi c\Delta t/\lambda\right)\exp(\pm i\Omega/2).
+\]
+Reversing the angular path at equal duration leaves $U_+U_-=e^{2iS/\hbar}$ and $U_+/U_-=e^{i\Omega}$. This separates the two phases modulo the half-period ambiguity. A pure radial path has no solid angle and need never perform the octant loop. The spin connection and the Compton clock constrain different directions on the family of fronts.
+
+\paragraph{Non-uniqueness theorem for the unmarked front.}
+Use the same $R(t)$, wavelength and scalar temporal phase on the trivial line, the Hopf line or its $m$th tensor power. Each admits rotationally invariant angular transport under the lifted rotations with curvature $mF$, and the same radial clock. At fixed solid angle their dual phases are $e^{im\Omega/2}$. In particular the choices $m=0,1,2$ give $1,e^{i\pi/4},i$ at the octant. Thus the radial law, area and clock do not logically select the spin sector. If the unit spinor of [1] is required, $m=0,2$ fail that additional identification. They are countermodels to the weaker hypothesis only.
+
+\paragraph{A meaningful experimental control.}
+Measure several solid angles including small loops. Under an unwrapped phase calibration the slope of phase against solid angle is $m/2$. A single octant determines $m$ only modulo eight. A two-output phase-insensitive experiment cannot distinguish the two conjugate choices. Independent handedness and a coherent reference are required. A static front with the same connection has the same angular signal. The distinctive physical issue is whether an independently measured expansion law selects the coupling of that connection to a particular system.
+
+\clearpage
+\pdfbookmark[1]{8. Which arithmetic operation breaks commutativity?}{p9}
+\section*{8. Which arithmetic operation breaks commutativity?}
+For a positive tangent return $J$, $J^2=-I$. Evaluation at $J$ identifies the smallest unital ring of integral additive combinations of transports with $\mathbb Z[i]$. Polynomial division by the monic $X^2+1$ leaves $a+bX$. Applying $aI+bJ$ to a unit vector gives norm squared $a^2+b^2$, so the remainder vanishes precisely at $a=b=0$. This recovers the integral operator algebra of V7 without a global tangent grid.
+
+For $h=e^{i\pi/4}$, $h^2=i$ and $h=(1+i)/\sqrt2$. The endomorphisms $h^j$ commute. So do all characters extracted from $p\bmod8$. No homomorphism of either abelian group can have noncommutative image. Instead compare an operator with its reflected operation. An orientation-reversing isometry $C$ on the real tangent plane obeys $CJC^{-1}=-J$. With a fixed reflection $C^2=1$, the pair $J,C$ acts as the symmetries of a square.
+
+\paragraph{Three distinctions.}
+First, a reflection is extra information beyond the outgoing oriented path. The conjugate representation is available for comparison, but a physical antiunitary or a spacetime reversal requires a separate implementation. Second, the real representation of a quarter-turn and reflection can be complexified to a two-dimensional linear representation. It is not a pair of complex-linear operations on one complex phase line. Third, the double cover relevant to a spinor is not itself the order-eight square group. Unit quaternions have only one element of order two, whereas the square group has several.
+
+\subsection*{The arithmetic selection problem}
+Write $\mathcal O=\mathbb Z[i]$. Since $2=-i(1+i)^2$ and $1+i$ has norm two, the prime at two is distinguished. At any odd prime $X^2+1$ has no repeated root because its derivative is $2X$. At two it has a double root. This is the only rational prime ramifying in $\mathbb Q(i)$.
+
+Consider the following precise procedure. Reduce invertible integral operations at powers of two. Identify operations differing by a Gaussian unit or by an invertible rational integer scale. Retain the action of conjugation, and stop at the smallest modulus at which that action fails to commute with multiplication by the remaining classes. The procedure is motivated by the prime just identified and by the loss of absolute scale. It is an explicit arithmetic selection criterion. The next proof determines its outcome without choosing a polynomial first.
+
+\clearpage
+\pdfbookmark[1]{9. The first noncommuting dyadic quotient}{p10}
+\section*{9. The first noncommuting dyadic quotient}
+For $k\ge1$ put
+\[
+ C_k=\frac{(\mathcal O/2^k\mathcal O)^\times}
+ {(\mathbb Z/2^k\mathbb Z)^\times\,\mathcal O^\times},
+ \qquad G_k=C_k\rtimes\langle c\rangle,\quad c^2=1,
+\]
+where the denominator denotes the product of the two images and $c$ acts by complex conjugation. A class is an operator modulo units and scalar rescalings. This is also a concrete ring class group presentation in the Gaussian principal ideal case [12,13].
+
+\paragraph{Theorem 6.}
+$C_k$ is cyclic of order $2^{k-1}$, conjugation acts by inversion, and the first nonabelian $G_k$ is $G_3$, the dihedral group $D_4$ of order eight.
+
+\paragraph{Proof.}
+An invertible residue $a+bi$ has odd norm, since its inverse is its conjugate divided by its norm when that norm is odd, and otherwise $1+i$ divides it. Exactly one coordinate is odd. Rotate by a unit so the real part is odd and divide by that scalar to obtain $1+ti$ with $t$ even. Multiplication by $\pm i$ interchanges the parities, so the remaining unit ambiguity is only sign and is already a scalar. This proves uniqueness of the even slope $t\bmod2^k$.
+
+Multiplication and conjugation act by
+\[
+ t\star u=(t+u)(1-tu)^{-1},\qquad c(t)=-t.
+\]
+The denominator is odd and negation gives the group inverse. Squaring doubles a slope and divides by $1-t^2$. Starting from $t=2$, each squaring raises the two-adic valuation by exactly one until it reaches $k$. Thus the order of $2$ under $\star$ is $2^{k-1}$, the total number of even residues. For $k=1$ the class is already zero. Inversion is trivial at orders one and two and nontrivial at order four. This proves the theorem.
+
+\begingroup\hfuzz=.3pt\small\RaggedRight\begin{longtable}{@{}llll@{}}
+\toprule
+Modulus & $C_k$ & With conjugation & Noncommuting?\\\midrule
+2 & Trivial & $C_2$ of order two & No\\
+4 & Order two & Klein four-group & No\\
+8 & Order four & Square group, order eight & Yes\\
+16 & Order eight & Dihedral, order sixteen & Yes\\\bottomrule
+\end{longtable}\endgroup
+Here the subscript $k$ denotes a reduction stage. The order-two factor is the abstract conjugation group even when its action is trivial.
+
+\clearpage
+\pdfbookmark[1]{10. The missing information is a Gaussian direction}{p11}
+\section*{10. The missing information is a Gaussian direction}
+At modulus eight, $tu$ is divisible by four and $t+u$ is even. Hence $(t+u)tu$ vanishes modulo eight. The group law becomes ordinary addition of even slopes. Write $j=t/2\bmod4$. A rotation by $j$ quarter-turns and reflection represent $G_3$ on the complexification of the tangent plane by
+\[
+ R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ S=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ (j,c^\epsilon)\longmapsto R^j S^\epsilon .
+\]
+$SRS=R^{-1}$, $R^4=S^2=I$. There are eight distinct matrices. The two eigenlines of $R$ have eigenvalues $i,-i$, and $S$ exchanges them. This proves irreducibility over $\mathbb C$. The two faithful characters $j\mapsto i^{\pm j}$ are interchanged by $S$. They give the same induced representation. Conversely in an irreducible complex representation any rotation eigenline and its reflected line span the representation. Eigenvalues $1,-1$ would give an invariant reflection eigenline and a one-dimensional representation. Thus there is exactly one irreducible two-dimensional representation up to equivalence.
+
+\begingroup\hfuzz=.3pt\small\RaggedRight\begin{longtable}{@{}llll@{}}
+\toprule
+Slope $t$ & Character $\psi$ & $a^2+b^2\bmod8$ & Rotation trace\\\midrule
+0 & $1$ & 1 & 2\\
+2 & $i$ & 5 & 0\\
+4 & $-1$ & 1 & $-2$\\
+6 & $-i$ & 5 & 0\\\bottomrule
+\end{longtable}\endgroup
+For an odd real coordinate $a$ and even $b$, $a^2+b^2\equiv1+t^2\bmod8$. The table proves
+\[
+ \boxed{\psi((a+bi))^2=\chi_8(a^2+b^2),\qquad
+ \psi((a+bi))=i^{(ba^{-1}\bmod8)/2}.}
+\]
+This is a specific link to V7's spin observable. The norm retains the square of a character on Gaussian directions. Squaring loses the distinction between slopes differing by four in the order-four rotation group, for instance $t=0$ and $4$. The trace distinguishes those two. Reflection exchanges $2$ and $6$. Consequently the scalar spin reading by itself cannot perform this reconstruction.
+
+\clearpage
+\pdfbookmark[1]{11. Constructing the automorphic side}{p12}
+\section*{11. Constructing the automorphic side}
+The Gaussian norm is Euclidean: round both coordinates of a complex quotient to the nearest integers. The squared norm of the error is at most $1/2$. The least-norm argument gives a generator of each nonzero ideal. Bézout's identity and norm descent give unique prime factorization. The only units are $\pm1,\pm i$. For an integral ideal of odd norm choose a generator with odd real coordinate. Define $\psi$ by the slope formula on page 11, and extend multiplicatively to fractional ideals away from two. Unit independence and multiplicativity follow from Theorem 6. Even-norm integral ideals receive coefficient zero.
+
+\paragraph{Conductor and central character.}
+This character is trivial on every odd rational principal ideal and on generators congruent to one modulo $(8)$. It is a finite Hecke character. Its conductor divides $(8)=(1+i)^6$ as ideals. The element $1+(1+i)^5=-3-4i$ is one modulo $(1+i)^5$ but has slope $4\bmod8$ and character $-1$. Thus its conductor is exactly $(8)$, of ideal norm 64. Conjugation inverts $\psi$. The ideals $(1+2i)$ and $(1-2i)$ have equal norm five and opposite character values $i,-i$. In particular $\psi$ cannot factor through norm.
+
+\paragraph{Theorem 7.}
+For $\Im\tau>0$, $q=e^{2\pi i\tau}$, the series
+\[
+ f(\tau)=\sum_{0\ne\mathfrak a\subseteq\mathcal O}
+             \psi(\mathfrak a)\,q^{N\mathfrak a}
+\]
+is a normalized weight-one cuspidal newform of level $256$ and nebentypus $\chi_{-4}$.
+
+\paragraph{Proof with the classical input identified.}
+The imaginary quadratic Hecke theta theorem [14,15] associates to a primitive finite character of conductor $\mathfrak f$ a weight-one newform, cuspidal when the character does not factor through the norm, of level $|D_K|N\mathfrak f$ and character $\chi_{D_K}$ times its restriction to rational principal ideals. Here $K=\mathbb Q(i)$ has integral basis $1,i$ and discriminant $-4$. Indeed trace and norm integrality force both coordinates integral by reducing the sum of the squares of their doubled values modulo four. The trace pairing has diagonal $2,-2$. All hypotheses have been verified above. The unit ideal gives first coefficient one. This proves the claim using the named theorem. The physical postulate is not a proof of that theorem.
+
+For a higher stage $k\ge3$ a faithful character has conductor $(2^k)$ by the same test with $1+(1+i)^{2k-1}$, whose slope is $2^{k-1}$ modulo $2^k$. Thus the construction extends beyond the first example.
+
+\clearpage
+\pdfbookmark[1]{12. A formula independent of prime factorization}{p13}
+\section*{12. A formula independent of prime factorization}
+\paragraph{Theorem 8.}
+Set $Q_1=x^2+64y^2$, $Q_2=4x^2+4xy+17y^2$. Then
+\[
+ 2f(\tau)=\sum_{x,y\in\mathbb Z}q^{Q_1(x,y)}
+             -\sum_{x,y\in\mathbb Z}q^{Q_2(x,y)} .
+\]
+Both forms have discriminant $-256$. The classical reduced forms of that discriminant belong to the history of the problem [12,16].
+
+\paragraph{Proof.}
+An odd-norm ideal has precisely two generators with odd real coordinate, differing by sign. Counting both requires a factor $1/2$. Terms with $b\equiv2,6\bmod8$ cancel in conjugate pairs because their values are pure imaginary. When $b\equiv0\bmod8$ the real coefficient is $+1$. When $b\equiv4\bmod8$ it is $-1$. We obtain
+\[
+ 2f=\sum_{a\ \mathrm{odd},\,y\in\mathbb Z}q^{a^2+64y^2}
+       -\sum_{a,y\ \mathrm{odd}}q^{a^2+16y^2}.
+\]
+For the second sum put $a=2x+y$ with $y$ odd. The resulting form is $Q_2$. To extend the sums to all pairs, note that the additional terms in the first sum have $a=2r$ and exponents $4(r^2+16y^2)$. In the second sum $y=2s$ gives exponents $4((x+s)^2+16s^2)$. These multisets agree by integer translation of the first coordinate. Absolute convergence on the upper half-plane justifies the rearrangement. This also proves that all even Fourier coefficients vanish.
+\[
+\begin{aligned}
+ f(\tau)={}&q+q^9-2q^{17}-q^{25}-2q^{41}+q^{49}
+  +2q^{73}+q^{81}\\
+ &+2q^{89}-2q^{97}+2q^{113}+q^{121}-2q^{137}+O(q^{152}).
+\end{aligned}
+\]
+
+\paragraph{What the two quadratic forms measure.}
+The first counts directions with vertical coordinate divisible by eight. The second, after the exact cancellation, counts those with vertical coordinate four modulo eight. They refine the same odd norm class. The signed difference can be computed without a splitting field, a Galois representation or the factorization of $X^4-2$. This is one of the two genuinely different computations used for the comparison.
+
+\clearpage
+\pdfbookmark[1]{13. Constructing the Galois side}{p14}
+\section*{13. Constructing the Galois side}
+Why test $X^4-2$? The shortest nonzero Gaussian operators have norm one. The smallest larger norm is two, attained by $\pm1\pm i$. Acting by $I+J$ multiplies the length of a nonzero vector by $\sqrt2$, since the two summands are orthogonal and of equal length. A positive square root of this linear scale is $\alpha=2^{1/4}$. This gives a geometric motivation. A unitary angular transport cannot implement such an increase of norm. The extra square-root operation on positive scale must be declared if this route is used.
+
+There is an independent arithmetic reason. The residue quotient of Section 9 is the ring class group for $\mathbb Z+8i\mathbb Z$ [12,13]. Its ring class field is known to be $\mathbb Q(i,\sqrt[4]2)$ [12, section 9.B]. We will check the correspondence directly without assuming this field identification. In particular the quartic and its dihedral symmetry are prior mathematics [17].
+
+\paragraph{Proposition 9.}
+Let $L=\mathbb Q(i,\alpha)$. The polynomial is Eisenstein at two, and $\mathbb Q(\alpha)$ is real of degree four. Thus $[L:\mathbb Q]=8$. All four roots are $i^j\alpha$, so the field is Galois. Its generators $r(\alpha)=i\alpha$, $r(i)=i$ and complex conjugation $s$ satisfy $srs=r^{-1}$. The existence of $r$ follows from $[L:\mathbb Q(i)]=4$. Sending $r,s$ to $R,S$ of page 11 gives a faithful irreducible representation $\rho$ of the quotient, and hence a continuous representation of the absolute Galois group. Its determinant is the sign on $i$. Complex conjugation has determinant $-1$, so $\rho$ is odd.
+
+\paragraph{Odd primes.}
+The polynomial discriminant is $-256\cdot2^3=-2^{11}$ by multiplying derivatives over its roots. At odd primes the roots stay distinct. An inertia element would have to fix every root because it fixes the reductions, so it is trivial. Arithmetic Frobenius acts as $x\mapsto x^p$ after reduction. If $p\equiv3\bmod4$ it is a reflection, with trace zero and determinant $-1$. When $p\equiv1\bmod4$ it is a rotation $r^j$ and
+\[
+ i^j\equiv\alpha^p/\alpha=2^{(p-1)/4}\pmod{\mathfrak P}.
+\]
+Here $\mathfrak P$ lies over $p$. A different choice conjugates the element. The trace is unchanged. This computation uses the quartic field alone.
+
+\clearpage
+\pdfbookmark[1]{14. Matching the two constructions at every odd prime}{p15}
+\section*{14. Matching the two constructions at every odd prime}
+\paragraph{Theorem 10.}
+If $f=\sum a_nq^n$, then for every odd prime
+\[
+ \det(I-T\rho(\mathrm{Frob}_p))=1-a_pT+\chi_{-4}(p)T^2 .
+\]
+We use ordinary quadratic reciprocity and its supplement for two. The quartic criterion is classical [12,18]. Its proof here fixes the precise sign under our conventions.
+
+\paragraph{Proof.}
+When $p\equiv3\bmod4$, $-1$ is not a square, since raising a hypothetical square root to $p-1$ gives $-1$. There is no ideal of norm $p$. A generator would have $a^2+b^2=p$ and hence give a square root of $-1$ modulo $p$. Thus $a_p=0$, as for a reflection.
+
+For $p\equiv1\bmod4$, $-1$ is a square by cyclicity of the finite multiplicative group. The quotient $\mathcal O/(p)$ splits into two copies of $\mathbb F_p$. The two ideals of norm $p$ are conjugate and principal. Write $p=a^2+b^2$ with $a$ odd and $b$ even. For $p\equiv5\bmod8$ the character values cancel, and $2^{(p-1)/2}=-1\bmod p$ by the supplement for two. The Frobenius rotation is by a quarter-turn in either direction, of trace zero.
+
+It remains to distinguish the two real rotations when $p\equiv1\bmod8$. Then $4\mid b$. Put $u=-a/b\bmod p$ so $u^2=-1$. From $(1+u)^2=2u$ and Euler's criterion,
+\[
+ 2^{(p-1)/4}\equiv
+ \left(\frac{1+u}{p}\right)(-1)^{(p-1)/8}
+ =\left(\frac{b-a}{p}\right)\left(\frac b p\right)(-1)^{(p-1)/8}
+ \pmod p .
+\]
+The symbol of $b$ is one. Signs and factors two contribute one, and for each odd prime dividing $b$, reciprocity reduces the symbol to that of $a^2$. Similarly, since $b-a$ is odd, its symbol is the Jacobi symbol $(2/|b-a|)$, by reducing $p$ to $2a^2$ modulo $|b-a|$ and using coprimality. The symbol at denominator one is one. Finally $p\equiv a^2\bmod16$, so $(-1)^{(p-1)/8}=(2/|a|)$. Shifting an odd argument by four reverses the symbol of two and shifting by eight preserves it. Their product is $(-1)^{b/4}$. Hence the trace is $2(-1)^{b/4}$, exactly the slope-table sum. The determinant was computed on page 14. This proves the identity.
+
+\clearpage
+\pdfbookmark[1]{15. The ramified prime and the complete correspondence}{p16}
+\section*{15. The ramified prime and the complete correspondence}
+\paragraph{At two.}
+Set $E=\mathbb Q(\alpha)$. Over $\mathbb Q_2$ the quartic remains Eisenstein. In the normalized extension valuation $v(2)=1$, $v(\alpha)=1/4$. Thus the ramification index is at least four and is exactly four by degree. The inertia subgroup acts transitively on its four embeddings. Indeed adjoining the maximal unramified extension leaves the polynomial Eisenstein, so its roots are still a single orbit under inertia. In the permutation space on the four roots only the constants are inertia invariant.
+
+The representation decomposes as the constant line, the alternating vector $(1,-1,1,-1)$ in cyclic order, and the two-dimensional plane spanned by opposite-vertex differences. On that plane the action is $\rho$. The alternating line records the sign on $\alpha^2=\sqrt2$. Hence $\rho^{I_2}=0$ and the Artin factor at two is one. The modular factor is one as well by the even-coefficient cancellation.
+
+\paragraph{Conductor.}
+There is no odd index in $\mathbb Z[\alpha]\subseteq\mathcal O_E$ since the polynomial discriminant is a power of two. At two the four terms $b_j\alpha^j$ of a local expansion with $b_j\in\mathbb Q_2$, $0\le j<4$, have distinct fractional valuations when nonzero. The sum is integral if and only if all coefficients are integral. Thus the order is maximal and $|D_E|=2^{11}$. The quadratic line has conductor $8$ from the discriminant of $\mathbb Q(\sqrt2)$. By the conductor-discriminant identity for permutation representations and multiplicativity under direct sums [19], $N_\rho=2^{11}/8=256$, matching the theta level.
+
+\paragraph{Conclusion.}
+The odd Hecke factors follow equivalently by multiplying the ideal series over primes above $p$. At split primes the two values are inverses and at inert primes the unique prime has norm $p^2$ and trivial value. At infinity complex conjugation has eigenvalues $1,-1$ so the parity factors are $\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)=\Gamma_{\mathbb C}(s)$, the weight-one factor in the unitary normalization. Thus
+\[
+ \boxed{L(s,\rho)=L(s,f),\qquad N_\rho=N_f=256.}
+\]
+The equality follows first by absolutely convergent Euler products for $\Re s>1$. The modular side supplies continuation. Equivalently Deligne--Serre [20] attaches a representation to $f$ whose good Frobenius traces agree. Chebotarev and character theory [21] identify the finite-image representations. This is a nonabelian arithmetic $GL_2$ correspondence in one family.
+
+\clearpage
+\pdfbookmark[1]{16. A second symmetry hidden in the same octant}{p17}
+\section*{16. A second symmetry hidden in the same octant}
+The three orthogonal unit directions $a,b,c$ of the spherical triangle select their center $d=(a+b+c)/\sqrt3$. Project the vertices onto the plane $d^\perp$:
+\[
+ v_j=e_j-d/\sqrt3,\qquad (e_1,e_2,e_3)=(a,b,c).
+\]
+The sum of the $v_j$ vanishes, their squared lengths are $2/3$ and each distinct pair has dot product $-1/3$. They therefore form an equilateral configuration. The cyclic permutation of the three rays acts on $d^\perp$ as a rotation $U$ through $120^\circ$ in an appropriate orientation. Interchanging two vertices gives a reflection. The plane is the standard irreducible representation of $S_3$, since the reflection exchanges the two distinct complex eigenlines of $U$.
+
+\paragraph{Proposition 11.}
+The unital integral operator ring generated by $U$ is $\mathbb Z[\omega]$, $\omega=e^{2\pi i/3}$. Indeed $I+U+U^2=0$ on this plane and $v_1,Uv_1$ are linearly independent. Polynomial division as in Section 8 proves the claim. At a vertex the right angle produces a Gaussian operation. At the center, cycling the vertices produces an Eisenstein operation. These are different geometric instructions on one specified octant. The latter is an isometry of the triangle, not transport around its perimeter.
+
+\paragraph{A parallel minimality test.}
+Let $\mathcal E=\mathbb Z[\omega]$. For integer modulus $f\ge2$ divide $(\mathcal E/f\mathcal E)^\times$ by images of rational units modulo $f$ and by the six Eisenstein units. The resulting orders for $f=2,3,4,5,6$ are $1,1,2,2,3$, respectively. To verify them, $X^2+X+1$ is irreducible at two and five and has a double root at three. The unit counts are $3,6,12,24,18$, using reduction modulo two at four and the Chinese remainder theorem at six. Divide by $\varphi(f)$ and then by three since the residual unit rotation modulo scalars has exact order three for each $f$. Indeed neither $\omega$ nor $\omega^2$ is scalar modulo any $f>1$.
+
+Conjugation acts by inversion because $z\bar z$ is scalar and invertible. Thus the first nontrivial conjugation action for these increasing integer moduli occurs at six and gives $C_3\rtimes C_2=S_3$. The Gaussian result on page 10 was minimal specifically among powers of two. The two criteria must not be conflated.
+
+\clearpage
+\pdfbookmark[1]{17. The cubic test now has an automorphic partner}{p18}
+\section*{17. The cubic test now has an automorphic partner}
+For $\mathcal E$ the norm of $a+b\omega$ is $a^2-ab+b^2$. Rounding both real coefficients in the basis $1,\omega$ leaves remainder norm at most $3/4$ in the quotient. Thus ideals are principal. The integer basis follows from the usual quadratic calculation: for $x+y\sqrt{-3}$ integral one has $2x\in\mathbb Z$, $12y^2\in\mathbb Z$ by the discriminant of the element, hence $2y\in\mathbb Z$ by denominator reduction. Integral norm forces $2x,2y$ to have equal parity. The discriminant is $-3$.
+
+For each ideal prime to six choose its generator $\pi\equiv1\bmod3$. There is exactly one, since the six units $\pm1,\pm\omega,\pm\omega^2$ give all six distinct invertible residues modulo three. Map $\pi\bmod2$ from $\mathbb F_4^\times$ to $\{1,\omega,\omega^2\}$ by sending the residue of $\omega$ to $\omega$. Call this value $\xi$. Uniqueness gives multiplicativity. The character is trivial on rational ideals prime to six. It is nonreal, for example at $1+3\omega$. It cannot factor through norm since conjugation inverts it.
+
+Its conductor divides $(6)$. The element $1+3\omega$ is one modulo three but gives a nontrivial value, so two is necessary. The element $1+2(1-\omega)$ is one modulo $2(1-\omega)$ but reduces to $\omega$ modulo three. Its normalized generator requires multiplication by $\omega^{-1}$, nontrivial modulo two. Hence the full square of $1-\omega$ is necessary as well. The conductor is $(6)$.
+
+\paragraph{Theorem 12.}
+The ideal series $g(\tau)=\sum_{\mathfrak a}\xi(\mathfrak a)q^{N\mathfrak a}$, with zero coefficients on ideals not prime to six, is a normalized cuspidal weight-one newform of level $3\cdot36=108$ with character $\chi_{-3}$, by [14,15]. It corresponds to the standard representation of the splitting field of $X^3-2$.
+
+\paragraph{Prime comparison.}
+The real cubic is irreducible by Eisenstein and adjoining $\omega$ doubles its degree, giving $S_3$. For $p>3$ with $p\equiv2\bmod3$, cubing permutes the nonzero residues. There is one root, so Frobenius is a transposition with trace zero and determinant $-1$. On the Eisenstein side $p$ is inert and its local factor is $(1-p^{-2s})^{-1}$. For split primes the next page gives the comparison.
+
+\clearpage
+\pdfbookmark[1]{18. How the two tests separate primes}{p19}
+\section*{18. How the two tests separate primes}
+For $p\equiv1\bmod3$ write $p=\pi\bar\pi$ with $\pi\equiv1\bmod3$. The cubic reciprocity law for primary Eisenstein primes [22] gives
+\[
+ (2/\pi)_3=(\pi/2)_3=\xi((\pi)).
+\]
+Here the cubic symbol is the cube root of unity reducing to the numerator raised to $(N\pi-1)/3$ at the denominator prime. The norm at two is four, so the second symbol is simply reduction modulo two. One may replace either generator by its negative to meet the convention of residue $-1$ modulo three, since $-1$ is a cube. The first symbol is exactly the Frobenius multiplier on $\sqrt[3]2$ modulo $\pi$. The trace on the standard plane is therefore $\xi+\bar\xi$, equal to $2$ for a complete split and $-1$ for a three-cycle. The determinant is one.
+
+At two and three, $X^3-2$ and its translate $(X-1)^3-2$ are respectively Eisenstein. Inertia acts transitively on the three roots at each prime, leaving no invariant vector in the sum-zero plane. Both bad factors are one. The same valuation argument as on page 16 proves maximality of the cubic order at each bad prime, and the polynomial discriminant is $-108$. The three-letter permutation representation is the sum of the trivial line and the standard plane. Its conductor-discriminant relation gives conductor 108. Complex conjugation is a reflection. This proves equality of the cubic Artin and modular factors, including the archimedean parity.
+
+\begingroup\hfuzz=.3pt\small\RaggedRight\begin{longtable}{@{}lllll@{}}
+\toprule
+Prime & $p\bmod8$ & Tangent sign & Quartic trace & Cubic trace\\\midrule
+5 & 5 & $+1$ & 0 & 0\\
+13 & 5 & $+1$ & 0 & $-1$\\
+17 & 1 & $+1$ & $-2$ & 0\\
+73 & 1 & $+1$ & $+2$ & $-1$\\\bottomrule
+\end{longtable}\endgroup
+At $73$, $2^9=1\bmod73$ implies $2^{18}=1$ but $2^{24}=2^6=64\bmod73$. Thus the cubic is inert there and its trace is $-1$. The distinction at $5,13$ survives the quartic test, while the Gaussian example resolves the ambiguity at $17,73$. These are complementary prime observables. No physical detector of the prime class has been inferred.
+
+\paragraph{Axiomatic gain.}
+A single geometric octant organizes two integral rings, two noncommuting groups and two modular examples. The operations of reducing, quotienting and selecting faithful characters are mathematical inputs. Explaining their physical realization is a sharper research question than identifying matrices after a prime factorization is known.
+
+\clearpage
+\pdfbookmark[1]{19. One front, two relations of separation}{p20}
+\section*{19. One front, two relations of separation}
+McGucken [2, Section 5.1] treats the entire advancing front as one physical object. Which relations between two points follow from their common origin, and which require information about the state launched there? V7 recognizes the spacelike separation of the endpoints. Here is the unequal-radius statement.
+
+Use $x^0=ct$ and signature $(-+++)$. Away from its vertex the future front of $p$ has embedding $F(r,\mathbf n)=p+r(1,\mathbf n)$ for $r>0$ and $\mathbf n\in S^2$. Differentiating and using $\mathbf n\cdot d\mathbf n=0$ gives
+\[
+ F^*g=-dr^2+|\,\mathbf n\,dr+r\,d\mathbf n\,|^2=r^2d\Omega^2.
+\]
+The kernel is the generator direction. A causal curve confined to the sheet has constant direction away from the apex. Every regular cut $r=R(\mathbf n)>0$ has positive definite metric $R^2d\Omega^2$. The expanding history is a null hypersurface. An instantaneous sphere is a spacelike two-surface. For $q=F(r,\mathbf n)$ and $q'=F(s,\mathbf m)$,
+\[
+ (q-p)^2=(q'-p)^2=0,\quad (q-q')^2=2rs(1-\mathbf n\cdot\mathbf m).
+\]
+Different generators give strict spacelike separation even at unequal laboratory times. Opposite detectors at equal radius have invariant distance $2r$.
+
+\paragraph{Three quantities.}
+Along a ray $\Delta x_4=ic\Delta t=ir$ in the coordinate convention. Integrated proper time is zero. Retarded time $u=c(t-t_p)-|\mathbf x-\mathbf x_p|$ also vanishes there. The last equality describes cone membership, whereas proper time vanishes on every null path. Neither equality proves equality of internal quantum phases. The zero advance in [2] needs a distinct label from the advancing coordinate.
+
+A boost preserves the cone and generally changes the radii by direction-dependent factors. A unit future source velocity $U$ gives radius $-U\cdot(q-p)$. A timelike total pair momentum $P$ supplies $U=P/\sqrt{-P^2}$. A single null momentum cannot be normalized this way.
+
+\paragraph{Converse.}
+Every spacelike pair in Minkowski space lies on some common future cone. In a simultaneous frame take the spatial midpoint a time $d/(2c)$ earlier for separation $d$. Moving the center in the bisecting plane and adjusting emission time gives infinitely many apices. Only an actual preparation record can identify which source carries the physical relation.
+
+\clearpage
+\pdfbookmark[1]{20. The invariant shared by separation and spin}{p21}
+\section*{20. The invariant shared by separation and spin}
+Let $z,w$ be unit spinors with $zz^\dagger=(I+\mathbf n\cdot\boldsymbol\sigma)/2$ and $ww^\dagger=(I+\mathbf m\cdot\boldsymbol\sigma)/2$. Define $D(z,w)=z_1w_2-z_2w_1$. Then
+\[
+\boxed{\quad\frac{(q-q')^2}{4rs}
+=|D(z,w)|^2=1-|z^\dagger w|^2
+=\frac{1-\mathbf n\cdot\mathbf m}{2}.\quad}
+\]
+Identify $X=x^0 I+\mathbf x\cdot\boldsymbol\sigma$ so $\det X=-x^2$. The difference matrix equals
+\[
+ [z\ w]\operatorname{diag}(2r,-2s)[z\ w]^\dagger .
+\]
+Its determinant proves the first identity. Taking the Gram determinant proves the second. The Pauli trace of $zz^\dagger ww^\dagger$ proves the last. Independent rephasings multiply $D$ by a unit scalar. The normalized quotient refers to a chosen frame. The determinant of the scaled spinors $\sqrt{2r}\,z,\sqrt{2s}\,w$ is invariant under their common $SL(2,\mathbb C)$ action [23].
+
+\paragraph{Why this particular amplitude?}
+An invariant complex bilinear form on two fundamental spinors is a multiple of $D$. Invariance under $\operatorname{diag}(a,a^{-1})$ kills both diagonal entries of its matrix. Invariance under an upper triangular unipotent shear forces the two off-diagonal entries to sum to zero. Conversely $D(gz,gw)=\det(g)D(z,w)$. For rotations the same conclusion follows using diagonal phases and the determinant-one interchange $(z_1,z_2)\mapsto(z_2,-z_1)$.
+
+Consequently two spin halves in a total-spin-zero sector have a unique normalized vector up to phase, $(|01\rangle-|10\rangle)/\sqrt2$. For analyzer pass spinors $u,v$ along $\mathbf a,\mathbf b$, its joint pass probability by the Born rule is
+\[
+ |\langle u,v|\Psi^-\rangle|^2=\tfrac12|D(u,v)|^2
+ =\tfrac14(1-\mathbf a\cdot\mathbf b).
+\]
+The interval and singlet probability use the same invariant polynomial. Detector positions and analyzer directions are independently variable. Equating them would remove the freedom needed to test Bell locality. Photon linear polarization uses a two-mode description and doubled analyzer angles.
+
+Rotational invariance alone permits $\rho_v=v|\Psi^-\rangle\langle\Psi^-|+(1-v)I_4/4$ for $0\le v\le1$. Only $v=1$ has support confined to total spin zero. The singlet preparation in [2, Section 5.1, step 3] does real physical work.
+
+\clearpage
+\pdfbookmark[1]{21. What is local in a nonlocal experiment?}{p22}
+\section*{21. What is local in a nonlocal experiment?}
+The word nonlocal becomes testable after specifying the separation relation, allowed operations and statistical theory. A shared past was always capable of explaining correlations. The 1935 EPR argument used predictions for separated systems to challenge completeness [24]. Bell [25,26] sharpened the question. Can local uses of arbitrarily rich shared information account for the entire pattern as the settings vary?
+
+\begingroup\hfuzz=.3pt\small\RaggedRight\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.21\linewidth}>{\RaggedRight\arraybackslash}p{.36\linewidth}>{\RaggedRight\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+Meaning & Mathematical test & Answer for the ideal pair\\\midrule
+Source incidence & Are both endpoints on $\partial J^+(p)$ in Minkowski space? & Yes, for transmission along source rays.\\
+Metric separation & Is there a causal curve joining the endpoints? & No, on distinct generators.\\
+Local observables & Do operations in spacelike separated laboratories commute? & Yes in a microcausal model.\\
+No signalling & Can a remote choice alter an unconditional local distribution? & No for complete local quantum instruments.\\
+State independence & Does $\omega(AB)=\omega(A)\omega(B)$ hold for all local pairs? & No for a singlet. A classical mixture can fail this too.\\
+Bell locality & Can local responses conditioned on one setting-independent past reproduce every context? & No for the singlet with the settings in Section 22.\\
+\bottomrule
+\end{longtable}\endgroup
+
+For a local operation with Kraus operators $K_j$ commuting with a remote observable $B$ and $\sum_j K_j^\dagger K_j=I$,
+\[
+ \sum_j\omega(K_j^\dagger B K_j)=\omega(B).
+\]
+Conditioning on one outcome can change the remote conditional state. Learning the selected subensemble requires a record of the outcome. This is why the question of instantaneous causal influence depends on the interpretation of the state.
+
+The null cone specifies which pairs of events are spacelike locally. In curved spacetime a global statement also requires the causal paths allowed by the spacetime. Even in flat space a cone supplies no operator algebra by itself. Microcausality is the physical requirement imposed on that algebra relative to the cone. Ordinary nonrelativistic quantum mechanics has no intrinsic relativistic light cone.
+
+\clearpage
+\pdfbookmark[1]{22. Nonlocality as an extension problem}{p23}
+\section*{22. Nonlocality as an extension problem}
+Let $x,y\in\{0,1\}$ label settings and $a,b=\pm1$ outcomes. Include in $\lambda$ any classical shared phase, emission direction, clock or entire earlier field history. Bell factorization with measurement independence requires
+\[
+ P(a,b|x,y)=\int P_A(a|x,\lambda)P_B(b|y,\lambda)\,d\mu(\lambda),
+\]
+with the same $\mu$ for all four contexts. Conditional means $A_x,B_y$ lie in $[-1,1]$. At each $\lambda$ the absolute CHSH expression is bounded by
+\[
+ |A_0(B_0+B_1)+A_1(B_0-B_1)|
+ \le |B_0+B_1|+|B_0-B_1|=2\max(|B_0|,|B_1|).
+\]
+Averaging gives $|S|\le2$. This includes every classical broadcast from the McGucken apex satisfying the stated conditions.
+
+For the singlet, replacing either pass spinor by its orthogonal complement gives $P(a,b|x,y)=(1-ab\,\mathbf a_x\cdot\mathbf b_y)/4$. Both marginals are uniform and $E_{xy}=-\mathbf a_x\cdot\mathbf b_y$. Choose orthonormal $\mathbf a_0,\mathbf a_1$ and $\mathbf b_{0,1}=(\mathbf a_0\pm\mathbf a_1)/\sqrt2$. Then
+\[
+ |S|=|E_{00}+E_{01}+E_{10}-E_{11}|=2\sqrt2 .
+\]
+The family in Section 20 gives $2\sqrt2 v$ with exactly the same propagation. Bell experiments [29] test the bound statistically. They do not measure a speed of collapse.
+
+\paragraph{A second meaning of local.}
+Each context gives a probability table. Overlapping tables agree on their shared marginal. Must these tables be restrictions of one probability law for $(a_0,a_1,b_0,b_1)$? This is the extension problem of Fine and the sheaf approach [27,28]. Indeed, given factorization, integrate the product of all four response distributions against $\mu$. Summing over unused outcomes recovers each table. Conversely take a sample of the four outcomes as $\lambda$ and read the appropriate coordinates deterministically. The violation therefore forbids a global probability extension.
+
+This obstruction differs from the absence of a continuous global Hopf spinor section. The maximally mixed example has the very same bundle, yet four independent fair bits supply a global probability law.
+
+\clearpage
+\pdfbookmark[1]{23. A sharp front with correlations across it}{p24}
+\section*{23. A sharp front with correlations across it}
+Set $c=\hbar=1$. Take the massless scalar vacuum in four-dimensional Minkowski space. For spatial distance $d>0$ and time difference $t$, angular integration of the positive-frequency mass-shell measure gives
+\[
+ W_\epsilon(t,d)=\int\frac{e^{-i|\mathbf k|t+i\mathbf k\cdot\mathbf x-\epsilon|\mathbf k|}}
+ {2|\mathbf k|(2\pi)^3}d^3k
+ =\frac{1}{4\pi^2d}\int_0^\infty e^{-(\epsilon+it)k}\sin(kd)dk
+ =\frac{1}{4\pi^2[d^2-(t-i\epsilon)^2]} .
+\]
+For distinct generators of one McGucken front, Section 20 now yields
+\[
+ \boxed{W(q,q')=\frac{1}{16\pi^2rs|D(z,w)|^2},\qquad
+ W(q,q')-W(q',q)=0.}
+\]
+The vacuum mean is zero, so this correlation is connected. The antisymmetric part vanishes because this spacelike expression is real and symmetric. For two disjoint small spacelike separated laboratory neighborhoods with nonnegative nonzero test functions, the smeared covariance is strictly positive while the commutator vanishes. This is a precise coexistence result for local propagation and spatially extended fluctuations. It does not alone witness a Bell violation.
+
+\paragraph{Where did the sharp front go?}
+The boundary values $(u\pm i0)^{-1}=\mathrm{PV}(1/u)\mp i\pi\delta(u)$ give $i\theta(t)(W(t,d)-W(-t,d))=\delta(t-d)/(4\pi d)$ for $d>0$. The retarded response lives on the cone. The symmetric fluctuations extend across spacelike separations. Both came from exactly the same spectral integral. Keeping only the commutator would discard the part of the answer the nonlocality question concerns.
+
+The kernel diverges along the same generator. It is unsafe to restrict a general bulk field to a characteristic sheet pointwise [30]. Even away from this singularity $\partial_r\partial_s(rsW)=0$ at fixed distinct angles. Changing the boundary variable can remove the apparent cross-generator correlation. A physical theory must specify the field and the smearing that a detector reads.
+
+\clearpage
+\pdfbookmark[1]{24. Huygens, lacunas and the choice of dynamics}{p25}
+\section*{24. Huygens, lacunas and the choice of dynamics}
+For $L_m=\partial_t^2-\Delta+m^2$ the principal symbol, up to sign, is $h=\tau^2-|\boldsymbol\xi|^2$. Its characteristic set $h=0$ carries Hamiltonian trajectories with $\dot t=2\tau$, $\dot{\mathbf x}=-2\boldsymbol\xi$ and constant momenta. The projections of these bicharacteristics have speed one for every $m$. They govern propagation of singularities. They do not specify the full support of a solution.
+
+\paragraph{A constructive test of sharp propagation.}
+Let $G_0=\delta(t-d)/(4\pi d)$ and $u=t^2-d^2$. In the future cone put $G_m=G_0+\theta(t)\theta(u)f(u)$. Since $\Box F(u)=4uF''+8F'$ with $\Box=\partial_t^2-\Delta$, the boundary term from the tail is $4f(0)\theta(t)\delta(u)$. To cancel $m^2G_0$ one needs $f(0)=-m^2/(8\pi)$. No additional vertex delta arises since the bounded tail has spatial integral $O(t^3)$ near zero. In the interior the recursion for $f=\sum a_j u^j$ is
+\[
+ 4(j+1)(j+2)a_{j+1}=-m^2 a_j .
+\]
+This convergent series is $-mJ_1(m\sqrt u)/(4\pi\sqrt u)$ by the defining Bessel expansion. Thus every positive mass gives an interior tail already arbitrarily close to the front. The massless case has an empty timelike interior of response.
+
+Petrovsky's lacuna problem and Atiyah, Bott and Gårding [31,32] concern open regions of vanishing fundamental solution for hyperbolic operators. Strict Huygens propagation in this example gives a particularly simple lacuna. A general lacuna need not be the entire timelike interior. A tail can be perfectly causal.
+
+The McGucken C5 and C6 picture offers a physical reason to consider repeated secondary fronts. Successive null segments can reach timelike points. To obtain strict Huygens propagation one must also fix the weights and interference of those fronts. The test is to recover the zero tail for $m=0$ and the coefficient $-m^2/(8\pi)$ for the massive scalar with the same response normalization. The two cases have identical characteristic geometry.
+
+\clearpage
+\pdfbookmark[1]{25. From oriented expansion to the spectral cone}{p26}
+\section*{25. From oriented expansion to the spectral cone}
+V9 lines 55425--28 name Reeh--Schlieder downstream of the Wightman chapter. Lines 56768 and 56799 identify the orientation behind W6. The decisive physical step lies earlier, in W.6 Step 2. Under QB4 the massive rest phase $e^{-imc^2\tau/\hbar}$ matched to $e^{-ip^0c\tau/\hbar}$ fixes $p^0=mc$. Proper orthochronous transformations preserve the future shell. This is a genuine sign selection given that phase identification.
+
+\paragraph{A detector test including massless modes.}
+In units $c=1$ write $[p,u]=p^0u^0-\mathbf p\cdot\mathbf u$. The closed future cone is self-dual in this pairing:
+\[
+ p^0\ge|\mathbf p|\quad\Longleftrightarrow\quad
+ [p,(1,\mathbf n)]\ge0\quad\text{for every }\mathbf n\in S^2 .
+\]
+Minimizing the right-hand pairing gives $p^0-|\mathbf p|$. Equivalently test all future timelike observers by taking limits to null directions. Thus the McGucken Sphere gives an exact set of directional inequalities defining the entire spectral cone. In a strongly continuous translation representation, positivity of all these generators implies joint spectral support there by the joint spectral theorem. A countable dense set of directions suffices by continuity.
+
+Positive energy measured by all observers is a physical condition. Merely increasing the parameter on every ray allows both $e^{-i\omega t}$ and $e^{+i\omega t}$. A massless mode has no rest frame. A positive detector frequency for a nonzero null momentum in one future frame suffices to select the future branch. The closed spectral support may include zero even though the nonzero orbit omits it. The sign of a field's Fourier component must also be distinguished from the energy of a created state.
+
+\paragraph{Step 5.}
+For additive Fock translations $\sum p_i^0\ge\sum|\mathbf p_i|\ge|\sum\mathbf p_i|$. The vacuum gives zero and closure preserves the inequality. This verifies W6.c in that construction. Interacting translations require a separate spectral justification unless that construction exhausts the physical representation. The argument below assumes W6.c wherever it is applied. It requires no sharp one-particle mass shell.
+
+\clearpage
+\pdfbookmark[1]{26. How the cone forces local cyclicity}{p27}
+\section*{26. How the cone forces local cyclicity}
+Take an isotonic translation-covariant net of bounded observable algebras $\mathcal A(O)$ with invariant vector $\Omega$. Assume strongly continuous translations $U(a)=e^{i[P,a]}$ satisfying W6.c. Use the vacuum sector, so the global algebra acting on $\Omega$ is dense. Assume weak additivity, meaning translates of the algebra of any small double cone generate the global von Neumann algebra. Then for every nonempty open spacetime region $O$,
+\[
+ \overline{\mathcal A(O)\Omega}=\mathcal H .
+\]
+This is a Reeh--Schlieder theorem [33,34]. The sign of $U$ here is the active translation convention. Reversing the convention exchanges the analytic half-planes.
+
+\paragraph{Proof.}
+Choose a double cone $D$ with compact closure inside $O$. Let $\psi$ be orthogonal to $\mathcal A(O)\Omega$. For $A_j\in\mathcal A(D)$ and small real increments $a_j$ consider
+\[
+ F=\langle\psi,U(a_1)A_1U(a_2)A_2\cdots U(a_n)A_n\Omega\rangle .
+\]
+Moving the translations right rewrites the product on the vacuum as a product of observables translated by successive partial sums. All lie in $O$ for sufficiently small increments. Hence $F=0$ on a real neighborhood of zero.
+
+Choose four linearly independent future timelike vectors as a real basis. Vary one basis coefficient of one increment to $z=t+is$, $s>0$. Its translation gains a contraction $e^{-s[P,u]}$ by W6.c and Section 25. Spectral calculus gives a bounded holomorphic matrix element continuous to the real axis. Vanishing on an interval extends it by Schwarz reflection across that interval, and the identity theorem gives zero everywhere. Starting inside a real box, extend one coefficient at a time, holding the others real. This proves vanishing for arbitrary real increments. Partial sums now range over arbitrary translations independently.
+
+Thus $\psi$ annihilates all finite products of translates applied to $\Omega$. By weak additivity and strong density of the generated algebra, then global cyclicity, $\psi=0$. This proves the claim.
+
+If the spacelike complement has interior, microcausality gives separation. For $A\Omega=0$ and $B$ localized in that complement, $AB\Omega=BA\Omega=0$. Cyclicity there and boundedness give $A=0$. Locality enters this last step separately from spectral analyticity.
+
+\clearpage
+\pdfbookmark[1]{27. What the vacuum connects}{p28}
+\section*{27. What the vacuum connects}
+\paragraph{A direct consequence of cyclicity.}
+Let $B$ be a bounded remote observable. If $\omega(AB)=\omega(A)\omega(B)$ for every $A$ in a local region, then $(B-\omega(B)I)\Omega$ is orthogonal to all $A^*\Omega$. Section 26 forces this vector to vanish. If $\Omega$ separates the remote algebra, then $B=\omega(B)I$. Thus every nonscalar remote observable has a connected correlation with some local observable. Taking real and imaginary parts gives a self-adjoint local witness for self-adjoint $B$. This is a precise sense of extended vacuum correlation, weaker than exhibiting four settings for a Bell violation. Stronger distillability results have their own hypotheses [35].
+
+\paragraph{Why W6 alone cannot suffice.}
+Take the Hilbert space $\mathbb C\Omega\oplus\mathcal H_m^+$ with the trivial vacuum plus a positive-energy massive scalar representation. Assign only scalar multiples of the identity to every region. The vacuum is unique up to scale and the spectrum is forward. Local cyclicity fails because no observable reaches the second summand. Global cyclicity excludes this example. V9 line 10640 discusses cyclicity for a Weyl algebra in a representation argument. The spacetime net requires its own generation argument.
+
+\paragraph{A way to supply the missing hypotheses.}
+In a free scalar vacuum representation generated by spacetime Weyl operators $W(f)$ for real compactly supported test functions, cover the support of $f$ by finitely many translates of a chosen double cone. A subordinate partition of unity writes $f=\sum f_j$. By the Weyl relation $W(f)$ is a scalar phase times $\prod W(f_j)$. This proves weak additivity. In the vacuum GNS representation global cyclicity holds by completion of the vectors represented by algebra elements. Together with the free spectrum this completes the cyclicity proof in that model.
+
+\paragraph{Operational limit.}
+Approximating a unit vector by $A_n\Omega$ need not give bounded costs. Rescaling a nonzero $A_n$ to a contraction makes its successful outcome have probability $\|A_n\Omega\|^2/\|A_n\|^2$. The theorem gives no uniform positive lower bound. Completing the operation with $(I-K^\dagger K)^{1/2}$ for $K=A_n/\|A_n\|$ restores the unconditioned no-signalling calculation.
+
+\clearpage
+\pdfbookmark[1]{28. Modular theory on a moving cut}{p29}
+\section*{28. Modular theory on a moving cut}
+For a cyclic separating vacuum the antilinear map $A\Omega\mapsto A^*\Omega$ is well defined. Its closure has polar decomposition $S=J\Delta^{1/2}$. Tomita--Takesaki theory gives $J\mathcal M J=\mathcal M'$ and $\Delta^{it}\mathcal M\Delta^{-it}=\mathcal M$ [34]. A half-sided modular inclusion additionally asks that the modular flow of a larger algebra carry a smaller algebra into itself for one sign of time. This is a condition on a pair of algebras and a state. Ordinary inclusion of nested regions gives no such flow law by itself.
+
+\begingroup\hfuzz=.3pt\small\RaggedRight\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.24\linewidth}>{\RaggedRight\arraybackslash}p{.34\linewidth}>{\RaggedRight\arraybackslash}p{.34\linewidth}@{}}
+\toprule
+Research & Established scope & Question on the McGucken Sphere\\\midrule
+Gérard and Wrochna [30] & Characteristic construction of bulk Hadamard states from cone data under geometric and analytic conditions & Which rescaled field carries the prescribed wavelength and flux?\\
+Casini, Testé and Torroba [36,37] & Modular Hamiltonians on null cuts and vacuum Markov relations, including conformal transport to a cone & Does an angular deformation of a cut preserve the vacuum entropy identity?\\
+Morinelli, Tanimoto and Wegener [38] & Direct integral analysis of free-field null-plane algebras and their modular operators & What additional data couple angular directions in a prepared state?\\
+Halvorson and Clifton [39] & Generic Bell correlations under hypotheses on local algebras & Which observables exhibit a violation for the specific state emitted?\\
+Chernov and Nemirovski [40] & Under geometric hypotheses, linking of skies in the space of light rays detects causal relations & Can the set of rays through an event reconstruct causal order before probabilities enter?\\
+\bottomrule
+\end{longtable}\endgroup
+For applicable regions the Markov entropy relation takes the form $S(A)+S(B)-S(A\cap B)-S(A\cup B)=0$ with the appropriate common regulation or algebraic interpretation. This conditional statement is compatible with nonzero two-point functions. It does not say that every pair of laboratories is independent. A region bounded by a null cut, a boundary algebra and an open bulk laboratory are three different objects. Section 26 applies directly to the last.
+
+\clearpage
+\pdfbookmark[1]{29. Theorem 21.14 and the secondary spheres}{p30}
+\section*{29. Theorem 21.14 and the secondary spheres}
+The Huygens Principle of Nonlocality in V9, lines 31884 onward, makes a valuable observation. A point of one extended front is a local event capable of sourcing another extended front. This recursive structure invites a calculation of exactly what survives composition. The proof uses an outer envelope. Clause 2 uses a union. There is a physical difference between the two.
+
+\paragraph{Envelope theorem.}
+Let $S_r$ be the sphere of radius $r$ centered at zero in three-space. At a later time the union of secondary spheres of radius $s$ is the Minkowski sum
+\[
+ \bigcup_{x\in S_r}(x+S_s)=S_r+S_s
+ =\{y:|r-s|\le |y|\le r+s\}.
+\]
+Indeed $|r\mathbf n+s\mathbf m|^2=r^2+s^2+2rs\mathbf n\cdot\mathbf m$. The dot product runs over the entire interval $[-1,1]$, and rotations give every direction. Equality at the outer radius requires $\mathbf n=\mathbf m$ for positive radii. Thus the outer boundary is exactly $S_{r+s}$. For $r=s$ the union is the entire closed ball. Allowing every intermediate time at fixed positive total time gives that same ball.
+
+\paragraph{A rigorous replacement for clause 2.}
+At each later time take the outer boundary of the reachable set generated by secondary wavelets. Its history is the original future null hypersurface. Equivalently retain only broken null paths that remain null between their endpoints. For any finite number of positive steps the triangle inequality is an equality precisely when all directions agree. The elementary optical envelope and the null generators then coincide exactly.
+
+This distinction separates the locus of earliest arrival, the support of the Green function and the quantum state on a cut. The first follows from the envelope theorem. Section 24 tests the second. Sections 20--23 treat the third. An array of independently prepared local states can occupy these same secondary fronts, so the geometric recursion in clause 3 supplies a common domain for quantum correlations without fixing their strength.
+
+This reading preserves the most generative part of McGucken's proposal. Locality itself reproduces an extended object. Which of its local operations can preserve a joint quantum phase is now an experimentally meaningful question.
+
+\clearpage
+\pdfbookmark[1]{30. Theorem 38.3 and a measurable distinction}{p31}
+\section*{30. Theorem 38.3 and a measurable distinction}
+V9 lines 49034 onward ask whether random displacements destroy the singlet correlations. Write $X$ for a real displacement in length units, for example a perturbation of $-ix_4$ in the coordinate convention. Set $k=mc/\hbar$ for a massive Compton phase, or specify a physical optical phase sensitivity for photons. A common scalar phase on a whole state cancels in the density matrix. A relative phase is observable.
+
+For independent identically distributed displacements define $\chi(k)=\mathbb E e^{ikX}$. Independence gives
+\[
+ w=\mathbb E e^{ik(X_A-X_B)}=|\chi(k)|^2 .
+\]
+Gaussian variance $\sigma^2$ gives $e^{-k^2\sigma^2}$. Equal probabilities at $\pm\sigma$ give $\cos^2(k\sigma)$, even unity at $k\sigma=\pi$. Thus variance alone cannot determine the visibility. For two paths the interference cross term acquires $w$, giving $V=V_0|w|$ when the path intensities are fixed.
+
+\paragraph{A spin experiment.}
+Prepare $(|01\rangle-e^{ik(X_A-X_B)}|10\rangle)/\sqrt2$ and average the projectors. The populations remain $1/2$, with off-diagonal entries $-w/2$ in that subspace. Direct Pauli multiplication gives the correlation matrix $T=\operatorname{diag}(-w,-w,-1)$. The best equatorial CHSH value is $2\sqrt2 w$. In three dimensions the maximum is
+\[
+ S_{\max}=2\sqrt{1+w^2}.
+\]
+Indeed write $\mathbf b_0+\mathbf b_1=2\cos t\,u$ and $\mathbf b_0-\mathbf b_1=2\sin t\,v$ for orthonormal $u,v$. Align the other two axes with $Tu,Tv$ and maximize over $t$ to obtain $2\sqrt{|Tu|^2+|Tv|^2}$. Since $u_z^2+v_z^2\le1$, the maximum uses one axial and one transverse direction. Equatorial restriction gives equal singular values $w,w$.
+
+Thus the Gaussian threshold in V9 applies to the equatorial test here. Every $w>0$ still permits a violation with optimized axes. Isotropic contraction $T=-wI$ gives a different answer. Random phases independent of direction preserve the uniform angular marginal, and a mixture of unitary phase shifts obeys the Born rule. A mechanism for changing the probability law would require additional dynamics.
+
+\clearpage
+\pdfbookmark[1]{31. Which mathematical axioms can physics supply?}{p32}
+\section*{31. Which mathematical axioms can physics supply?}
+\begingroup\hfuzz=.3pt\small\RaggedRight\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.23\linewidth}>{\RaggedRight\arraybackslash}p{.34\linewidth}>{\RaggedRight\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+Physical starting point & Mathematical consequence & Assessment of the contribution\\\midrule
+One advancing sphere & Its directions test positivity in the dual cone and label the characteristic rays. & The physical identification unifies two uses of a familiar self-dual cone. The spectrum needs an energy rule.\\
+Compton phase and orientation & The massive future branch is fixed by phase matching. & V9 supplies a concrete reading of a spectral postulate. Massless and interacting sectors need independent coverage.\\
+Common front and spin frames & One determinant describes the interval, a singlet probability and the inverse spacelike massless covariance. & An illuminating synthesis of established formulas. The field, state and analyzers remain physical choices.\\
+Coherent transport & Primitive spin plus isotropy fixes the angular connection. Octant filters measure its phase. & A conditional selection result with a finite operational check. Other helicities share the front.\\
+Integral tangent actions & Reflection with the first nontrivial dyadic inversion gives the quartic example. A threefold rotation gives the cubic route. & The proposed organizing principle is the geometric selection of the inputs. The resulting arithmetic correspondences have classical precedents.\\
+\bottomrule
+\end{longtable}\endgroup
+
+\paragraph{Research priority.}
+Hold the detector worldlines and local analyzer calibrations fixed. Compare a scalar spin preparation, a randomized one and one coherent path rotation. A common scalar phase cancels from all probabilities. A known spin rotation changes the relative analyzer axes and is reversible. A dynamical theory should predict the outgoing two-spin density operator, including any loss to environment or orbital angular momentum, before the choices of axes. This would turn the common-front hypothesis into a quantitative claim.
+
+\paragraph{Reproducibility.}
+The companion script compares the two ideal sums with independent prime-power recursions through 100,000, including 9,592 primes. It also compares the Gaussian series to a direct quadratic-form count, tests the dyadic periods through modulus 1024 and evaluates finite octant loops. The checks corroborate the calculations. No priority claim follows from the search, and no general nonabelian Langlands correspondence follows from these two examples.
+
+\clearpage
+\pdfbookmark[1]{Physical sources and spin}{r0}\section*{Sources \quad / \quad 1}\subsection*{Physical sources and spin}
+\begingroup\hfuzz=.3pt\small\RaggedRight Scope as of 16 December 2026. This study uses the supplied arithmetic V7 and quantum mechanics V9 manuscripts. Line numbers refer to V9 Markdown. The comparison used papers, selected original passages, abstracts, indexed excerpts and expository sources. The links identify supporting texts and further reading. No claim of exhaustive worldwide priority or complete verification of every cited work is made.\par
+\textbf{[1]} McGucken. Dirac equation and spinors, Theorem 5A.3 and pp. 143--146.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/2026-11-29_The_Dirac_Equation_and_Spinors_from_the_McGucken_Principle_dx4dt-ic_A_Complete_Derivation_by_Theorem_Chains_of_Spin-Half_and_Antimatter.pdf}\par}\smallskip
+\textbf{[2]} McGucken. Lorentz invariance and quantum nonlocality, Section 5.1.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://elliotmcgucken.substack.com/p/lorentz-invariance-and-quantum-nonlocality}\par}\smallskip
+\textbf{[3]} Andrews. Connections, Lecture 8, spherical parallel transport.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://maths-people.anu.edu.au/andrews/DG/DG_chap8.pdf#page=7}\par}\smallskip
+\textbf{[4]} Wang. On invariant connections over a principal fibre bundle.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://doi.org/10.1017/S0027763000023461}\par}\smallskip
+\textbf{[5]} Hanusch. Classification of invariant connections.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/1310.0318}\par}\smallskip
+\textbf{[6]} Müller and Masanes. Three-dimensional space and the quantum bit.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/1206.0630}\par}\smallskip
+\textbf{[7]} Palmerduca and Qin. Helicity and Chern number.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/2407.03494}\par}\smallskip
+\textbf{[8]} Mukunda and collaborators. Bargmann invariants and geometric phase.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://repository.ias.ac.in/25284/1/332.pdf#page=7}\par}\smallskip
+\textbf{[9]} Berry. Quantal phase factors accompanying adiabatic changes.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://michaelberryphysics.wordpress.com/wp-content/uploads/2013/07/berry120.pdf#page=1}\par}\smallskip
+\textbf{[10]} Simon. Holonomy and the quantum adiabatic theorem.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.51.2167}\par}\smallskip\endgroup
+\clearpage
+\pdfbookmark[1]{Transport and arithmetic}{r1}\section*{Sources \quad / \quad 2}\subsection*{Transport and arithmetic}
+\begingroup\hfuzz=.3pt\small\RaggedRight
+\textbf{[11]} Facchi and collaborators. Geometric phase from projections.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/quant-ph/9903102}\par}\smallskip
+\textbf{[12]} Cox. Primes of the Form $x^2+ny^2$, Section 9B.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://www.math.utoronto.ca/~ila/Cox-Primes_of_the_form_x2%2Bny2.pdf#page=196}\par}\smallskip
+\textbf{[13]} Oh. Algebraic number theory, Theorem 13.29, ring class fields.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://www.math.columbia.edu/~gyujinoh/Spring2025/ANT2.pdf#page=101}\par}\smallskip
+\textbf{[14]} Miyake. Modular Forms, Theorem 4.8.2.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://ndl.ethernet.edu.et/bitstream/123456789/25271/1/Toshitsune%20Miyake.pdf#page=192}\par}\smallskip
+\textbf{[15]} Lee. Theta series and Hecke characters.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://www.math.mcgill.ca/~darmon/theses/lee/hao-lee-thesis.pdf#page=23}\par}\smallskip
+\textbf{[16]} Euler Circle. Binary forms and discriminant minus 256.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://simonrs.com/eulercircle/irpw2024/sounak-x2ny2-paper.pdf#page=9}\par}\smallskip
+\textbf{[17]} McGill seminar notes. Quartic field and representations.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://www.math.mcgill.ca/goren/GS/MGR.pdf#page=9}\par}\smallskip
+\textbf{[18]} Gauss and Jacobi sums. Quartic criterion for two.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://mathweb.ucsd.edu/~revans/GaussJacobi1979.pdf#page=18}\par}\smallskip
+\textbf{[19]} Jones and Roberts. Artin conductors and discriminants.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://hobbes.la.asu.edu/papers/artin.pdf#page=4}\par}\smallskip
+\textbf{[20]} Deligne and Serre. Modular forms of weight one.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://www.numdam.org/item/ASENS_1974_4_7_4_507_0/}\par}\smallskip\endgroup
+\clearpage
+\pdfbookmark[1]{Reciprocity and locality}{r2}\section*{Sources \quad / \quad 3}\subsection*{Reciprocity and locality}
+\begingroup\hfuzz=.3pt\small\RaggedRight
+\textbf{[21]} Wiese. Galois representations and modular forms.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://math.uni.lu/~wiese/notes/GalRep.pdf}\par}\smallskip
+\textbf{[22]} Eisenstein integer notes. Cubic reciprocity, Theorem 7.11.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://rasmusfl.github.io/Documents/EI.pdf#page=34}\par}\smallskip
+\textbf{[23]} Spinor helicity formalism. Null vectors and brackets.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/30A322F8E2BEE9189D8718559FB5F87D/9781107069251c2_15-49.pdf/spinor_helicity_formalism.pdf#page=6}\par}\smallskip
+\textbf{[24]} Einstein, Podolsky and Rosen. Completeness of quantum mechanics, 1935.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://journals.aps.org/pr/abstract/10.1103/PhysRev.47.777}\par}\smallskip
+\textbf{[25]} Bell. On the Einstein Podolsky Rosen paradox, 1964.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://inters.org/files/bell1964.pdf}\par}\smallskip
+\textbf{[26]} Norsen. Local causality and Bell's theorem.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/0707.0401}\par}\smallskip
+\textbf{[27]} Fine. Hidden variables and joint probability, 1982.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://faculty.washington.edu/afine/PRL1982.pdf}\par}\smallskip
+\textbf{[28]} Abramsky and Brandenburger. Sheaf theory of nonlocality and contextuality.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/1102.0264}\par}\smallskip
+\textbf{[29]} Hensen and collaborators. Bell test with separated electron spins.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/1508.05949}\par}\smallskip
+\textbf{[30]} Gérard and Wrochna. Hadamard states via characteristic Cauchy data.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/1409.6691}\par}\smallskip\endgroup
+\clearpage
+\pdfbookmark[1]{Propagation and vacuum structure}{r3}\section*{Sources \quad / \quad 4}\subsection*{Propagation and vacuum structure}
+\begingroup\hfuzz=.3pt\small\RaggedRight
+\textbf{[31]} Atiyah, Bott and Gårding. Lacunas I, Acta Mathematica 124 (1970).\par\nobreak\vspace{-.35em}{\footnotesize\url{https://doi.org/10.1007/BF02394570}\par}\smallskip
+\textbf{[32]} Atiyah, Bott and Gårding. Lacunas II, Acta Mathematica 131 (1973).\par\nobreak\vspace{-.35em}{\footnotesize\url{https://doi.org/10.1007/BF02392039}\par}\smallskip
+\textbf{[33]} Halvorson with Müger. Algebraic quantum field theory, Theorem 2.12.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://philsci-archive.pitt.edu/archive/00002633/01/reconstruction.pdf#page=18}\par}\smallskip
+\textbf{[34]} Witten. Notes on some entanglement properties of quantum field theory.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/1803.04993}\par}\smallskip
+\textbf{[35]} Verch and Werner. Distillability in general quantum field systems.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/quant-ph/0403089}\par}\smallskip
+\textbf{[36]} Casini, Testé and Torroba. Modular Hamiltonians and the Markov property.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/1703.10656}\par}\smallskip
+\textbf{[37]} Casini, Testé and Torroba. All the entropies on the light-cone.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/1802.04278}\par}\smallskip
+\textbf{[38]} Morinelli, Tanimoto and Wegener. Modular operator for null plane algebras.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/2107.00039}\par}\smallskip
+\textbf{[39]} Halvorson and Clifton. Generic Bell correlation between local algebras.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/math-ph/9909013}\par}\smallskip
+\textbf{[40]} Chernov and Nemirovski. Legendrian links, causality and the Low conjecture.\par\nobreak\vspace{-.35em}{\footnotesize\url{https://arxiv.org/abs/0810.5091}\par}\smallskip\endgroup
+\end{document}
