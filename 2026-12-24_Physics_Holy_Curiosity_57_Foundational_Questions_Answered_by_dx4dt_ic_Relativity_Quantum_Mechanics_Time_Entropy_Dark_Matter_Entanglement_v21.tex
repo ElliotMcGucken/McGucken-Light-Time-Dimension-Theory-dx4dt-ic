@@ -1,0 +1,1628 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode,pdfencoding=auto}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\DeclareUnicodeCharacter{0127}{\ensuremath{\hbar}}
+\usepackage{graphicx}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{etoolbox}
+\usepackage{booktabs}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+\DeclareUnicodeCharacter{2083}{\ensuremath{_3}}
+\DeclareUnicodeCharacter{2084}{\ensuremath{_4}}
+\DeclareUnicodeCharacter{2086}{\ensuremath{_6}}
+\DeclareUnicodeCharacter{210F}{\ensuremath{\hbar}}
+\DeclareUnicodeCharacter{2133}{\ensuremath{\mathcal{M}}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^1}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^4}}
+\DeclareUnicodeCharacter{2273}{\ensuremath{\gtrsim}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage[unicode,pdfencoding=auto]{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Physics' Holy Curiosity: 57 Foundational Questions Answered by dx₄/dt = ic},
+  pdfauthor={Dr. Elliot McGucken},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Physics' Holy Curiosity: 57 Foundational Questions Answered by dx₄/dt = ic}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Of Relativity, Quantum Mechanics, Time, Entropy, Dark Matter \& Energy, the Universe's Expansion, Entanglement, and the Standard Model's Broken Symmetries --- All Answered by a Single Equation}
+\author{Dr.~Elliot McGucken \\ Light, Time, Dimension Theory \\ elliotmcguckenphysics.com \\ \href{mailto:drelliot@gmail.com}{\nolinkurl{drelliot@gmail.com}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{quote}
+``The important thing is not to stop questioning. Curiosity has its own reason for existing. . . Never lose a holy curiosity.'' --- Albert Einstein {[}52{]}
+\end{quote}
+
+\begin{quote}
+``More intellectual curiosity, versatility and yen for physics than Elliot McGucken's I have never seen in any senior or graduate student. . . Originality, powerful motivation, and a can-do spirit make me think that McGucken is a top bet.'' --- John Archibald Wheeler, Princeton Joseph Henry Professor of Physics
+\end{quote}
+
+\hypertarget{abstract}{%
+\section*{Abstract}\label{abstract}}
+\addcontentsline{toc}{section}{Abstract}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality. The rate of the expansion is \(c\); the action per wavelength step of the McGucken Sphere is \(h\).
+
+The questions which led to the McGucken Principle began in my Princeton physics studies {[}64, 67{]}. One fine afternoon, just before I went running, I decided to visit my advisor John Archibald Wheeler (Princeton's Joseph Henry Professor of Physics) in his third-floor Jadwin Hall office, as I had a question that had been bothering me. As I walked through Wheeler's always-open door, I found him looking out the window at the brilliant autumn foliage. His book-filled, paper-strewn office harkened of the swirling, falling leaves outside, as if the same wind arranged both systems. After all, Einstein had stated, ``Look deep into nature, and then you will understand everything better'' {[}78{]}, and Wheeler's chaotic order imitated nature, just as had Einstein's famously photographed office at the Institute for Advanced Study, its desk strewn with books and papers {[}79{]}. The distinguished Wheeler slowly turned, dressed in his classic suit and tie, his hand gently clenched in a fist holding a piece of chalk: ``Today's physics lacks the Noble,'' he stated in his quiet, raspy voice, his blue eyes smiling, ``And it's your generation's duty to bring it back.'' I nodded and paused a bit. But I couldn't wait to ask my question: ``So a photon doesn't move in the fourth dimension?'' I inquired, continuing our conversation from a week earlier. ``All of its motion is directed through the three spatial dimensions?'' ``Correct.'' Wheeler said. ``So a photon remains stationary in the fourth dimension?'' ``Yes.'' Later that afternoon, I found myself in future Nobel Laureate P. J. E. Peebles' office, as he was my professor for quantum mechanics. ``So in the simplest case,'' I began my question to Professor Peebles, ``When a photon is emitted from a source, it has an equal chance of being found anywhere upon a spherically-symmetric wavefront expanding at the rate of c?'' ``Yes.'' Peebles stated {[}64{]}. And as I was working on a paper on quantum entanglement with future Nobel Laureate Joseph Taylor, it just made sense to me that because a photon is described by a spherically-symmetric wavefront expanding at the rate of c while remaining stationary in the fourth dimension, the fourth dimension must be expanding at the rate of c, manifesting a spherically-symmetric wavefront of nonlocality expanding through the three spatial dimensions at the rate of c {[}64{]}.
+
+I remember hanging out in soon-to-be Nobel Laureate Joseph Taylor's office; he was both my professor for experimental physics and my advisor for my junior paper on quantum nonlocality, entanglement, the EPR Paradox, and delayed-choice experiments, \emph{Within a Context: A Discussion of Paradoxes in Quantum Theory between Curiosity and Perseverance} {[}67{]}. Taylor stated, ``Schrodinger said that entanglement is the characteristic trait of quantum mechanics. Figure out the source of entanglement, and you'll figure out the source of the quantum, as nobody really knows what, nor why, nor how ħ is'' {[}64{]}. And so I was fated, by logic, reason, and physics, to devise the McGucken Principle and Proof {[}13, 20, 21{]}: (1) the magnitude of the velocity of every object through the four dimensions of spacetime is \(c\); (2) the faster an object moves through the three spatial dimensions, the slower it moves through the fourth dimension; (3) as an object's velocity approaches \(c\) through the three spatial dimensions, its velocity through the fourth dimension must approach zero; (4) ergo light remains stationary in the fourth dimension \(x_4\); (5) thus photons of light track and trace the movement and character of \(x_4\); (6) as light is a spherically-symmetric, probabilistic wavefront expanding at \(c\), \(x_4\) expands at the rate of \(c\) in a spherically-symmetric manner, distributing locality into nonlocality. QED. Wheeler's answer is step 4 of the McGucken Proof and Peebles's answer is the premise of its step 6, while the QED was mine. The junior paper is given in full as a chapter, followed by the McGucken Principle dx₄/dt = ic answers to its questions; the answer to Taylor's question is the McGucken Sphere, whose wavelength sets the action, \(\hbar = E_4\lambda_4/c\), and whose volume defines the nonlocality of particles that share an origin. The Introduction gives the questions of Wheeler's 1990 recommendation and of my five essays for the Foundational Questions Institute, 2008--2013, with the answer to each in this paper.
+
+This paper states the McGucken Principle, formalizes the McGucken Proof of the fourth dimension's expansion {[}3, 20, 21{]}, and answers, in their numerical order, the questions of physics in these domains as consequences of dx₄/dt = ic: time and its arrows; special relativity; entropy and the second law; quantum entanglement, nonlocality, and the double slit; Huygens' principle, the principle of least action, Noether's theorem, and the Schrödinger equation; general relativity and gravity; cosmology; and the relation of light, time, and measurement. The derivations from dx₄/dt = ic include the Minkowski metric, the four-speed budget \(v^2 + v_{x_4}^2 = c^2\), the Lorentz transformations as rotations in the \((x_1, x_4)\) plane, \(E = mc^2\) and the energy--momentum relation, length contraction and time dilation, the Gaussian entropy production \(dS/dt = 3k_B/2t\), the retarded Green's function and its sharp support on the future null cone swept out by the McGucken Spheres, the Klein--Gordon and Schrödinger equations, the principle of least action and Newton's second law, gravitational redshift, and the flat rotation curve of an \(r^{-2}\) halo. The four \(x_4\)-rate quantities of the McGucken dx₄/dt = ic framework --- the coordinate rate \(dx_4/dt = ic\), the Sphere-tangent velocity component \(v_{x_4}\) (the standard time-dilation factor \(c\,d\tau/dt\)), the Lorentzian temporal component \(dx_4/d\tau = ic\gamma\), and the accumulated \(x_4\)-advance \(X_4 = ic\tau\) (proper time up to the factor \(ic\)) --- are kept separate throughout, so that the photon's absolute rest in \(x_4\) (\(v_{x_4} = 0\)) is stated together with the universal rate \(dx_4/dt = ic\) at every event on its worldline.
+
+\hypertarget{introduction-the-mcgucken-principle-dxux2084dt-ic-reading-of-the-princeton-questions}{%
+\section*{Introduction: The McGucken Principle dx₄/dt = ic Reading of the Princeton Questions}\label{introduction-the-mcgucken-principle-dxux2084dt-ic-reading-of-the-princeton-questions}}
+\addcontentsline{toc}{section}{Introduction: The McGucken Principle dx₄/dt = ic Reading of the Princeton Questions}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+The questions this paper answers began as questions McGucken put to his physics professors at Princeton University {[}64{]}. In the fall of his junior year, in John Archibald Wheeler's Jadwin Hall office {[}64{]}:
+
+\begin{quote}
+``So a photon doesn't move in the fourth dimension?'' I inquired, continuing our conversation from a week earlier. ``All of its motion is directed through the three spatial dimensions?''
+
+``Correct.'' Wheeler said.
+
+``So a photon remains stationary in the fourth dimension?''
+
+``Yes.''
+\end{quote}
+
+Later the same afternoon, to P. J. E. Peebles, his professor for quantum mechanics {[}64{]}:
+
+\begin{quote}
+``So in the simplest case,'' I began my question to Professor Peebles, ``When a photon is emitted from a source, it has an equal chance of being found anywhere upon a spherically-symmetric wavefront expanding at the rate of c?''
+
+``Yes.'' PJE Peebles stated.
+\end{quote}
+
+The McGucken Principle dx₄/dt = ic reads Wheeler's answer as the photon's absolute rest in \(x_4\), \(v_{x_4} = 0\) (Corollary 1.9(ii); Q7, Q32, Q47), which is step 4 of the McGucken Proof, and Peebles's answer as the premise of step 6: the photon's probabilistic wavefront from its emission event \(p\) is the McGucken Sphere \(M^+_p(t)\) (Definition 1.2; Q8, Q26). McGucken joined the two answers during his doctoral research: ``as the photon remains stationary in the fourth dimension, it provides the ideal tracer for the motion of the fourth dimension'' {[}64{]}. A photon at rest in \(x_4\) whose wavefront expands spherically at \(c\) traces an \(x_4\) that expands spherically at \(c\) from every event, which is the Tracer Inference of the McGucken Proof: the photon, at rest in \(x_4\), traces the expansion of \(x_4\), and Einstein's \(x_4 = ict\) {[}34{]} is the integrated record of dx₄/dt = ic {[}20, 64{]}.
+
+Wheeler also set McGucken a question in gravitation. He gave McGucken the proofs of \emph{A Journey into Gravity and Spacetime} {[}66{]}, in which the space part of the Schwarzschild geometry is worked out by purely geometric methods, and asked: ``Can you, by poor-man's reasoning, derive what I never have, the time part?'' Wheeler recorded: ``He could and did, and wrote it up in a beautifully clear account'' {[}64{]}. The time part is the factor relating a static clock's proper time to the time of a distant observer, \(d\tau = \sqrt{1 - r_s/r}\,dt\). In the McGucken dx₄/dt = ic framework it is gravitational time dilation, time's response to the curvature of the three spatial dimensions measured against the invariant expansion of \(x_4\) (Q43).
+
+Joseph Taylor, McGucken's professor for experimental physics and advisor for his junior paper on quantum nonlocality, entanglement, the Einstein--Podolsky--Rosen paradox, and delayed-choice experiments, set the question that the paper pursued {[}64{]}:
+
+\begin{quote}
+``Schrodinger said that entanglement is the characteristic trait of quantum mechanics. Figure out the source of entanglement, and you'll figure out the source of the quantum, as nobody really knows what, nor why, nor how ħ is.''
+\end{quote}
+
+Schrödinger's 1935 statement, which McGucken first read in the spring of his junior year {[}64{]}, is: ``I would not call that \emph{one} but rather \emph{the} characteristic trait of quantum mechanics, the one that enforces its entire departure from classical lines of thought'' {[}65{]}. Wheeler wrote of the junior paper that it ``dealt with \ldots{} the Einstein-Rosen-Podolsky experiment and delayed choice experiments\ldots{} this paper was so outstanding\ldots{}'' {[}64{]}.
+
+Wheeler's recommendation of McGucken for graduate school, dated 13 December 1990 {[}73{]}, records three Princeton projects: ``I gave him as an independent task to figure out the time factor in the standard Schwarzchild expression around a spherically-symmetric center of attraction. \ldots{} his second junior paper . . . entitled Within a Context, was done with another advisor, and dealt with an entirely different part of physics, the Einstein-Rosen-Podolsky experiment and delayed choice experiments in general. . . this paper was so outstanding. . . I am absolutely delighted that this semester McGucken is doing a project with the cyclotron group on time reversal asymmetry'' {[}71, 73{]}. The McGucken Principle dx₄/dt = ic answers the question of each project: the Schwarzschild time factor is gravitational time dilation measured against the invariant expansion of \(x_4\) (Q43); the Einstein--Podolsky--Rosen and delayed-choice correlations are the shared apex of the McGucken Sphere (Q3, and the junior-paper chapter); and time-reversal asymmetry is the orientation \(+ic\) of the expansion (Q33, Q22).
+
+\hypertarget{the-mcgucken-principle-dxux2084dt-ic-reading-of-the-questions-of-mcguckens-fqxi-essays-20082013}{%
+\subsection*{The McGucken Principle dx₄/dt = ic Reading of the Questions of McGucken's FQXi Essays, 2008--2013}\label{the-mcgucken-principle-dxux2084dt-ic-reading-of-the-questions-of-mcguckens-fqxi-essays-20082013}}
+\addcontentsline{toc}{subsection}{The McGucken Principle dx₄/dt = ic Reading of the Questions of McGucken's FQXi Essays, 2008--2013}
+
+The McGucken Principle dx₄/dt = ic answers the questions McGucken posed in the five essays he submitted to the Foundational Questions Institute between 2008 and 2013 {[}1, 69, 70, 71, 72{]}. Wheeler's maxim heads two of them: ``Wheeler was fond of saying, `No question, no answer'\,'' {[}70, 71{]}. Each question below is quoted from its essay and followed by the McGucken Principle dx₄/dt = ic answer in this paper.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \emph{Time as an Emergent Phenomenon: Traveling Back to the Heroic Age of Physics}, 25 August 2008 {[}1{]}. On a photon one second after emission: ``For how can a photon propagate 186,000 miles in the three spatial dimensions, and yet not budge an inch in the fourth dimension, unless that fourth dimension is moving right along with it, just as a wave moves right along with a surfer?'' The McGucken Principle answers with the photon's absolute rest in \(x_4\), \(v_{x_4} = 0\), while \(dx_4/dt = ic\) holds at every event of its worldline (Definition 1.8; Q7, Q32, Q47). On Aspect's photon pairs measured 372,000 miles apart: ``It is as if the photons are yet side-by-side during the measurement.'' The McGucken Principle answers with the shared apex and the zero accumulated \(x_4\)-advance of both photons (Q3, Q27).
+\item
+  \emph{What is Ultimately Possible in Physics? Physics!}, 16 September 2009 {[}69{]}: ``Millions have seen Einstein's relativity born out via experiment, but it was I who asked, `why relativity?' And I found the answer in a more fundamental invariance---the fourth dimension is expanding relative to the three spatial dimensions, or dx4/dt = ic.'' The McGucken Principle answers with the metric (6) and the Lorentz transformations as rotations in the \((x_1, x_4)\) plane (Theorems 1.5 and 2.1; Q2).
+\item
+  \emph{On the Emergence of QM, Relativity, Entropy, Time, iħ, and ic from the Foundational, Physical Reality of a Fourth Dimension x4 Expanding with a Discrete (Digital) Wavelength lp at c Relative to Three Continuous (Analog) Spatial Dimensions}, 11 February 2011 {[}70{]}. This essay gives the Peebles exchange as: ``So when a photon is emitted from a source, all we can say is that the photon is represented by a spherically-symmetric wavefront of probability expanding at c?'' ``Yes,'' he said, ``The photon has an equal chance of being detected anywhere defined by the area of a sphere's surface, which is expanding at c.'' It poses the question of the shared \(i\): ``qp − pq = iħ (Born \& Heisenberg) and x4 = ict or dx4/dt = ic (Einstein \& Minkowski) are fundamental relationships of QM and relativity. Both equations have differentials on the left and an i on the right, as Bohr noted, suggesting that a foundational change is occurring in a `perpendicular' manner, implying a fourth moving dimension.'' The McGucken Principle answers that the \(i\) of quantum mechanics is the \(i\) of \(x_4 = ict\), entering through \(\partial/\partial x_4 = (1/ic)\,\partial_t\) (Theorem 2.7; Q53), with the action set by the wavelength of the McGucken Sphere, \(\hbar = E_4\lambda_4/c\) (Definition 1.3) {[}9{]}. The essay's list of questions:
+
+  \begin{quote}
+  ``From what foundational reality does relativity emerge? Why the quantum? Why entropy? Why the double slit experiment results? Why no graviton? Why the discrete, digital nature of energy? What foundational model can provide the `elementary foundations' for Einstein's relativity \& Schrodinger's `characteristic trait' of QM---entanglement? What foundational model can unfreeze time \& liberate us from the block universe, exalting free will? How can we weave change into the fundamental fabric of space-time for the first time in the history of relativity? Why quantum entanglement (QM's characteristic trait) and nonlocality? Why the dualities---space/time, energy/mass, wave/particle, E/B, analog/digital? Why is c invariant---both independent of the source and the observer? Why is a photon defined by a spherically-symmetric expanding wave-front of probability? What single model resolves the EPR \& Twin Paradoxes? How do we resurrect time/change after Godel ended time/change? Why can nothing can move faster than c? Why does length-contraction accompany motion? Why is a photon ageless (in relativity---nonlocality in time) and nonlocal in space (in QM)? Why the gravitational slowing of time and the gravitational redshift? What common, foundational physical model underlies QM, relativity, entropy, and time and all its arrows and asymmetries?'' {[}70{]}
+  \end{quote}
+
+  The McGucken Principle dx₄/dt = ic answers each in this paper: relativity, Q2; the quantum, Definition 1.3 and Q41; entropy, Q10; the double slit, Q29; no graviton, the answer to ``Why no graviton?''; the discrete nature of energy, Definition 1.3; entanglement and nonlocality, Q3 and Q40; the block universe and free will, Q37 and Q38; change in space-time, Q1; the dualities, Q12--Q19; the invariance of \(c\), Q4 and Q5; the spherical wavefront of probability, Q26; the Einstein--Podolsky--Rosen and twin paradoxes, Q3 and Q35 {[}10{]}; Gödel, Q36; the limit \(c\), Q6; length contraction, Q31; the ageless, nonlocal photon, Q7 and Q3; gravitational time dilation and redshift, Q42--Q44; and the common model, dx₄/dt = ic itself.
+\item
+  \emph{MDT's dx4/dt = ic Triumphs Over the Wrong Physical Assumption That Time is a Dimension}, 24 August 2012 {[}71{]}. The essay answers Eddington's statement that ``Something must be added to the geometrical conceptions comprised in Minkowski's world before it becomes a complete picture of the world as we know it'' {[}74{]}: ``MDT's dx4/dt=ic is that something'' {[}71{]}. The McGucken Principle supplies the one-way direction as the orientation \(+ic\) (Q33). The essay states the principle of nonlocality: ``In order for two systems to be entangled, they must have had a 0 space-like separation in the past, with neither one undergoing a `measurement' or localization or collapse of its wave function'' {[}71{]}, McGucken's Law of Nonlocality (Q40) {[}62{]}.
+\item
+  \emph{It from Bit or Bit From It? What is It? Honor! Where is the Wisdom we have lost in Information? Returning Wheeler's Honor and Philo-Sophy --- the Love of Wisdom --- to Physics}, 3 July 2013 {[}72{]}. The essay records Wheeler's question, ``I want to know what the show is all about, before it's out,'' and closes with sonnets McGucken sent Wheeler in his first year of graduate school, which ask of the double slit, ``In this manner, can particles behave?'', and:
+
+  \begin{quote}
+  ``Are there many worlds, or only just this one?\\
+  And is Schrodinger's cat alive or dead?\\
+  Of p and x, can we only know one?\\
+  And of Wigner's good friend, what can be said?''\\
+  He smiled and said, ``no question, no answer, \ldots{}'' {[}72{]}
+  \end{quote}
+
+  The McGucken Principle answers with the McGucken Spheres from both slits superposing (Q29), one oriented, definite, irreversible registration event for each measurement {[}22{]} (Q30 and the junior-paper chapter), and the uncertainty principle derived from dx₄/dt = ic {[}11{]}.
+\end{enumerate}
+
+The junior paper, \emph{Within a Context: A Discussion of Paradoxes in Quantum Theory between Curiosity and Perseverance} {[}67{]}, is the next chapter, and the McGucken Principle dx₄/dt = ic answers to its questions close that chapter.
+
+\hypertarget{the-mcgucken-principle-dxux2084dt-ic-reading-of-mcguckens-princeton-junior-paper-within-a-context}{%
+\section*{The McGucken Principle dx₄/dt = ic Reading of McGucken's Princeton Junior Paper, Within a Context}\label{the-mcgucken-principle-dxux2084dt-ic-reading-of-mcguckens-princeton-junior-paper-within-a-context}}
+\addcontentsline{toc}{section}{The McGucken Principle dx₄/dt = ic Reading of McGucken's Princeton Junior Paper, Within a Context}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+The McGucken Principle dx₄/dt = ic answers the questions of McGucken's Princeton junior paper, advised by Joseph Taylor and John A. Wheeler {[}64, 67{]}: the source of the Einstein--Podolsky--Rosen correlations, the status of hidden variables and of Einstein's locality, the meaning of Wheeler's delayed-choice experiment, and the place of the observer in Wigner's friend. The junior paper is a dialogue between Curiosity and Perseverance in five parts. Page numbers of the original are given in brackets.
+
+\hypertarget{within-a-context-a-discussion-of-paradoxes-in-quantum-theory-between-curiosity-and-perseverance}{%
+\subsection*{Within a Context: A Discussion of Paradoxes in Quantum Theory between Curiosity and Perseverance}\label{within-a-context-a-discussion-of-paradoxes-in-quantum-theory-between-curiosity-and-perseverance}}
+\addcontentsline{toc}{subsection}{Within a Context: A Discussion of Paradoxes in Quantum Theory between Curiosity and Perseverance}
+
+\begin{center}
+by Elliot McGucken\\
+Advisors: Joseph Taylor, John A. Wheeler
+\end{center}
+
+\textbf{Table of Contents}
+
+I. The EPR Paradox\\
+II. Bell's Theorem\\
+III. Delayed Choice\\
+IV. Wigner's Friend\\
+V. Conclusion
+
+\begin{quote}
+\emph{We have always had a great deal of difficulty,\\
+understanding the world view,\\
+that quantum mechanics represents.}
+
+\emph{At least I do,\\
+because I'm an old enough man,\\
+that I haven't got to the point,\\
+that this stuff is obvious to me.}
+
+\emph{Okay, I still get nervous with it. . .}
+
+\emph{You know how it always is,\\
+every new idea,\\
+takes a generation or two,\\
+until it becomes obvious that there is no real problem.}
+
+\emph{I cannot define the real problem,\\
+therefore I suspect there is no real problem,\\
+but I'm not sure,\\
+that there's no real problem.}
+
+-- R. P. Feynman's comments on the Einstein Rosen Podolsky paradox, quoted in \emph{Physics Today}, Vol. 38, No.~4, p.~47.
+\end{quote}
+
+\begin{center}
+\textbf{WITHIN A CONTEXT}
+
+\textbf{I. The EPR Paradox}
+\end{center}
+
+{[}p.~1{]} \textbf{Perseverance}: So, my friend, what brings you here?
+
+\textbf{Curiosity}: Lately I have been wondering about many things. . . I have been wondering what exactly it is that makes me a conscious observer. Why are we here, and what does it mean to exist?
+
+\textbf{Perseverance}: I am glad to hear of your curiosity, for curiosity is a beautiful sign of existence, but I am afraid that you may be disappointed -- I am not sure what it is that makes us conscious observers. As far as understanding existence itself, I know very little, if anything at all.
+
+\textbf{Curiosity}: But people have told me you are very wise. . .
+
+\textbf{Perseverance}: That may be so, in the context of certain games, but upon closer examination, I find that all I know becomes intangible when I attempt to reach out and grasp it firmly. When we communicate, there is an implicit context in which all of our words reside, and it is in this context that our words take on meaning and form our pictures of reality. As we grew up and developed, our minds received and stored information in an ordered manner. Connections were established in our brains, and it are these connections which form the implicit context in which we think. All new information is interpreted by the existing connections and it is perhaps a certain number of these connections which gives rise to consciousness. When two people have parallel implicit contexts, they can exchange information in an ordered way, and we call this communication.
+
+\textbf{Curiosity}: Wait! First you tell me you know nothing, and then you tell me all this!
+
+\textbf{Perseverance}: As far as the fundamental essence of existence is concerned, I know nothing. But I do know how to play games within defined contexts. Whether we play the game of art, music, science, or language, we are merely offering a description of the reality we perceive {[}p.~2{]} and the truths we feel, all which arise from connections within our minds. However, outside the realms of these games, I know \emph{nothing}. I am unable to reach beyond the boundary of these games, into some undefined context, but I expect that someday our curiosity might lead us there.
+
+\textbf{Curiosity}: You say it is all just a game, but I have to disagree! Literature is more than a game, for there is much to be learned from it! It tells us about mankind and human nature! And philosophy, the love of knowledge, surely it is more than a game!!
+
+\textbf{Perseverance}: We interpret combinations of words according to the implicit context in which we think. However, this context is arbitrary and can be shifted to one side or another, as Plato demonstrated with his dialogues in the Protagoras. Bohr\textsuperscript{(1)} said, ``we are suspended in language in such a way that we cannot say what is up and what is down.'' We quickly find that the reality one observes is a relative experience, depending upon the context in which one thinks, and the direction in which one happens to be looking. As Wheeler\textsuperscript{(1)} demonstrated in his game of twenty questions, the illusion one perceives depends upon what questions one decides to ask.
+
+\textbf{Curiosity}: You seem to be making it much too complicated, much too abstract. . . I like what Leibniz\textsuperscript{(2)} said, ``Although the whole of this life were said to be nothing but a dream and the physical world nothing but a phantasm, I should call this phantasm real enough if, using reason well, we were never deceived by it.'' And it is John Bell's feeling\textsuperscript{(3)} that, ``one wants to be able to take a realistic view of the world, to talk about the world as if it is really there, even when it is not being observed.'' I must say that I, like Samuel Johnson, only have to kick a stone to find it real enough\textsuperscript{(1)}.
+
+\textbf{Perseverance}: When we speak of reality, we can only offer our personal interpretation. As evolutionary animals, the ability to define and function within a reality is essential to our survival. And so we adopt an interpretation of reality, and play the game to which we are best suited.
+
+\textbf{Curiosity}: There must be something more to it all than just games! There must be a plan! {[}p.~3{]} Something which exists independent of us!
+
+\textbf{Perseverance}: Oh, I fully agree that there must be something more, but as to what the particular nature of this ``something more'' is, we have only the views offered us by our personal philosophies, which are subjective. We must remember how easy it is to lose ourselves in dreams of language.
+
+\textbf{Curiosity}: Then how about Physics? Surely it offers insight into the nature of reality.
+
+\textbf{Perseverance}: Perhaps, but we must be careful. In physics too, we encounter many different opinions as to what the fundamental plan of it all is. Einstein\textsuperscript{(1)} said that, ``Physics is an attempt to grasp reality as it is thought independently of its being observed.'' However, Bohr believed that one can't separate the act of observation from the concept of reality. His reply to Einstein was,
+
+\begin{quote}
+``These conditions (of measurement) constitute an inherent element of any phenomenon to which the term `physical' reality can be attached. This requires a final renunciation of the classical ideal of causality and a radical revision of our attitude towards the problem of physical reality.''
+\end{quote}
+
+Heisenberg\textsuperscript{(4,13)} shared this view with Bohr, and he expressed the Copenhagen interpretation which states that quantum theory is just a set of mathematical rules to predict future observations;
+
+\begin{quote}
+``There exists a body of exact mathematical laws, but these cannot be interpreted as expressing simple relationships between objects existing in space and time.'' According to this view, no attempt is made to describe the ``reality'' of the quantum system between measurements.
+\end{quote}
+
+\textbf{Curiosity}: There has to be more to it than that! Perhaps Bohr and Heisenberg are playing it \emph{too} safe. I like Einstein's response\textsuperscript{(4,12)} to the Copenhagen interpretation,
+
+\begin{quote}
+``I do not believe, however, that so elementary an ideal could do much to kindle the investigator's passion from which really great achievements have arisen. Behind these tireless efforts of the investigator there lurks a stronger, more mysterious drive: it is existence and reality that one wishes to comprehend.''
+\end{quote}
+
+\textbf{Perseverance}: Indeed Einstein has a very good point. The advancement of physics and the . . .
+
+{[}p.~5{]} . . . which have interacted strongly in the past. For the purpose of future discussion in this paper, we now introduce the wave function;
+
+\[|\Psi\rangle = 1/\sqrt{2}\,\big(|+\,-\rangle - |-\,+\rangle\big)\]
+
+If the spin of the first particle is measured along an axis chosen to be \(a\), then by the laws of quantum mechanics, we will always get the result of \(s_a = \pm 1/2\). If we also measure the spin of the second particle along axis \(a\), by the laws of quantum mechanics, it will \emph{always} give us the opposite value. This means that no matter the distance separating the particles, whenever we measure the spin of one of them along a designated axis, we can conclude that the measured spin of the other one will always give us the opposite value along the same axis. EPR saw the greater implications of this phenomena in the context of the quantum theory, and they stated in their paper,\textsuperscript{(5,4,1)}
+
+\begin{quote}
+``If, without in any way disturbing a system, we can predict with certainty (i.e., with probability equal to unity) the value of a physical quantity, then there exists an element of physical reality corresponding to this quantity.''
+\end{quote}
+
+Immediately after the first measurement, this element exists, before any signal traveling with a velocity less than that of light has been able to reach the location. Einstein's locality postulate, based on his laws of relativity, asserts that a measurement at some point in space can help us to find out about the real features existing at some distance \(\Delta x\), but it cannot modify them before the time \(\Delta x/c\) needed for light to cover that distance. Now if we apply this postulate and say that measurement \#1 can have no effect on measurement \#2, and vice versa, then we can conclude, like EPR, that the elements of reality, associated with the spins for both particles, exists before all measurements. If we extend this argument to include the aspects of position and momentum, it then seems that there are elements of reality determining a definite value for both the position and the momentum of the particles. However, the Heisenberg uncertainty principle in quantum mechanics prevents us from describing a particle with definite values of both position and momentum. Hence we see why EPR conclude\textsuperscript{(5)},
+
+\begin{quote}
+``We are thus forced to conclude that the quantum-mechanical description of physical reality given by wave functions is not complete.''
+\end{quote}
+
+\textbf{Curiosity}: But do not some people still maintain that the description is complete? How about {[}p.~6{]} Bohr?
+
+\textbf{Perseverance}: Throughout his life, Bohr held fast to the idea of ``Complementarity;'' one can know either the position or the momentum of a particle at an instant in time, but one cannot know both. Bohr's comment\textsuperscript{(6)} on the proposed EPR paradox was,
+
+\begin{quote}
+``From our point of view we now see that the wording of the above-mentioned criterion of physical reality proposed by EPR contains an ambiguity as regards the meaning of the expression, `without in any way disturbing a system.' Of course there is in a case like that just considered no question of a mechanical disturbance of the system under investigation during the last critical state of the measuring procedure. But even at this stage there is essentially the question of \emph{an influence on the very conditions which define the possible types of predictions regarding the future behavior of the system.} Since these conditions constitute an inherent element of the description of any phenomenon to which the term `physical reality' can be attached, we see that the argumentation of the mentioned authors does not justify their conclusion that quantum-mechanical description is essentially incomplete.''
+\end{quote}
+
+\textbf{Curiosity}: So Bohr refers to some type of an ``influence'' which must result from an action at a speed greater than that of light. Suppose we adhere to Einstein's locality postulate, based on relativity, which asserts that there can be no influence that is propagated faster than light. Is there some type of resolution to this apparent paradox?
+
+\textbf{Perseverance}: Yes, there is a resolution in which we introduce the concept of the hidden variable. The motivation for the introduction of this concept was the belief that the motion of individual systems is strictly deterministic at a more profound level\textsuperscript{(4,13)}. With the presence of hidden variables, one can think of quantum theory as being analogous to statistical mechanics which yields only average values of measured quantities.
+
+\textbf{Curiosity}: But wait, along those lines of reasoning, one could then suppose that there are laws governing these hidden variables, and then maybe these laws, in turn, are merely average values of measured quantities. . . And could we not continue to extend this argument ad infinitum, to suit all of our needs? Do you really believe that the universe may be founded upon an infinite array of turtles\textsuperscript{(2)} stacked upon each-others backs? Do you believe hidden variables \emph{really} exist?
+
+{[}p.~7{]} \textbf{Perseverance}: To this day, the best resolution to the questionable existences of hidden variables and faster than light influences lies in the form of Bell's inequality\textsuperscript{(7,8,1)}. Bell formulated elegant, yet simple mathematical proofs demonstrating two statements\textsuperscript{(8,13,4)}:
+
+\begin{quote}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Einstein's locality postulate imposes constraints on the predictions of spin correlations in the form of inequalities.
+\item
+  The predictions of quantum theory for the EPR-Bohm experiment violate these inequalities implied by Einstein's locality.
+\end{enumerate}
+\end{quote}
+
+\textbf{Curiosity}: So basically Bell calculated the probabilities of particular spin correlations according to the local hidden variable theory, and then compared those probabilities to the calculated probabilities of particular spin correlations according to quantum theory?
+
+\textbf{Perseverance}: Correct.
+
+\textbf{Curiosity}: And he found that the two different methods of predicting probability were in disagreement? This I have to see!
+
+\textbf{Perseverance}: Very well then, let us proceed with a mathematical representation of Bell's inequality, demonstrating the conflicting predictions of Quantum theory and hidden variable theory\textsuperscript{(9,10)}.
+
+\underline{Quantum Probability}
+
+We return to the system introduced earlier containing two spin 1/2 particles, in the isotropic singlet (zero net spin) state,
+
+\[|\Psi\rangle = 1/\sqrt{2}\,\big(|+\,-\rangle - |-\,+\rangle\big)\]
+
+Suppose that these particles separate, and we, the observers, choose to measure the component of the spin of particle 1 along an axis \(a\), and we measure the component of spin of particle 2 along axis \(b\), which is offset from axis \(a\) by an angle \(\theta_{ab}\). By the laws of quantum mechanics, a statistical correlation for the measurement of the two individual spin components {[}p.~8{]} along the two directions \(a\) and \(b\) exists. To satisfactorily treat the derivation of this probability, we momentarily turn to the laws of quantum mechanics:
+
+Let us consider a single spin 1/2 particle. A complete set of orthogonal eigenvectors can be written as:
+
+\[|+\rangle,\quad |-\rangle\]
+
+These are the eigenvectors of the spin operator \(s_z\), and they have eigenvalues \(\pm h/2\). By the completeness assumption, any state vector can be written as a linear combination of the above basis.
+
+\[|\Psi\rangle = |+\rangle\langle +|\Psi\rangle + |-\rangle\langle -|\Psi\rangle\]
+
+First we concern ourselves with particle 1. We want to find the eigenvector with eigenvalue +1, which corresponds to a positive spin in the z direction. Utilizing the Pauli spin matrix representation for \(\sigma_z\), one gets;
+
+\[\sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\ ;\quad \det\begin{pmatrix} 1-\lambda & 0 \\ 0 & -1-\lambda \end{pmatrix} = 0\ ;\quad \lambda = \pm 1,\ \text{we want } \lambda = 1,\ \text{so;}\quad \Psi_{z+} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\]
+
+And because \(\sigma_z\Psi_{z+} = \Psi_{z+}\), we see that \(\Psi_{z+}\) is indeed the desired eigen-vector.
+
+Now let us concern ourselves with particle 2. Again we want to find an eigenvector with eigen-value +1, but this time the +1 corresponds to a positive spin along the direction of the \(b\) axis. The Unitary operator which rotates a state \(|\Psi\rangle\) by an angle \(\theta\) about the x axis is
+
+\[U_x = \exp(-i\theta s_x/h) = \exp(-i\theta\sigma_x/2) \quad \text{where } s = (h/2)\sigma.\]
+
+\(\sigma\) is the Pauli spin matrix representation of the spin operator, and because the Pauli spin matrices satisfy the identity \(\sigma_a^2 = 1\), when we expand \(U_x\) in a series, all even powers of \(s_x\) will be the identity, and all odd powers of \(s_x\) will merely be \(s_x\). We remember that the even powers of a series expansion add up to the cosine term, and the odd powers add up to the sine term. We can then write:
+
+{[}p.~9{]}
+
+\[U_x = \exp(-i\theta\sigma_x/2) = \cos(\theta/2) - i\sigma_x\sin(\theta/2)\]
+
+We wish to rotate the state \(\Psi_{z+}\) about the x axis by the angle \(-\theta_{ab}\), so we operate on it with the unitary rotation matrix.
+
+\[|\Psi_{b+}\rangle = U_x\Psi_{z+} = \big(\cos(\theta_{ab}/2) - i\sigma_x\sin(\theta_{ab}/2)\big)\Psi_{z+} = \begin{pmatrix} \cos(\theta_{ab}/2) \\ i\sin(\theta_{ab}/2) \end{pmatrix}\]
+
+\[\text{or,}\quad |\Psi_{b+}\rangle = \cos\theta_{ab}\,|+\rangle + i\sin\theta_{ab}\,|-\rangle\]
+
+The component of the Pauli Spin vector matrix along axis \(b\) is simply;
+
+\[\sigma_b = \sigma\cdot b = \sigma_z\cos\theta_{ab} - \sigma_y\sin\theta_{ab}.\]
+
+To assure ourselves that \(|\Psi_{b+}\rangle\) is indeed an eigenvector of \(\sigma_b\) with eigen-value +1, we operate on the eigenvector with \(\sigma_b\).
+
+\[\sigma_b|\Psi_{b+}\rangle = \begin{pmatrix} \cos\theta_{ab} & -i\sin\theta_{ab} \\ i\sin\theta_{ab} & -\cos\theta_{ab} \end{pmatrix}\begin{pmatrix} \cos(\theta_{ab}/2) \\ \sin(\theta_{ab}/2) \end{pmatrix} = \begin{pmatrix} \cos(\theta_{ab}/2) \\ \sin(\theta_{ab}/2) \end{pmatrix}\]
+
+And we see that \(|\Psi_{b+}\rangle\) does indeed represent a state in which the spin measured along the b axis will be \(+h/2\).
+
+Bell's theorem deals with two interacting spin 1/2 particles, so we now extend what we know about single particles to the case of two particles. The spin operators belonging to different particles commute, and the total spin operator for the system, \(s\), is the sum of the individual operators for the two particles:
+
+\[s = s(1) + s(2)\]
+
+We can divide the observables into two sets of completely commuting observables. From these two sets we are able to construct two different representations. The two sets are;
+
+{[}p.~10{]}
+
+\[\text{set } A\text{:}\ \ s(1)^2,\ s_z(1),\ s(2)^2,\ s_z(2) \qquad\qquad \text{set } B\text{:}\ \ s^2,\ s_z,\ s(1)^2,\ s(2)^2\]
+
+A complete set of eigenstates for the set \(A\), containing the observables \(s_z(1)\) and \(s_z(2)\), is \(|m_1,m_2\rangle\) with eigenvalues \(m_{1,2}h/2\) and \(m_{1,2} = \pm 1\). We can represent these states with the following notation;
+
+\[|+\,+\rangle\quad |+\,-\rangle\quad |+\,-\rangle\quad |-\,-\rangle\]
+
+A complete set of eigenstates of set \(B\) can be represented by;
+
+\[|s, m\rangle,\quad \text{where } -s \le m \le -s\]
+
+Because of completeness, we can write each of the eigenstates of set B as a linear combination of the eigenstates of set A:
+
+\[|s, m\rangle = \sum |m_1,m_2\rangle\langle m_1,m_2|s, m\rangle\]
+
+In this thought experiment, we concern ourselves with two interacting particles such that they are in an eigenstate of total angular momentum with \(s = 0\). An intuitive way to get this state, \(|s{=}0,m{=}0\rangle\) is to begin with \(|s{=}1,m{=}1\rangle = |+\,+\rangle\), and operate on it with the lowering operator \(s_- = s_-(1) + s_-(2)\). We then get;
+
+\[|s{=}1,m{=}0\rangle = \big(s_-(1)+s_-(2)\big)|m{=}+,m{=}+\rangle = (1/\sqrt{2})\big(|+\,-\rangle + |-\,+\rangle\big)\]
+
+We know that the state we are seeking, \(|s{=}0,m{=}0\rangle\), is orthogonal to \(|s{=}1,m{=}0\rangle\), which means that the inner product must be zero. For this reason, we consider the state;
+
+\[|\Psi\rangle = (1/\sqrt{2})\big(|+\,-\rangle - |-\,+\rangle\big) = |s{=}0,m{=}0\rangle\]
+
+We can ascertain that this is indeed an eigenstate of total angular momentum with s equal to zero by operating on it with \(s_+\) and \(s_-\).
+
+{[}p.~11{]}
+
+\[s_+\big(|+\,-\rangle - |-\,+\rangle\big) = \big(|+\,+\rangle - |+\,+\rangle\big) = 0\ ;\qquad s_-\big(|+\,-\rangle - |-\,+\rangle\big) = \big(|-\,-\rangle - |-\,-\rangle\big) = 0\]
+
+And by the triangle rule we see that since \(m\) can neither be raised nor lowered, \(s\) must be equal to zero.
+
+The laws of quantum mechanics allow us to imagine the simultaneous measurements of one component of the spin of particle 1 and one component of the spin of particle 2, because the spin operators for the two particles commute. For particle 1, we choose to measure the spin along the \(a\) axis, which is oriented in the +z direction. For particle 2, we choose to measure the spin along the \(b\) axis, which is rotated by an angle \(\theta_{ab}\) with respect to the \(a\) axis (See Figure 2). We wish to compute the probabilities for possible results along these different axes, so we need the simultaneous eigenstates of \(s_z(1)\) and \(b\cdot s(2)\). Specifically, we wish to find the probability that the spin of particle 1 measured along axis \(a\) is +1/2 \emph{and} the spin of particle two measured along axis \(b\) is +1/2. We seek the eigenstate in which both single particle eigenstates have eigenvalues of \(+h/2\).
+
+Our plan is to start with the eigen-state in which both particles have a positive spin along the z axis, \(\Psi_{z++} = |m_1{=}+,m_2{=}+\rangle\), and rotate the state of the second particle by the angle \(\theta_{ab}\) so that it has a positive spin along the b axis. In this situation, the unitary rotation matrix operator only affects the second particle, so we write,
+
+\[|\phi\rangle = U_x(2)\Psi_{z++} = \big(\cos(\theta_{ab}/2) - i\sigma_x(2)\sin(\theta_{ab}/2)\big)|+\,+\rangle\]
+
+The calculations are analogous to the ones performed earlier for the single particle, and we get;
+
+\[|\phi\rangle = \cos\theta_{ab}\,|+\,+\rangle + i\sin\theta_{ab}\,|+\,-\rangle\]
+
+The quantum-mechanical probability amplitude for finding that the measurement of the spin of particle 1 along the \(a\) axis is \(+h/2\) \emph{and} finding that the measurement of the spin of particle 2 along the \(b\) axis is \(+h/2\) is just the inner product of the eigenstate \(|\phi\rangle\) with the singlet state \(|\Psi\rangle\). Because of orthogonality, all the terms go to zero except for \(\langle +\,-|i\sin\theta_{ab}|+\,-\rangle\), and we find;
+
+{[}p.~12{]}
+
+\[\langle\phi|\Psi\rangle = \langle +\,-|i\sin\theta_{ab}|+\,-\rangle\]
+
+\[\langle\phi|\Psi\rangle = i/\sqrt{2}\,(\sin\theta_{ab})\]
+
+And the probability is just the absolute value of the square of this amplitude, so,
+
+\[P_{++} = (1/2)\sin^2(\theta_{ab}/2) = P_{--}\]
+
+This is also the probability that the measured values of the spin components of the two particles will both be negative. These are the results obtained using pure quantum theory.
+
+\underline{Hidden Variable Probability}
+
+We now introduce the concept of the hidden variable. We represent the probability with which a specific combination of results occurs for the two particles as
+
+\[P = P\big(\,s_a(1),\ s_b(1),\ s_c(1);\ s_a(2),\ s_b(2),\ s_c(2)\,\big)\]
+
+We can consider the hidden variables to be pre-set in such a way that a measurement of a particular system would give us \((-\,+\,-\ ;\ +\,-\,+)\). By the laws of quantum mechanics, whenever particle 1 has a + component along a certain axis, particle 2 must have a − component along that same axis, and vice versa. This leaves us with eight symbols which have a non-zero probability.
+
+Let us examine a small thought experiment, in which we compare the theoretical predictions of quantum theory with that of the hidden variable theory. We have three pairs of detectors depicted in Figure 1. In the middle of the detectors, we have a source of strongly interacting particles which are in the singlet state. When they separate, they are still in the singlet state, and particle \textbf{1} interacts with a detector on the left, while particle \textbf{2} interacts with a detector on the right. In this way, we observe the correlations between measured spins. Detector \textbf{1a} is set up to count the number of times particle \textbf{1} passes through it with a positive spin, \(s_a = +h/2\). Detector \textbf{2b} is set up to register the number of times particle \textbf{2} passes through it with a positive component along the \(b\) axis, which we remember is rotated by an angle \(\theta_{ab}\) with respect to axis \(a\). We run this experiment and record the results for a large number of particles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth,height=\textheight]{fig1.png}
+\end{figure}
+
+{[}p.~14{]}
+
+\[\theta_{ab} = \theta_{bc} = \pi/3 \ \text{ and }\ \theta_{ac} = 2\pi/3,\ \text{then,}\]
+
+\[\sin^2(\pi/6) + \sin^2(\pi/6) \ge \sin^2(\pi/3)\]
+
+\[1/2 \ge 3/4\]
+
+And we see that there is a contradiction!
+
+\textbf{Curiosity}: So it seems that we must either abandon our view that there is an objective reality, or we must reject Einstein's postulate of locality\textsuperscript{(12,4)}! What should we do? This paradox is like a bolt from the blue\textsuperscript{(1)}!
+
+\textbf{Perseverance}: That is a debate which is continuing as we speak. Many people have different opinions as to what we should do. Some, like John Bell, are leaning a little towards the idea of giving up locality\textsuperscript{(3)};
+
+\begin{quote}
+``Well, you see, I don't really know. For me it's not something where I have a solution to sell! For me, it's a dilemma. I think it's a deep dilemma, and the resolution will not be trivial; it will require a substantial change in the way we look at things. But I would say that the cheapest resolution is something like going back to relativity as it was before Einstein, when people like Lorentz and Poincare thought there was an aether. . .''
+\end{quote}
+
+\textbf{Curiosity}: But what about the theory of relativity? We have a tremendous amount of experimental proof to support it. Doesn't this faster than light correlation violate relativity?
+
+\textbf{Perseverance}: Because no signal is being sent, I can't really say this correlation violates the laws of relativity, but it is interesting to note that Einstein based his locality assumption upon his theory of relativity\textsuperscript{(4)}. John Bell asserts that\textsuperscript{(3)},
+
+\begin{quote}
+``behind the apparent Lorentz invariance of the phenomena, there is a deeper level which is not Lorentz invariant. . . what is not sufficiently emphasized in textbooks, is that the pre-Einstein position of Lorentz and Poin-care, Lamor and Fitzgerald was perfectly coherent, and is not inconsistent with relativity theory. The idea that there is an aether, and these Fitzgerald contractions and Lamor dilations occur, and that as a result the instruments do not detect motion through the aether -- that is a perfectly coherent point of view.''
+\end{quote}
+
+{[}p.~15{]} \textbf{Curiosity}: Interesting! So there may be some type of aether after all! . . . How do others account for this correlation?
+
+\textbf{Perseverance}: In the 1950's David Bohm\textsuperscript{(4,3,1)} constructed a deterministic hidden variable model which exactly reproduced the predictions of quantum theory. Bohm and others have introduced varying versions of such concepts as the quantum potential, but I am not sure if anyone has successfully accounted for these faster than light influences, other than just saying that they exist. Perhaps that is all that one wishes to do. It is interesting to note the EPR argument was originally intended to characterize the short-comings of the orthodox Copenhagen interpretation of quantum theory, but one might say that it has become a message that an alternative theory describing reality would have to include faster than light influences\textsuperscript{(4)}. A new theory of physical reality will have to reside within a context in which faster than-light influences make sense.
+
+\begin{center}
+\textbf{III. Delayed Choice}
+\end{center}
+
+\textbf{Curiosity}: It seems the more I find out in this game, the less I know for sure. . . Another thing that is starting to bother me is that, we, the observer, seem to play a roll in the outcome of an observation depending upon what we choose to measure, or the questions we choose to ask. In Bell's thought experiment described above, my choice to measure a certain aspect of a particle seems to irreversibly effect what we can say about the other one. There seems to be something funny going on. . . Am I imagining all this?
+
+\textbf{Perseverance}: I don't think so. John Archibald Wheeler\textsuperscript{(1,2,11)}, who agrees with Bohr in rejecting the existence of atomic reality independent of man and his observations\textsuperscript{(11)}, has devised a ``delayed choice'' experiment in which the following becomes apparent,
+
+\begin{quote}
+``a choice made in the here and now has irretrievable consequences for what one has the right to say about what has \emph{already} happened in the very earliest days of the universe, long before there was any life on earth.''
+\end{quote}
+
+\textbf{Curiosity}: Are we once again encountering these mysterious actions at a distance? But now they span over time too?
+
+{[}p.~16{]} \textbf{Perseverance}: It would seem so. . . let us turn to Figure 2. A source S of extremely low intensity emits photons. This source is so low that we can assume it emits one photon at a time. There is a long interval between one photon and the next, and the light is incident upon a half-silvered mirror \(M_1\), and it is divided into two parts. The reflected part, denoted by \textbf{r}, is again reflected by a totally reflecting mirror \(A\) and sent towards the photo-multiplier \(P_2\). The transmitted part, denoted by \textbf{t}, is reflected by the fully reflecting mirror \(B\) and sent towards the photomultiplier \(P_1\). Now I ask you, suppose we run a photon through the experiment. Where would you expect to see it counted?
+
+\textbf{Curiosity}: Since the photon is a fundamental particle, and it cannot be split, and it would be counted by either \(P_2\), or \(P_1\).
+
+\textbf{Perseverance}: Correct. I assume your answer is the same as saying that you would expect a single photon would follow either path \textbf{r}\(A\)\textbf{r} or path \textbf{t}\(B\)\textbf{t}, but never both paths? Is it not?
+
+\textbf{Curiosity}: Yes, I believe it must follow one path or the other.
+
+\textbf{Perseverance}: Very well then, it does indeed seem that this demonstrates the corpuscular behavior of photons. However, suppose we introduce a second semi-transparent mirror \(M_2\), shown in Figure 2, into the experiment. We call the location of this mirror the delayed-choice region (DCR). Because of the different indices of refraction for glass and air, we know that we can choose the thickness of \(M_2\) in such a way that the superposition of the transmitted part of \(\mathbf{r}(r_t)\) and the reflected part of \(\mathbf{t}(t_r)\) generate destructive interference, or a wave of zero intensity. The exact thickness can be calculated as a function of the wavelength. This time, where do you suppose a photon will be detected?
+
+\textbf{Curiosity}: It seems to me that all the photons will be detected by \(\mathbf{P}_1\), for as you have demonstrated, \(\mathbf{P}_2\) receives only destructive interference. . .Wait, this is suggesting that a photon can be split! That it has wave-like properties! Can a single photon interfere with itself?
+
+\textbf{Perseverance}: From experiments conducted by Carrol Alley and his colleagues at the {[}p.~17{]} university of Maryland\textsuperscript{(3)}, it appears so. So once again, I ask you, which path did the photon follow?
+
+\textbf{Curiosity}: In order to interfere with itself, the photon must have traveled both paths, but then it cannot be an unsplittable, localized particle! So depending on whether or not we include \(M_2\) in the experiment, it seems that we can actually affect which path or paths the photon follows! We affect whether the photon behaves like a wave or like a particle!
+
+\textbf{Perseverance}: Yes indeed, now Wheeler has taken this a step further in the proposition of his Delayed Choice experiment. In this version, a second half-silvered mirror \(M_2\) can be inserted or excluded at the last instant, after the photon has already interacted with \(M_1\) and is propagating along path \textbf{r} and/or \textbf{t}. What do you suppose would happen if we inserted \(M_2\) at this last instant?
+
+\textbf{Curiosity}: I would have to say that the photon interferes with itself, but then are we not affecting what has happened in the past? We influence what the photon has done, after it has already supposedly done it! This would seem to contradict the familiar rules of causality!
+
+\textbf{Perseverance}: Yes it would, in some contexts of thinking, but Wheeler reminds us of Bohr's context\textsuperscript{(3)},
+
+\begin{quote}
+``In actuality, we have no contradiction. As Bohr said, we have no right to talk about what the photon is doing during its long travel from the point of entry -- from the first half-silvered mirror to the point of registration. After all, no elementary quantum phenomenon is a phenomenon until it is measured.''
+\end{quote}
+
+\textbf{Curiosity}: I hear what Bohr is saying, but all the same, there does seem to be some backwards causality. We, the observers, appear to affect the reality we observe, depending upon what we choose to measure! But here again I return to my original question. What makes us conscious observers?
+
+\textbf{Perseverance}: I hesitate to draw the line between the observer and the observed, because as Bohm points out\textsuperscript{(3)}, they are both made of the same substance. Some regard an observation as being the result of an irreversible act of amplification, such as a photon blackening a grain {[}p.~18{]} on photographic film. However, Wigner holds the view that the elementary quantum phenomenon process, such as a blackening of a grain, does not really happen unless it enters the consciousness of an observer. Wheeler also regards an irreversible amplification as being only half of the two stage observation process\textsuperscript{(3)}, but his view differs slightly from Wigner's. He explains\textsuperscript{(3)},
+
+\begin{quote}
+``Wigner speaks of the elementary quantum phenomenon as not really having happened unless it enters the consciousness of an observer. I would rather say that the phenomenon may have just happened but may not have been put to use. And it's not enough for just one observer to put it to use -- you need a community.''
+\end{quote}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth,height=\textheight]{fig3.png}
+\end{figure}
+
+\textbf{Curiosity}: Is there no objective reality? Does all reality arise from our observations?
+
+\textbf{Perseverance}: As I have already expressed, I am not sure what reality is, for it seems that it is many different things to many different people, all operating in different contexts. Even words such as ``objective'' and ``subjective'' used to describe reality can take on different meanings depending upon the immediate context in which they are used. On the matter of whether or not reality already exists independent of our observations, David Bohm says\textsuperscript{(3)},
+
+\begin{quote}
+``I've already put myself between Einstein and Bohr. I say there is an area where our observations do create reality, as in human relationships: when people become aware of each-other and communicate they create the reality of society. But I think that the universe as a whole does not depend on us to do that.''
+\end{quote}
+
+Here Bohm is speaking of ``our observations,'' in the context of human relationships. As human beings, we must communicate to survive, and it is useful to define concepts such as mind and observation. However, in the contemplation of existence itself, these concepts seem to evaporate. Bell\textsuperscript{(3)} tells us that,
+
+\begin{quote}
+``The problem of measurement and the observer is the problem of where the measurement begins and ends, and where the observer begins and ends. Consider my spectacles, for example: if I take them off now, how far away must I put them before they are part of the object rather than the observer? There are problems like this all the way from the retina through the optic nerve to the brain and so on. I think, that -- when you analyze this language that the physicists have fallen into, that physics is about the results of observations -- you find that on analysis it evaporates, and nothing very clear is being said.''
+\end{quote}
+
+\textbf{Curiosity}: Surely there must be a difference between the consciousness observer and the system being studied!
+
+\begin{center}
+{[}p.~19{]} \textbf{IV. Wigner's Friend:}
+\end{center}
+
+\textbf{Perseverance}: I want to say that there is, because I \emph{am} conscious, but there is the unavoidable dilemma of where to draw the line separating the observer and the observed. ``Wigner's Friend''\textsuperscript{(9,10)} is a good illustration of this dilemma. Suppose that Wigner's Friend, Mr.~Observer, can be put in a pure state, with quantum numbers \(A\) representing a state of readiness to observe the particle. The system, consisting of a spin 1/2 particle, can also be put in a pure state, with quantum number \(a\) representing the \(z\) component of the spin. We can then represent the state vector for the particle plus Mr.~Observer as:
+
+\[|\Psi\rangle = |A,a\rangle\]
+
+The expectation value of any function \(F\) of observables of Mr.~Observer is independent of the quantum numbers \(a\) of the system to be observed:
+
+\[\langle F\rangle = \langle A,a|F|A,a\rangle = \langle A,b|F|A,b\rangle\]
+
+At this point in time, because the expectation values of all functions \(F\) of the observer are independent of the quantum number \(a\) of the system, Mr.~Observer does not know what state the system is in.
+
+We now proceed to describe the time evolution via the Hamiltonian. Before Mr.~Observer ``looks'' at the particle, he and the particle are \emph{not} coupled. This means that the Hamiltonian is the sum of two terms, one consisting only of observables of Mr.~Observer, the other consisting only of observables of the system:
+
+\[H = H_{Mr} + H_s\]
+
+Observables for Mr.~Observer and the system commute, so we know \(H_{Mr}\) and \(H_s\) commute. The time translation operator, \(U = \exp(-iHt/h)\) can then be written as the product;
+
+\[U = U_{Mr}U_s;\quad \text{where } U_{Mr} = \exp(-iH_{Mr}t/h),\ \text{and}\ U_s = \exp(-iH_st/h)\]
+
+{[}p.~20{]} At a time \(t\) after the start of the experiment, before Mr.~Observer looks at the system, the state vector is \(U|A,a\rangle\), so the expectation value of the function F of Mr.~Observer is;
+
+\[\langle F\rangle_t = \langle A,a|U^\dagger F U|A,a\rangle = \langle A,a|U^\dagger_{Mr}FU_{Mr}|A,a\rangle\]
+
+The middle expression follows because \(U_s\) commutes with \(F\). The final expression is the expectation value of the function of observables for Mr.~Observer, and we remember that it is independent of \(a\). Therefore, the expectation value \(\langle F\rangle_t\) at time \(t\) of any function of Mr.~Observer is independent of \(a\). In this immediate situation, Mr.~Observer does not yet know the state of the system.
+
+Now let us suppose Mr.~Observer observes the system. The particle and Mr.~Observer become coupled, and the Hamiltonian is no longer a sum of separate functions of the observables of Mr.~Observer and the system. A correlation now develops between the particle and Mr.~Observer, and \(\langle F\rangle\) depends on \(a\). If we consider the Stern Gerlach experiment, we can visualize a situation in which an observation does not affect the state of the system, (see Figure 4). Suppose a particle entered the SG apparatus with spin down. If Mr.~Observer so happened to be observing the upper arm, he would see no particle and he could assume that a particle with spin down passed through the apparatus. Similarly, if the spin of the particle in the system were up, \(a = +\), and Mr.~Observer so happened to be observing the lower arm, he wouldn't see any particle, and he would be able to conclude that the spin was up, \(a = +\), at the end of his observation. Half the time Mr.~Observer chooses to observe the upper arm, and the rest of the time he chooses to observe the lower arm.
+
+Mr.~Observer walks away from the system, and the coupling is thereby terminated. Suppose the initial state of the system was an eigenstate of the spin operator \(s_z\) with eigenvalue \(+h/2\), and the initial state vector was \(|A,+\rangle\). The final state vector would be \(|A_u,+\rangle\), where \(A_u\) represents the state of Mr.~Observer after he has discovered that the spin is up. Similarly, if the initial spin were down, the initial state would be \(|A,-\rangle\) and the final state would be \(|A_d,-\rangle\), where \(A_d\) represents the state of the physicist on learning that the spin is down.
+
+Now suppose that the particle is initially in a state which consists of a linear combination of spin up and spin down,
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth,height=\textheight]{fig4.png}
+\end{figure}
+
+{[}p.~21{]}
+
+\[|\Psi_i\rangle = \alpha|A,+\rangle - \beta|A,-\rangle)\]
+
+We remember that Mr.~Observer is originally in the state \(A\), with no knowledge of the system. Mr.~Observer takes a look at the particle, and he then walks away from it at a time \(t_f\) later. What, I ask you, is the final state after the physicist and the particle have separated?
+
+\textbf{Curiosity}: Because of the linearity of Schrodinger's equation, I would have to say that the final state would be;
+
+\[|\Psi_f\rangle = U(t_f)|\Psi_i\rangle = \alpha|A_u,+\rangle - \beta|A_d,-\rangle)\]
+
+But wait! It appears that Mr.~Observer exists in a linear superposition of two states! If I were Mr.~Observer, I would most certainly know whether the spin is up or the spin is down! What is happening here?! When does an observation become an observation? When it enters the mind? Whose mind?
+
+\begin{center}
+\textbf{V. Conclusion:}
+\end{center}
+
+\textbf{Perseverance}: Very good question, but I am not sure how to answer it. John Bell\textsuperscript{(3)} expresses this dilemma well,
+
+\begin{quote}
+``I am a professional theoretical physicist and I would like to make a clean theory. And when I look at quantum mechanics, I see that it's a dirty theory. The formulations of quantum mechanics that you find in the books involve dividing the world into an observer and an observed, and you are not told where that division comes. . .You're not told about this division between the observer and the observed. What you learn in the course of your apprenticeship is that for practical purposes it does not matter where you put this division; that the ambiguity is at a level of precision far beyond human capability of testing. So you have a theory which is fundamentally ambiguous, but where the ambiguity involves decimal places remote from human abilities to test. . .''
+\end{quote}
+
+\textbf{Curiosity}: But is it not true that one might also say, in a Bohr's context, that quantum mechanics is an extremely good theory as far as predicting events goes?
+
+\underline{Additional References}
+
+J. F. Clauser and A. Shimony: \emph{Bell's Theorem: Experimental Tests and Implications}: Reports on Progress in Physics, Vol. 41, pp.~1881-1927
+
+B. d'Espgnat: \emph{The Quantum Theory and Reality}: Scientific American, Vol. 241, No.~11, pp.~128-66, 1979
+
+N. David Mermin: \emph{Is the Moon Really There When Nobody Looks?}: Physics today, Vol. 38, No.~4, p.~38.
+
+A. I. M. Rae, \underline{Quantum Physics: Illusion or Reality?}, (Cambridge University Press, 1986)
+
+M. Redhead: \underline{Incompleteness, Nonlocality, and Realism}: (Clarendon Press, Oxford, 1987)
+
+\hypertarget{the-mcgucken-principle-dxux2084dt-ic-reading-of-the-junior-papers-questions}{%
+\subsection*{The McGucken Principle dx₄/dt = ic Reading of the Junior Paper's Questions}\label{the-mcgucken-principle-dxux2084dt-ic-reading-of-the-junior-papers-questions}}
+\addcontentsline{toc}{subsection}{The McGucken Principle dx₄/dt = ic Reading of the Junior Paper's Questions}
+
+The McGucken Principle dx₄/dt = ic predicts that every quantum correlation traces to a common event, from whose apex the expansion of \(x_4\) carries the correlated particles on one McGucken Sphere, and that every measured event is oriented, definite, and irreversible {[}22{]}. Each question Curiosity asks in the junior paper {[}67{]} has its answer in this prediction.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Hidden variables {[}67, p.~6{]}: ``Do you believe hidden variables \emph{really} exist?'' The McGucken dx₄/dt = ic framework identifies the variable Einstein sought as \(x_4\) itself, a physical dimension expanding at \(c\) from every event (Q3) {[}3, 22{]}. The regress of laws beneath laws that Curiosity raises on the same page ends at the single physical equation dx₄/dt = ic.
+\item
+  Einstein's locality and faster-than-light influence {[}67, pp.~6, 14{]}: ``Suppose we adhere to Einstein's locality postulate, based on relativity, which asserts that there can be no influence that is propagated faster than light. Is there some type of resolution to this apparent paradox?'' and ``Doesn't this faster than light correlation violate relativity?'' By the McGucken Principle dx₄/dt = ic no influence propagates. Two photons emitted at a common event \(p\) each travel a null generator of \(\Sigma^+(p)\), each at absolute rest in \(x_4\) with zero accumulated \(x_4\)-advance from the one apex \(p\) (Q3, Q27, Q28). This is the McGucken Equivalence: ``Quantum Nonlocality is found in Relativity'' {[}7{]}.
+\item
+  Objective reality or locality {[}67, p.~14{]}: ``So it seems that we must either abandon our view that there is an objective reality, or we must reject Einstein's postulate of locality! What should we do?'' The junior paper's computation is correct: for the singlet, \(P_{++}(a,b) = \tfrac{1}{2}\sin^2(\theta_{ab}/2)\), and with \(\theta_{ab} = \theta_{bc} = \pi/3\), \(\theta_{ac} = 2\pi/3\) the local-hidden-variable inequality \(P_{++}(a,b) + P_{++}(b,c) \ge P_{++}(a,c)\) requires \(\tfrac{1}{8} + \tfrac{1}{8} \ge \tfrac{3}{8}\), which fails; Aspect, Dalibard, and Roger confirmed the quantum prediction {[}19{]}. The McGucken dx₄/dt = ic framework keeps objective reality, since the measured event is oriented, definite, and irreversible {[}22{]}, and keeps locality at the origin of every correlation, by McGucken's Law of Nonlocality: ``All quantum nonlocality begins in locality'' {[}62{]} (Q40).
+\item
+  Bell's deeper level {[}67, p.~14{]}: ``behind the apparent Lorentz invariance of the phenomena, there is a deeper level which is not Lorentz invariant'' {[}68{]}. The McGucken dx₄/dt = ic framework has a physically preferred frame, the frame of the isotropic cosmological expansion of \(x_4\), the cosmic microwave background frame (Corollary 1.9(iv)), and a physically preferred foliation in which the expansion rate \(ic\) is invariant (Q43) {[}5{]}; the laws remain covariant under the rotations of the \((x_1, x_4)\) plane (Theorem 2.1).
+\item
+  Perseverance's requirement {[}67, p.~15{]}: ``A new theory of physical reality will have to reside within a context in which faster than-light influences make sense.'' The McGucken Principle supplies the context as the McGucken Sphere, whose volume, every point of which is null-separated from one apex, defines the nonlocality (Definition 1.4); the correlations are the shared apex, and no influence travels.
+\item
+  Self-interference {[}67, p.~16{]}: ``Can a single photon interfere with itself?'' Yes: the McGucken Spheres from the two arms, \(M_1 \to A \to M_2\) and \(M_1 \to B \to M_2\), superpose at \(M_2\), and the registration probability carries the interference term of equation (18) (Q29).
+\item
+  Delayed choice {[}67, pp.~15, 17{]}: ``Are we once again encountering these mysterious actions at a distance? But now they span over time too?'' and ``are we not affecting what has happened in the past?'' The photon is at absolute rest in \(x_4\), with zero accumulated \(x_4\)-advance from its emission event to its registration (Q7). McGucken wrote of this case: ``that which is considered `the past,' in any quantum eraser or double slit experiment, may easily be considered the present'' {[}7{]}. The registration at \(P_1\) or \(P_2\) is the oriented, definite, irreversible event {[}22{]}.
+\item
+  The observer and Wigner's friend {[}67, pp.~17, 21{]}: ``What makes us conscious observers?'' and ``When does an observation become an observation? When it enters the mind? Whose mind?'' The McGucken dx₄/dt = ic framework places the observation at a physical event: the registration at which the quantum carried by \(x_4\)'s expansion is brought to rest at one location in the three spatial dimensions (Q29), oriented by \(+ic\), definite, and irreversible {[}22{]}. The division between observer and observed that Bell describes {[}67, p.~21{]} falls at that event.
+\item
+  Taylor's question {[}64{]}: the source of entanglement and the source of the quantum. The McGucken Sphere supplies both: its wavelength sets the action, \(\hbar = E_4\lambda_4/c\) (Definition 1.3) {[}9{]}, and its volume defines the nonlocality of entangled particles (Definition 1.4) {[}7, 62{]}.
+\end{enumerate}
+
+\hypertarget{the-mcgucken-principle-dxux2084dt-ic-and-the-mcgucken-proof}{%
+\section{\texorpdfstring{The McGucken Principle dx₄/dt = ic and the McGucken Proof}{The McGucken Principle dx₄/dt = ic and the McGucken Proof}}\label{the-mcgucken-principle-dxux2084dt-ic-and-the-mcgucken-proof}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\hypertarget{the-principle}{%
+\subsection{\texorpdfstring{The McGucken Principle}{The McGucken Principle}}\label{the-principle}}
+
+\textbf{Principle 1.1 (The McGucken Principle).} The fourth dimension \(x_4\) is a physical dimension, as real as \(x_1, x_2, x_3\), expanding at the velocity of light \(c\) from every spacetime event:
+
+\[\frac{dx_4}{dt} = ic. \tag{1}\]
+
+The factor \(i = \sqrt{-1}\) encodes perpendicularity: the expansion of \(x_4\) is orthogonal to the three spatial dimensions in every direction. Coordinate time \(t\) is the measure of \(x_4\)'s expansion and emerges from it; the framework has four dimensions, \(x_1, x_2, x_3, x_4\). Integration of (1) gives the coordinate relation
+
+\[x_4 = ict, \tag{2}\]
+
+the integrated coordinate form of the expansion that Einstein and Minkowski wrote {[}15, 34{]}. Every result below descends from the active expansion (1); the relation (2) is its integrated record.
+
+The McGucken Principle is obtained from empirical observation, physics, measurement, mathematics, logic and reason. Its empirical record is the spherically symmetric wavefront of light from every point it reaches (Huygens {[}37{]}), the interference of light (Young {[}80{]}), the electromagnetic wave character of light propagating at \(c\) (Maxwell {[}81{]}), the quantum of action \(h\) (Planck {[}82{]}) and the light quantum (Einstein {[}54{]}), the single-quantum double slit (Q29), and the nonlocal correlations of photon pairs (Aspect, Dalibard and Roger {[}19{]}). Wheeler's answer that a photon remains stationary in the fourth dimension and Peebles's answer that an emitted photon has an equal chance of being found anywhere on a spherically symmetric wavefront expanding at \(c\) (Introduction) are steps 4 and 6 of the McGucken Proof below.
+
+\textbf{Definition 1.2 (The McGucken Sphere).} Let \(p = (\mathbf{x}_p, t_p)\) be an event. The expansion of \(x_4\) at rate \(c\) from \(p\) sweeps out the future null cone
+
+\[\Sigma^+(p) = \{(\mathbf{x}, t) : |\mathbf{x} - \mathbf{x}_p| = c(t - t_p),\ t \ge t_p\}, \tag{3}\]
+
+with apex \(p\). Its fixed-\(t\) cross-section
+
+\[M^+_p(t) = \{\mathbf{x} : |\mathbf{x} - \mathbf{x}_p| = c(t - t_p)\} \tag{4}\]
+
+is the McGucken Sphere, a 2-sphere of spatial radius \(c(t - t_p)\). The vectors from the apex \(p\) to points of \(M^+_p(t)\) are null: spatial length \(c(t - t_p)\), zero spacetime length. The McGucken Sphere is the physical object; the null cone \(\Sigma^+(p)\) is what the McGucken Spheres sweep out, and the light cone, the Riemann sphere \(\mathbb{CP}^1\) of null directions, the Hopf fibration, and twistor space are mathematics descending from the McGucken Sphere {[}31, 32{]}.
+
+\textbf{Definition 1.3 (Wavelength and action).} The McGucken Sphere advances in wavelength steps \(\lambda_4\); \(c\) is the rate of the expansion and \(h = 2\pi\hbar\) is the action carried per step. With \(\lambda_4\) the Planck length \(\lambda_P = \sqrt{\hbar G/c^3}\) and \(E_4\) the Planck energy \(m_Pc^2 = \sqrt{\hbar c^5/G}\),
+
+\[\hbar = \frac{E_4\lambda_4}{c}, \tag{5}\]
+
+so that \(c\) and \(\hbar\) are the rate and the action of the single process (1) {[}9{]}. The wavelength \(\lambda_4 = \lambda_P\) is invariant under gravity {[}5{]}.
+
+\textbf{Definition 1.4 (Nonlocality of the McGucken Sphere's volume).} The volume enclosed by \(M^+_p(t)\), \(\tfrac{4}{3}\pi [c(t - t_p)]^3\), is the region over which the expansion of \(x_4\) from the single event \(p\) is distributed. Every point of \(M^+_p(t)\) is null-separated from the one apex \(p\). This is the sense in which the expansion ``distributes locality into nonlocality'' in the McGucken Proof below {[}20{]}.
+
+\hypertarget{the-mcgucken-proof}{%
+\subsection{\texorpdfstring{The McGucken Proof of the Fourth Dimension's Expansion at the Rate c}{The McGucken Proof of the Fourth Dimension's Expansion at the Rate c}}\label{the-mcgucken-proof}}
+
+The McGucken Proof of the fourth dimension's expansion {[}13, 20, 21{]}:
+
+\begin{quote}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  The magnitude of the velocity of every object through the four dimensions of spacetime is c.
+\item
+  The faster an object moves through the three spatial dimensions, the slower it moves through the fourth dimension.
+\item
+  As an object's velocity approaches c through the three spatial dimensions, its velocity through the fourth dimension must approach zero.
+\item
+  Ergo light remains stationary in the fourth dimension x₄.
+\item
+  Thus photons of light track and trace the movement and character of x₄.
+\item
+  As light is a spherically-symmetric, probabilistic wavefront expanding at c, x₄ expands at the rate of c in a spherically-symmetric manner, distributing locality into nonlocality. QED
+\end{enumerate}
+\end{quote}
+
+The velocity through the fourth dimension in the Proof is the Sphere-tangent velocity component \(v_{x_4}\) of Theorem 1.6, the standard time-dilation factor \(c\,d\tau/dt\), and light's stationarity in the fourth dimension is the photon's absolute rest in \(x_4\), \(v_{x_4} = 0\). The rate (1) holds at every event of the photon's worldline.
+
+\hypertarget{the-metric-the-budget-and-the-four-x_4-rate-quantities}{%
+\subsection{\texorpdfstring{The Minkowski Metric, the Four-Speed Budget and the Four x₄-Rate Quantities from dx₄/dt = ic}{The Minkowski Metric, the Four-Speed Budget and the Four x₄-Rate Quantities from dx₄/dt = ic}}\label{the-metric-the-budget-and-the-four-x_4-rate-quantities}}
+
+\textbf{Theorem 1.5 (The Minkowski metric from dx₄/dt = ic).} From (1), \(dx_4 = ic\,dt\) and \(dx_4^2 = -c^2 dt^2\). The line element of the four dimensions is
+
+\[ds^2 = dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2 = |d\mathbf{x}|^2 - c^2 dt^2. \tag{6}\]
+
+\emph{Proof.} Substitute \(dx_4 = ic\,dt\), the McGucken Principle (1) of Principle 1.1, into the four-dimensional Pythagorean sum of the four real dimensions \(x_1, x_2, x_3, x_4\). \(\square\)
+
+The minus sign in (6) is \(i^2 = -1\): the Lorentzian signature is a consequence of the perpendicularity encoded by \(i\) in (1).
+
+\textbf{Theorem 1.6 (The four-speed budget).} For a worldline with spatial speed \(v = |d\mathbf{x}/dt| < c\), define proper time by \(ds^2 = -c^2 d\tau^2\). Then
+
+\[d\tau = dt\sqrt{1 - v^2/c^2} = \frac{dt}{\gamma}, \qquad \gamma = \frac{1}{\sqrt{1 - v^2/c^2}}. \tag{7}\]
+
+Define the Sphere-tangent velocity component --- the standard time-dilation factor \(c\,d\tau/dt\) ---
+
+\[v_{x_4} \equiv c\,\frac{d\tau}{dt} = \sqrt{c^2 - v^2} = \frac{c}{\gamma}. \tag{8}\]
+
+Then
+
+\[v^2 + v_{x_4}^2 = c^2. \tag{9}\]
+
+\emph{Proof.} From (6) and \(ds^2 = -c^2d\tau^2\): \(c^2 d\tau^2 = c^2 dt^2 - |d\mathbf{x}|^2\). Divide by \(dt^2\): \(c^2 (d\tau/dt)^2 = c^2 - v^2\). The orientation \(+ic\) of (1) fixes the positive root, \(d\tau/dt = \sqrt{1 - v^2/c^2} > 0\), so that proper time advances with the expansion; this is (7), (8), and (9). \(\square\)
+
+Equation (9) is the first line of the McGucken Proof: every object's speed through the four dimensions is \(c\), divided between the spatial speed \(v\) and the share \(v_{x_4}\) of the expansion of \(x_4\).
+
+\textbf{Corollary 1.7 (The four-velocity norm).} With \(u_\mu = dx_\mu/d\tau\), \(\mu = 1, \dots, 4\), one has \(u = \gamma(\mathbf{v}, ic)\) and
+
+\[\sum_{\mu=1}^{4} u_\mu u_\mu = \gamma^2 (v^2 - c^2) = -c^2. \tag{10}\]
+
+\emph{Proof.} The spatial components are \(dx_j/d\tau = (dx_j/dt)(dt/d\tau) = \gamma v_j\). The fourth component follows from the McGucken Principle (1) and Theorem 1.6 (built on (1)) by the chain rule, \(u_4 = (dx_4/dt)(dt/d\tau) = ic\gamma\). Then \(\sum_\mu u_\mu u_\mu = \gamma^2 v^2 + (ic\gamma)^2 = \gamma^2(v^2 - c^2) = -c^2\). \(\square\)
+
+The norm (10) carries the magnitude \(c\) only. The McGucken Principle (1) carries in addition the orientation \(+ic\) and the spherically symmetric McGucken Sphere from every event, with its \(SO(3)\) group action and invariant measure, from which the Born rule descends {[}59, Theorem 11{]}. The norm (10) is a consequence of (1) and is a strictly weaker statement.
+
+\textbf{Definition 1.8 (The four \(x_4\)-rate quantities).} The McGucken dx₄/dt = ic framework distinguishes four quantities {[}22{]}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The coordinate rate \(dx_4/dt = ic\) --- the McGucken Principle itself, the same at every event, on every worldline, at every gravitational potential.
+\item
+  The Sphere-tangent velocity component \(v_{x_4} = \sqrt{c^2 - v^2}\) --- the standard time-dilation factor \(c\,d\tau/dt = c/\gamma\) --- the worldline's share of the expansion, bounded in \([0, c]\).
+\item
+  The Lorentzian temporal component \(dx_4/d\tau = ic\gamma\), the fourth component of \(u_\mu\) --- a chain-rule consequence of (1) and (7), unbounded, undefined on null worldlines.
+\item
+  The accumulated \(x_4\)-advance \(X_4[\Gamma] = ic\,\tau[\Gamma]\) along a worldline \(\Gamma\) --- proper time up to the factor \(ic\) --- path-dependent, so that differential ageing is a difference of accumulated advances.
+\end{enumerate}
+
+For a photon the share \(v_{x_4}\) and the accumulated advance \(X_4\) are zero; the rate \(dx_4/dt = ic\) holds at every event of its worldline.
+
+\textbf{Corollary 1.9 (The four-fold ontology).} (i) Massive particle at spatial rest: \(v = 0\), \(v_{x_4} = c\), the full budget (9) into \(x_4\)-advance. (ii) Absolute rest in \(x_4\): the photon, \(v = c\), \(v_{x_4} = 0\). (iii) Absolute motion: the expansion of \(x_4\) at \(ic\) from every event. (iv) The cosmic microwave background frame: the isotropic cosmological expansion of \(x_4\) {[}30, 32{]}.
+
+\hypertarget{the-mcgucken-principle-dxux2084dt-ic-answers-to-the-57-questions}{%
+\section{\texorpdfstring{The McGucken Principle dx₄/dt = ic Answers to the 57 Questions}{The McGucken Principle dx₄/dt = ic Answers to the 57 Questions}}\label{the-mcgucken-principle-dxux2084dt-ic-answers-to-the-57-questions}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\hypertarget{q1.-why-time-why-times-arrows-and-asymmetries}{%
+\subsection{\texorpdfstring{Q1. Time as the Measure of the Expansion of x₄ and the Orientation +ic as the Source of Time's Arrows and Asymmetries}{Q1. Time as the Measure of the Expansion of x₄ and the Orientation +ic as the Source of Time's Arrows and Asymmetries}}\label{q1.-why-time-why-times-arrows-and-asymmetries}}
+
+\emph{Why time? Why time's arrows and asymmetries?}
+
+
+The McGucken Principle dx₄/dt = ic states that \(x_4\) expands relative to the three spatial dimensions at rate \(c\); time \(t\) is the measure of that expansion and emerges from it. Einstein's 1912 manuscript on special relativity writes the fourth coordinate as \(x_4 = ict\) {[}34{]}: the fourth dimension is \(ict\), an entity distinct from \(t\) by the factor \(ic\), and \(t\) is the parameter of its growth (Principle 1.1).
+
+The arrows of time --- thermodynamic, radiative, causal, cosmological, and psychological --- derive from the single fact that \(x_4\) expands in one orientation, \(+ic\), at rate \(c\) (Q33). Time flows because \(x_4\) expands. The flow of time is the advance of the McGucken Spheres \(M^+_p(t)\) from every event \(p\), sweeping out the future null cones \(\Sigma^+(p)\) {[}22{]}.
+
+\hypertarget{q2.-why-relativity-what-deeper-physical-reality-underlies-it}{%
+\subsection{\texorpdfstring{Q2. Special Relativity and the Lorentz Transformations as Theorems of the Metric Generated by dx₄/dt = ic}{Q2. Special Relativity and the Lorentz Transformations as Theorems of the Metric Generated by dx₄/dt = ic}}\label{q2.-why-relativity-what-deeper-physical-reality-underlies-it}}
+
+\emph{Why relativity? What deeper physical reality underlies it?}
+
+
+The McGucken Principle dx₄/dt = ic gives \(x_4 = ict\) and the metric (6). Weyl's \emph{Space--Time--Matter} develops relativity from this metric form {[}17{]}. Einstein's two postulates of 1905 {[}14{]} --- the principle of relativity and the invariance of \(c\) --- follow from (6) as theorems:
+
+\textbf{Theorem 2.1 (Lorentz transformations as rotations in the \((x_1, x_4)\) plane).} The linear transformations preserving \(\sum_{\mu=1}^4 dx_\mu^2\) include the rotations
+
+\[x_1' = x_1\cos\theta + x_4\sin\theta, \qquad x_4' = -x_1\sin\theta + x_4\cos\theta, \tag{11}\]
+
+and with \(\cos\theta = \gamma\), \(\sin\theta = i\beta\gamma\), \(\beta = v/c\), these are the Lorentz transformations
+
+\[x_1' = \gamma(x_1 - vt), \qquad t' = \gamma\left(t - \frac{v x_1}{c^2}\right). \tag{12}\]
+
+\emph{Proof.} Rotations preserve the sum of squares. The choice satisfies \(\cos^2\theta + \sin^2\theta = \gamma^2(1 - \beta^2) = 1\). Substituting \(x_4 = ict\), the integrated form (2) of the McGucken Principle (1), into (11): \(x_1' = \gamma x_1 + i\beta\gamma \cdot ict = \gamma(x_1 - \beta ct)\), and \(ict' = -i\beta\gamma x_1 + \gamma\, ict\), so \(t' = \gamma(t - \beta x_1/c)\), which is (12). \(\square\)
+
+Because the transformations between inertial frames are rotations of the four dimensions, the laws written as relations among the \(x_\mu\) take the same form in every inertial frame (the principle of relativity), and the null interval \(ds^2 = 0\), \(|d\mathbf{x}| = c\,dt\), is preserved by every such rotation (the invariance of \(c\)). The McGucken Principle replaces the two postulates with one physical fact {[}20, 21{]}.
+
+\hypertarget{q3.-why-quantum-entanglement-and-nonlocality}{%
+\subsection{\texorpdfstring{Q3. Quantum Entanglement and Nonlocality as the Distribution of the Expansion of x₄ from One Event over the McGucken Sphere}{Q3. Quantum Entanglement and Nonlocality as the Distribution of the Expansion of x₄ from One Event over the McGucken Sphere}}\label{q3.-why-quantum-entanglement-and-nonlocality}}
+
+\emph{Why quantum entanglement and nonlocality?}
+
+
+The McGucken Principle dx₄/dt = ic distributes the expansion from a single event \(p\) over the whole McGucken Sphere \(M^+_p(t)\) and the volume it encloses (Definition 1.4). Bell's theorem {[}16{]} establishes that no local hidden-variable theory in three-dimensional space reproduces the quantum correlations, and the experiments of Aspect, Dalibard, and Roger {[}19{]} confirm the quantum predictions for the Einstein--Podolsky--Rosen correlations {[}45{]}. The McGucken dx₄/dt = ic framework identifies the variable Einstein sought as \(x_4\) itself {[}3, 22{]}.
+
+For a photon \(v = c\), so \(d\tau = 0\) along its worldline and its accumulated \(x_4\)-advance \(X_4 = ic\tau\) is zero from emission to absorption (Definition 1.8). Two photons emitted at a common event \(p\) each travel along a null generator of \(\Sigma^+(p)\); each is null-separated from \(p\), \(ds^2 = 0\), and each has zero accumulated advance from \(p\), whatever their spatial separation. (The interval between the two photons at a common time \(t\) is spacelike, \((2c(t - t_p))^2\) for back-to-back emission; the null relation is between each photon and the shared apex \(p\).) The McGucken Equivalence of quantum nonlocality and relativity {[}7{]}: ``Quantum Nonlocality is found in Relativity. (Longer version: Quantum Nonlocality and thus Entanglement are found in Relativity's Time Dilation and Length Contraction.)'' In the photon's limit of time dilation and length contraction, the interval of time and the distance between any two points go to zero {[}7{]}; quantum nonlocality is the three-dimensional shadow of this four-dimensional \(x_4\)-coincidence {[}3, 22{]}. The two photons share one apex and one zero accumulated advance; their spatial separation is real, and no signal passes between them.
+
+\hypertarget{q4.-why-is-lights-velocity-a-constant-c}{%
+\subsection{\texorpdfstring{Q4. The Constancy of the Velocity of Light as the Expansion Rate c of x₄ and the Four-Speed Budget}{Q4. The Constancy of the Velocity of Light as the Expansion Rate c of x₄ and the Four-Speed Budget}}\label{q4.-why-is-lights-velocity-a-constant-c}}
+
+\emph{Why is light's velocity a constant c?}
+
+
+The McGucken Principle dx₄/dt = ic sets the rate of \(x_4\)'s expansion at \(c\), and Theorem 1.6 divides every object's four-speed \(c\) between spatial motion and the share of the expansion: \(v^2 + v_{x_4}^2 = c^2\), equation (9). The speed of light is the budget of a four-dimensional geometry whose fourth axis advances at rate \(c\). A spatial speed exceeding \(c\) would make a leg of the Pythagorean relation (9) longer than its hypotenuse. The constancy of \(c\) is the Pythagorean theorem in four dimensions applied to the expansion (1); the norm (10) is its four-vector restatement and carries the magnitude only (Corollary 1.7).
+
+\hypertarget{q5-q55.-why-is-c-independent-of-the-source-and-the-observer}{%
+\subsection{\texorpdfstring{Q5, Q55. The Independence of c from Source and Observer from the Photon's Absolute Rest in x₄}{Q5, Q55. The Independence of c from Source and Observer from the Photon's Absolute Rest in x₄}}\label{q5-q55.-why-is-c-independent-of-the-source-and-the-observer}}
+
+\emph{Why is c independent of the source and the observer?}
+
+
+The McGucken Principle dx₄/dt = ic places the photon at absolute rest in \(x_4\), \(v_{x_4} = 0\) (Corollary 1.9): photons are matter fully rotated into the expanding fourth dimension, surfing \(x_4\)'s expansion {[}20{]}. With \(v_{x_4} = 0\), equation (9) gives the photon's spatial speed \(v = c\), fixed by the expansion rate in (1) and independent of the motion of the source. Different inertial frames are different orientations in the \((x_1, x_4)\) plane (Theorem 2.1); a rotation preserves the null interval \(ds^2 = 0\), so every observer measures the photon's spatial speed as \(c\).
+
+\hypertarget{q6.-why-can-nothing-travel-faster-than-c}{%
+\subsection{\texorpdfstring{Q6. The Limit v ≤ c from the Reality of the Time-Dilation Factor c dτ/dt in the Four-Speed Budget}{Q6. The Limit v ≤ c from the Reality of the Time-Dilation Factor c dτ/dt in the Four-Speed Budget}}\label{q6.-why-can-nothing-travel-faster-than-c}}
+
+\emph{Why can nothing travel faster than c?}
+
+
+The McGucken Principle dx₄/dt = ic gives the budget (9). For \(v > c\), \(v_{x_4}^2 = c^2 - v^2 < 0\), and the Sphere-tangent velocity component \(v_{x_4}\) --- the standard time-dilation factor \(c\,d\tau/dt\) --- would be a non-real number, so \(d\tau/dt\) would be non-real. A real worldline in the four real dimensions has real \(d\tau/dt\); hence \(v \le c\), with equality for the photon.
+
+\hypertarget{q7.-why-does-a-photon-not-age}{%
+\subsection{\texorpdfstring{Q7. The Photon's Zero Proper Time from Its Absolute Rest in x₄}{Q7. The Photon's Zero Proper Time from Its Absolute Rest in x₄}}\label{q7.-why-does-a-photon-not-age}}
+
+\emph{Why does a photon not age?}
+
+
+The McGucken Principle dx₄/dt = ic with \(v = c\) substituted directly into \(v_{x_4} = \sqrt{c^2 - v^2}\) of (8) gives \(v_{x_4} = 0\), and \(d\tau = 0\) along the null worldline: the photon is at absolute rest in \(x_4\). Its accumulated \(x_4\)-advance \(X_4 = ic\tau\) --- proper time up to the factor \(ic\) --- is zero from emission to absorption, while the rate \(dx_4/dt = ic\) holds at every event on its worldline. Ageing is accumulated advance through \(x_4\); the photon's accumulated advance is zero, so the photon does not age.
+
+\hypertarget{q8.-why-does-a-photons-wavefront-define-simultaneity}{%
+\subsection{\texorpdfstring{Q8. The Photon's Wavefront as the McGucken Sphere and the Surface of Simultaneity of the Expansion of x₄ from the Emission Event}{Q8. The Photon's Wavefront as the McGucken Sphere and the Surface of Simultaneity of the Expansion of x₄ from the Emission Event}}\label{q8.-why-does-a-photons-wavefront-define-simultaneity}}
+
+\emph{Why does a photon's wavefront define simultaneity?}
+
+
+The McGucken Principle dx₄/dt = ic makes the photon's spherically expanding wavefront from an emission event \(p\) the McGucken Sphere \(M^+_p(t)\). Every point of the wavefront is null-separated from \(p\), and the photon is at zero accumulated advance \(X_4 = 0\) at every point of it. The wavefront is the locus that the expansion of \(x_4\) from \(p\) has reached at time \(t\); in this sense it is the surface of simultaneity of \(x_4\)'s expansion from \(p\) {[}21{]}.
+
+\hypertarget{q9.-why-e-mcuxb2-why-are-energy-and-mass-equivalent}{%
+\subsection{\texorpdfstring{Q9. The Energy–Momentum Relation and E = mc² from the Advance of a Body at Spatial Rest through x₄}{Q9. The Energy–Momentum Relation and E = mc² from the Advance of a Body at Spatial Rest through x₄}}\label{q9.-why-e-mcuxb2-why-are-energy-and-mass-equivalent}}
+
+\emph{Why E = mc²? Why are energy and mass equivalent?}
+
+
+The McGucken Principle dx₄/dt = ic assigns to a massive body at spatial rest the full share \(v_{x_4} = c\) of the expansion (Corollary 1.9). Rest energy is the energy of this advance along \(x_4\).
+
+\textbf{Theorem 2.2 (Energy--momentum relation).} Define the four-momentum \(p_\mu = m u_\mu = (\gamma m\mathbf{v},\ i\gamma mc)\). With \(E \equiv \gamma mc^2\), \(p_4 = iE/c\) and
+
+\[\sum_{\mu=1}^4 p_\mu p_\mu = -m^2c^2 \quad\Longrightarrow\quad E^2 = |\mathbf{p}|^2c^2 + m^2c^4. \tag{13}\]
+
+At rest, \(\mathbf{p} = 0\) and \(E = mc^2\) {[}35{]}.
+
+\emph{Proof.} The fourth component is \(p_4 = m\,dx_4/d\tau = m(dx_4/dt)(dt/d\tau) = i\gamma mc\) by the McGucken Principle (1) and Corollary 1.7 (built on (1)), so \(p_4 = iE/c\). Multiply (10) by \(m^2\); \(|\mathbf{p}|^2 + (iE/c)^2 = -m^2c^2\) rearranges to (13). \(\square\)
+
+One kilogram at rest on a desktop carries \(E = (1\ \mathrm{kg})(2.998\times 10^{8}\ \mathrm{m/s})^2 = 8.99\times 10^{16}\) J: although stationary in space, it advances through the expanding fourth dimension with share \(c\). The factor \(c^2\) is the square of the invariant four-speed. When matter converts to photons, the budget (9) is redirected from \(x_4\)-advance into spatial motion: the massive body's share \(v_{x_4} = c\) becomes the photon's spatial speed \(c\) with \(v_{x_4} = 0\).
+
+\hypertarget{q10-q34-q52.-why-does-entropy-increase-why-do-all-arrows-point-toward-dissipation}{%
+\subsection{\texorpdfstring{Q10, Q34, Q52. The Increase of Entropy from Isotropic Displacements Generated by the Spherically Symmetric Expansion of x₄}{Q10, Q34, Q52. The Increase of Entropy from Isotropic Displacements Generated by the Spherically Symmetric Expansion of x₄}}\label{q10-q34-q52.-why-does-entropy-increase-why-do-all-arrows-point-toward-dissipation}}
+
+\emph{Why does entropy increase? Why do all arrows point toward dissipation?}
+
+
+The McGucken Principle dx₄/dt = ic states that \(x_4\) expands at rate \(c\) with exact spherical symmetry from every event. By the SO(3) symmetry of the McGucken Sphere (Definition 1.2) {[}6, 22, 28, 61{]} the spatial projection of each particle's \(x_4\)-driven displacement is isotropic: every direction on the 2-sphere is equally weighted. Iterated isotropic displacement is Brownian motion {[}36{]}, and its entropy production follows.
+
+\textbf{Proposition 2.3 (Gaussian entropy production).} Let a particle take \(n\) independent displacements of length \(\ell\), each direction distributed uniformly on \(S^2\), one per interval \(\Delta t\), so \(t = n\Delta t\). Then the mean displacement is zero, \(\langle |\Delta\mathbf{r}|^2\rangle = n\ell^2 = 6Dt\) with \(D = \ell^2/6\Delta t\), the distribution of \(\Delta\mathbf{r}\) tends to the Gaussian of variance \(2Dt\) per axis, and its Boltzmann--Gibbs entropy is
+
+\[S(t) = \frac{3}{2}k_B \ln(4\pi e D t), \qquad \frac{dS}{dt} = \frac{3k_B}{2t} > 0 \quad \text{for all } t > 0. \tag{14}\]
+
+\emph{Proof.} The uniform distribution on \(S^2\) is the SO(3)-invariant measure of the McGucken Sphere (Definition 1.2, built on (1)). Isotropy gives \(\langle \hat{\mathbf{n}}\rangle = 0\) and \(\langle \hat n_i \hat n_j\rangle = \delta_{ij}/3\); independence gives \(\langle |\Delta\mathbf{r}|^2\rangle = n\ell^2\) and variance \(n\ell^2/3 = 2Dt\) per axis. The central limit theorem gives the Gaussian limit. The differential entropy of a three-dimensional isotropic Gaussian of per-axis variance \(\sigma^2\) is \(\tfrac{3}{2}k_B\ln(2\pi e\sigma^2)\); with \(\sigma^2 = 2Dt\) this is (14). \(\square\)
+
+The increase (14) is a property of the probability distribution, the object to which the Boltzmann--Gibbs entropy applies; it holds at every \(t > 0\) without a statistical exception. McGucken's simulation {[}6{]} starts twenty particles evenly spaced on a circle, displaces each by a fixed step \(r\) in a uniformly random direction per unit time, and records the mean squared displacement rising over \(t = 1, 2, 3\) in each of five trials. The expected mean squared displacement grows by \(r^2\) at every step for every number of particles; a finite sample fluctuates about it, and over long runs (1000 trials of 200 steps) the sample mean squared displacement of twenty particles decreases on about one third of individual steps while its expectation rises linearly. The McGucken Principle derives the increase of the distribution's entropy from the orientation \(+ic\): entropy decrease of the distribution would require the McGucken Spheres to contract, the orientation \(-ic\), which the McGucken Principle excludes.
+
+Under the Wick rotation \(t = -i t_E\), the free Schrödinger equation \(i\hbar\,\partial_t\psi = -(\hbar^2/2m)\nabla^2\psi\) becomes the diffusion equation
+
+\[\frac{\partial \psi}{\partial t_E} = \frac{\hbar}{2m}\nabla^2\psi, \qquad D = \frac{\hbar}{2m}, \tag{15}\]
+
+and Feynman's path integral {[}43{]} becomes the Wiener integral over Brownian paths (Kac {[}57{]}, Wick {[}44{]}). The corpus reads quantum propagation and thermal diffusion as the same process --- the spherically symmetric expansion of \(x_4\) --- with the \(i\) of the Schrödinger equation the \(i\) of (1) (Theorem 2.7), so that Huygens' wavelets, Brownian motion, and Feynman path integrals are three descriptions of the McGucken Sphere {[}27, 28{]}.
+
+\hypertarget{q11.-why-do-physicists-say-time-is-the-fourth-dimension-when-einstein-said-xux2084-ict}{%
+\subsection{\texorpdfstring{Q11. The Distinction between the Fourth Dimension x₄ = ict and the Coordinate Time t}{Q11. The Distinction between the Fourth Dimension x₄ = ict and the Coordinate Time t}}\label{q11.-why-do-physicists-say-time-is-the-fourth-dimension-when-einstein-said-xux2084-ict}}
+
+\emph{Why do physicists say time is the fourth dimension, when Einstein said x₄ = ict?}
+
+
+The McGucken Principle dx₄/dt = ic distinguishes \(x_4\) from \(t\). Einstein's 1912 manuscript writes \(x_4 = ict\) and states: ``One has to keep in mind that the fourth coordinate u is always purely imaginary'' {[}34, 2{]}. Einstein's remark concerns the algebraic form of the coordinate label \(ict\). The dimension \(x_4\) itself is physical and real; the \(i\) encodes its perpendicularity to \(x_1, x_2, x_3\) (Principle 1.1). Later authors replaced \(x_4 = ict\) with a real time coordinate and an explicit signature \((-,+,+,+)\), which keeps the algebra of (6) and discards the physics carried by (1). The identification of \(x_4\) with \(t\) produced the frozen time of the block universe (Q37) and the time travel of closed timelike curves (Q36); with \(x_4\) and \(t\) distinguished, \(t\) is the emergent measure of \(x_4\)'s expansion {[}21, 1{]}.
+
+\hypertarget{q12q19.-why-the-dualities-massenergy-waveparticle-spacetime-why-does-matter-appear-as-energy-or-mass}{%
+\subsection{\texorpdfstring{Q12–Q19. The Dualities of Mass and Energy, Wave and Particle, and Space and Time as Divisions of the Four-Speed Budget between x₄ and the Three Spatial Dimensions}{Q12–Q19. The Dualities of Mass and Energy, Wave and Particle, and Space and Time as Divisions of the Four-Speed Budget between x₄ and the Three Spatial Dimensions}}\label{q12q19.-why-the-dualities-massenergy-waveparticle-spacetime-why-does-matter-appear-as-energy-or-mass}}
+
+\emph{Why the dualities? Mass/energy, wave/particle, space/time? Why does matter appear as energy or mass?}
+
+
+The McGucken Principle dx₄/dt = ic gives the budget (9), and each duality is a division of that budget between \(x_4\) and the three spatial dimensions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Mass and energy: rest mass is advance through \(x_4\); kinetic energy is motion through space. At \(v = 0\) the whole budget goes to \(x_4\), \(v_{x_4} = c\) (a stationary mass advances at \(c\) through \(x_4\)). At \(v = c\) the whole budget goes to space and the quantum is massless.
+\item
+  Wave and particle: matter exists partly in the expanding fourth dimension. Its \(x_4\) component spreads with the McGucken Sphere as a nonlocal, probabilistic wave; its spatial component registers as a local, definite particle (Q14, Q29).
+\item
+  Space and time: space is the three spatial dimensions; time emerges from \(x_4\)'s expansion (Q1).
+\end{enumerate}
+
+\hypertarget{q14-q15.-why-do-matter-and-energy-have-both-wave-and-particle-properties}{%
+\subsection{\texorpdfstring{Q14, Q15. Wave–Particle Duality as Nonlocal Propagation with the McGucken Sphere and Local Registration in the Three Spatial Dimensions}{Q14, Q15. Wave–Particle Duality as Nonlocal Propagation with the McGucken Sphere and Local Registration in the Three Spatial Dimensions}}\label{q14-q15.-why-do-matter-and-energy-have-both-wave-and-particle-properties}}
+
+\emph{Why do matter and energy have both wave and particle properties?}
+
+
+The McGucken Principle dx₄/dt = ic gives every massive body the share \(v_{x_4}\) of the expansion and every massless quantum absolute rest in \(x_4\). The component of a quantum carried by the expansion of \(x_4\) spreads with the McGucken Sphere: nonlocal and probabilistic, the wave. Its spatial registration is local and definite: the particle. Wave--particle duality is the duality between \(x_4\) and the three spatial dimensions {[}2, 13, 33{]}. The Born rule, which converts the wave into probabilities for particle registration, descends from the invariant \(SO(3)\) Haar measure on the McGucken Sphere {[}59, Theorem 11{]}.
+
+\hypertarget{q20-q46.-why-does-every-object-move-at-speed-c-through-spacetime}{%
+\subsection{\texorpdfstring{Q20, Q46. The Four-Speed c of Every Object through the Four Dimensions}{Q20, Q46. The Four-Speed c of Every Object through the Four Dimensions}}\label{q20-q46.-why-does-every-object-move-at-speed-c-through-spacetime}}
+
+\emph{Why does every object move at speed c through spacetime?}
+
+
+The McGucken Principle dx₄/dt = ic gives the budget (9): per unit coordinate time, every object's speed through the four dimensions is \(c\), divided between the spatial speed \(v\) and the share \(v_{x_4}\) of the expansion. The identity holds for every worldline, whatever forces act, the photon's included (\(v = c\), \(v_{x_4} = 0\)), because it follows from the line element (6) of four dimensions whose fourth advances at \(ic\). The norm (10) is the per-proper-time statement for massive worldlines: there \(|dx_4/d\tau| = c\gamma\) and \(|d\mathbf{x}/d\tau| = \gamma v\) each grow without bound, and their difference of squares is \(c^2\) (Appendix, A.4).
+
+\hypertarget{q21.-why-is-the-universe-expanding}{%
+\subsection{\texorpdfstring{Q21. The Cosmological Expansion as the Large-Scale Manifestation of the Expansion of x₄}{Q21. The Cosmological Expansion as the Large-Scale Manifestation of the Expansion of x₄}}\label{q21.-why-is-the-universe-expanding}}
+
+\emph{Why is the universe expanding?}
+
+
+The McGucken Principle dx₄/dt = ic expands \(x_4\) at every event, in every direction, at rate \(c\). The cosmological expansion is the large-scale collective manifestation of that advance: every object's motion through the four dimensions, governed by the budget (9), contributes to the universal tendency toward expansion. The universe expands because \(x_4\) expands {[}30, 32{]}.
+
+\hypertarget{q22-q23.-why-does-radiation-expand-outward-not-inward-why-retarded-waves-only}{%
+\subsection{\texorpdfstring{Q22, Q23. The Outward Propagation of Radiation and the Selection of the Retarded Green's Function by the Orientation +ic}{Q22, Q23. The Outward Propagation of Radiation and the Selection of the Retarded Green's Function by the Orientation +ic}}\label{q22-q23.-why-does-radiation-expand-outward-not-inward-why-retarded-waves-only}}
+
+\emph{Why does radiation expand outward, not inward? Why retarded waves only?}
+
+
+The McGucken Principle dx₄/dt = ic grows every McGucken Sphere outward from its apex.
+
+\textbf{Proposition 2.4 (Selection of the retarded solution).} The wave equation \(\nabla^2\psi - c^{-2}\partial_t^2\psi = -4\pi\,\delta^3(\mathbf{x} - \mathbf{x}')\delta(t - t')\) has the two Green's functions
+
+\[G_\pm(\mathbf{x}, t; \mathbf{x}', t') = \frac{\delta\!\left(t - t' \mp |\mathbf{x} - \mathbf{x}'|/c\right)}{|\mathbf{x} - \mathbf{x}'|}. \tag{16}\]
+
+\(G_+\) is supported on the future null cone \(\Sigma^+(p')\) of the source event \(p' = (\mathbf{x}', t')\), whose fixed-\(t\) cross-sections are the outgoing McGucken Spheres \(M^+_{p'}(t)\) of radius \(c(t - t')\). \(G_-\) is supported on the past null cone, a sphere converging on \(p'\). The orientation \(+ic\) realizes \(G_+\) and excludes \(G_-\).
+
+\emph{Proof.} Away from \(R = |\mathbf{x} - \mathbf{x}'| = 0\), \(f(t - t' \mp R/c)/R\) solves the homogeneous wave equation for every \(f\). Integrating \(G_\pm\) over \(t\) gives \(1/R\), whose gradient has flux \(-4\pi\) through every sphere about \(\mathbf{x}'\), so \(\nabla^2(1/R) = -4\pi\delta^3(\mathbf{x} - \mathbf{x}')\) and each \(G_\pm\) carries the source \(-4\pi\,\delta^3\delta\). The support of \(G_+\) is \(R = c(t - t')\), \(t \ge t'\): the McGucken Sphere \(M^+_{p'}(t)\) of Definition 1.2, whose radius grows as \(dR/dt = +c\), the orientation \(+ic\) of (1). The support of \(G_-\) is \(R = c(t' - t)\), \(t \le t'\), a sphere whose radius shrinks as \(dR/dt = -c\) toward \(p'\); that is the orientation \(-ic\), which (1) excludes. \(\square\)
+
+The radiative arrow and the thermodynamic arrow are the same orientation of the expansion seen in two domains {[}22, 61{]}. In the corpus two-atom double-slit analysis, the selection of the retarded solution is a theorem of \(+ic\) and the measured event is oriented, definite, and irreversible {[}22{]}.
+
+\hypertarget{q24.-why-does-entropy-imitate-radiations-expansion}{%
+\subsection{\texorpdfstring{Q24. The Common Origin of Radiative Expansion and Entropy Increase in the Spherically Symmetric Expansion of x₄}{Q24. The Common Origin of Radiative Expansion and Entropy Increase in the Spherically Symmetric Expansion of x₄}}\label{q24.-why-does-entropy-imitate-radiations-expansion}}
+
+\emph{Why does entropy imitate radiation's expansion?}
+
+
+The McGucken Principle dx₄/dt = ic drives both: radiation propagates on the McGucken Spheres (Proposition 2.4), and entropy increases through the isotropic displacements generated by the same spherically symmetric expansion (Proposition 2.3). The two coincide in symmetry (isotropy about the source point) and in orientation (\(+ic\)), because they are one process projected into two physical domains {[}6, 22{]}.
+
+\hypertarget{q25.-why-huygens-principle}{%
+\subsection{\texorpdfstring{Q25. Huygens' Principle from the Expansion of a McGucken Sphere from Every Event and the Retarded Green's Function}{Q25. Huygens' Principle from the Expansion of a McGucken Sphere from Every Event and the Retarded Green's Function}}\label{q25.-why-huygens-principle}}
+
+\emph{Why Huygens' Principle?}
+
+
+The McGucken Principle dx₄/dt = ic expands \(x_4\) as a McGucken Sphere from every event, so every point reached by a disturbance is itself an apex of new McGucken Spheres. This is Huygens' construction, with the McGucken Sphere as the secondary wavelet {[}4, 31{]}.
+
+\textbf{Theorem 2.5 (Huygens' principle from the retarded Green's function).} The solution of \(\nabla^2\psi - c^{-2}\partial_t^2\psi = -4\pi s(\mathbf{x}, t)\) with retarded boundary conditions is
+
+\[\psi(\mathbf{x}, t) = \int \frac{s\!\left(\mathbf{x}', t - |\mathbf{x} - \mathbf{x}'|/c\right)}{|\mathbf{x} - \mathbf{x}'|}\, d^3x', \tag{17}\]
+
+the superposition of the kernels \(G_+\) of (16), each supported exactly on the future null cone of its source point. In three spatial dimensions the support is sharp (Hadamard's strong Huygens principle {[}39{]}): the wavelet from a source event \(p'\) occupies the McGucken Sphere \(M^+_{p'}(t)\) and nothing inside it.
+
+\emph{Proof.} Equation (17) follows from (16) by superposition, \(\psi = \int G_+ s\, d^3x'\,dt'\), with the \(t'\) integral evaluated on the support of the delta function. Each kernel \(G_+\) is supported on the McGucken Sphere \(M^+_{p'}(t)\) of its source event by Proposition 2.4, which is built on Principle 1.1 and Definition 1.2. \(\square\)
+
+Huygens (written 1678, published 1690) postulated that each point of a wavefront acts as the source of a secondary spherical wavelet, the envelope of which is the later wavefront {[}37{]}. Kirchhoff (1883) derived an integral representation of a wave field from its values and normal derivatives on a closed surface, which gives Huygens' construction a mathematical form as a theorem of the wave equation {[}38{]}. Hadamard (1923) proved that the sharp support of the Green's function on the light cone holds in odd spatial dimensions three and higher {[}39{]}. McGucken differs from the prior art in providing a physical mechanism for Huygens' principle: \(x_4\)'s spherical expansion at \(c\) from every event. In the McGucken dx₄/dt = ic framework the secondary wavelet is the retarded Green's function, the retarded Green's function is supported on the null cone swept out by the McGucken Spheres, and the McGucken Sphere is \(x_4\)'s spherically symmetric expansion from each source point {[}4, 31{]}.
+
+\hypertarget{q26-q39.-why-spherically-expanding-wavefronts-at-c}{%
+\subsection{\texorpdfstring{Q26, Q39. Spherically Expanding Wavefronts at c as McGucken Spheres from the Emission Event}{Q26, Q39. Spherically Expanding Wavefronts at c as McGucken Spheres from the Emission Event}}\label{q26-q39.-why-spherically-expanding-wavefronts-at-c}}
+
+\emph{Why spherically-expanding wavefronts at c?}
+
+
+The McGucken Principle dx₄/dt = ic states that \(x_4\) expands spherically at rate \(c\) from every event. The photon is at absolute rest in \(x_4\) and is carried by the expansion, so its probabilistic wavefront is the McGucken Sphere \(M^+_p(t)\) from its emission event, of radius \(c(t - t_p)\) {[}20{]}.
+
+\hypertarget{q27-q28.-why-do-entangled-photons-remain-entangled-and-the-same-age-at-any-distance}{%
+\subsection{\texorpdfstring{Q27, Q28. The Persistent Correlation and Zero Proper Time of Entangled Photons on Null Generators from a Common Apex}{Q27, Q28. The Persistent Correlation and Zero Proper Time of Entangled Photons on Null Generators from a Common Apex}}\label{q27-q28.-why-do-entangled-photons-remain-entangled-and-the-same-age-at-any-distance}}
+
+\emph{Why do entangled photons remain entangled and the same age, at any distance?}
+
+
+The McGucken Principle dx₄/dt = ic places both photons at absolute rest in \(x_4\), \(v_{x_4} = 0\), so each has zero accumulated advance \(X_4 = ic\tau = 0\) --- zero proper time --- for as long as it propagates freely. They remain the same age (zero) and remain correlated because each stays on a null generator from the same apex \(p\), on the same McGucken Sphere \(M^+_p(t)\) {[}7, 31{]}.
+
+\hypertarget{q29.-why-does-the-double-slit-experiment-show-nonlocal-wave-properties}{%
+\subsection{\texorpdfstring{Q29. Double-Slit Interference from the Superposition of the McGucken Spheres of the Two Slits}{Q29. Double-Slit Interference from the Superposition of the McGucken Spheres of the Two Slits}}\label{q29.-why-does-the-double-slit-experiment-show-nonlocal-wave-properties}}
+
+\emph{Why does the double-slit experiment show nonlocal wave properties?}
+
+
+The McGucken Principle dx₄/dt = ic gives each slit, as a secondary source, its own McGucken Spheres. The amplitude at a screen point is \(\psi = \psi_1 + \psi_2\), and the registration probability is
+
+\[|\psi|^2 = |\psi_1|^2 + |\psi_2|^2 + 2\,\mathrm{Re}(\psi_1^*\psi_2), \tag{18}\]
+
+with fringe spacing \(\Delta y = \lambda L/d\) for slit separation \(d\) and screen distance \(L \gg d\). The interference term in (18) is the superposition of the McGucken Spheres from both slits. Registration at one point occurs on measurement, when the quantum carried by the expansion of \(x_4\) is brought to rest at one location in the three spatial dimensions; in the corpus two-atom analysis, that measured event is oriented, definite, and irreversible {[}22{]}.
+
+\hypertarget{q30.-why-is-wave-function-collapse-immediate}{%
+\subsection{\texorpdfstring{Q30. Wave-Function Collapse as Registration at One Point of a McGucken Sphere Null-Separated from a Single Apex}{Q30. Wave-Function Collapse as Registration at One Point of a McGucken Sphere Null-Separated from a Single Apex}}\label{q30.-why-is-wave-function-collapse-immediate}}
+
+\emph{Why is wave-function collapse immediate?}
+
+
+The McGucken Principle dx₄/dt = ic distributes the photon's expanding wavefront over three-dimensional space while every point of it remains null-separated from the single apex \(p\), with zero accumulated advance (Q8). The McGucken Principle dx₄/dt = ic derivation of collapse: registration at one point of \(M^+_p(t)\) selects one null generator from \(p\), and since all points of the McGucken Sphere share the one apex and the one zero accumulated advance, no signal crosses the McGucken Sphere {[}7, 22{]}.
+
+\hypertarget{q31.-why-does-length-contraction-accompany-motion}{%
+\subsection{\texorpdfstring{Q31. Length Contraction L = L₀/γ from Boosts as Rotations in the (x₁, x₄) Plane}{Q31. Length Contraction L = L₀/γ from Boosts as Rotations in the (x₁, x₄) Plane}}\label{q31.-why-does-length-contraction-accompany-motion}}
+
+\emph{Why does length contraction accompany motion?}
+
+
+The McGucken Principle dx₄/dt = ic makes a boost a rotation in the \((x_1, x_4)\) plane (Theorem 2.1). A rod of rest length \(L_0\) along \(x_1'\) has endpoint worldlines \(x_1' = 0\) and \(x_1' = L_0\). In the unprimed frame, at a single time \(t\), the first relation of (12) gives \(\Delta x_1' = \gamma\,\Delta x_1\), so
+
+\[L = \frac{L_0}{\gamma}. \tag{19}\]
+
+The contraction is the spatial projection of a four-dimensionally extended object rotated in the \((x_1, x_4)\) plane.
+
+\hypertarget{q32.-why-does-a-photon-trace-a-null-vector-a-path-of-zero-length-across-the-universe}{%
+\subsection{\texorpdfstring{Q32. The Photon's Null Worldline as a Generator of the Null Cone Swept Out by the McGucken Spheres}{Q32. The Photon's Null Worldline as a Generator of the Null Cone Swept Out by the McGucken Spheres}}\label{q32.-why-does-a-photon-trace-a-null-vector-a-path-of-zero-length-across-the-universe}}
+
+\emph{Why does a photon trace a null vector --- a path of zero length across the universe?}
+
+
+The McGucken Principle dx₄/dt = ic gives (6); for a photon \(|d\mathbf{x}| = c\,dt\), so \(ds^2 = c^2dt^2 - c^2dt^2 = 0\). The photon's spatial displacement equals the expansion of \(x_4\) over the same \(dt\): the photon is at absolute rest in \(x_4\) while \(x_4\) expands at \(ic\), and its worldline is a generator of the null cone \(\Sigma^+(p)\) from its emission event \(p\), along an apex-to-surface null vector of the McGucken Spheres.
+
+\hypertarget{q33-q50-q51.-why-does-times-arrow-point-in-a-definitive-direction-why-times-asymmetries}{%
+\subsection{\texorpdfstring{Q33, Q50, Q51. The Orientation +ic of the Expansion of x₄ as the Source of Time's Arrow and Time's Asymmetries}{Q33, Q50, Q51. The Orientation +ic of the Expansion of x₄ as the Source of Time's Arrow and Time's Asymmetries}}\label{q33-q50-q51.-why-does-times-arrow-point-in-a-definitive-direction-why-times-asymmetries}}
+
+\emph{Why does time's arrow point in a definitive direction? Why time's asymmetries?}
+
+
+The McGucken Principle dx₄/dt = ic fixes the orientation of the expansion as \(+ic\). The time-reversed equation \(dx_4/dt = -ic\) describes a contracting fourth dimension and is a different physical law; the McGucken Principle selects \(+ic\), and every McGucken Sphere grows, \(d\,\mathrm{radius}(M^+_p)/dt = +c\). The five arrows follow from this orientation {[}22, 28{]}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Thermodynamic arrow: the isotropic displacement generated by the spherically symmetric expansion produces Gaussian spreading with \(dS/dt = 3k_B/2t > 0\) for all \(t > 0\) (Q10, Proposition 2.3).
+\item
+  Radiative arrow: the expanding McGucken Sphere selects the retarded Green's function; the advanced solution corresponds to a converging McGucken Sphere, the orientation \(-ic\) (Q22, Proposition 2.4).
+\item
+  Causal arrow: influence from an event \(p\) is carried on and within the future null cone \(\Sigma^+(p)\) swept out by the McGucken Spheres from \(p\).
+\item
+  Cosmological arrow: the expansion of the universe is the large-scale manifestation of \(x_4\)'s advance (Q21).
+\item
+  Psychological arrow: a memory is a physical record formed by interactions arriving from the record-bearing system's past null cone, so records register the past and the future is unrecorded.
+\end{enumerate}
+
+\hypertarget{q35.-why-do-moving-clocks-run-slow}{%
+\subsection{\texorpdfstring{Q35. The Time Dilation of Moving Clocks from the Reduced Share of the Expansion of x₄}{Q35. The Time Dilation of Moving Clocks from the Reduced Share of the Expansion of x₄}}\label{q35.-why-do-moving-clocks-run-slow}}
+
+\emph{Why do moving clocks run slow?}
+
+
+The McGucken Principle dx₄/dt = ic gives the budget (9). A moving clock devotes part of its four-speed to spatial motion and has the share \(v_{x_4} = \sqrt{c^2 - v^2}\) of the expansion. The Lorentz factor is the ratio of the full four-speed to that share,
+
+\[\gamma = \frac{c}{v_{x_4}}, \qquad d\tau = \frac{dt}{\gamma}. \tag{20}\]
+
+The clock's tick is its accumulated advance through \(x_4\), \(dX_4 = ic\,d\tau\); spatial motion reduces the share \(v_{x_4}\) and slows that accumulation {[}10{]}.
+
+\hypertarget{q36.-why-is-time-travel-into-the-past-impossible}{%
+\subsection{\texorpdfstring{Q36. The Exclusion of Travel into the Past from the Orientation +ic and the McGucken-Invariance Lemma}{Q36. The Exclusion of Travel into the Past from the Orientation +ic and the McGucken-Invariance Lemma}}\label{q36.-why-is-time-travel-into-the-past-impossible}}
+
+\emph{Why is time travel into the past impossible?}
+
+
+The McGucken Principle dx₄/dt = ic holds with the orientation \(+ic\) at every event, and the McGucken-Invariance Lemma states that the rate \(ic\) is invariant under gravity: mass curves \(x_1, x_2, x_3\) and leaves the expansion of \(x_4\) unchanged {[}22, 60{]}. Travel into one's own past requires a closed worldline. Around any closed curve \(\oint dx_4 = ic\oint dt = 0\), so a closed worldline runs against the expansion, \(dt < 0\), on some segment, which is the orientation \(-ic\). With \(+ic\) at every event, no worldline runs against the expansion, and closed timelike worldlines are excluded. The traveler's accumulated advance \(X_4 = ic\tau\) increases along every timelike worldline; it records her ageing and returns her to no earlier event. General relativity, read without the McGucken Principle, has solutions containing closed timelike curves (Gödel {[}56{]}); the McGucken dx₄/dt = ic framework excludes them {[}22{]}, which is a sharper prediction than general relativity alone makes. The radiative statement of the same exclusion: no physical process makes a spherically symmetric wavefront converge spontaneously back to its source point, because a converging McGucken Sphere is the orientation \(-ic\) (Proposition 2.4).
+
+\hypertarget{q37-q38.-why-does-free-will-exist-why-is-time-not-frozen-why-is-the-block-universe-false}{%
+\subsection{\texorpdfstring{Q37, Q38. Free Will and the Falsity of the Block Universe from the Continuing Expansion of x₄}{Q37, Q38. Free Will and the Falsity of the Block Universe from the Continuing Expansion of x₄}}\label{q37-q38.-why-does-free-will-exist-why-is-time-not-frozen-why-is-the-block-universe-false}}
+
+\emph{Why does free will exist? Why is time not frozen --- why is the block universe false?}
+
+
+The block universe treats the four-dimensional manifold as given all at once, which identifies \(x_4\) with \(t\) and discards the rate (1). The McGucken Principle dx₄/dt = ic states that \(x_4\) advances: (1) is an equation of motion of the fourth dimension, and a static block has \(dx_4/dt\) undefined. In the McGucken dx₄/dt = ic framework the four-dimensional manifold is generated continuously by \(x_4\)'s forward expansion from every event, and each measured event is oriented, definite, and irreversible {[}22{]}. The future is being generated by the ongoing advance of \(x_4\); the McGucken dx₄/dt = ic framework establishes this open future as the physical condition for free will {[}2, 22{]}.
+
+\hypertarget{q40.-why-must-entangled-particles-first-share-a-common-origin}{%
+\subsection{\texorpdfstring{Q40. McGucken's Law of Nonlocality and the Common Origin of Entangled Particles at a Shared Apex}{Q40. McGucken's Law of Nonlocality and the Common Origin of Entangled Particles at a Shared Apex}}\label{q40.-why-must-entangled-particles-first-share-a-common-origin}}
+
+\emph{Why must entangled particles first share a common origin?}
+
+
+The McGucken Principle dx₄/dt = ic connects two events by a shared McGucken Sphere only when both lie on null generators from a common apex. McGucken's Law of Nonlocality, the McGucken Nonlocality Principle {[}62{]}: ``All quantum nonlocality begins in locality.'' The principle as stated in {[}62{]} provides that two distant particles become entangled only through direct local contact or through a third-party system of particles that itself originated in local contact {[}3, 22, 62{]}. In entanglement swapping {[}46, 47{]}, two photons that never interacted become entangled; each was emitted together with a partner at its own source event, and the two partners met in a joint Bell-state measurement, so the entangled pair is connected to common events through the sources and the measurement.
+
+\hypertarget{q40a.-why-can-entanglement-not-be-used-to-send-a-signal-the-mcgucken-no-signaling-theorem}{%
+\subsection{\texorpdfstring{Q40a. The McGucken No-Signaling Theorem: Probabilistic Registration on the Shared McGucken Sphere Carries No Signal}{Q40a. The McGucken No-Signaling Theorem: Probabilistic Registration on the Shared McGucken Sphere Carries No Signal}}\label{q40a.-why-can-entanglement-not-be-used-to-send-a-signal-the-mcgucken-no-signaling-theorem}}
+
+\emph{Why can entanglement not be used to send a signal?}
+
+
+The McGucken Principle dx₄/dt = ic gives the pair from a common apex \(p\) one shared McGucken Sphere, and the same McGucken Sphere supplies the probability measure at each detector. The correlation is carried by the joint distribution, and the probabilistic outcome at each detector hides it from any local observer: the nonlocality is real and carries no signal {[}22, Theorem 28.11{]}.
+
+The junior paper asks the question: ``But what about the theory of relativity? \ldots{} Doesn't this faster than light correlation violate relativity?'', and answers ``Because no signal is being sent, I can't really say this correlation violates the laws of relativity'' {[}67, p.~14{]}. Shimony called the coexistence of quantum nonlocality and relativistic no-signaling ``peaceful coexistence'' and left it unexplained {[}75{]}. In an October 2025 interview Al-Khalili states: ``The fact that I can't use it to send signals faster than light, tough luck on me. But maybe one day we'll find a way of doing it.'' In the same interview Jaimungal reports Maudlin's position that with genuine nonlocality and the block universe ``you could signal\ldots{} theoretically you can'' {[}22{]}. The theorem answers each of these.
+
+\textbf{Theorem 2.6 (The McGucken No-Signaling Theorem).} For a pair in the singlet state \(|\Psi\rangle = (|{+}{-}\rangle - |{-}{+}\rangle)/\sqrt{2}\) emitted from a common apex \(p\), with spin measured along \(a\) at detector A and along \(b\) at detector B, \(\theta_{ab}\) the angle between \(a\) and \(b\):
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  the joint probabilities are \[P_{++} = P_{--} = \tfrac{1}{2}\sin^2(\theta_{ab}/2), \qquad P_{+-} = P_{-+} = \tfrac{1}{2}\cos^2(\theta_{ab}/2),\] and the correlation \(E(a,b) = P_{++} + P_{--} - P_{+-} - P_{-+} = -\cos\theta_{ab}\) depends on both settings;
+\item
+  the marginal at A, \(P_A(+) = P_{++} + P_{+-} = \tfrac{1}{2}\), is independent of the setting \(b\), and likewise at B;
+\item
+  for any two-particle state \(\rho\), any projector \(\Pi_A\) at A, and any complete measurement \(\{M_k\}\), \(\sum_k M_k = I\), at B, the probability of \(\Pi_A\) is \(\sum_k \mathrm{Tr}[(\Pi_A \otimes M_k)\rho] = \mathrm{Tr}[\Pi_A\rho_A]\) with \(\rho_A = \mathrm{Tr}_B\,\rho\), independent of the choice of measurement at B.
+\end{enumerate}
+
+\emph{Proof.} (i) is the junior paper's result \(P_{++} = \tfrac{1}{2}\sin^2(\theta_{ab}/2) = P_{--}\) {[}67, p.~12{]}; the four probabilities sum to 1, which fixes \(P_{+-} + P_{-+} = \cos^2(\theta_{ab}/2)\), and the exchange symmetry of the singlet gives \(P_{+-} = P_{-+}\). Then \(E = \sin^2(\theta_{ab}/2) - \cos^2(\theta_{ab}/2) = -\cos\theta_{ab}\). (ii) \(\tfrac{1}{2}\sin^2(\theta_{ab}/2) + \tfrac{1}{2}\cos^2(\theta_{ab}/2) = \tfrac{1}{2}\). Equivalently, the reduced state of the singlet is \(\rho_A = \tfrac{1}{2}I\), the SO(3)-invariant state of the measure on the McGucken Sphere (Definition 1.2, built on (1)), so \(\mathrm{Tr}[\tfrac{1}{2}(I + \mathbf{n}\cdot\boldsymbol{\sigma})\rho_A] = \tfrac{1}{2}\) for every axis \(\mathbf{n}\). (iii) Linearity of the trace and \(\sum_k M_k = I\). \(\square\)
+
+The McGucken Principle dx₄/dt = ic reading. Both particles lie on null generators of the cone swept out by the McGucken Spheres from \(p\), with zero accumulated \(x_4\)-advance from \(p\) (Q3, Q27). The dependence of the joint distribution on both settings, (i), is the shared apex. The outcome at each detector is distributed by the Born rule, which descends from the SO(3) Haar measure of the McGucken Sphere {[}59, Theorem 11{]}; for the singlet, which is invariant under rotations, that measure gives probability \(\tfrac{1}{2}\) along every axis, (ii). The correlation lives in the joint distribution and the absence of a signal lives in the marginal, and both are read from the one measure on the one McGucken Sphere {[}22, Theorem 28.11{]}. A protocol that changed the marginal at A by a choice at B would have to change \(\rho_A\), which (iii) excludes for every state. The theorem is stronger than the no-signaling theorems of Eberhard and of Ghirardi, Rimini and Weber {[}76, 77{]}, which constrain the use of existing entanglement, in two respects: the Second McGucken Law of Nonlocality constrains its origin, since ``the sphere of potential entanglement emanating from any local event p grows at the velocity of light c'' {[}22, Theorem 28.5{]}, and the McGucken No-Signaling Theorem gives the reason for the constraint, the McGucken Sphere measure that carries the correlation. Within quantum mechanics, Al-Khalili's ``maybe one day'' is excluded by (iii), which holds for every state and every measurement at B. Maudlin's inference from a real nonlocal correlation to a possible signal is answered by (i) and (ii) together: the correlation is real and depends on both settings, and the marginal that a local observer can read depends on neither. The junior paper's alternatives, ``abandon our view that there is an objective reality, or \ldots{} reject Einstein's postulate of locality'' {[}67, p.~14{]}, are both avoided: the correlation is objective, it originates locally at \(p\), and no signal crosses a spacelike interval.
+
+\hypertarget{q41.-why-in-schruxf6dingers-equation-is-t-proportional-to-uxb2}{%
+\subsection{\texorpdfstring{Q41. The Klein–Gordon and Schrödinger Equations from dx₄/dt = ic}{Q41. The Klein–Gordon and Schrödinger Equations from dx₄/dt = ic}}\label{q41.-why-in-schruxf6dingers-equation-is-t-proportional-to-uxb2}}
+
+\emph{Why in Schrödinger's equation is ∂/∂t proportional to ∇²?}
+
+
+The McGucken Principle dx₄/dt = ic gives the four-momentum relation (13), and the Schrödinger equation follows by the chain: master equation (9)--(10) → four-momentum norm (13) → Klein--Gordon equation → non-relativistic limit → Schrödinger equation {[}4, 25, 59{]}.
+
+\textbf{Theorem 2.7 (Klein--Gordon and Schrödinger equations from dx₄/dt = ic).} With the operator correspondence \(p_\mu \to -i\hbar\,\partial/\partial x_\mu\) for \(\mu = 1, \dots, 4\), whose derivation from dx₄/dt = ic together with the canonical commutation relation and the Hilbert space is given in {[}25, 26{]}, the relation \(\sum_\mu p_\mu p_\mu = -m^2c^2\) becomes
+
+\[\sum_{\mu=1}^{4}\frac{\partial^2\phi}{\partial x_\mu^2} = \nabla^2\phi - \frac{1}{c^2}\frac{\partial^2\phi}{\partial t^2} = \frac{m^2c^2}{\hbar^2}\phi, \tag{21}\]
+
+the Klein--Gordon equation {[}42{]}. Writing \(\phi = e^{-imc^2t/\hbar}\psi\) and dropping \(\partial_t^2\psi\) against \((mc^2/\hbar)\partial_t\psi\) gives
+
+\[i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2\psi, \tag{22}\]
+
+and minimal coupling \(E \to E - V\) gives \(i\hbar\,\partial_t\psi = -(\hbar^2/2m)\nabla^2\psi + V\psi\) {[}41{]}.
+
+\emph{Proof.} Since \(x_4 = ict\), the integrated form (2) of the McGucken Principle (1), \(\partial/\partial x_4 = (1/ic)\,\partial/\partial t\) and \(\partial^2/\partial x_4^2 = -c^{-2}\partial^2/\partial t^2\), so \(\sum_\mu \partial_\mu\partial_\mu = \nabla^2 - c^{-2}\partial_t^2\); the substitution turns \(\sum_\mu p_\mu p_\mu = -m^2c^2\) into \(-\hbar^2(\nabla^2 - c^{-2}\partial_t^2)\phi = -m^2c^2\phi\), which is (21). The fourth component of the correspondence reads \(p_4 = iE/c \to -i\hbar\,(1/ic)\,\partial_t\), that is \(E \to i\hbar\,\partial_t\). For (22): \(\partial_t^2\phi = e^{-imc^2t/\hbar}\left(\partial_t^2\psi - 2i(mc^2/\hbar)\partial_t\psi - (m^2c^4/\hbar^2)\psi\right)\); the last term cancels the mass term of (21), and dropping \(\partial_t^2\psi\) in the non-relativistic regime leaves \(\nabla^2\psi + 2i(m/\hbar)\partial_t\psi = 0\), which is (22). \(\square\)
+
+The physical reading in the corpus {[}4{]}: a first derivative with respect to the expanding fourth dimension corresponds to a second derivative in space, because \(x_4\)'s expansion from every point is spherically symmetric and each increment of \(x_4\) corresponds to radial spreading in the three spatial dimensions. The factor \(i\) in \(i\hbar\,\partial_t\psi\) is the \(i\) of \(x_4 = ict\) carried through the chain: it enters through \(\partial/\partial x_4 = (1/ic)\partial_t\) in the proof of Theorem 2.7. The uncertainty principle is derived from dx₄/dt = ic in {[}11, 25{]}.
+
+\hypertarget{q42-q44.-why-is-a-photon-from-the-sun-redshifted-why-gravitational-redshift-and-blueshift}{%
+\subsection{\texorpdfstring{Q42, Q44. Gravitational Redshift and Blueshift from the Invariance of the Expansion of x₄ and Its Wavelength λ₄ under Gravity}{Q42, Q44. Gravitational Redshift and Blueshift from the Invariance of the Expansion of x₄ and Its Wavelength λ₄ under Gravity}}\label{q42-q44.-why-is-a-photon-from-the-sun-redshifted-why-gravitational-redshift-and-blueshift}}
+
+\emph{Why is a photon from the sun redshifted? Why gravitational redshift and blueshift?}
+
+
+The McGucken Principle dx₄/dt = ic is invariant under gravity: the McGucken-Invariance Lemma states that mass curves the three spatial dimensions and leaves the expansion of \(x_4\), and its wavelength \(\lambda_4\), unchanged {[}5, 60{]}. A photon carries the local geometry of the region where it was emitted. Near a mass \(M\), with Schwarzschild radius \(r_s = 2GM/c^2\), spatial rulers are stretched by the factor \(1/\sqrt{1 - r_s/r}\) relative to rulers far away. Measured against the far rulers, the photon from radius \(r\) arrives with frequency
+
+\[\frac{\nu_\infty}{\nu_r} = \sqrt{1 - \frac{r_s}{r}}, \qquad \frac{\Delta\nu}{\nu} \approx -\frac{GM}{rc^2} \quad (r \gg r_s), \tag{23}\]
+
+a redshift. A photon falling toward the mass is blueshifted by the inverse factor. Einstein predicted the effect in 1911 {[}55{]}; over the \(H = 22.5\) m tower at Harvard the predicted fractional shift is \(gH/c^2 = 2.46\times 10^{-15}\), and Pound and Rebka measured it in agreement with prediction to within ten percent {[}48{]}. Newton's law of universal gravitation is derived from dx₄/dt = ic in {[}8{]}. By the McGucken-Invariance Lemma the mechanism is an invariant \(x_4\) wave measured against variable spatial rulers {[}5{]}.
+
+\hypertarget{q43.-why-do-clocks-in-gravitational-fields-run-slow}{%
+\subsection{\texorpdfstring{Q43. Gravitational Time Dilation as Time's Response to Curved Space Measured against the Invariant Expansion of x₄}{Q43. Gravitational Time Dilation as Time's Response to Curved Space Measured against the Invariant Expansion of x₄}}\label{q43.-why-do-clocks-in-gravitational-fields-run-slow}}
+
+\emph{Why do clocks in gravitational fields run slow?}
+
+
+The McGucken Principle dx₄/dt = ic holds at every gravitational potential, and gravitational time dilation is time's response to curved space measured against the invariant expansion of \(x_4\) {[}5, 60{]}. For a light clock of coordinate mirror separation \(L\) at radius \(r\), the McGucken Principle dx₄/dt = ic gives {[}5{]} the tick period
+
+\[T' = \frac{2L}{c\sqrt{1 - r_s/r}} > T_{\mathrm{flat}} = \frac{2L}{c}, \tag{24}\]
+
+since the invariant expansion must traverse the stretched spatial interval. The ratio \(T_{\mathrm{flat}}/T' = \sqrt{1 - r_s/r}\) is the standard Schwarzschild relation \(d\tau = \sqrt{1 - r_s/r}\,dt\) between a static clock's proper time and the time of a distant observer. In the four rate quantities of Definition 1.8: the rate \(dx_4/dt = ic\) is the same at radius \(r\) as at infinity, and the static clock's share is \(v_{x_4}(r) = c\,d\tau/dt = c\sqrt{1 - r_s/r}\), which goes to zero at the horizon \(r = r_s\) while the expansion continues (Appendix, A.4). The Global Positioning System applies this correction: the gravitational term advances satellite clocks by \(+45.7\) μs per day relative to ground clocks, and without the correction positioning errors accumulate at about 10 km per day {[}5, 49{]}.
+
+\hypertarget{q45.-why-the-conservation-laws}{%
+\subsection{\texorpdfstring{Q45. The Principle of Least Action and the Conservation Laws from the Accumulated Advance along a Worldline}{Q45. The Principle of Least Action and the Conservation Laws from the Accumulated Advance along a Worldline}}\label{q45.-why-the-conservation-laws}}
+
+\emph{Why the conservation laws?}
+
+
+The McGucken Principle dx₄/dt = ic gives the action of a free particle as the accumulated advance along its worldline. The principle of least action is the non-relativistic form of geodesic motion in a spacetime whose fourth axis advances at \(ic\):
+
+\[S = -mc^2\int d\tau = -mc^2\int\sqrt{1 - v^2/c^2}\;dt, \qquad L \approx -mc^2 + \tfrac{1}{2}mv^2 - V \quad (v \ll c). \tag{25}\]
+
+Variation with fixed endpoints gives the geodesic equation; in the limit \(v \ll c\) with a potential \(V\), the Euler--Lagrange equation of (25) is \(m\ddot{\mathbf{x}} = -\nabla V\), Newton's second law {[}4, 23{]}.
+
+Noether's theorem {[}40{]} assigns a conserved quantity to each continuous symmetry of the action. The McGucken Principle dx₄/dt = ic derives each symmetry from the expansion (1) {[}4, 22, 29{]}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(x_4\) expands uniformly in time --- invariance under \(t \to t + a\) --- energy conservation.
+\item
+  \(x_4\) expands homogeneously in space --- invariance under \(\mathbf{x} \to \mathbf{x} + \mathbf{a}\) --- momentum conservation.
+\item
+  \(x_4\) expands isotropically --- invariance under spatial rotations, the \(SO(3)\) of the McGucken Sphere --- angular-momentum conservation.
+\item
+  \(x_4\) expands with no global reference for the phase angle of the \(x_4\)-orientation circle --- local \(U(1)\) invariance --- charge conservation; the derivation of \(U(1)_{\mathrm{em}}\) from the \(x_4\)-orientation bundle is given in {[}29{]}.
+\end{enumerate}
+
+\hypertarget{q47-q48.-why-is-moving-at-c-through-space-equivalent-to-standing-still-in-xux2084-and-vice-versa}{%
+\subsection{\texorpdfstring{Q47, Q48. The Equivalence of Motion at c through Space and Absolute Rest in x₄ in the Four-Speed Budget}{Q47, Q48. The Equivalence of Motion at c through Space and Absolute Rest in x₄ in the Four-Speed Budget}}\label{q47-q48.-why-is-moving-at-c-through-space-equivalent-to-standing-still-in-xux2084-and-vice-versa}}
+
+\emph{Why is moving at c through space equivalent to standing still in x₄, and vice versa?}
+
+
+The McGucken Principle dx₄/dt = ic gives the budget \(v^2 + v_{x_4}^2 = c^2\). If \(v = c\), then \(v_{x_4} = 0\): absolute rest in \(x_4\). If \(v = 0\), then \(v_{x_4} = c\): advance through \(x_4\) at the full rate. The rate \(dx_4/dt = ic\) holds at every event in both cases; what changes between them is the worldline's share \(v_{x_4}\). The two cases are the endpoints \(\alpha = \pi/2\) and \(\alpha = 0\) of the McGucken Sphere angle \(\alpha\), \(\sin\alpha = v/c\), \(\cos\alpha = v_{x_4}/c = 1/\gamma\), which runs over \([0, \pi/2]\); it is related to the rapidity \(\varphi\) of the rotation in Theorem 2.1, \(\cosh\varphi = \gamma\), by \(\alpha = \mathrm{gd}\,\varphi\). The endpoint \(v = c\) is reached by the McGucken Sphere angle and by no boost, since \(\gamma \to \infty\) there (Appendix, A.4).
+
+\hypertarget{q49.-why-does-zero-rest-mass-imply-the-velocity-of-light}{%
+\subsection{\texorpdfstring{Q49. Propagation at c of Massless Quanta from the Energy–Momentum Relation with m = 0}{Q49. Propagation at c of Massless Quanta from the Energy–Momentum Relation with m = 0}}\label{q49.-why-does-zero-rest-mass-imply-the-velocity-of-light}}
+
+\emph{Why does zero rest mass imply the velocity of light?}
+
+
+The McGucken Principle dx₄/dt = ic gives the energy--momentum relation (13). With \(m = 0\), \(E = |\mathbf{p}|c\) (for a light quantum of frequency \(\nu\), \(E = h\nu\) and \(|\mathbf{p}| = h\nu/c\) {[}54{]}), and the group velocity \(v = \partial E/\partial|\mathbf{p}| = c\). In terms of the budget, a massless quantum has no rest mass to advance through \(x_4\), so its share is \(v_{x_4} = 0\) and (9) gives \(v = c\).
+
+\hypertarget{q53.-why-is-there-an-i-in-xux2084-ict}{%
+\subsection{\texorpdfstring{Q53. The Factor i in x₄ = ict as the Perpendicularity of the Expansion of x₄ to the Three Spatial Dimensions}{Q53. The Factor i in x₄ = ict as the Perpendicularity of the Expansion of x₄ to the Three Spatial Dimensions}}\label{q53.-why-is-there-an-i-in-xux2084-ict}}
+
+\emph{Why is there an i in x₄ = ict?}
+
+
+The McGucken Principle dx₄/dt = ic carries the factor \(i\) because \(x_4\)'s expansion is orthogonal to the three spatial dimensions in every direction, as the radii of an expanding sphere are perpendicular to its surface at every point. Algebraically, \(i\) gives \(dx_4^2 = (ic\,dt)^2 = -c^2dt^2\), the minus sign of the interval (6). The dimension \(x_4\) is real; the \(i\) records its perpendicular orientation {[}21, 27{]}.
+
+\hypertarget{q56.-why-are-light-time-and-measurement-so-fundamentally-related}{%
+\subsection{\texorpdfstring{Q56. Light, Time and Measurement: The Photon at Absolute Rest in x₄ and t as the Measure of the Expansion of x₄}{Q56. Light, Time and Measurement: The Photon at Absolute Rest in x₄ and t as the Measure of the Expansion of x₄}}\label{q56.-why-are-light-time-and-measurement-so-fundamentally-related}}
+
+\emph{Why are light, time, and measurement so fundamentally related?}
+
+
+The McGucken Principle dx₄/dt = ic places the photon at absolute rest in \(x_4\), carried by the expansion, and makes \(t\) the measure of that expansion. Every clock --- an oscillating circuit, a quartz crystal, an unwinding spring, an atomic transition --- counts changes of energy, and energy is exchanged through electromagnetic interactions carried by photons. Photons are carried by \(x_4\)'s expansion, so time as measured inherits the properties of \(x_4\), while \(t\) remains the emergent measure of \(x_4\)'s expansion and distinct from \(x_4 = ict\) (Q11). Light, time, and measurement are related because each is a manifestation of the expansion (1) {[}1, 22{]}.
+
+\hypertarget{q57.-why-the-minus-sign-in-front-of-xux2084-in-the-metric-what-is-different-about-xux2084}{%
+\subsection{\texorpdfstring{Q57. The Minus Sign of the Metric as i² = −1 and the Expansion of x₄ Relative to the Non-Expanding Spatial Dimensions}{Q57. The Minus Sign of the Metric as i² = −1 and the Expansion of x₄ Relative to the Non-Expanding Spatial Dimensions}}\label{q57.-why-the-minus-sign-in-front-of-xux2084-in-the-metric-what-is-different-about-xux2084}}
+
+\emph{Why the minus sign in front of x₄ in the metric? What is different about x₄?}
+
+
+The McGucken Principle dx₄/dt = ic gives the minus sign of (6) as \(i^2 = -1\). What distinguishes \(x_4\) is that it expands and the three spatial dimensions do not; the factor \(i\) encodes this dynamic asymmetry and the minus sign is its algebraic expression {[}27{]}.
+
+\hypertarget{why-no-graviton-why-is-there-no-need-to-quantize-gravity}{%
+\subsection{\texorpdfstring{The Absence of the Graviton: Gravity as Spatial Curvature Measured against the Invariant Expansion of x₄}{The Absence of the Graviton: Gravity as Spatial Curvature Measured against the Invariant Expansion of x₄}}\label{why-no-graviton-why-is-there-no-need-to-quantize-gravity}}
+
+\emph{Why no graviton? Why is there no need to quantize gravity?}
+
+
+The McGucken Principle dx₄/dt = ic makes gravity spatial curvature measured against the invariant expansion of \(x_4\); gravity is geometry in the McGucken dx₄/dt = ic framework, and no force-carrying particle is exchanged. In the Arnowitt--Deser--Misner decomposition {[}50{]},
+
+\[ds^2 = -N^2c^2dt^2 + h_{ij}\,(dx^i + N^i dt)(dx^j + N^j dt), \tag{26}\]
+
+the McGucken split metric selects a physically preferred foliation: the expansion rate \(ic\) of \(x_4\) is invariant, and mass curves the spatial metric \(h_{ij}\) {[}5, 12{]}. For the static Schwarzschild geometry, \(N^i = 0\) and \(N^2c^2 = (1 - r_s/r)c^2\), so the lapse is \(N = \sqrt{1 - r_s/r} = v_{x_4}(r)/c\), the static clock's share of the expansion of \(x_4\) (Appendix, A.4), while the rate \(dx_4/dt = ic\) is the same at every \(r\). The gravitational waves detected by LIGO {[}58{]} are, in the transverse-traceless gauge, perturbations \(h^{TT}_{ij}\) of the spatial metric alone, consistent with this split. Since no physical entity is exchanged in gravitational changes of energy, the McGucken dx₄/dt = ic framework predicts no graviton; detection of a graviton would falsify that prediction, though such detection would require detectors of planetary mass (Dyson {[}63{]}) {[}5, 60{]}.
+
+\hypertarget{vacuum-energy-dark-energy-and-dark-matter}{%
+\subsection{\texorpdfstring{Vacuum Energy, Dark Energy and Dark Matter from the Wavelength λ₄ of the McGucken Sphere}{Vacuum Energy, Dark Energy and Dark Matter from the Wavelength λ₄ of the McGucken Sphere}}\label{vacuum-energy-dark-energy-and-dark-matter}}
+
+The McGucken Principle dx₄/dt = ic gives the expansion a wavelength \(\lambda_4\) setting the action \(h\) (Definition 1.3), and from this oscillatory, wave-like character derives three cosmological phenomena {[}9, 30{]}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Vacuum energy: the zero-point energy \(\tfrac{1}{2}\hbar\omega\) of each field mode is the response of matter and radiation to \(x_4\)'s oscillatory expansion. The expansion advances in wavelength steps \(\lambda_4\) with action \(h\) per step and rate \(c\), so that \(\hbar = E_4\lambda_4/c\) by (5): \(c\) and \(h\) are the rate and the action of one process {[}9{]}.
+\item
+  Dark matter: the corpus reading is that \(x_4\)'s spherical expansion from every point carries particles outward and produces diffuse halos with density \(\rho(r) \propto r^{-2}\) at large radii. Such a halo has enclosed mass \(M(r) \propto r\) and circular velocity \(v_c = \sqrt{GM(r)/r}\) independent of \(r\), the flat rotation curves observed in spiral galaxies {[}53{]}; the halo reading is stated in {[}3{]}.
+\item
+  Dark energy: the expansion of \(x_4\) proceeds at the constant rate \(c\) at every event, which the corpus develops into a cosmological constant with no fine-tuned parameter; the corpus cosmology paper reports its comparison against the observational record with zero free dark-sector parameters {[}30{]}.
+\end{enumerate}
+
+\hypertarget{conclusion-the-mcgucken-principle-dxux2084dt-ic-as-the-answer-to-the-questions}{%
+\section{\texorpdfstring{Conclusion: The McGucken Principle dx₄/dt = ic as the Answer to the Questions}{Conclusion: The McGucken Principle dx₄/dt = ic as the Answer to the Questions}}\label{conclusion-the-mcgucken-principle-dxux2084dt-ic-as-the-answer-to-the-questions}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\begin{quote}
+``A theory is the more impressive the greater the simplicity of its premises, the more different kinds of things it relates, and the more extended its area of applicability.'' --- Albert Einstein {[}51{]}
+\end{quote}
+
+The premise of Light, Time, Dimension Theory is the single equation dx₄/dt = ic. The things it relates, in this paper, are special relativity (Q2, Q4--Q7, Q9, Q11, Q20, Q31, Q32, Q35, Q47--Q49, Q53, Q57), the second law and the radiative arrow (Q10, Q22--Q24), quantum nonlocality and wave--particle duality (Q3, Q8, Q14, Q15, Q26--Q30, Q40), Huygens' principle, the principle of least action, Noether's theorem, and the Schrödinger equation (Q25, Q41, Q45), gravitation (Q42--Q44 and the graviton question), and cosmology (Q21); the Standard Model gauge group and its broken symmetries are derived from dx₄/dt = ic in {[}29{]}, and general relativity and quantum mechanics as independent theorem chains from dx₄/dt = ic in {[}23, 24{]}, with the quantum-mechanics, general-relativity, and thermodynamics chains of theorems in {[}59, 60, 61{]}.
+
+The McGucken results answering the questions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Invariance of \(c\): McGucken's four-speed budget \(v^2 + v_{x_4}^2 = c^2\), Theorem 1.6, with \(c\) the rate at which \(x_4\) advances (Q4--Q6, Q20).
+\item
+  Lorentz transformations, length contraction, time dilation: rotations in the \((x_1, x_4)\) plane of the McGucken Principle's metric (6), Theorem 2.1 (Q2, Q31, Q35).
+\item
+  \(E = mc^2\): rest energy as the energy of a body's full share \(v_{x_4} = c\) of the expansion of \(x_4\), Theorem 2.2 (Q9).
+\item
+  The photon's absolute rest in \(x_4\): \(v_{x_4} = 0\), with \(dx_4/dt = ic\) at every event of its worldline, Definition 1.8 (Q7, Q32, Q47--Q49).
+\item
+  The second law: Gaussian entropy production \(dS/dt = 3k_B/2t\) from the isotropic displacement of McGucken's spherically symmetric expansion, Proposition 2.3 (Q10, Q34, Q52).
+\item
+  The radiative arrow: the orientation \(+ic\) of the McGucken Principle selecting the retarded Green's function, Proposition 2.4 (Q22, Q23).
+\item
+  Entanglement: the McGucken Equivalence --- zero accumulated \(x_4\)-advance from a shared apex --- and McGucken's Law of Nonlocality (Q3, Q27, Q28, Q40). No-signaling: the McGucken No-Signaling Theorem, correlation in the joint distribution and flat marginals from the one McGucken Sphere measure, Theorem 2.6 (Q40a).
+\item
+  Huygens' principle: McGucken's physical mechanism, \(x_4\)'s spherical expansion at \(c\) from every event, Theorem 2.5 (Q25).
+\item
+  The Schrödinger equation: the chain from dx₄/dt = ic through the Klein--Gordon equation, with the \(i\) of \(x_4 = ict\) as the \(i\) of quantum mechanics, Theorem 2.7 (Q41).
+\item
+  Gravitation: spatial curvature \(h_{ij}\) measured against McGucken's invariant expansion of \(x_4\), with no graviton predicted (Q42--Q44).
+\item
+  The Princeton questions: Wheeler's and Peebles's answers as steps 4 and 6 of the McGucken Proof, and Taylor's source of entanglement and of the quantum as the volume and the wavelength of the McGucken Sphere, with the junior paper's questions answered by dx₄/dt = ic (Introduction and the junior-paper chapter).
+\end{enumerate}
+
+The comparison with the standard treatment:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4068}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3729}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2203}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+McGucken dx₄/dt = ic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Standard treatment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Questions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(c\) is the expansion rate of \(x_4\); its invariance is the budget (9) & Invariance of \(c\) is a postulate {[}14{]} & Q4--Q6 \\
+Boosts are rotations in the \((x_1, x_4)\) plane & Boosts derived from two postulates {[}14{]} & Q2, Q31, Q35 \\
+Entropy rises by isotropic displacement from \(x_4\)'s expansion with orientation \(+ic\) & Entropy rise is statistical, with a low-entropy initial condition {[}18{]} & Q10, Q34, Q52 \\
+\(+ic\) selects the retarded solution & Retarded solution chosen as a boundary condition & Q22, Q23 \\
+Entanglement: shared apex, zero accumulated \(x_4\)-advance & Nonlocal correlations without a physical mechanism {[}16, 19{]} & Q3, Q27, Q40 \\
+Huygens' principle: physical mechanism, \(x_4\)'s spherical expansion at \(c\) from every event & Postulate {[}37{]}; theorem of the wave equation {[}38, 39{]} & Q25 \\
+Schrödinger equation: theorem chain from dx₄/dt = ic & Postulate {[}41{]} & Q41 \\
+Gravity: spatial curvature against invariant \(x_4\); no graviton & Spacetime curvature; graviton expected on quantization & Q42--Q44 \\
+\end{longtable}
+
+The answer to the fifty-seven questions is dx₄/dt = ic: the fourth dimension is expanding relative to the three spatial dimensions {[}13, 20{]}.
+
+\hypertarget{appendix.-the-mcgucken-principle-dxux2084dt-ic-as-physical-fact-reading-dx_4dt-v_x_4-dx_4dtau-x_4-and-the-photon}{%
+\section*{\texorpdfstring{Appendix. The McGucken Principle dx₄/dt = ic as Physical Fact: Reading \(dx_4/dt\), \(v_{x_4}\), \(dx_4/d\tau\), \(X_4\), and the Photon}{Appendix. The McGucken Principle dx₄/dt = ic as Physical Fact: Reading dx\_4/dt, v\_\{x\_4\}, dx\_4/d\textbackslash tau, X\_4, and the Photon}}\label{appendix.-the-mcgucken-principle-dxux2084dt-ic-as-physical-fact-reading-dx_4dt-v_x_4-dx_4dtau-x_4-and-the-photon}}
+\addcontentsline{toc}{section}{Appendix. The McGucken Principle dx₄/dt = ic as Physical Fact: Reading \(dx_4/dt\), \(v_{x_4}\), \(dx_4/d\tau\), \(X_4\), and the Photon}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+Graduate relativity treats per-proper-time quantities as the physical, covariant ones and per-coordinate-time quantities as frame-dependent bookkeeping. The McGucken Principle reverses that order of priority. The McGucken Principle is a statement about the four dimensions themselves: an expansion at every event, at the same rate, whichever worldline crosses that event. This appendix states the physical fact, separates the four \(x_4\)-rate quantities of Definition 1.8, says which one is the McGucken Principle, and reads the photon, the horizon, the twins, and the clocks of the Global Positioning System with the four kept in their roles {[}22{]}.
+
+\hypertarget{a.1-the-physical-fact}{%
+\subsection*{A.1 The Spherically Symmetric Expansion of x₄ at the Rate c from Every Event as Physical Fact}\label{a.1-the-physical-fact}}
+\addcontentsline{toc}{subsection}{A.1 The Spherically Symmetric Expansion of x₄ at the Rate c from Every Event as Physical Fact}
+
+Every quantity and every result in this paper descends from one physical fact: the fourth dimension \(x_4\) is expanding in a spherically symmetric manner at the rate \(c\) from every spacetime event, \(dx_4/dt = ic\).
+
+The equation states what physically is. The fourth dimension is a real dimension, as real as \(x_1, x_2, x_3\), and it is expanding at the rate \(c\) from every event of spacetime, now. The expansion comes first and everything else in the paper follows from it. Minkowski spacetime is the expansion after its rate is integrated into the coordinate \(x_4 = ict\) and squared into the line element (6), with \(dx_4^2 = -c^2dt^2\). The light cone is the locus that the McGucken Spheres sweep out (Definition 1.2). The metric, the causal order, the Lorentz transformations, the Born rule, and the Schrödinger equation follow from the one expansion by the derivations of the body (Theorems 1.5, 2.1, 2.7) {[}59{]}. None of them is postulated independently.
+
+Standard physics takes Minkowski spacetime, or Hilbert space, or the metric, as the arena and builds on it. In the McGucken dx₄/dt = ic framework the arena is a result. The starting point is the expansion \(dx_4/dt = ic\), and the arena is what the expansion generates. When this appendix says that \(dx_4/dt = ic\) is primary and that the per-proper-time quantities are constructed from it, the statement is about which fact is physically prior: the rate is prior, and the worldlines that share in it, the metric its square produces, and the observers who read it come after it.
+
+The factor \(i\) records the perpendicularity of the \(x_4\)-axis to the three spatial axes (Q53). Its geometric realization at each event \(p\) is the McGucken Sphere \(M^+_p(t)\) of radius \(c(t - t_p)\) (Definition 1.2). The McGucken Sphere is what distinguishes the McGucken Principle from Minkowski's four-velocity norm \(u_\mu u_\mu = -c^2\): the norm is a scalar constraint with no group action and no measure, and it appears in this paper as a theorem of the McGucken Principle (Corollary 1.7). The McGucken Sphere carries the transitive SO(3) action on the round sphere, with its unique invariant measure \(\sin\theta\, d\theta\, d\phi/4\pi\) over directions, from which the Born rule descends {[}59, Theorem 11{]}; its wavelength carries the action, \(\hbar = E_4\lambda_4/c\) (Definition 1.3) {[}9{]}.
+
+\hypertarget{a.2-the-four-xux2084-rate-quantities}{%
+\subsection*{A.2 The Four x₄-Rate Quantities}\label{a.2-the-four-xux2084-rate-quantities}}
+\addcontentsline{toc}{subsection}{A.2 The Four x₄-Rate Quantities}
+
+The four quantities of Definition 1.8 have their own symbols, their own domains, and their own readings, and they differ on null worldlines.
+
+\textbf{(R1) The rate \(dx_4/dt = ic\).} Parameter: coordinate time \(t\). Value: \(ic\) at every event. This is the McGucken Principle. With \(x_4 = ict\), the rate holds along every worldline, timelike or null, inertial or accelerated, at every gravitational potential, because \(x_4\) is a function of \(t\) alone. Statements about the universality of the expansion and its invariance under gravity, \(\partial(dx_4/dt)/\partial g_{\mu\nu} = 0\) (the McGucken-Invariance Lemma {[}22, 60{]}), are statements about (R1).
+
+\textbf{(R2) The Sphere-tangent velocity component \(v_{x_4} = \sqrt{c^2 - v^2}\).} Parameter: coordinate time \(t\). Range: \([0, c]\). It is the worldline's share of the expansion, and it depends on the worldline. The partition \(v^2 + v_{x_4}^2 = c^2\) (9) holds for every worldline, null ones included: at spatial rest \(v_{x_4} = c\); at \(v = c\), \(v_{x_4} = 0\). On timelike worldlines \(v_{x_4}\) is the standard time-dilation factor, \(v_{x_4} = c\,d\tau/dt = c/\gamma\) (8); the proper time \(\tau\) appears in that identity as an output, not as the parameter of differentiation. At \(v = c\) the three expressions agree: \(\sqrt{c^2 - v^2}\) by direct substitution, \(c\,d\tau/dt\) with \(d\tau = 0\), and \(c/\gamma\) as \(\gamma \to \infty\). The paper uses \(v_{x_4}\) as the primary symbol because it is defined by direct substitution on the null boundary. Time dilation, the photon's rest in \(x_4\), and horizons are read in (R2).
+
+\textbf{(R3) The Lorentzian temporal component \(u_4 = dx_4/d\tau = ic\gamma\).} Parameter: proper time \(\tau\). It follows from (R1) by the chain rule, \(dx_4/d\tau = (dx_4/dt)(dt/d\tau) = ic\gamma\). Its magnitude \(c\gamma\) grows without bound as \(v \to c\), and on a null worldline, where \(d\tau = 0\), it is undefined; there an affinely parametrized null tangent \(dx_\mu/d\lambda\) takes its place.
+
+\textbf{(R4) The accumulated advance \(X_4[\Gamma] = \int_\Gamma ic\,d\tau = ic\,\tau[\Gamma]\).} A functional of the worldline \(\Gamma\), path-dependent, and distinct from the coordinate \(x_4\). Two worldlines with the same endpoints share the coordinate advance \(\Delta x_4 = ic\,\Delta t\) and in general differ in \(X_4\). Along a null worldline \(X_4\) is constant. The bridge to (R2) is \(dX_4 = ic\,d\tau = i\,v_{x_4}\,dt\). Differential ageing is read in (R4).
+
+\hypertarget{a.3-which-quantity-is-the-principle}{%
+\subsection*{A.3 The Coordinate Rate dx₄/dt = ic Is the McGucken Principle}\label{a.3-which-quantity-is-the-principle}}
+\addcontentsline{toc}{subsection}{A.3 The Coordinate Rate dx₄/dt = ic Is the McGucken Principle}
+
+The McGucken Principle is \(dx_4/dt = ic\), the coordinate-time reading (R1). Because \(x_4\) is a function of \(t\) alone, \(dx_4/dt\) takes the value \(ic\) at every event: an event on a photon's worldline, an event at a horizon, an event on any accelerated worldline. The reading \(dx_4/d\tau = ic\) holds only where \(d\tau = dt\), on a worldline at spatial rest, where the chain rule gives (R3) the value of (R1). On a moving worldline the chain rule gives \(ic\gamma\), and on a null worldline the quantity does not exist. The coordinate-time reading is primary because the expansion is prior to every worldline, and \(dx_4/dt = ic\) records the expansion directly.
+
+\hypertarget{a.4-reading-the-photon-the-horizon-and-the-two-identities}{%
+\subsection*{A.4 The Photon, the Event Horizon and the Two Identities with c² in Terms of the Four x₄-Rate Quantities}\label{a.4-reading-the-photon-the-horizon-and-the-two-identities}}
+\addcontentsline{toc}{subsection}{A.4 The Photon, the Event Horizon and the Two Identities with c² in Terms of the Four x₄-Rate Quantities}
+
+\textbf{The photon.} The photon's share of the expansion is zero: direct substitution of \(v = c\) into \(v_{x_4} = \sqrt{c^2 - v^2}\) gives \(v_{x_4} = 0\). The photon is at absolute rest in \(x_4\) (Q7, Q47). Two readings are unavailable. The rate on the photon's worldline is (R1), and it is \(ic\) there as at every event; what vanishes is the photon's share, and the expansion continues. The proper-time rate \(dx_4/d\tau\) on the photon's worldline is \(0/0\), because \(d\tau = 0\) at every point of a null worldline. The correct statement is \(v_{x_4} = 0\); then \(X_4\) does not accumulate and the photon does not age, while \(dx_4/dt = ic\) holds at every event it crosses. The proper-time four-velocity \(u_\mu = dx_\mu/d\tau\) is \(0/0\) on the null worldline, and reading that \(0/0\) as the absence of a state of motion mistakes a defect of the proper-time parameter for a fact about the photon; \(v_{x_4} = 0\) and \(dx_4/dt = ic\) fix the photon's state at every event {[}22{]}.
+
+\textbf{The horizon.} The rate is invariant under gravity: \(dx_4/dt = ic\) near a horizon as at infinity. What varies with the potential is the share. For a static clock at Schwarzschild radius \(r\), \(v_{x_4}(r) = c\,d\tau/dt = c\sqrt{1 - r_s/r}\), which vanishes at \(r = r_s\). A freely falling observer reads \(d\tau = dt\) in a local inertial frame, and there the full rate \(ic\) is read throughout. Gravitational time dilation is the reduction of the static clock's share measured against an invariant rate (Q43). At the horizon the static share is extinguished; the expansion continues.
+
+\textbf{The two identities with \(c^2\).} The partition of the McGucken Sphere, per coordinate time and for every worldline, is \(v^2 + v_{x_4}^2 = c^2\): both terms are bounded, and the locus is a quarter-circle. The Lorentzian four-velocity norm, per proper time and for massive worldlines only, is \(|d\mathbf{x}/d\tau|^2 - |dx_4/d\tau|^2 = \gamma^2v^2 - \gamma^2c^2 = -c^2\) (10): each term grows without bound and the difference is invariant. The Euclidean per-proper-time sum \(|d\mathbf{x}/d\tau|^2 + |dx_4/d\tau|^2 = \gamma^2(v^2 + c^2)\) equals \(c^2\) only at \(v = 0\). Identities with a plus sign belong to (R2); identities with a minus sign belong to (R3). The statement ``every object moves through the four dimensions at speed \(c\)'' (Q20, Q46, and step 1 of the McGucken Proof) is the plus-sign identity (9), and it holds for the photon as for every massive body.
+
+\textbf{The McGucken Sphere angle and the rapidity.} A boost is a hyperbolic rotation with rapidity \(\varphi\), \(\cosh\varphi = \gamma\); in Theorem 2.1 it is the rotation (11) through the angle \(\theta = i\varphi\), with \(\cos\theta = \gamma\) and \(\sin\theta = i\beta\gamma\). The partition (9) is circular: the McGucken Sphere angle \(\alpha\) with \(\sin\alpha = v/c\) and \(\cos\alpha = v_{x_4}/c = 1/\gamma\) runs over \([0, \pi/2]\). The two are related by the Gudermannian, \(\alpha = \operatorname{gd}\varphi\), so that \(\sin\alpha = \tanh\varphi\) and \(\cos\alpha = \operatorname{sech}\varphi\). The projection \(1/\gamma\) is a statement about \(\alpha\); the unbounded growth of the components of (R3) is a statement about \(\varphi\).
+
+\hypertarget{a.5-relativity-is-recovered-in-full}{%
+\subsection*{A.5 The Recovery of Lorentz Invariance and Relativistic Time Dilation from the Shares of the Expansion of x₄}\label{a.5-relativity-is-recovered-in-full}}
+\addcontentsline{toc}{subsection}{A.5 The Recovery of Lorentz Invariance and Relativistic Time Dilation from the Shares of the Expansion of x₄}
+
+The fourth dimension advances at the same rate at every event, and worldlines differ only in how much of that advance they share. A massive body at rest shares all of it, \(v_{x_4} = c\). A moving body shares less, \(v_{x_4} = \sqrt{c^2 - v^2}\), and its clock runs slow by the Lorentz factor. The photon shares none of it, \(v_{x_4} = 0\), and does not age. Lorentz invariance is kept whole because the invariant quantities, the metric (6) and the norm (10), are theorems of the McGucken Principle: the metric is the four-dimensional Pythagorean sum with \(dx_4 = ic\,dt\), and the \(-c^2\) is \((ic)^2\). The Lorentz transformations preserve that metric (Theorem 2.1), and \(\gamma\), time dilation, length contraction, \(E = \gamma mc^2\), the null cone, and the mass shell follow unchanged (Theorem 2.2; Q31, Q35). The quantities \(v_{x_4}\) and \(X_4\) are read on the cosmic-comoving foliation, the frame of the cosmic microwave background (Corollary 1.9); the McGucken Cloaking Theorem gives the reason local measurement does not detect that frame {[}22, Theorem 39{]}. General relativity is kept by the split of the McGucken dx₄/dt = ic framework into the invariant and the curved: the rate of \(x_4\) is invariant under gravity, and mass curves the spatial metric \(h_{ij}\) of (26). Gravitational time dilation, the redshift, and the horizon follow (Q42--Q44).
+
+\hypertarget{a.6-worked-examples}{%
+\subsection*{A.6 The Twin Effect, Global Positioning System Clocks, Gravitational Redshift and the Event Horizon from the Four x₄-Rate Quantities}\label{a.6-worked-examples}}
+\addcontentsline{toc}{subsection}{A.6 The Twin Effect, Global Positioning System Clocks, Gravitational Redshift and the Event Horizon from the Four x₄-Rate Quantities}
+
+\textbf{The twins.} A traveler moves at speed \(v\) for coordinate time \(\Delta t\), out and back, while the other twin stays at rest. The coordinate advance is the same for both, \(\Delta x_4 = ic\,\Delta t\). The traveler's share is \(v_{x_4} = c\sqrt{1 - v^2/c^2}\), so her accumulated advance is \(\Delta X_4^\mathrm{trav} = ic\sqrt{1 - v^2/c^2}\,\Delta t\), against \(\Delta X_4^\mathrm{stay} = ic\,\Delta t\). The difference in ageing is \[\Delta\tau_\mathrm{trav} - \Delta\tau_\mathrm{stay} = \Delta t\left(\sqrt{1 - v^2/c^2} - 1\right) < 0,\] and the traveler returns younger by the Lorentz factor (Q35) {[}10{]}. Closed timelike curves are excluded on the same quantities: around any closed curve \(\oint dx_4 = ic\oint dt = 0\), so a closed worldline must run against the expansion, \(dt < 0\), on some segment, and the orientation \(+ic\) at every event forbids it (Q36).
+
+\textbf{Clocks of the Global Positioning System.} A satellite at orbital radius \(r\) and speed \(v\) around the Earth, of mass \(M\) and radius \(R_\oplus\). The rate is \(dx_4/dt = ic\) at the satellite and on the ground. The satellite's share, to first order, is \[\frac{v_{x_4}^\mathrm{sat}}{c} \approx 1 - \frac{GM}{rc^2} - \frac{v^2}{2c^2},\] and the ground clock's share is \(1 - GM/(R_\oplus c^2)\), neglecting the ground clock's rotational speed. The fractional difference is \[\frac{GM}{c^2}\left(\frac{1}{R_\oplus} - \frac{1}{r}\right) - \frac{v^2}{2c^2} \approx 5.3\times10^{-10} - 0.8\times10^{-10} = 4.5\times10^{-10}\] for \(r = 26{,}560\) km and \(v = 3.87\) km/s: the gravitational term advances the satellite clock by about \(46\ \mu\)s per day, the speed term retards it by about \(7\ \mu\)s per day, and the net is about \(38\ \mu\)s per day, the offset built into the satellite oscillators before launch {[}49{]}.
+
+\textbf{Gravitational redshift.} A photon travels from a static emitter at \(r_1\) to a static receiver at \(r_2 > r_1\). The rate is \(dx_4/dt = ic\) at both. The static clocks' shares are \(v_{x_4}(r)/c = \sqrt{1 - r_s/r}\), and the frequency ratio is \[\frac{\nu_2}{\nu_1} = \sqrt{\frac{1 - r_s/r_1}{1 - r_s/r_2}}, \qquad \frac{\Delta\nu}{\nu} \approx -\frac{GM}{c^2}\left(\frac{1}{r_1} - \frac{1}{r_2}\right),\] a redshift. Near the Earth's surface, with \(r_2 - r_1 = H\), this is \(\Delta\nu/\nu \approx -gH/c^2\), which Pound and Rebka measured over \(H = 22.5\) m in agreement with prediction to within ten percent {[}48{]}. The photon has \(v_{x_4} = 0\) throughout and accumulates no \(X_4\); the redshift compares the shares of the clocks at emitter and receiver.
+
+\textbf{The horizon.} At \(r = r_s\) the static share \(v_{x_4}(r)\) is zero. The expansion does not stop at the horizon; the share of a static clock is extinguished there, and a freely falling clock crosses the horizon reading the full rate \(ic\) in its local inertial frame.
+
+\hypertarget{a.7-where-the-body-states-each-result}{%
+\subsection*{A.7 Locations in the Body of the Paper of the Results Stated in the Appendix}\label{a.7-where-the-body-states-each-result}}
+\addcontentsline{toc}{subsection}{A.7 Locations in the Body of the Paper of the Results Stated in the Appendix}
+
+The McGucken Principle and the McGucken Sphere: Principle 1.1 and Definition 1.2. The action per wavelength step: Definition 1.3. The partition \(v^2 + v_{x_4}^2 = c^2\): Theorem 1.6. The norm \(u_\mu u_\mu = -c^2\) as a consequence of the McGucken Principle: Corollary 1.7. The four \(x_4\)-rate quantities: Definition 1.8. The four-fold ontology and the frame of the cosmic microwave background: Corollary 1.9. The Lorentz transformations: Theorem 2.1. The photon's absolute rest in \(x_4\): Q7, Q32, Q47. The invariance of the rate under gravity and gravitational time dilation: Q42--Q44 {[}5, 60{]}. The fuller development, including the McGucken Cloaking Theorem and the rest frame of the cosmic microwave background, is in {[}22{]}.
+
+\hypertarget{references}{%
+\section*{References}\label{references}}
+\addcontentsline{toc}{section}{References}
+
+{[}1{]} McGucken, E. (25 August 2008). ``Time as an Emergent Phenomenon: Traveling Back to the Heroic Age of Physics.'' FQXi essay contest ``The Nature of Time.'' \url{https://forums.fqxi.org/d/238} (legacy URL \url{http://fqxi.org/community/forum/topic/238}; essay PDF \url{http://fqxi.org/data/essay-contest-files/McGucken_Time_as_an_Emergen.pdf})
+
+{[}2{]} McGucken, E. (2025). ``Light, Time, Dimension Theory --- Dr.~Elliot McGucken's Five Foundational Papers 2008--2013--Exalting the Principle: The Fourth Dimension is Expanding at the Rate of c Relative to the Three Spatial Dimensions: dx4/dt=ic.'' \url{https://elliotmcguckenphysics.com/2025/03/10/light-time-dimension-theory-dr-elliot-mcguckens-five-foundational-papers-2008-2013-exalting-the-principle-the-fourth-dimension-is-expanding-at-the-rate/}
+
+{[}3{]} McGucken, E. (2026). ``The Singular Missing Physical Mechanism--dx₄/dt = ic: How the Principle of the Expanding Fourth Dimension Gives Rise to the Constancy and Invariance of the Velocity of Light c; the Second Law of Thermodynamics; Time, Its Flow, Its Arrows and Asymmetries; Quantum Nonlocality, Entanglement, and the McGucken Equivalence; the Principle of Least Action; Huygens' Principle; the Schrödinger Equation; the McGucken Sphere and the Law of Nonlocality; Vacuum Energy, Dark Energy, and Dark Matter; and the Deeper Physical Reality from Which All of Special Relativity Naturally Arises.'' \url{https://elliotmcguckenphysics.com/2026/04/10/the-missing-physical-mechanism-how-the-principle-of-the-expanding-fourth-dimension-dx\%e2\%82\%84-dt-ic-gives-rise-to-the-constancy-and-invariance-of-the-velocity-of-light-c-the-s/}
+
+{[}4{]} McGucken, E. (2026). ``The McGucken Principle (dx₄/dt = ic) as the Physical Mechanism Underlying Huygens' Principle, the Principle of Least Action, Noether's Theorem, and the Schrödinger Equation.'' \url{https://elliotmcguckenphysics.com/2026/04/11/the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-as-the-physical-mechanism-underlying-huygens-principle-the-principle-of-least-action-noethers-theorem-and-the-schrodinger-equation/}
+
+{[}5{]} McGucken, E. (2026). ``The McGucken Principle (dx₄/dt = ic) as the Physical Foundation of General Relativity: An Enhanced Treatment with Explicit Derivations, the ADM Formalism, Gravitational Waves, Black Holes, and the Semiclassical Limit.'' \url{https://elliotmcguckenphysics.com/2026/04/11/the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-as-the-physical-foundation-of-general-relativity-spatial-curvature-the-invariant-fourth-dimension-gravitational-redshift-gravitational-time-dilation-a/}
+
+{[}6{]} McGucken, E. (2025). ``The Derivation of Entropy's Increase and Time's Arrow from the McGucken Principle of a Fourth Expanding Dimension dx4/dt=ic. A deeper connection between Brownian Motion's Random Walk, Feynman's Many Paths, Increasing Entropy, and Huygens' Principle.'' \url{https://elliotmcguckenphysics.com/2025/08/25/the-derivation-of-entropys-increase-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx4-dtic-a-deeper-connection-between-brownian-motions-random-walk-feynmans/}
+
+{[}7{]} McGucken, E. (2024). ``The McGucken Equivalence: Quantum Nonlocality and Relativity Both Emerge From the Expansion of the Fourth Dimension at the Velocity of Light--- how Quantum Nonlocality and Entanglement are found in Relativity's Time Dilation and Length Contraction.'' \url{https://elliotmcguckenphysics.com/2024/12/29/the-mcgucken-equivalence-of-quantum-nonlocality-and-relativity-how-quantum-nonlocality-and-entanglement-are-found-in-relativitys-time-dilation-and-length-contraction/}
+
+{[}8{]} McGucken, E. (2026). ``A Derivation of Newton's Law of Universal Gravitation from the McGucken Principle of the Fourth Expanding Dimension dx4/dt=ic.'' \url{https://elliotmcguckenphysics.com/2026/04/11/a-derivation-of-newtons-law-of-universal-gravitation-from-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dtic/}
+
+{[}9{]} McGucken, E. (2026). ``How the McGucken Principle of a Fourth Expanding Dimension dx4/dt=ic Sets the Constants c (the Velocity of Light) and h (Planck's Constant).'' \url{https://elliotmcguckenphysics.com/2026/04/11/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx4-dtic-sets-the-constants-c-the-velocity-of-light-and-h-plancks-constant/}
+
+{[}10{]} McGucken, E. (2026). ``How the McGucken Principle of a Fourth Expanding Dimension (dx₄/dt = ic) Finally Resolves the Twins Paradox.'' \url{https://elliotmcguckenphysics.com/2026/04/11/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-finally-resolves-the-twins-paradox/}
+
+{[}11{]} McGucken, E. (2026). ``A Derivation of the Uncertainty Principle ΔxΔp ≥ ℏ/2 from the McGucken Principle of a Fourth Expanding Dimension dx₄/dt = ic --The Expanding Fourth Dimension, the Imaginary Unit, and the Uncertainty Principle.'' \url{https://elliotmcguckenphysics.com/2026/04/11/a-derivation-of-the-uncertainty-principle-\%ce\%b4x\%ce\%b4p-\%e2\%89\%a5-\%e2\%84\%8f-2-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-the-expanding-fourth-dimension-th/}
+
+{[}12{]} McGucken, E. (2026). ``The McGucken Principle as the Completion of Kaluza--Klein: How dx4/dt = ic Reveals the Dynamic Character of the Fifth Dimension and Unifies Gravity, Relativity, Quantum Mechanics, Thermodynamics, and the Arrow of Time.'' \url{https://elliotmcguckenphysics.com/2026/04/11/the-mcgucken-principle-as-the-completion-of-kaluza-klein-how-dx4-dt-ic-reveals-the-dynamic-character-of-the-fifth-dimension-and-unifies-gravity-relativity-quantum-mech/}
+
+{[}13{]} McGucken, E. (2015). \emph{Physics' Holy Curiosity}. 45EPIC Hero's Odyssey Mythology Press.
+
+{[}14{]} Einstein, A. (1905). ``Zur Elektrodynamik bewegter Körper.'' \emph{Annalen der Physik} 17, 891--921.
+
+{[}15{]} Minkowski, H. (1909). ``Raum und Zeit.'' \emph{Physikalische Zeitschrift} 10, 104--111 (lecture delivered at Cologne, 21 September 1908).
+
+{[}16{]} Bell, J. S. (1964). ``On the Einstein--Podolsky--Rosen paradox.'' \emph{Physics} 1(3), 195--200.
+
+{[}17{]} Weyl, H. (1922). \emph{Space--Time--Matter}. London: Methuen.
+
+{[}18{]} Boltzmann, L. (1872). ``Weitere Studien über das Wärmegleichgewicht unter Gasmolekülen.'' \emph{Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften} 66, 275--370.
+
+{[}19{]} Aspect, A., Dalibard, J., and Roger, G. (1982). ``Experimental test of Bell's inequalities using time-varying analyzers.'' \emph{Physical Review Letters} 49, 1804--1807.
+
+{[}20{]} McGucken, E. (2024). ``The McGucken Principle: The Fourth Dimension Is Expanding at the Velocity of Light c: dx4/dt=ic \& The McGucken Proof of the Fourth Dimension's Expansion at the Rate of c: dx4/dt=ic.'' \url{https://elliotmcguckenphysics.com/2024/10/25/the-mcgucken-principle-the-fourth-dimension-is-expanding-at-the-velocity-of-light-c-dx4-dtic-the-mcgucken-proof-of-the-fourth-dimensions-expansion-at-the-rate-of-c-dx4-dtic/}
+
+{[}21{]} McGucken, E. (2024). ``Einstein, Minkowski, x4=ict, and The McGucken Proof of The Fourth Dimension's Expansion at the Velocity of Light c: dx4/dt=ic.'' \url{https://elliotmcguckenphysics.com/2024/10/30/einstein-minkowski-x4ict-and-the-mcgucken-proof-of-the-fourth-dimensions-expansion-at-the-velocity-of-light-c-dx4-dtic-2/}
+
+{[}22{]} McGucken, E. (2026). ``The Physics of Time: Time and Its Arrows, Symmetries, and Asymmetries Derived and Unified as Theorems of the McGucken Principle dx₄/dt = ic.'' \url{https://elliotmcguckenphysics.com/2026/05/16/the-physics-of-time-time-and-its-arrows-symmetries-and-asymmetries-derived-and-unified-as-theorems-of-the-mcgucken-principle-dx\%E2\%82\%84-dt-ic-the-second-law-of-thermodynamics-and-conservation-l/}
+
+{[}23{]} McGucken, E. (2026). ``Hilbert's Sixth Problem Solved via The McGucken Axiom dx₄/dt = ic and its Generation of the McGucken Space ℳ\_G and Operator D\_M: \ldots{} Deriving General Relativity, Quantum Mechanics, Thermodynamics, Spacetime, Symmetry, and Action as Chains of Theorems Descending from the Axiom dx₄/dt = ic.'' \url{https://elliotmcguckenphysics.com/2026/05/07/hilberts-sixth-problem-solved-via-the-mcgucken-axiom-dx\%E2\%82\%84-dt-ic-and-its-generation-of-the-mcgucken-space-\%E2\%84\%B3_g-and-operator-d_m-a-new-categorical-foundation-for-the-axiomatic-derivat-2/}
+
+{[}24{]} McGucken, E. (2026). ``The McGucken Principle dx₄/dt = ic Experimentally Verified to a Bayesian Likelihood Ratio ≳ 10¹⁴¹: Deriving General Relativity and Quantum Mechanics as Independent Theorem Chains Descending from dx₄/dt = ic.'' \url{https://elliotmcguckenphysics.com/2026/05/13/the-mcgucken-principle-\%F0\%9D\%91\%91\%F0\%9D\%91\%A5\%E2\%82\%84-\%F0\%9D\%91\%91\%F0\%9D\%91\%A1-\%F0\%9D\%91\%96\%F0\%9D\%91\%90-experimentally-verified-to-a-bayesian-likelihood-ratio-\%E2\%89\%B3-10\%C2\%B9\%E2\%81\%B4\%C2\%B9-d/}
+
+{[}25{]} McGucken, E. (2026). ``Deriving the Hilbert Space and Born Rule from a Foundational Geometric, Physical Principle dx₄/dt = ic: Cogeneration of the Hilbert Space, the Born Rule, the Canonical Commutation Relation, the Uncertainty Principle, and the Schrödinger Equation.'' \url{https://elliotmcguckenphysics.com/2026/05/30/deriving-the-hilbert-space-and-born-rule-from-a-foundational-geometric-physical-principle-dx\%e2\%82\%84-dt-ic-cogeneration-of-the-hilbert-space-the-born-rule-the-canonical-commutation-relation-th/}
+
+{[}26{]} McGucken, E. (2026). ``The Hilbert Space of Quantum Mechanics as a Theorem of the McGucken Principle dx₄/dt = ic.'' \url{https://elliotmcguckenphysics.com/2026/05/08/the-hilbert-space-of-quantum-mechanics-as-a-theorem-of-the-mcgucken-principle-dx\%E2\%82\%84-dt-ic/}
+
+{[}27{]} McGucken, E. (2026). ``From Wick to McWick: The Wick Rotation Exalted as a Physical Theorem of the McGucken Principle of a Fourth Expanding Dimension dx₄/dt = ic.'' \url{https://elliotmcguckenphysics.com/2026/05/31/from-wick-to-mcwick-the-wick-rotation-exalted-as-a-physical-theorem-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%E2\%82\%84-dt-ic-the-wick-rotation-in-quantum-mechanics-gen-2/}
+
+{[}28{]} McGucken, E. (2026). ``The Imaginary i Has Become the Destroyer of Information: dx₄/dt = ic's Duality Demonstrates the Schrödinger Equation Contains the Second Law of Thermodynamics Alongside Unitarity.'' \url{https://elliotmcguckenphysics.com/2026/05/31/the-imaginary-i-has-become-the-destroyer-of-information-dx\%E2\%82\%84-dt-ics-duality-demonstrates-the-schrodinger-equation-contains-the-second-law-of-thermodynamics-alongside-unitarity-th/}
+
+{[}29{]} McGucken, E. (2026). ``The dx₄/dt = ic Derivation of the Standard Model Gauge Group and Higgs Sector G\_SM = U(1)\_Y × SU(2)\_L × SU(3)\_c as Theorems of The McGucken Principle dx₄/dt = ic.'' \url{https://elliotmcguckenphysics.com/2026/05/16/the-dx\%E2\%82\%84-dt-ic-derivation-of-the-standard-model-gauge-group-and-higgs-sector-g_sm-u1_y-x-su2_l-x-su3_c-with-the-higgs-as-field-theoretic-pointer-to-ic-as-theorems-of-the/}
+
+{[}30{]} McGucken, E. (2026). ``The McGucken Cosmology dx₄/dt = ic Outranks Every Major Cosmological Model in the Combined Empirical Record (and McGucken accomplishes this with Zero Free Dark-Sector Parameters).'' \url{https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-cosmology-dx\%E2\%82\%84-dt-ic-outranks-every-major-cosmological-model-in-the-combined-empirical-record-and-mcgucken-accomplishes-this-with-zero-free-dark-sector-parameters-first-place-3/}
+
+{[}31{]} McGucken, E. (2026). ``The McGucken Point/Sphere dx₄/dt = ic as Emergent Spacetime's Foundational Atom Generating Gravity, Quantum Mechanics, the Lorentzian Spacetime Metric, the QFT Vacuum, and Entanglement.'' \url{https://elliotmcguckenphysics.com/2026/05/13/the-mcgucken-point-sphere-dx\%E2\%82\%84-dt-ic-as-emergent-spacetimes-foundational-atom-generating-gravity-quantum-mechanics-the-lorentzian-spacetime-metric-the-qft-vacuum-and-entanglement-penro/}
+
+{[}32{]} McGucken, E. (2026). ``The McGucken Point McP dx₄/dt = ic: The Axiomatic Atom of Spacetime, General Relativity, Quantum Mechanics, The Symmetries \& Conservation Laws, Action, Nonlocality, Entanglement, the Vacuum, Thermodynamics' 2nd Law, Time and All its Arrows and Asymmetries, and Universal Holography and AdS/CFT.'' \url{https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-point-mcp-dx\%E2\%82\%84-dt-ic-the-axiomatic-atom-of-spacetime-general-relativity-quantum-mechanics-the-symmetries-conservation-laws-action-nonlocality-entanglement-the-vacuu/}
+
+{[}33{]} McGucken, E. (2025). ``The Abstracts of McGucken's Five Seminal Papers on Light, Time, Dimension Theory (2008--2013) and The McGucken Principle.'' \url{https://elliotmcguckenphysics.com/2025/03/08/the-abstracts-of-mcguckens-five-seminal-papers-on-light-time-dimension-theory-2008-2013-and-the-mcgucken-principle-the-fourth-dimension-is-expanding-at-the-rate-of-c-relat/}
+
+{[}34{]} Einstein, A. (1912--1914). Manuscript on the Special Theory of Relativity. In \emph{The Collected Papers of Albert Einstein}, Vol. 4, Doc. 1. Princeton: Princeton University Press, 1995.
+
+{[}35{]} Einstein, A. (1905). ``Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?'' \emph{Annalen der Physik} 18, 639--641.
+
+{[}36{]} Einstein, A. (1905). ``Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen.'' \emph{Annalen der Physik} 17, 549--560.
+
+{[}37{]} Huygens, C. (1690). \emph{Traité de la Lumière}. Leiden: Pieter van der Aa.
+
+{[}38{]} Kirchhoff, G. (1883). ``Zur Theorie der Lichtstrahlen.'' \emph{Annalen der Physik} 254, 663--695.
+
+{[}39{]} Hadamard, J. (1923). \emph{Lectures on Cauchy's Problem in Linear Partial Differential Equations}. New Haven: Yale University Press.
+
+{[}40{]} Noether, E. (1918). ``Invariante Variationsprobleme.'' \emph{Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse}, 235--257.
+
+{[}41{]} Schrödinger, E. (1926). ``Quantisierung als Eigenwertproblem (Erste Mitteilung).'' \emph{Annalen der Physik} 79, 361--376.
+
+{[}42{]} Klein, O. (1926). ``Quantentheorie und fünfdimensionale Relativitätstheorie.'' \emph{Zeitschrift für Physik} 37, 895--906; Gordon, W. (1926). ``Der Comptoneffekt nach der Schrödingerschen Theorie.'' \emph{Zeitschrift für Physik} 40, 117--133.
+
+{[}43{]} Feynman, R. P. (1948). ``Space-time approach to non-relativistic quantum mechanics.'' \emph{Reviews of Modern Physics} 20, 367--387.
+
+{[}44{]} Wick, G. C. (1954). ``Properties of Bethe--Salpeter wave functions.'' \emph{Physical Review} 96, 1124--1134.
+
+{[}45{]} Einstein, A., Podolsky, B., and Rosen, N. (1935). ``Can quantum-mechanical description of physical reality be considered complete?'' \emph{Physical Review} 47, 777--780.
+
+{[}46{]} Pan, J.-W., Bouwmeester, D., Weinfurter, H., and Zeilinger, A. (1998). ``Experimental entanglement swapping: entangling photons that never interacted.'' \emph{Physical Review Letters} 80, 3891--3894.
+
+{[}47{]} Żukowski, M., Zeilinger, A., Horne, M. A., and Ekert, A. K. (1993). ``\,`Event-ready-detectors' Bell experiment via entanglement swapping.'' \emph{Physical Review Letters} 71, 4287--4290.
+
+{[}48{]} Pound, R. V., and Rebka, G. A. (1960). ``Apparent weight of photons.'' \emph{Physical Review Letters} 4, 337--341.
+
+{[}49{]} Ashby, N. (2003). ``Relativity in the Global Positioning System.'' \emph{Living Reviews in Relativity} 6, 1. \url{https://doi.org/10.12942/lrr-2003-1}
+
+{[}50{]} Arnowitt, R., Deser, S., and Misner, C. W. (1962). ``The dynamics of general relativity.'' In L. Witten (ed.), \emph{Gravitation: An Introduction to Current Research}, 227--265. New York: Wiley. \url{https://arxiv.org/abs/gr-qc/0405109}
+
+{[}51{]} Einstein, A. (1949). ``Autobiographical Notes.'' In P. A. Schilpp (ed.), \emph{Albert Einstein: Philosopher-Scientist}. Evanston: Library of Living Philosophers.
+
+{[}52{]} Miller, W. (1955). Interview with Albert Einstein. \emph{LIFE} Magazine, 2 May 1955, p.~64.
+
+{[}53{]} Rubin, V. C., Ford, W. K., and Thonnard, N. (1980). ``Rotational properties of 21 Sc galaxies with a large range of luminosities and radii.'' \emph{Astrophysical Journal} 238, 471--487.
+
+{[}54{]} Einstein, A. (1905). ``Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt.'' \emph{Annalen der Physik} 17, 132--148.
+
+{[}55{]} Einstein, A. (1911). ``Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes.'' \emph{Annalen der Physik} 35, 898--908.
+
+{[}56{]} Gödel, K. (1949). ``An example of a new type of cosmological solutions of Einstein's field equations of gravitation.'' \emph{Reviews of Modern Physics} 21, 447--450.
+
+{[}57{]} Kac, M. (1949). ``On distributions of certain Wiener functionals.'' \emph{Transactions of the American Mathematical Society} 65, 1--13.
+
+{[}58{]} Abbott, B. P., et al.~(LIGO Scientific Collaboration and Virgo Collaboration) (2016). ``Observation of gravitational waves from a binary black hole merger.'' \emph{Physical Review Letters} 116, 061102.
+
+{[}59{]} McGucken, E. (2026). ``QUANTUM MECHANICS DERIVED FROM THE MCGUCKEN PRINCIPLE: A Unique, Simple, and Complete Derivation of Quantum Mechanics as a Chain of Theorems of the McGucken Principle of a Fourth Expanding Dimension dx₄/dt = ic: A Formal Derivation from First Geometric Principle dx₄/dt = ic to the Schrödinger and Dirac Equations, the Born Rule, Quantum Nonlocality, and the Full Feynman-Diagram Apparatus, with the Postulates of Quantum Mechanics Reduced to Theorems and the Hamiltonian--Lagrangian, Heisenberg--Schrödinger, Wave--Particle, and Locality--Nonlocality Dualities Generated as Parallel Sibling Consequences of a Single Geometric Principle.'' \url{https://elliotmcguckenphysics.com/2026/04/26/quantum-mechanics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-quantum-mechanics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-d/}
+
+{[}60{]} McGucken, E. (2026). ``GENERAL RELATIVITY DERIVED FROM THE MCGUCKEN PRINCIPLE: A Unique, Simple, and Complete Derivation of General Relativity as a Chain of Theorems of the McGucken Principle of a Fourth Expanding Dimension dx₄/dt = ic: A Formal Derivation from First Geometric Principle dx₄/dt = ic to the Einstein Field Equations and Their Canonical Solutions, with the Postulates of General Relativity Reduced to Theorems and the Equivalence Principle, Geodesic Hypothesis, Christoffel Connection, Stress-Energy Conservation, and No-Graviton Conclusion All Generated as Parallel Sibling Consequences of a Single Geometric Principle.'' \url{https://elliotmcguckenphysics.com/2026/04/26/general-relativity-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-general-relativity-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension/}
+
+{[}61{]} McGucken, E. (2026). ``THERMODYNAMICS DERIVED FROM THE MCGUCKEN PRINCIPLE: A Unique, Simple, and Complete Derivation of Thermodynamics as a Chain of Theorems of the McGucken Principle of a Fourth Expanding Dimension dx₄/dt = ic.'' \url{https://elliotmcguckenphysics.com/2026/04/26/thermodynamics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-thermodynamics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx/}
+
+{[}62{]} McGucken, E. (2024). ``The McGucken Nonlocality Principle: All quantum nonlocality begins in locality as found in dx4/dt=ic.'' \url{https://elliotmcguckenphysics.com/2024/09/14/the-mcgucken-nonlocality-principle-all-quantum-nonlocality-begins-in-locality-as-found-in-dx4-dtic/}
+
+{[}63{]} Dyson, F. J. (2013). ``Is a graviton detectable?'' \emph{International Journal of Modern Physics A} 28, 1330041.
+
+
+{[}64{]} McGucken, E. (2023). ``Princeton Afternoons with Noble and Nobel Physicists (the Birth of dx4/dt=ic) \& A Paper on Quantum Entanglement with John Archibald Wheeler and Joseph Taylor at Princeton University --- Within a Context: A Discussion of Paradoxes in Quantum Theory between Curiosity and Perseverance.'' \emph{Medium}, 17 December 2023. \url{https://goldennumberratio.medium.com/princeton-afternoons-with-noble-and-nobel-physicists-the-birth-of-dx4-dt-ic-a-paper-on-quantum-0b35b8894c90}
+
+{[}65{]} Schrödinger, E. (1935). ``Discussion of probability relations between separated systems.'' \emph{Mathematical Proceedings of the Cambridge Philosophical Society} 31(4), 555--563.
+
+{[}66{]} Wheeler, J. A. (1990). \emph{A Journey into Gravity and Spacetime}. New York: Scientific American Library.
+
+{[}67{]} McGucken, E. (1990). ``Within a Context: A Discussion of Paradoxes in Quantum Theory between Curiosity and Perseverance.'' Junior paper, Department of Physics, Princeton University; advisors Joseph Taylor and John A. Wheeler. \url{https://elliotmcgucken.substack.com/api/v1/file/dc1b2c4d-0fec-4ece-8a7e-ec61ae9640f0.pdf}
+
+{[}68{]} Davies, P. C. W., and Brown, J. R. (eds.) (1986). \emph{The Ghost in the Atom: A Discussion of the Mysteries of Quantum Physics}. Cambridge: Cambridge University Press.
+
+{[}69{]} McGucken, E. (16 September 2009). ``What is Ultimately Possible in Physics? Physics! A Hero's Journey with Galileo, Newton, Faraday, Maxwell, Planck, Einstein, Schrödinger, Bohr, and the Greats towards Moving Dimensions Theory. E pur si muove!'' FQXi essay contest ``What Is Ultimately Possible in Physics?'' \url{https://forums.fqxi.org/d/511} (legacy URL \url{http://www.fqxi.org/community/forum/topic/511}; essay PDF \url{http://www.fqxi.org/data/essay-contest-files/McGucken_What_is_Ultimately_8.pdf})
+
+{[}70{]} McGucken, E. (11 February 2011). ``On the Emergence of QM, Relativity, Entropy, Time, iħ, and ic from the Foundational, Physical Reality of a Fourth Dimension x4 Expanding with a Discrete (Digital) Wavelength lp at c Relative to Three Continuous (Analog) Spatial Dimensions.'' FQXi essay contest ``Is Reality Digital or Analog?'' \url{https://forums.fqxi.org/d/873} (legacy URL \url{http://fqxi.org/community/forum/topic/873})
+
+{[}71{]} McGucken, E. (24 August 2012). ``MDT's dx4/dt = ic Triumphs Over the Wrong Physical Assumption That Time is a Dimension.'' FQXi essay contest ``Questioning the Foundations.'' \url{https://forums.fqxi.org/d/1429} (legacy URL \url{http://fqxi.org/community/forum/topic/1429})
+
+{[}72{]} McGucken, E. (3 July 2013). ``It from Bit or Bit From It? What is It? Honor! Where is the Wisdom we have lost in Information? Returning Wheeler's Honor and Philo-Sophy --- the Love of Wisdom --- to Physics.'' FQXi essay contest ``It From Bit or Bit From It?'' \url{https://forums.fqxi.org/d/1879} (legacy URL \url{http://fqxi.org/community/forum/topic/1879})
+
+{[}73{]} Wheeler, J. A. (13 December 1990). Recommendation for Elliot McGucken for Admission to Graduate School of Physics. \url{http://fqxi.org/data/forum-attachments/ja_wheeler_recommendation_mcgucken2.jpg}
+
+{[}74{]} Eddington, A. S. (1928). \emph{The Nature of the Physical World}. Cambridge: Cambridge University Press.
+
+{[}75{]} Shimony, A. (1978). ``Metaphysical problems in the foundations of quantum mechanics.'' \emph{International Philosophical Quarterly} 18(1), 3--17.
+
+{[}76{]} Eberhard, P. H. (1978). ``Bell's theorem and the different concepts of locality.'' \emph{Il Nuovo Cimento B} 46, 392--419.
+
+{[}77{]} Ghirardi, G. C., Rimini, A., and Weber, T. (1980). ``A general argument against superluminal transmission through the quantum mechanical measurement process.'' \emph{Lettere al Nuovo Cimento} 27, 293--298.
+
+{[}78{]} Calaprice, A. (ed.) (2011). \emph{The Ultimate Quotable Einstein}. Princeton: Princeton University Press.
+
+{[}79{]} Morse, R. (1955). Photograph of Albert Einstein's office at the Institute for Advanced Study, Princeton, April 1955, for \emph{LIFE}. Reproduced in ``The Last Photo Taken of Einstein's Princeton Office,'' \emph{TIME}. \url{https://time.com/3879070/albert-einstein-last-photo-taken-of-his-princeton-office}
+
+{[}80{]} Young, T. (1804). ``The Bakerian Lecture: Experiments and Calculations Relative to Physical Optics.'' \emph{Philosophical Transactions of the Royal Society of London} 94, 1--16.
+
+{[}81{]} Maxwell, J. C. (1865). ``A Dynamical Theory of the Electromagnetic Field.'' \emph{Philosophical Transactions of the Royal Society of London} 155, 459--512.
+
+{[}82{]} Planck, M. (1901). ``Ueber das Gesetz der Energieverteilung im Normalspectrum.'' \emph{Annalen der Physik} 4, 553ff.
+
+\end{document}
