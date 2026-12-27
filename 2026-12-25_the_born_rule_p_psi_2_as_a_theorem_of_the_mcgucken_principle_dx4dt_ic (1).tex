@@ -1,0 +1,941 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{xcolor}
+\definecolor{linknavy}{HTML}{1B4F72}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linknavy,
+  citecolor=linknavy,
+  urlcolor=linknavy
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+
+% --- hep-th / JHEP Style Page 1 Front Matter ---
+\noindent
+{\LARGE\bfseries The Born Rule $P = |\psi|^2$ as a Theorem of the McGucken Principle $dx_4/dt = ic$:}\\[4pt]
+{\large\bfseries Minkowski Spacetime, the Wave Equations, the Origin of $\sqrt{-1}$, and the Square of the Amplitude}
+
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.9pt}
+\vspace{4pt}
+
+\noindent
+\textbf{Elliot McGucken}\\[2pt]
+{\small\itshape Light Time Dimension Theory}\\
+{\small \texttt{elliotmcguckenphysics.com} \quad|\quad \texttt{drelliot@gmail.com} \quad|\quad December 27, 2026 (Version 8)}
+
+\vspace{8pt}
+{\footnotesize
+\begin{quote}
+\noindent ``More intellectual curiosity, versatility and yen for physics than Elliot McGucken's I have never seen in any senior or graduate student\ldots\ Originality, powerful motivation, and a can-do spirit make me think that McGucken is a top bet.''\\
+\hspace*{\fill}--- \textbf{John Archibald Wheeler}, Joseph Henry Professor of Physics, Princeton University
+
+\vspace{4pt}
+\noindent ``The grand aim of all science is to cover the greatest number of empirical facts by logical deduction from the smallest number of hypotheses or axioms.'' \cite{Einstein1950} \quad ``It can scarcely be denied that the supreme goal of all theory is to make the irreducible basic elements as simple and as few as possible without having to surrender the adequate representation of a single datum of experience.'' \cite{Einstein1934}\\
+\hspace*{\fill}--- \textbf{Albert Einstein}
+\end{quote}
+}
+
+\vspace{2pt}
+\noindent\textbf{Abstract.} {\small
+For a century after Max Born's 1926 footnote, quantum mechanics treated the quadratic probability rule $P(D) = \int_D |\psi(\mathbf{x},t)|^2\,d^3x$ as an independent postulate appended to a pre-assumed complex Hilbert space and unitary wave dynamics, or derived it conditionally from auxiliary axioms such as projection-measure noncontextuality, decision-theoretic preferences, environment-assisted invariance, or postulated local probability dependence. Here we prove the Born rule along two independent, noncircular channels---one geometric and one algebraic---from a single empirical physical law, the \emph{McGucken Principle}: the fourth dimension $x_4$ expands at the velocity of light $c$, $dx_4/dt = ic$, as a spherically symmetric \emph{McGucken Sphere} whose wavelength sets the quantum of action $h$ and whose volume defines relativity's null sphere and quantum mechanics' nonlocality. From $dx_4 = ic\,dt$ alone, we derive the Minkowski interval $ds^2 = d\mathbf{x}^2 - c^2dt^2$, the Lorentz group, the physical origin of $i = \sqrt{-1}$ uniting Niels Bohr's twin factors $ic$ and $i\hbar$, the relativistic action phase $\exp(iS/\hbar)$, the Compton frequency $\omega_C = mc^2/\hbar$, and the Klein--Gordon, Schr\"odinger, and Dirac wave equations, establishing the conserved mathematical $L^2(\mathbb{R}^3)$ norm prior to any probabilistic interpretation. Along the \emph{Geometric Channel}, outgoing radial d'Alembert propagation $\psi(r,t) = f(r-ct)/r$ combined with the unique $SO(3)$-invariant Haar measure on the expanding McGucken Sphere $S^2_r$ of area $4\pi r^2$ forces any continuous point-registration response $F(|\psi|)$ to satisfy $r^2 F(a/r) = C(a)$, yielding $F(s) = \kappa s^2$. Along the \emph{Algebraic Channel}, conservation of $\int F(|\psi|)\,d^3x$ under Klein--Gordon and massive Dirac evolution forces $sF'(s) = 2F(s)$ via scaling and the harmonic maximum principle, independently yielding $F(s) = \kappa s^2$, while finite wavefront speed $|dx_4/dt| = c$ combined with antilinear symmetry $\Theta = \alpha_1\alpha_3 K$ excludes globally renormalized non-quadratic rules such as $|\psi|^4 / \int |\psi|^4\,d^3x$. Head-on McGucken Sphere collisions, linear phase-covariant reception, and orthogonal refinement establish $P = \langle \psi, \hat{P}\psi\rangle$ and predict exact vanishing of Sorkin's third-order interference parameter $I_3 = 0$.}
+
+\vspace{4pt}
+\noindent{\footnotesize\textbf{Keywords:} Born rule; McGucken Principle; $dx_4/dt = ic$; Minkowski spacetime; physical origin of $\sqrt{-1}$; Klein--Gordon and Dirac wave equations; Sorkin multi-order interference.}
+
+\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\scriptsize
+\renewcommand{\contentsname}{\small Contents}
+\tableofcontents
+}}
+
+\newpage
+
+\section{Introduction: The Century of Postulation and the Empirical McGucken Principle}
+
+In June 1926, studying collision processes in Schr\"odinger's newly formulated wave mechanics, Max Born proposed in a celebrated footnote that while the guiding field $\psi$ itself propagates linearly, the probability of finding a scattered corpuscle in a given direction is proportional not to $\psi$ as initially surmised, but to the square of its modulus, $|\psi|^2$ \cite{Born1926}. For the ensuing hundred years, physics knew \emph{that} nature squares the wavefunction amplitude, yet left unanswered \emph{why} nature selects the exponent $2$ from one underlying physical mechanism that simultaneously generates the spacetime metric, complex quantum phase, and the wave equations themselves.
+
+Existing derivations of the Born rule—including Gleason's theorem on noncontextual frame functions in Hilbert spaces of dimension $\ge 3$ \cite{Gleason1957}, Busch's extension to positive operator-valued effects \cite{Busch2003}, Everettian branch-measure and decision-theoretic arguments \cite{Everett1957,Deutsch1999,Wallace2012}, Zurek's environment-assisted invariance (envariance) \cite{Zurek2005}, Bohmian local-equivariance uniqueness \cite{GoldsteinStruyve2007}, operational state-estimation reconstructions \cite{Hardy2001,Masanes2019}, and unitary redistribution arguments assuming amplitude-dependent probability \cite{Nenashev2014,Lesovik2014}—take complex Hilbert space, unitary dynamics, or projection-valued event structures as pre-supplied inputs. None derives both the relativistic spacetime arena and the quadratic quantum probability law along two independent geometric and algebraic channels from a single physical equation of motion.
+
+\subsection{The Empirical Grounding of $dx_4/dt = ic$}
+
+The starting point of the present work is an empirical physical law read directly from measured optical, relativistic, and single-quantum observations:
+
+\begin{definition}[The Full McGucken Principle]
+The fourth dimension $x_4$ is expanding at the velocity of light $c$ relative to the three spatial dimensions:
+\begin{equation}\label{eq:McGuckenPrinciple}
+\frac{dx_4}{dt} = ic,
+\end{equation}
+as a spherically symmetric \emph{McGucken Sphere} emitted from every spacetime event, whose cyclic wavelength sets Planck's quantum of action $h$ and whose expanding surface and interior volume define relativity's invariant null cone and quantum mechanics' nonlocality.
+\end{definition}
+
+Equation \eqref{eq:McGuckenPrinciple} is not a detached formal ansatz; it synthesizes eight experimentally verified facts into one kinematic statement, summarized in Table~\ref{tab:empirical}.
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical observations grounding the Full McGucken Principle $dx_4/dt = ic$.}
+\label{tab:empirical}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{0.34\textwidth} X@{}}
+\toprule
+\textbf{Obs.} & \textbf{Measured Physical Fact} & \textbf{Kinematic Consequence in $dx_4/dt = ic$} \\
+\midrule
+O1 & Frame-invariance of the speed of light $c$ (Michelson--Morley, modern cavity tests) & Universal expansion rate $|dx_4/dt| = c$ at every event and in every inertial frame. \\
+O2 & Null interval $d\mathbf{x}^2 - c^2dt^2 = 0$ on light fronts (Einstein 1905, Minkowski 1908) & Photons satisfy $ds^2 = d\mathbf{x}^2 + dx_4^2 = 0$: light remains stationary in the four-dimensional metric separation and \emph{traces} the expanding $x_4$ sphere (\emph{Tracer Inference}). \\
+O3 & Single-quantum exclusivity: one photon produces one localized click at one event (Grangier, Roger \& Aspect 1986 \cite{Grangier1986}) & Exhaustive single-excitation registration across disjoint spatial regions defines an additive event record normalized to unity on complete spheres. \\
+O4 & Spherically symmetric arrival at $t = r/c$ with inverse-square $1/(4\pi r^2)$ surface density (Huygens 1690 \cite{Huygens1690}) & Isotropic three-dimensional expansion of the McGucken Sphere $S^2_r$ of area $A(r) = 4\pi r^2$. \\
+O5 & Universal action-frequency relation $E = h\nu = \hbar\omega$ and momentum $p = h/\lambda = \hbar k$ (Planck 1900, Einstein 1905, de Broglie 1924, Compton 1923) & One closed cycle of orthogonal $x_4$ rotation carries invariant action $h = 2\pi\hbar$, fixing phase $\theta = S/\hbar$. \\
+O6 & Two-path and multi-path phase interference of single quanta (Young, Taylor, Grangier \cite{Grangier1986}, Tonomura) & Coherent linear superposition of complex McGucken Sphere wavefronts arriving at a reception event. \\
+O7 & Proper-time clock retardation $d\tau = dt\sqrt{1-v^2/c^2}$ (muon lifetime, atomic clocks) & Four-dimensional budget $d\mathbf{x}^2 + c^2d\tau^2 = c^2dt^2 = -dx_4^2$: spatial motion diverts budget from proper-time advance. \\
+O8 & Entanglement correlations across spacelike separation without superluminal signaling (Aspect, Zeilinger, Bell tests) & Two quanta emitted at one apex share a single common expanding McGucken Sphere surface while causal signal transport remains bounded by $|dx_4/dt| = c$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The Tracer Inference.} Because every massive object satisfies $c^2d\tau^2 = c^2dt^2 - d\mathbf{x}^2$, as spatial speed $|\mathbf{v}| = |d\mathbf{x}/dt| \to c$, proper-time advance approaches zero ($d\tau \to 0$) and the four-dimensional Euclidean-form interval $ds^2 = dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2$ vanishes identically. Light therefore remains at zero four-dimensional interval from its emission apex: photons track and trace the spherically symmetric expansion of $x_4$ itself.
+
+\subsection{Architecture of the Dual-Channel Noncircular Proof}
+
+To guarantee zero circularity, our derivation strictly separates upstream kinematics and wave evolution from probability:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Section 2 (Spacetime \& the Physical Origin of $i = \sqrt{-1}$):} Derives Minkowski spacetime, the Lorentz group, and the physical unity of $ic$ and $i\hbar$ noted by Niels Bohr \cite{Bohr1937} directly from $dx_4/dt = ic$ (\textbf{Lemmas 1--7}, \textbf{Theorem 7A}).
+  \item \textbf{Section 3 (Action Phase, Wave Equations \& Mathematical Norm):} Derives relativistic phase, the Klein--Gordon, Schr\"odinger, and Dirac equations, and the conserved mathematical functional $N(\varphi) = \int |\varphi|^2\,d^3x$ completing Schwartz space to $L^2(\mathbb{R}^3)$ \emph{without assigning any probabilistic meaning to $\psi$} (\textbf{Proposition 8 -- Theorem 15B}).
+  \item \textbf{Section 4 (Event-Arrival Registration Structure):} Formulates the minimal non-quadratic physical registration conditions (reality, nonnegativity, $x_4$-shift phase invariance, and event-localized wavefront reception) yielding $P = F(|\psi|)$ with $F$ completely unknown (\textbf{Definition 16 -- Theorem 18}).
+  \item \textbf{Section 5 (Geometric Channel):} Derives $F(s) = \kappa s^2$ purely from outgoing radial spherical transport $\psi = f(r-ct)/r$ and the unique $SO(3)$-invariant Haar measure on $S^2$ (\textbf{Lemma 19 -- Theorem 21}).
+  \item \textbf{Section 6 (Algebraic Channel \& Exclusion of Renormalized Rules):} Independently derives $F(s) = \kappa s^2$ from wave-equation conservation via scaling and the harmonic maximum principle (\textbf{Lemmas 22--25}, \textbf{Theorem 23}), and proves from finite wavefront speed $|dx_4/dt| = c$ that globally renormalized rules such as $|\psi|^4/\int |\psi|^4\,d^3x$ are excluded (\textbf{Theorem 26}).
+  \item \textbf{Section 7 (Collision Mechanism \& General Projective Born Rule):} Derives the sesquilinear pairing $\psi_A\psi_B^*$ from head-on McGucken Sphere collisions, linear phase-covariant absorber reception, and $PT_E$ source reflection, extending the spatial density to general orthogonal projections $P = \langle\psi, \hat{P}\psi\rangle$ (\textbf{Lemma 27 -- Lemma 32}).
+  \item \textbf{Sections 8--10:} Synthesize the independent convergence of the channels, establish experimental predictions ($I_3 = 0$), and compare the theorem chain against historical Born-rule derivations.
+\end{enumerate}
+
+---
+
+\section{Minkowski Spacetime, Lorentz Symmetry, and Bohr's $\sqrt{-1}$ from $dx_4/dt = ic$}
+
+\begin{lemma}[Minkowski Interval from Orthogonal Imaginary Expansion]\label{lem:minkowski}
+Let spatial displacements in $\mathbb{R}^3$ carry the Euclidean metric $d\ell^2 = dx_1^2 + dx_2^2 + dx_3^2$, and let the fourth coordinate satisfy the McGucken Principle $dx_4/dt = ic$ orthogonally to $(x_1,x_2,x_3)$. Then the four-dimensional quadratic differential form $ds^2 = \sum_{\mu=1}^4 dx_\mu^2$ is real and equals the Minkowski spacetime interval
+\begin{equation}\label{eq:minkowski}
+ds^2 = dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2 = d\mathbf{x}^2 - c^2dt^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integrating $dx_4/dt = ic$ over an infinitesimal time increment $dt$ gives $dx_4 = ic\,dt$. Squaring yields $dx_4^2 = (ic)^2 dt^2 = -c^2dt^2$. Because $x_4$ is orthogonal to the spatial axes $(x_1,x_2,x_3)$, cross terms vanish and $ds^2 = dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2 = d\mathbf{x}^2 - c^2dt^2$, which is real-valued for all real $(d\mathbf{x}, dt)$ and carries signature $(+,+,+,-)$.
+\end{proof}
+
+\begin{lemma}[The Expanding McGucken Null Sphere]\label{lem:nullsphere}
+For an emission event at $(\mathbf{x}_0, t_0)$, the locus of zero four-dimensional separation $ds^2 = 0$ for $t \ge t_0$ is the expanding three-dimensional sphere
+\begin{equation}\label{eq:nullsphere}
+|\mathbf{x} - \mathbf{x}_0|^2 = c^2(t - t_0)^2 = -(\Delta x_4)^2, \qquad r(t) = c(t - t_0),
+\end{equation}
+with surface area $A(r) = 4\pi r^2 = 4\pi c^2(t-t_0)^2$.
+\end{lemma}
+\begin{proof}
+Setting $ds^2 = 0$ in Lemma~\ref{lem:minkowski} gives $|\mathbf{x}-\mathbf{x}_0|^2 - c^2(t-t_0)^2 = 0$. For $t \ge t_0$, taking the nonnegative radial root yields $r(t) = |\mathbf{x}-\mathbf{x}_0| = c(t-t_0)$, a two-sphere $S^2_{r(t)} \subset \mathbb{R}^3$ of Euclidean area $4\pi r(t)^2$.
+\end{proof}
+
+\begin{lemma}[Proper Time and the Universal Four-Velocity Budget]\label{lem:propertime}
+Along any causal timelike worldline $\mathbf{x}(t)$ with instantaneous velocity $\mathbf{v} = d\mathbf{x}/dt$ ($|\mathbf{v}| < c$), define the invariant proper-time increment $c\,d\tau = \sqrt{-ds^2}$. Then
+\begin{equation}\label{eq:propertime}
+d\tau = dt\sqrt{1 - \frac{\mathbf{v}^2}{c^2}} = \frac{dt}{\gamma(v)}, \qquad \mathbf{v}^2 + c^2\left(\frac{d\tau}{dt}\right)^2 = c^2,
+\end{equation}
+where $\gamma(v) = (1 - v^2/c^2)^{-1/2}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:minkowski}, $-ds^2 = c^2dt^2 - d\mathbf{x}^2 = c^2dt^2(1 - \mathbf{v}^2/c^2) > 0$ for $|\mathbf{v}| < c$. Taking the positive square root and dividing by $c$ gives $d\tau = dt\sqrt{1 - \mathbf{v}^2/c^2}$, rearranging immediately to $\mathbf{v}^2 + c^2(d\tau/dt)^2 = c^2$.
+\end{proof}
+
+\begin{lemma}[Lorentz Boosts as Complex Orthogonal Rotations in $(x_1, x_4)$]\label{lem:lorentz}
+Every linear coordinate transformation preserving $ds^2 = dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2$ while fixing $(x_2, x_3)$ and preserving spatial orientation and time direction has the complex rotation form
+\begin{equation}\label{eq:complexrot}
+\begin{pmatrix} x_1' \\ x_4' \end{pmatrix} = \begin{pmatrix} \cos\phi & \sin\phi \\ -\sin\phi & \cos\phi \end{pmatrix} \begin{pmatrix} x_1 \\ x_4 \end{pmatrix}, \qquad \phi = i\eta \in i\mathbb{R},
+\end{equation}
+which upon substituting $x_4 = ict$ and $\tanh\eta = v/c$ yields the real Lorentz boost
+\begin{equation}\label{eq:lorentzboost}
+x_1' = \gamma(x_1 - vt), \qquad t' = \gamma\left(t - \frac{vx_1}{c^2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Preservation of $dx_1^2 + dx_4^2$ with unit determinant requires an $SO(2,\mathbb{C})$ matrix of the form \eqref{eq:complexrot}. Reality of $x_1'$ and imaginary value of $x_4' = ict'$ for all real $(x_1, t)$ require $\cos\phi \in \mathbb{R}$ and $i\sin\phi \in \mathbb{R}$, hence $\phi = i\eta$ with $\eta \in \mathbb{R}$. Using $\cos(i\eta) = \cosh\eta$ and $\sin(i\eta) = i\sinh\eta$ gives $x_1' = x_1\cosh\eta - ct\sinh\eta$ and $ict' = -ix_1\sinh\eta + ict\cosh\eta$. Identifying the spatial origin $x_1'=0$ with $x_1 = vt$ fixes $\tanh\eta = v/c$, $\cosh\eta = \gamma$, $\sinh\eta = \gamma v/c$, yielding \eqref{eq:lorentzboost}.
+\end{proof}
+
+\begin{lemma}[Full Poincar\'e Invariance of $ds^2$]\label{lem:poincare}
+Combining the boosts of Lemma~\ref{lem:lorentz} along arbitrary unit spatial directions $\mathbf{n} \in S^2$ with three-dimensional spatial rotations $R \in SO(3)$ and spacetime translations $x^\mu \mapsto x^\mu + a^\mu$ generates the orthochronous proper Poincar\'e group $\mathcal{P}_+^\uparrow = \mathbb{R}^{3,1} \rtimes SO^+(3,1)$ leaving $ds^2 = d\mathbf{x}^2 - c^2dt^2$ invariant.
+\end{lemma}
+\begin{proof}
+Spatial rotations preserve $d\mathbf{x}^2$ and fix $dx_4$; translations leave all differentials $dx_\mu$ unchanged; boosts along $\mathbf{n}$ are conjugates $R B_1(\eta) R^{-1}$ preserving $ds^2$. By standard Cartan--Dieudonn\'e generation on $\mathbb{R}^{3,1}$, rotations and boosts generate $SO^+(3,1)$.
+\end{proof}
+
+\begin{lemma}[Causal Speed Bound from $|dx_4/dt| = c$]\label{lem:speedbound}
+No causal disturbance propagated by successive McGucken Sphere renewals can connect two spatial regions $B_1, B_2 \subset \mathbb{R}^3$ separated by Euclidean distance $\mathrm{dist}(B_1, B_2) > 2cT$ within a time interval $|t| \le T$ from a common spatial slice $t = 0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:nullsphere}, each secondary McGucken Sphere emitted from a point $\mathbf{y} \in B_1$ at $t=0$ reaches at time $|t| \le T$ only points within the closed ball $\overline{B}(\mathbf{y}, c|t|) \subset \overline{B}(\mathbf{y}, cT)$. Similarly, the domain of dependence of $B_2$ over $|t|\le T$ lies within the $cT$-neighborhood of $B_2$. Since $\mathrm{dist}(B_1, B_2) > 2cT$, the two $cT$-neighborhoods are disjoint.
+\end{proof}
+
+\begin{lemma}[Planar Operator Realization of the Imaginary Unit $i$]\label{lem:operator_i}
+On the real two-plane $\mathbb{R}^2$ spanned by a reference direction $\mathbf{e}_\parallel$ and its orthogonal fourth-dimensional advance direction $\mathbf{e}_\perp$, the quarter-turn operator $J: \mathbb{R}^2 \to \mathbb{R}^2$ defined by $J(\mathbf{e}_\parallel) = \mathbf{e}_\perp$ and $J(\mathbf{e}_\perp) = -\mathbf{e}_\parallel$ satisfies $J^2 = -I_2$, $J^{\mathsf{T}} = -J$, and $\exp(\theta J) = (\cos\theta) I_2 + (\sin\theta) J$, inducing a canonical $\mathbb{R}$-algebra isomorphism $\mathbb{R}[J]/(J^2+I_2) \cong \mathbb{C}$ with $J \leftrightarrow i = \sqrt{-1}$.
+\end{lemma}
+\begin{proof}
+In the ordered basis $(\mathbf{e}_\parallel, \mathbf{e}_\perp)$, $J = \left(\begin{smallmatrix}0 & -1\\ 1 & 0\end{smallmatrix}\right)$, so $J^2 = \left(\begin{smallmatrix}-1 & 0\\ 0 & -1\end{smallmatrix}\right) = -I_2$ and $J^{\mathsf{T}} = -J$. Power-series expansion of $\exp(\theta J)$ splits into even powers $(-1)^k \theta^{2k}/(2k)!\,I_2$ and odd powers $(-1)^k \theta^{2k+1}/(2k+1)!\,J$, giving $(\cos\theta)I_2 + (\sin\theta)J$. Mapping $aI_2 + bJ \mapsto a + ib$ is bijective and preserves addition, multiplication, and Euclidean norm $\det(aI_2 + bJ) = a^2 + b^2 = |a+ib|^2$.
+\end{proof}
+
+\subsection{Resolution of Niels Bohr's 1937 Observation on $\sqrt{-1}$ in Relativity and Quantum Mechanics}
+
+In his 1937 address \emph{Causality and Complementarity} \cite{Bohr1937}, Niels Bohr called attention to a striking structural coincidence at the heart of modern physics:
+\begin{quote}
+``\ldots the representation of the coordination of space and time in the theory of relativity by a four-dimensional manifold, as also the connecting of kinematic and dynamic quantities in quantum mechanics by non-commutative algebra, rest essentially on the old mathematical artifice of the introduction of imaginary quantities; in fact the fundamental constants, the velocity of light and the quantum of action, are introduced into the formalism as factors of the $\sqrt{-1}$, the one in the definition of the fourth coordinate, the other in the commutation laws of canonically conjugate variables.''
+\end{quote}
+Bohr regarded $\sqrt{-1}$ as an abstract ``mathematical artifice'' compelling a renunciation of spacetime visualization. Within the McGucken Principle, however, $ic$ and $i\hbar$ are neither coincidental nor merely formal: both originate from the \emph{same} physical orthogonal rotation operator $J \leftrightarrow i$ of $dx_4/dt = ic$.
+
+\begin{theorem}[Unified Physical Origin of $ic$ in Relativity and $i\hbar$ in Quantum Mechanics]\label{thm:bohr_i}
+Under the Full McGucken Principle $dx_4/dt = ic$ with cyclic action quantum $h = 2\pi\hbar$ per closed $x_4$ phase cycle:
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+  \item \textbf{Relativistic $ic$:} Infinitesimal coordinate advance along the orthogonal expanding fourth dimension is $dx_4 = (ic)\,dt$, whose square $dx_4^2 = -c^2dt^2$ produces the Lorentzian minus sign in $ds^2 = d\mathbf{x}^2 - c^2dt^2$ (Lemma~\ref{lem:minkowski}).
+  \item \textbf{Quantum $i\hbar$:} A cyclic wave mode advancing in $x_4$ with wavelength $\lambda_4$ carries phase $\theta = 2\pi x_{\mathrm{cycle}}/\lambda = S/\hbar$ generated by the same quarter-turn operator $J \leftrightarrow i$ (Lemma~\ref{lem:operator_i}), $\psi = A\exp(iS/\hbar)$. Infinitesimal spatial translation of a plane-wave mode $\psi_{\mathbf{p}}(\mathbf{x},t) = \exp(i(\mathbf{p}\cdot\mathbf{x} - Et)/\hbar)$ forces the momentum generator $\hat{p}_j = -i\hbar\partial_{x_j}$ and the canonical commutator
+  \begin{equation}\label{eq:ccr_bohr}
+  [\hat{x}_j, \hat{p}_k]\psi = (x_j(-i\hbar\partial_{x_k}) - (-i\hbar\partial_{x_k})x_j)\psi = i\hbar\,\delta_{jk}\psi.
+  \end{equation}
+  \item \textbf{Structural Necessity of Complex Numbers:} Removing $i$ from $dx_4 = ic\,dt$ collapses Minkowski signature $(+,+,+,-)$ into static Euclidean $(+,+,+,+)$ without null cones; removing $i$ from $\exp(iS/\hbar)$ replaces unitary oscillatory wave transport by real exponential growth or decay $\exp(\pm S/\hbar)$, destroying interference and norm conservation. Thus Bohr's two factors $ic$ and $i\hbar$ are the kinematic and action-phase projections of one physical law, $dx_4/dt = ic$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (i) is established in Lemma~\ref{lem:minkowski}. For Part (ii), by Lemma~\ref{lem:operator_i}, periodic phase advance with quantum of action $h = 2\pi\hbar$ per $2\pi$ radian cycle is represented in $\mathbb{C}$ by $\exp(iS/\hbar)$. Differentiating $x_j\psi$ with respect to $x_k$ via the Leibniz rule gives $\partial_{x_k}(x_j\psi) = \delta_{jk}\psi + x_j\partial_{x_k}\psi$; multiplying by $i\hbar$ and rearranging yields $x_j(-i\hbar\partial_{x_k}\psi) - (-i\hbar\partial_{x_k})(x_j\psi) = i\hbar\delta_{jk}\psi$ on all smooth $\psi$. For Part (iii), if $i$ is replaced by a real unit $\pm 1$, then $dx_4^2 = +c^2dt^2$ has no nontrivial real null cone $d\mathbf{x}^2 + c^2dt^2 = 0$, while real first-order exponential transport $\partial_x\psi = (\kappa/\hbar)\psi$ admits no compact $U(1)$ phase cycle and cannot preserve a nonzero $L^2(\mathbb{R}^3)$ integral across $\mathbb{R}^3$.
+\end{proof}
+
+---
+
+\section{Relativistic Phase, the Wave Equations, and the Mathematical $L^2$ Norm (Prior to Probability)}
+
+We now derive the relativistic wave equations and their conserved mathematical quadratic integrals without invoking any probability postulate.
+
+\begin{proposition}[Relativistic Free-Particle Action from Invariant Proper Time]\label{prop:action}
+Up to a constant factor fixed by the low-velocity Newtonian kinetic limit $\frac{1}{2}mv^2$, the unique Poincar\'e-invariant additive worldline action functional for a free particle of rest mass $m > 0$ is
+\begin{equation}\label{eq:action}
+S = -mc^2 \int d\tau = -mc^2 \int dt\,\sqrt{1 - \frac{\mathbf{v}^2}{c^2}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Additivity along worldline segments and Poincar\'e invariance (Lemma~\ref{lem:poincare}) require the integrand to be a constant multiple $\alpha\,ds_{\mathrm{timelike}} = \alpha c\,d\tau$. Expanding $L = \alpha c\sqrt{1 - v^2/c^2} = \alpha c - \frac{1}{2}(\alpha/c)v^2 + O(v^4/c^4)$ and matching the classical kinetic variation $\partial L/\partial \mathbf{v} = m\mathbf{v} + O(v^3/c^2)$ fixes $-\alpha/c = m$, hence $\alpha c = -mc^2$ and $S = -mc^2\int d\tau$.
+\end{proof}
+
+\begin{lemma}[Energy, Momentum, and Mass-Shell Dispersion]\label{lem:dispersion}
+From the Lagrangian $L = -mc^2\sqrt{1 - \mathbf{v}^2/c^2}$ of Proposition~\ref{prop:action}, the canonical momentum $\mathbf{p} = \partial L/\partial\mathbf{v}$ and Hamiltonian energy $E = \mathbf{p}\cdot\mathbf{v} - L$ satisfy
+\begin{equation}\label{eq:dispersion}
+\mathbf{p} = \gamma m\mathbf{v}, \qquad E = \gamma mc^2, \qquad E^2 = \mathbf{p}^2 c^2 + m^2 c^4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Direct differentiation gives $\partial L/\partial v_j = -mc^2 \cdot \frac{-v_j/c^2}{\sqrt{1-v^2/c^2}} = \gamma m v_j$. Then $E = \gamma m v^2 + mc^2/\gamma = \gamma mc^2(v^2/c^2 + 1 - v^2/c^2) = \gamma mc^2$. Computing $E^2 - \mathbf{p}^2c^2 = \gamma^2 m^2 c^4(1 - v^2/c^2) = m^2c^4$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Rest-Frame Compton Cycle from $dx_4/dt = ic$]\label{thm:compton}
+In the rest frame ($\mathbf{v} = \mathbf{0}$, $d\tau = dt$) of a particle of mass $m > 0$, one action quantum $h = 2\pi\hbar$ per cycle of $x_4$ phase rotation produces the periodic rest-frame oscillation
+\begin{equation}\label{eq:compton}
+\psi_{\mathrm{rest}}(t) = A e^{iS/\hbar} = A e^{-i\omega_C t}, \qquad \omega_C = \frac{mc^2}{\hbar}, \qquad \lambda_C = \frac{h}{mc}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At $\mathbf{v} = \mathbf{0}$, Proposition~\ref{prop:action} yields $S(t) = -mc^2 t$. Since each action increment $\Delta S = h = 2\pi\hbar$ advances the $U(1)$ phase in the $(x_{\parallel}, x_4)$ plane by $2\pi$ radians (Lemma~\ref{lem:operator_i}), $\theta(t) = S(t)/\hbar = -(mc^2/\hbar)t = -\omega_C t$, with period $T_C = 2\pi/\omega_C = h/(mc^2)$ and fourth-dimensional Compton wavelength $\lambda_C = c T_C = h/(mc)$.
+\end{proof}
+
+\begin{theorem}[De Broglie--Planck Plane Wave by Lorentz Boost]\label{thm:debroglie}
+Applying the Lorentz boost of Lemma~\ref{lem:lorentz} with velocity $\mathbf{v}$ to the rest-frame Compton phase $\exp(-i\omega_C t')$ yields the relativistic de Broglie--Planck plane wave
+\begin{equation}\label{eq:debroglie}
+\psi_{\mathbf{p}}(\mathbf{x}, t) = A \exp\!\left(\frac{i}{\hbar}(\mathbf{p}\cdot\mathbf{x} - Et)\right), \qquad \mathbf{p} = \hbar\mathbf{k}, \quad E = \hbar\omega, \quad \omega^2 = c^2\mathbf{k}^2 + \omega_C^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+In the rest frame $K'$ moving at velocity $\mathbf{v}$ relative to $K$, the phase is $-\omega_C t'$. By the inverse Lorentz boost (Lemma~\ref{lem:lorentz}), $t' = \gamma(t - \mathbf{v}\cdot\mathbf{x}/c^2)$. Substituting $\omega_C = mc^2/\hbar$ gives
+\[
+-i\omega_C t' = -\frac{imc^2}{\hbar}\gamma\!\left(t - \frac{\mathbf{v}\cdot\mathbf{x}}{c^2}\right) = \frac{i}{\hbar}\big((\gamma m\mathbf{v})\cdot\mathbf{x} - (\gamma mc^2)t\big) = \frac{i}{\hbar}(\mathbf{p}\cdot\mathbf{x} - Et),
+\]
+by Lemma~\ref{lem:dispersion}. Defining $\mathbf{k} = \mathbf{p}/\hbar$ and $\omega = E/\hbar$, $E^2 = \mathbf{p}^2c^2 + m^2c^4$ divides by $\hbar^2$ to give $\omega^2 = c^2\mathbf{k}^2 + \omega_C^2$. The massless limit $m \to 0$ ($\omega_C \to 0$) recovers $\omega = c|\mathbf{k}|$.
+\end{proof}
+
+\subsection{Derivation of the Three Fundamental Wave Equations}
+
+\begin{theorem}[Klein--Gordon and Massless d'Alembert Wave Equations]\label{thm:kg}
+Every smooth Fourier superposition of physical mass-$m$ McGucken Sphere modes \eqref{eq:debroglie},
+\begin{equation}\label{eq:kg_superposition}
+\psi(\mathbf{x},t) = \int_{\mathbb{R}^3} \tilde{\psi}_+(\mathbf{k})\,e^{i(\mathbf{k}\cdot\mathbf{x} - \omega(\mathbf{k})t)}\,\frac{d^3k}{(2\pi)^3} + \int_{\mathbb{R}^3} \tilde{\psi}_-(\mathbf{k})\,e^{i(\mathbf{k}\cdot\mathbf{x} + \omega(\mathbf{k})t)}\,\frac{d^3k}{(2\pi)^3},
+\end{equation}
+with $\tilde{\psi}_\pm \in \mathcal{S}(\mathbb{R}^3)$ and $\omega(\mathbf{k}) = \sqrt{c^2\mathbf{k}^2 + \omega_C^2}$, satisfies the Klein--Gordon equation
+\begin{equation}\label{eq:kg}
+\left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2 + \frac{m^2c^2}{\hbar^2}\right)\psi(\mathbf{x},t) = 0,
+\end{equation}
+and for $m = 0$ ($\omega_C = 0$) satisfies the massless d'Alembert wave equation $\Box\psi = (c^{-2}\partial_t^2 - \nabla^2)\psi = 0$.
+\end{theorem}
+\begin{proof}
+Because $\tilde{\psi}_\pm \in \mathcal{S}(\mathbb{R}^3)$, differentiation under the integral sign is justified to all orders. Acting on $e^{i(\mathbf{k}\cdot\mathbf{x} \mp \omega(\mathbf{k})t)}$ brings down $(-\omega(\mathbf{k})^2/c^2 + \mathbf{k}^2 + \omega_C^2/c^2) = 0$ identically by Theorem~\ref{thm:debroglie}. Setting $m=0$ sets $\omega_C = 0$, giving $(c^{-2}\partial_t^2 - \nabla^2)\psi = 0$.
+\end{proof}
+
+\begin{theorem}[Schr\"odinger Equation by Rest-Mass Phase Factorization]\label{thm:schrodinger}
+Factor out the high-frequency rest-mass Compton oscillation (Theorem~\ref{thm:compton}) from a positive-frequency massive field by writing $\psi(\mathbf{x},t) = e^{-imc^2 t/\hbar}\varphi(\mathbf{x},t)$. In the nonrelativistic regime $|\mathbf{p}| \ll mc$ (and in the presence of a real scalar potential energy $V(\mathbf{x})$ shifting local energy $E \mapsto E - V(\mathbf{x})$), $\varphi(\mathbf{x},t)$ satisfies the Schr\"odinger equation
+\begin{equation}\label{eq:schrodinger}
+i\hbar\frac{\partial \varphi}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2 \varphi + V(\mathbf{x})\varphi.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $\psi = e^{-imc^2 t/\hbar}\varphi$, the product rule gives $\partial_t\psi = e^{-imc^2t/\hbar}(\partial_t\varphi - \frac{imc^2}{\hbar}\varphi)$ and
+\[
+\partial_t^2\psi = e^{-imc^2t/\hbar}\!\left(\partial_t^2\varphi - \frac{2imc^2}{\hbar}\partial_t\varphi - \frac{m^2c^4}{\hbar^2}\varphi\right).
+\]
+Substituting into \eqref{eq:kg} cancels the rest-mass term $(m^2c^2/\hbar^2)\psi$ identically, leaving
+\[
+\frac{1}{c^2}\partial_t^2\varphi - \frac{2im}{\hbar}\partial_t\varphi - \nabla^2\varphi = 0.
+\]
+In the nonrelativistic limit where kinetic frequencies $|\partial_t\varphi/\varphi| \sim \mathbf{p}^2/(2m\hbar) \ll mc^2/\hbar$, the $c^{-2}\partial_t^2\varphi$ term vanishes at order $O(v^2/c^2)$ relative to $(2im/\hbar)\partial_t\varphi$, yielding $i\hbar\partial_t\varphi = -(\hbar^2/2m)\nabla^2\varphi$. Including a slowly varying potential $V(\mathbf{x})$ shifts the local phase rate $E = mc^2 + \mathbf{p}^2/(2m) + V(\mathbf{x})$, giving \eqref{eq:schrodinger}.
+\end{proof}
+
+\begin{theorem}[Dirac Equation by First-Order Relativistic Factorization]\label{thm:dirac}
+Seeking a first-order-in-time, rotationally covariant evolution $i\hbar\partial_t\psi = H_D\psi$ with $H_D = -i\hbar c\,\boldsymbol{\alpha}\cdot\nabla + \beta mc^2$ whose square recovers the relativistic dispersion $(i\hbar\partial_t)^2\psi = (-\hbar^2c^2\nabla^2 + m^2c^4)\psi$ of Theorem~\ref{thm:kg} requires Hermitian $4\times 4$ matrices $(\alpha_1,\alpha_2,\alpha_3,\beta)$ satisfying the Clifford anticommutation relations
+\begin{equation}\label{eq:clifford}
+\{\alpha_j, \alpha_k\} = 2\delta_{jk}I_4, \qquad \{\alpha_j, \beta\} = 0, \qquad \beta^2 = I_4,
+\end{equation}
+yielding the massive Dirac equation on $\psi: \mathbb{R}^{3,1} \to \mathbb{C}^4$:
+\begin{equation}\label{eq:dirac}
+i\hbar\frac{\partial \psi}{\partial t} = \left(-i\hbar c\,\boldsymbol{\alpha}\cdot\nabla + \beta mc^2\right)\psi.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Squaring $H_D = -i\hbar c\sum_{j=1}^3 \alpha_j\partial_j + \beta mc^2$ on smooth spinors gives
+\[
+H_D^2 = -\hbar^2c^2 \sum_{j,k=1}^3 \frac{1}{2}\{\alpha_j,\alpha_k\}\partial_j\partial_k - i\hbar mc^3 \sum_{j=1}^3 \{\alpha_j,\beta\}\partial_j + \beta^2 m^2c^4.
+\]
+Matching $H_D^2 = -\hbar^2c^2\nabla^2 I + m^2c^4 I$ for all smooth $\psi$ forces \eqref{eq:clifford}. Tracelessness of $\alpha_j = -\beta\alpha_j\beta$ and $\beta = -\alpha_1\beta\alpha_1$ with eigenvalues $\pm 1$ requires even dimension $N$; since $M_2(\mathbb{C})$ admits at most three mutually anticommuting Hermitian involutions (the Pauli matrices), minimal faithful representation dimension is $N = 4$.
+\end{proof}
+
+\subsection{Conserved Mathematical Quadratic Integral and $L^2$ Completion Prior to Probability}
+
+\begin{theorem}[Conservation of the Mathematical Integral $N(\varphi)$]\label{thm:norm_conservation}
+For any smooth rapidly decreasing solution $\varphi(\cdot, t) \in \mathcal{S}(\mathbb{R}^3)$ of the Schr\"odinger equation \eqref{eq:schrodinger} with real smooth potential $V(\mathbf{x})$ (or any $\psi(\cdot,t) \in \mathcal{S}(\mathbb{R}^3;\mathbb{C}^4)$ solving the Dirac equation \eqref{eq:dirac}), define the purely mathematical functional
+\begin{equation}\label{eq:math_norm}
+N(\varphi(t)) := \int_{\mathbb{R}^3} |\varphi(\mathbf{x},t)|^2\,d^3x \qquad \left(\text{respectively } N_D(\psi(t)) := \int_{\mathbb{R}^3} \psi^\dagger(\mathbf{x},t)\psi(\mathbf{x},t)\,d^3x\right).
+\end{equation}
+Then $\frac{d}{dt}N(\varphi(t)) = 0$ and $\frac{d}{dt}N_D(\psi(t)) = 0$ for all $t \in \mathbb{R}$.
+\end{theorem}
+\begin{proof}
+For Schr\"odinger evolution, differentiating under the integral and substituting $\partial_t\varphi = \frac{i\hbar}{2m}\nabla^2\varphi - \frac{i}{\hbar}V\varphi$ and its complex conjugate gives
+\[
+\frac{d}{dt}\int_{\mathbb{R}^3} \varphi^*\varphi\,d^3x = \frac{i\hbar}{2m}\int_{\mathbb{R}^3}\!\left(\varphi^*\nabla^2\varphi - (\nabla^2\varphi^*)\varphi\right)d^3x - \frac{i}{\hbar}\int_{\mathbb{R}^3} (V - V)|\varphi|^2\,d^3x.
+\]
+The potential term cancels because $V$ is real, while Green's second identity converts the kinetic integrand into the divergence $\nabla\cdot(\varphi^*\nabla\varphi - (\nabla\varphi^*)\varphi)$, whose integral over $\mathbb{R}^3$ vanishes by rapid decay of $\varphi \in \mathcal{S}(\mathbb{R}^3)$. For Dirac evolution, Hermiticity $\alpha_j^\dagger = \alpha_j$ and $\beta^\dagger = \beta$ yields $\partial_t(\psi^\dagger\psi) = -c\sum_{j=1}^3 \partial_j(\psi^\dagger\alpha_j\psi)$, whose spatial integral vanishes identically.
+\end{proof}
+
+\begin{theorem}[Inner Product by Polarization and $L^2(\mathbb{R}^3)$ Hilbert Space Completion]\label{thm:hilbert}
+\textbf{(15A)} Applying the complex polarization identity to the conserved quadratic functional $N$ of Theorem~\ref{thm:norm_conservation} uniquely defines a positive-definite Hermitian inner product on $\mathcal{S}(\mathbb{R}^3)$,
+\begin{equation}\label{eq:polarization}
+\langle \varphi_1, \varphi_2\rangle := \frac{1}{4}\sum_{k=0}^{3} i^k N(\varphi_2 + i^k\varphi_1) = \int_{\mathbb{R}^3} \varphi_1^*(\mathbf{x})\varphi_2(\mathbf{x})\,d^3x,
+\end{equation}
+preserved by time evolution. \textbf{(15B)} Cauchy completion of $(\mathcal{S}(\mathbb{R}^3), \langle\cdot,\cdot\rangle)$ constructs the separable complex Hilbert space $\mathcal{H} = L^2(\mathbb{R}^3, d^3x)$ (and $L^2(\mathbb{R}^3;\mathbb{C}^4)$ for Dirac spinors), on which time evolution extends uniquely to a one-parameter unitary group $U(t)$.
+\end{theorem}
+\begin{proof}
+Expanding $|\varphi_2 + i^k\varphi_1|^2 = |\varphi_2|^2 + |\varphi_1|^2 + 2\operatorname{Re}(i^k\varphi_2^*\varphi_1)$ and summing $i^k \operatorname{Re}(i^k z) = z$ over $k \in \{0,1,2,3\}$ yields $4\varphi_1^*\varphi_2$ pointwise, proving \eqref{eq:polarization}. Because $N(\varphi(t)) = N(\varphi(0))$ for every $\varphi \in \mathcal{S}(\mathbb{R}^3)$, every term on the right of \eqref{eq:polarization} is time-invariant, so $\langle\varphi_1(t),\varphi_2(t)\rangle = \langle\varphi_1(0),\varphi_2(0)\rangle$. Metric completion of dense $\mathcal{S}(\mathbb{R}^3)$ under $\|\varphi\| = \sqrt{N(\varphi)}$ is canonically isometric to $L^2(\mathbb{R}^3,d^3x)$, and an isometry with dense range extends uniquely to a unitary operator $U(t)$.
+\end{proof}
+
+\begin{remark}[Strict Separation from Probability]
+The conserved integral $N(\varphi) = \int |\varphi|^2\,d^3x$ enters Theorems~\ref{thm:norm_conservation} and~\ref{thm:hilbert} purely as a mathematical invariant of the derived wave equations, exactly as Parseval's energy integral enters classical Fourier optics. \emph{No probabilistic interpretation has been assigned to $|\varphi|^2$.} Its identification with physical detection probability is derived independently in Sections 4--7 without assuming $P = |\psi|^2$ anywhere.
+\end{remark}
+
+---
+
+\section{Event-Arrival Registration Structure Without Assuming the Exponent}
+
+Consider an ideal exhaustive single-quantum spatial registration experiment (grounded in Observation O3, Table~\ref{tab:empirical}): one quantum is emitted and registered once on a complete spatial surface or three-dimensional slice. We ask how the spatial detection weight density $\rho_\psi(\mathbf{x},t)$ depends on the arriving McGucken Sphere field $\psi$.
+
+\begin{definition}[Minimal Physical Registration Requirements]\label{def:reg_req}
+A spatial registration density assignment $\psi \mapsto \rho_\psi(\mathbf{x},t)$ for a uniform phase-insensitive registration medium satisfies:
+\begin{itemize}[leftmargin=2.2em]
+  \item[\textbf{(R1)}] \textbf{Real-valuedness:} $\rho_\psi(\mathbf{x},t) \in \mathbb{R}$, as laboratory detection frequencies are real numbers.
+  \item[\textbf{(R2)}] \textbf{Nonnegativity and Vacuum Darkness:} $\rho_\psi(\mathbf{x},t) \ge 0$ everywhere, and $\rho_\psi(\mathbf{x},t) = 0$ wherever the arriving field vanishes ($\psi(\mathbf{x},t) = 0$).
+  \item[\textbf{(R3)}] \textbf{Fourth-Dimensional Origin-Shift Invariance:} Shifting the origin of the fourth coordinate $x_4 \mapsto x_4 + a$ leaves physical detection counts unchanged.
+  \item[\textbf{(R4)}] \textbf{Event-Arrival Reception \& Spatial Homogeneity:}
+  \begin{enumerate}[label=(\alph*)]
+    \item \emph{Pointwise arrival:} An ideal registration event at spacetime vertex $P = (\mathbf{x},t)$ responds continuously to the wavefront value $\psi(\mathbf{x},t)$ arriving at $P$: $\rho_\psi(\mathbf{x},t) = \mathcal{F}(\psi(\mathbf{x},t))$, where $\mathcal{F}: \mathbb{C}^N \to [0,\infty)$ is continuous (and homogeneous across identical spatial points by per-event universality of $dx_4/dt = ic$).
+    \item \emph{Renormalized generalization (treated in Section 6.2):} Even if one drops absolute normalization in (a) and allows global division by the total integral, $\widetilde{\rho}_\psi(\mathbf{x},t) = \mathcal{F}(\psi(\mathbf{x},t)) / \int_{\mathbb{R}^3} \mathcal{F}(\psi(\mathbf{y},t))\,d^3y$, Theorem~\ref{thm:dirac_renorm}(ii) below proves that $|dx_4/dt| = c$ still forces $\mathcal{F}(\psi) = \kappa |\psi|^2$.
+  \end{enumerate}
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Global $U(1)$ Phase Invariance from $x_4$ Translation Symmetry]\label{prop:phase_inv}
+Requirement \textbf{(R3)} implies global $U(1)$ phase invariance: $\rho_{e^{i\alpha}\psi}(\mathbf{x},t) = \rho_\psi(\mathbf{x},t)$ for all $\alpha \in \mathbb{R}$.
+\end{proposition}
+\begin{proof}
+Because $dx_4/dt = ic$ contains only the derivative of $x_4$, the origin of $x_4$ is physically unobservable. Shifting the cyclic $x_4$ coordinate by an arc displacement corresponding to action increment $\Delta S = \hbar\alpha$ multiplies every mode $\exp(iS/\hbar)$ by the common phase factor $e^{i\alpha}$ (Lemma~\ref{lem:operator_i}, Theorem~\ref{thm:bohr_i}). Invariance of physical counts under $x_4$-origin shift therefore forces $\rho_{e^{i\alpha}\psi} = \rho_\psi$.
+\end{proof}
+
+\begin{theorem}[Reduction to an Unknown Modulus Response Function $F(|\psi|)$]\label{thm:modulus_reduction}
+For a scalar field $\psi: \mathbb{R}^{3,1} \to \mathbb{C}$ satisfying \textbf{(R1)}--\textbf{(R4)(a)}, there exists a unique continuous function $F: [0,\infty) \to [0,\infty)$ with $F(0) = 0$ such that
+\begin{equation}\label{eq:F_modulus}
+\rho_\psi(\mathbf{x},t) = F(|\psi(\mathbf{x},t)|).
+\end{equation}
+No bilinearity in $(\psi, \psi^*)$, no differentiability of $F$ at $0$, and no power-law ansatz $F(s) = s^p$ are assumed.
+\end{theorem}
+\begin{proof}
+Write any complex field value $z = \psi(\mathbf{x},t) \in \mathbb{C}$ in polar form $z = s e^{i\alpha}$ with $s = |z| \ge 0$ and $\alpha \in \mathbb{R}$. By Proposition~\ref{prop:phase_inv} and \textbf{(R4)(a)}, $\mathcal{F}(z) = \mathcal{F}(s e^{i\alpha}) = \mathcal{F}(e^{-i\alpha} s e^{i\alpha}) = \mathcal{F}(s)$. Defining $F(s) := \mathcal{F}(s)$ for $s \ge 0$ gives a continuous map $F: [0,\infty) \to [0,\infty)$ satisfying $F(0) = \mathcal{F}(0) = 0$ by \textbf{(R2)}, and $\rho_\psi(\mathbf{x},t) = \mathcal{F}(\psi(\mathbf{x},t)) = F(|\psi(\mathbf{x},t)|)$.
+\end{proof}
+
+---
+
+\section{Channel I (Geometric): Derivation of $P = |\psi|^2$ from the Expanding McGucken Sphere}
+
+We now derive $F(s) = \kappa s^2$ purely from three-dimensional spherical geometry and outgoing null-cone wave propagation, without invoking the algebraic channel, Hilbert space inner products, or differentiability of $F$.
+
+\begin{lemma}[Unique Normalized $SO(3)$-Invariant Measure on the McGucken Sphere]\label{lem:haar}
+On the unit two-sphere $S^2 \subset \mathbb{R}^3$, there exists a unique normalized Borel probability measure $\mu$ invariant under all spatial rotations $R \in SO(3)$, namely the normalized surface area (Haar) measure
+\begin{equation}\label{eq:haar}
+d\mu(\Omega) = \frac{d\Omega}{4\pi} = \frac{\sin\theta\,d\theta\,d\phi}{4\pi}.
+\end{equation}
+Consequently, on an expanding McGucken Sphere $S^2_r$ of radius $r > 0$ and Euclidean area element $dA = r^2 d\Omega$, isotropic emission distributes total registration weight uniformly with surface density $\sigma_r = \frac{1}{4\pi r^2}$.
+\end{lemma}
+\begin{proof}
+$SO(3)$ is a compact Lie group acting transitively on $S^2 = SO(3)/SO(2)$. Pushing forward the unique normalized Haar measure $m_{SO(3)}$ via the projection $\pi: R \mapsto R\mathbf{e}_3 \in S^2$ defines an $SO(3)$-invariant Borel probability measure $\mu = \pi_* m_{SO(3)}$ on $S^2$. If $\nu$ is any other $SO(3)$-invariant Borel probability measure on $S^2$, then for every continuous $g \in C(S^2)$,
+\[
+\int_{S^2} g(\omega)\,d\nu(\omega) = \int_{SO(3)} \left(\int_{S^2} g(R\omega)\,d\nu(\omega)\right) dm_{SO(3)}(R) = \int_{S^2} \left(\int_{SO(3)} g(R\omega)\,dm_{SO(3)}(R)\right) d\nu(\omega).
+\]
+By transitivity and right-invariance of $m_{SO(3)}$, $\int_{SO(3)} g(R\omega)\,dm_{SO(3)}(R)$ is independent of $\omega \in S^2$ and equals $\int_{S^2} g\,d\mu$. Integrating that constant against $\nu(S^2) = 1$ gives $\int g\,d\nu = \int g\,d\mu$ for all $g \in C(S^2)$, hence $\nu = \mu$ by the Riesz--Markov theorem. Since Euclidean area $d\Omega/(4\pi)$ is $SO(3)$-invariant and normalized, $d\mu = d\Omega/(4\pi)$, giving density $d\mu/dA = 1/(4\pi r^2)$ on $S^2_r$.
+\end{proof}
+
+\begin{lemma}[Radial Spherical Wave Dilution and the Continuous Dilation Equation]\label{lem:geometric_dilation}
+Let $\psi(\mathbf{x},t) = \psi(r,t)$ ($r = |\mathbf{x}| > 0$) be a spherically symmetric solution of the massless d'Alembert equation $\Box\psi = (c^{-2}\partial_t^2 - \nabla^2)\psi = 0$ (Theorem~\ref{thm:kg}). Then:
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+  \item \textbf{$1/r$ Amplitude Transport Prior to Probability:} Every purely outgoing smooth radial pulse has the exact form
+  \begin{equation}\label{eq:radial_wave}
+  \psi(r,t) = \frac{f(r - ct)}{r},
+  \end{equation}
+  where $f \in C_c^\infty(\mathbb{R})$ is the radial profile. Thus at fixed co-moving wavefront coordinate $u = r - ct$, the amplitude modulus dilutes as $|\psi(r,t)| = |f(u)|/r \propto 1/r$.
+  \item \textbf{Radial Shell Weight Conservation:} For any continuous response function $F: [0,\infty) \to [0,\infty)$ with $F(0)=0$ (Theorem~\ref{thm:modulus_reduction}), suppose $f$ is supported in $[-\delta, \delta]$ and $ct > \delta$, so the entire outgoing spherical shell lies strictly inside $r > 0$. Then the total spatial registration weight across the shell at time $t$ is
+  \begin{equation}\label{eq:shell_integral}
+  W_F(t) = \int_{\mathbb{R}^3} F(|\psi(\mathbf{x},t)|)\,d^3x = 4\pi \int_{-\delta}^{\delta} (ct + u)^2 F\!\left(\frac{|f(u)|}{ct + u}\right) du.
+  \end{equation}
+  \item \textbf{Quadratic Uniqueness Without Differentiability:} Conservation of total registration weight $W_F(t_1) = W_F(t_2)$ across all expansion times $ct > \delta$ and all smooth radial pulse profiles $f \in C_c^\infty((-\delta,\delta))$ forces
+  \begin{equation}\label{eq:F_quadratic_geom}
+  F(s) = \kappa s^2 \qquad \forall s \ge 0,
+  \end{equation}
+  for a nonnegative constant $\kappa \ge 0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textbf{(i)} In spherical coordinates, $\nabla^2\psi(r,t) = \frac{1}{r}\frac{\partial^2}{\partial r^2}(r\psi)$. Setting $w(r,t) := r\psi(r,t)$ transforms $(c^{-2}\partial_t^2 - \nabla^2)\psi = 0$ into the exact one-dimensional wave equation $(c^{-2}\partial_t^2 - \partial_r^2)w = 0$. Factoring $(\partial_t + c\partial_r)(\partial_t - c\partial_r)w = 0$, the general outgoing wave advancing along $r = ct + \text{const}$ is $w(r,t) = f(r-ct)$, yielding $\psi(r,t) = f(r-ct)/r$.
+
+\textbf{(ii)} Using $d^3x = r^2\,dr\,d\Omega$, integrating over $S^2$ gives factor $4\pi$, and changing variables from $r \in [ct-\delta, ct+\delta]$ to $u = r - ct \in [-\delta, \delta]$ ($dr = du$, $r = ct + u > 0$) produces \eqref{eq:shell_integral}.
+
+\textbf{(iii)} Fix any amplitude scale $a > 0$ and two times $R_1 = ct_1 > R_2 = ct_2 > 0$. For $\varepsilon \in (0, R_2/2)$, choose a sequence of smooth nonnegative bump profiles $f_n \in C_c^\infty((-\varepsilon, \varepsilon))$ converging in $L^1$ and boundedly almost everywhere on $(-\varepsilon/2, \varepsilon/2)$ to the flat plateau $a \mathbf{1}_{(-\varepsilon/2, \varepsilon/2)}(u)$, with $0 \le f_n(u) \le a$. By $W_F(t_1) = W_F(t_2)$ for each smooth $f_n$,
+\[
+\int_{-\varepsilon}^{\varepsilon} (R_1 + u)^2 F\!\left(\frac{f_n(u)}{R_1 + u}\right) du = \int_{-\varepsilon}^{\varepsilon} (R_2 + u)^2 F\!\left(\frac{f_n(u)}{R_2 + u}\right) du.
+\]
+Because $F$ is continuous on the compact interval $[0, 2a/R_2]$ and $F(0)=0$, dominated convergence as $n \to \infty$ gives
+\[
+\int_{-\varepsilon/2}^{\varepsilon/2} (R_1 + u)^2 F\!\left(\frac{a}{R_1 + u}\right) du = \int_{-\varepsilon/2}^{\varepsilon/2} (R_2 + u)^2 F\!\left(\frac{a}{R_2 + u}\right) du.
+\]
+Dividing both sides by the plateau thickness $\varepsilon > 0$ and taking $\varepsilon \to 0^+$, continuity of $r \mapsto r^2 F(a/r)$ at $r = R_1$ and $r = R_2$ yields
+\begin{equation}\label{eq:geom_functional}
+R_1^2 F\!\left(\frac{a}{R_1}\right) = R_2^2 F\!\left(\frac{a}{R_2}\right) \qquad \forall a > 0,\; \forall R_1, R_2 > 0.
+\end{equation}
+Now take any $s > 0$. Set $a = 1$, $R_1 = 1/s > 0$, and $R_2 = 1$ in \eqref{eq:geom_functional}:
+\[
+\left(\frac{1}{s}\right)^2 F(s) = 1^2 F(1) \implies F(s) = F(1)\,s^2.
+\]
+Setting $\kappa := F(1) \ge 0$ and noting $F(0) = 0 = \kappa\cdot 0^2$ proves $F(s) = \kappa s^2$ for all $s \ge 0$.
+\end{proof}
+
+\begin{theorem}[Channel I — Geometric Derivation of the Born Rule]\label{thm:channel1}
+Under the Full McGucken Principle $dx_4/dt = ic$, outgoing spherical wavefront propagation (Lemma~\ref{lem:geometric_dilation}(i)), $SO(3)$ rotational symmetry of the McGucken Sphere (Lemma~\ref{lem:haar}), and exhaustive single-quantum registration normalized to total probability $1$ on fields of unit wave invariant $\int_{\mathbb{R}^3} |\psi|^2\,d^3x = 1$ uniquely establish the Born probability law for every measurable spatial region $D \subset \mathbb{R}^3$:
+\begin{equation}\label{eq:born_geom}
+P_\psi(D) = \int_D |\psi(\mathbf{x},t)|^2\,d^3x.
+\end{equation}
+Physically, the exponent $2$ is forced because the expanding McGucken Sphere surface area grows as $4\pi r^2$ while linear three-dimensional wave propagation dilutes the field amplitude as $1/r$, making $(4\pi r^2)\cdot (1/r)^2 = 4\pi$ the unique radius-invariant registration law.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:modulus_reduction} and Lemma~\ref{lem:geometric_dilation}(iii), $\rho_\psi(\mathbf{x},t) = \kappa|\psi(\mathbf{x},t)|^2$ for all field values $s = |\psi| \ge 0$. Exhaustive single-excitation registration (Observation O3) requires $1 = \int_{\mathbb{R}^3} \rho_\psi(\mathbf{x},t)\,d^3x = \kappa \int_{\mathbb{R}^3} |\psi(\mathbf{x},t)|^2\,d^3x = \kappa \cdot 1$, fixing $\kappa = 1$ and yielding \eqref{eq:born_geom} by countable additivity of Lebesgue integration over measurable $D \subset \mathbb{R}^3$.
+\end{proof}
+
+---
+
+\section{Channel II (Algebraic): Independent Wave-Conservation Derivation and Exclusion of Renormalized Non-Quadratic Rules}
+
+We now close the geometric channel completely and re-derive the Born rule from scratch along the \emph{Algebraic Channel}, using relativistic Klein--Gordon and massive Dirac time-evolution conservation, spatial dilation scaling, the harmonic maximum principle, and causal speed $|dx_4/dt| = c$. No spherical $1/r$ radial pulse ansatz or $SO(3)$ Haar measure is used.
+
+\subsection{Klein--Gordon / Schr\"odinger Conservation and the Harmonic Maximum Principle}
+
+\begin{lemma}[Algebraic Wave-Evolution Selection of $F(s) = \kappa s^2$]\label{lem:algebraic_wave}
+Let $F \in C^2([0,\infty))$ with $F(0) = 0$ and $F(s) \ge 0$ define a candidate spatial probability functional
+\begin{equation}\label{eq:Phi_functional}
+\Phi(\varphi(t)) := \int_{\mathbb{R}^3} F(|\varphi(\mathbf{x},t)|)\,d^3x
+\end{equation}
+that is conserved ($\frac{d}{dt}\big|_{t=0}\Phi(\varphi(t)) = 0$) for every smooth compactly supported initial state $\varphi_0 \in C_c^\infty(\mathbb{R}^3)$ evolving under the derived free Schr\"odinger wave equation $i\hbar\partial_t\varphi = -(\hbar^2/2m)\nabla^2\varphi$ of Theorem~\ref{thm:schrodinger} (or equivalently under first-order positive-frequency Klein--Gordon dispersion). Then $F$ satisfies Euler's degree-2 differential equation
+\begin{equation}\label{eq:euler2}
+s F'(s) = 2 F(s) \qquad \forall s \ge 0,
+\end{equation}
+whose unique solution is $F(s) = \kappa s^2$ ($\kappa \ge 0$).
+\end{lemma}
+\begin{proof}
+Write $\varphi(\mathbf{x},t) = R(\mathbf{x},t) e^{i\Theta(\mathbf{x},t)}$ on the open support $\Omega = \{\mathbf{x} \in \mathbb{R}^3 : R_0(\mathbf{x}) > 0\}$ where $R_0(\mathbf{x}) = |\varphi_0(\mathbf{x})| \in C_c^\infty(\Omega)$ when $\varphi_0$ is chosen nonvanishing inside a ball and vanishing smoothly to high order at $\partial\Omega$. Substituting $\varphi = R e^{i\Theta}$ into $i\hbar\partial_t\varphi = -(\hbar^2/2m)\nabla^2\varphi$ and taking the real part of $e^{-i\Theta}\partial_t\varphi$ gives the exact amplitude transport identity at $t = 0$:
+\begin{equation}\label{eq:R_transport}
+\left.\frac{\partial R}{\partial t}\right|_{t=0} = -\frac{\hbar}{2m}\left(2\nabla R_0 \cdot \nabla\Theta_0 + R_0 \nabla^2\Theta_0\right) = -\frac{\hbar}{2m R_0}\nabla\cdot\!\left(R_0^2 \nabla\Theta_0\right).
+\end{equation}
+Differentiating $\Phi(\varphi(t)) = \int_{\mathbb{R}^3} F(R(\mathbf{x},t))\,d^3x$ at $t=0$ yields
+\[
+0 = \left.\frac{d}{dt}\Phi(\varphi(t))\right|_{t=0} = \int_{\Omega} F'(R_0(\mathbf{x})) \left.\frac{\partial R}{\partial t}\right|_{t=0} d^3x = -\frac{\hbar}{2m}\int_{\Omega} \frac{F'(R_0)}{R_0}\,\nabla\cdot\!\left(R_0^2 \nabla\Theta_0\right) d^3x.
+\]
+Integrating by parts on $\Omega$ (boundary terms vanish because $R_0 \to 0$ and $F(0)=0$) gives, for \emph{every} smooth phase profile $\Theta_0 \in C^\infty(\mathbb{R}^3)$ and every smooth positive profile $R_0$:
+\begin{equation}\label{eq:var_theta}
+\int_{\Omega} R_0^2 \,\nabla\!\left(\frac{F'(R_0)}{R_0}\right) \cdot \nabla\Theta_0 \, d^3x = 0.
+\end{equation}
+Note that on any open ball $B \subset \Omega$ where $R_0 > 0$, define $g(s) := F'(s)/s$ for $s > 0$. Integrating \eqref{eq:var_theta} by parts once more against arbitrary $\Theta_0 \in C_c^\infty(B)$ yields the elliptic partial differential equation
+\begin{equation}\label{eq:elliptic_g}
+\nabla\cdot\!\big(R_0(\mathbf{x})^2 \nabla[g(R_0(\mathbf{x}))]\big) = 0 \qquad \text{on } B,
+\end{equation}
+which expands to $R_0^2 g'(R_0)\nabla^2 R_0 + \big[R_0^2 g''(R_0) + 2R_0 g'(R_0)\big]|\nabla R_0|^2 = 0$.
+
+Now fix any $s_0 > 0$. Choose two distinct profiles on $B$:
+\begin{enumerate}[label=(\arabic*)]
+  \item First choose a linear harmonic profile $R_0(\mathbf{x}) = s_0 + \varepsilon x_1$ on a small ball $B$ around $\mathbf{0}$ (extended smoothly outside a larger ball to $C_c^\infty(\mathbb{R}^3)$; since $\Theta_0$ is supported strictly inside $B$, \eqref{eq:elliptic_g} depends only on $R_0|_B$). Here $\nabla^2 R_0 = 0$ and $|\nabla R_0|^2 = \varepsilon^2 > 0$, so evaluating at $\mathbf{x}=\mathbf{0}$ forces
+  \[
+  s_0^2 g''(s_0) + 2s_0 g'(s_0) = 0 \implies \frac{d}{ds}\big(s^2 g'(s)\big)\Big|_{s=s_0} = 0.
+  \]
+  \item Second choose a radial non-harmonic profile $R_0(\mathbf{x}) = s_0 + \frac{\varepsilon}{2}|\mathbf{x}|^2$ on $B$, for which $\nabla R_0(\mathbf{0}) = \mathbf{0}$ and $\nabla^2 R_0(\mathbf{0}) = 3\varepsilon \ne 0$. Evaluating the expanded equation \eqref{eq:elliptic_g} at $\mathbf{x}=\mathbf{0}$ gives
+  \[
+  3\varepsilon s_0^2 g'(s_0) = 0 \implies g'(s_0) = 0 \qquad \forall s_0 > 0!
+  \]
+\end{enumerate}
+(Equivalently, if $R_0$ is harmonic on $B$, \eqref{eq:elliptic_g} implies $u(\mathbf{x}) = g(R_0(\mathbf{x}))$ satisfies the divergence-form uniformly elliptic equation $\nabla\cdot(R_0^2\nabla u)=0$ with prescribed constant boundary values where $R_0$ is constant, forcing $u$ constant by the strong elliptic maximum principle.)
+
+Since $g'(s) = 0$ for all $s > 0$, $g(s) = F'(s)/s = 2\kappa$ is constant on $(0,\infty)$, giving $sF'(s) = 2\kappa s^2$ and $F'(s) = 2\kappa s$. Integrating from $0$ to $s$ with $F(0)=0$ yields $F(s) = \kappa s^2$ (hence $sF'(s) = 2F(s)$), with $\kappa \ge 0$ by $F(s) \ge 0$.
+\end{proof}
+
+\begin{theorem}[Channel II — Algebraic Wave-Conservation Derivation of the Scalar Born Rule]\label{thm:channel2_scalar}
+Under the Full McGucken Principle $dx_4/dt = ic$, any $C^2$ nonnegative phase-invariant event-arrival density $\rho_\varphi = F(|\varphi|)$ whose total probability $\int_{\mathbb{R}^3} F(|\varphi|)\,d^3x$ is conserved under the derived wave evolution of Section 3 and normalized to unity on unit-norm states satisfies $F(s) = s^2$, i.e.,
+\begin{equation}\label{eq:born_alg_scalar}
+P_\varphi(D) = \int_D |\varphi(\mathbf{x},t)|^2\,d^3x.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:algebraic_wave} forces $F(s) = \kappa s^2$. Evaluating on any normalized wavepacket $\int_{\mathbb{R}^3} |\varphi|^2\,d^3x = 1$ gives $1 = \kappa\cdot 1$, so $\kappa = 1$, establishing \eqref{eq:born_alg_scalar}.
+\end{proof}
+
+\subsection{Massive Dirac Spin-$\frac{1}{2}$ Derivation and Causal Exclusion of Globally Renormalized Rules}
+
+A subtle critic might ask two sharper questions:
+\begin{enumerate}[label=(\alph*)]
+  \item What if the field is a four-component relativistic Dirac spinor $\psi: \mathbb{R}^{3,1} \to \mathbb{C}^4$ evolving at finite light-cone speed under $H_D = -i\hbar c\,\boldsymbol{\alpha}\cdot\nabla + \beta mc^2$ rather than nonrelativistic Schr\"odinger dispersion?
+  \item What if a candidate probability rule is \emph{globally renormalized by its own spatial integral}, such as the quartic rule
+  \begin{equation}\label{eq:P4_loophole}
+  P_4(\mathbf{x},t) = \frac{|\psi(\mathbf{x},t)|^4}{\int_{\mathbb{R}^3} |\psi(\mathbf{y},t)|^4\,d^3y}, \qquad \text{or generally } \widetilde{\rho}_F(\mathbf{x},t) = \frac{F(|\psi(\mathbf{x},t)|)}{\int_{\mathbb{R}^3} F(|\psi(\mathbf{y},t)|)\,d^3y},
+  \end{equation}
+  whose total integral over $\mathbb{R}^3$ is trivially $1$ at every instant $t$ even though $\Phi(\psi(t)) = \int_{\mathbb{R}^3} F(|\psi(\mathbf{x},t)|)\,d^3x$ is \emph{not} conserved?
+\end{enumerate}
+We now prove that the finite expansion speed $|dx_4/dt| = c$ of the McGucken Principle rigorously closes \emph{both} questions.
+
+\begin{lemma}[Symmetries and Finite Propagation Speed of Massive Dirac Evolution]\label{lem:dirac_props}
+Let $\psi(\mathbf{x},t) = e^{-iH_D t/\hbar}f(\mathbf{x})$ solve the massive Dirac equation \eqref{eq:dirac} in standard Dirac representation ($\alpha_1,\alpha_3$ real symmetric, $\alpha_2$ purely imaginary Hermitian, $\beta$ real diagonal) for $f \in C_c^\infty(\mathbb{R}^3;\mathbb{C}^4)$, with Euclidean spinor modulus $|f(\mathbf{x})| := \sqrt{f^\dagger(\mathbf{x})f(\mathbf{x})}$. Then:
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+  \item \textbf{Antilinear Norm-Preserving Time-Reversal / Charge Symmetry:} Define the antilinear involution $(\Theta f)(\mathbf{x}) := \alpha_1\alpha_3 f^*(\mathbf{x})$. Then $|(\Theta f)(\mathbf{x})| = |f(\mathbf{x})|$ pointwise, and $\Theta H_D = H_D \Theta$, which implies
+  \begin{equation}\label{eq:theta_time_rev}
+  \big(e^{-iH_D t/\hbar}(\Theta f)\big)(\mathbf{x}) = \Theta\big((e^{+iH_D t/\hbar}f)(\mathbf{x})\big), \qquad \big|\big(e^{-iH_D t/\hbar}(\Theta f)\big)(\mathbf{x})\big| = \big|\big(e^{+iH_D t/\hbar}f\big)(\mathbf{x})\big|.
+  \end{equation}
+  \item \textbf{Unitary Spinor-Norm Freedom:} At any point, $U(4)$ rotations leaving $f^\dagger f$ invariant intertwine spinor orientations while preserving $|f(\mathbf{x})|$.
+  \item \textbf{Hyperbolic Light-Cone Speed Bound $c$:} Because $H_D^2 = -\hbar^2c^2\nabla^2 I_4 + m^2c^4 I_4$ (Theorem~\ref{thm:dirac}), each component of $\psi$ solves the hyperbolic Klein--Gordon equation \eqref{eq:kg} with characteristic cone $|\Delta\mathbf{x}| = c|\Delta t|$ determined by $|dx_4/dt| = c$ (Lemma~\ref{lem:speedbound}). Hence $\operatorname{supp}(\psi(\cdot,t)) \subset \{\mathbf{x} : \operatorname{dist}(\mathbf{x}, \operatorname{supp} f) \le c|t|\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\textbf{(i)} Since $\alpha_1,\alpha_3$ are real symmetric unitary involutions with $\alpha_1\alpha_3 = -\alpha_3\alpha_1$, $U_\Theta := \alpha_1\alpha_3$ is real orthogonal ($U_\Theta^\dagger U_\Theta = I_4$), so $|U_\Theta f^*|^2 = (f^*)^\dagger U_\Theta^\dagger U_\Theta f^* = f^{\mathsf{T}}f^* = f^\dagger f = |f|^2$. Complex conjugation maps $-i\hbar c(\alpha_1\partial_1 + \alpha_2\partial_2 + \alpha_3\partial_3) + \beta mc^2$ to $+i\hbar c(\alpha_1\partial_1 - \alpha_2\partial_2 + \alpha_3\partial_3) + \beta mc^2$. Conjugating by $\alpha_1\alpha_3$ anticommutes with $\alpha_1$, $\alpha_3$, and commutes with $\alpha_2$ and $\beta$ (since $\alpha_1\alpha_3\beta = -\alpha_1\beta\alpha_3 = +\beta\alpha_1\alpha_3$), restoring $-i\hbar c\boldsymbol{\alpha}\cdot\nabla + \beta mc^2 = H_D$. Because $\Theta$ is antilinear ($\Theta(-iH_D) = +iH_D\Theta$), $\Theta e^{+iH_D t/\hbar} = e^{-iH_D t/\hbar}\Theta$, yielding \eqref{eq:theta_time_rev}.
+
+\textbf{(ii)} Follows immediately from definition of $U(4)$ on $\mathbb{C}^4$.
+
+\textbf{(iii)} Standard energy-estimate integration of $\partial_t(\psi^\dagger\psi) + c\nabla\cdot(\psi^\dagger\boldsymbol{\alpha}\psi) = 0$ over backward truncated light cones $\{(\mathbf{x},s) : 0 \le s \le t,\; |\mathbf{x}-\mathbf{x}_0| \le c(t-s)\}$, using $|\psi^\dagger (\mathbf{n}\cdot\boldsymbol{\alpha})\psi| \le \psi^\dagger\psi$ (since $(\mathbf{n}\cdot\boldsymbol{\alpha})^2 = I_4$), proves the cone energy is nonincreasing in $t$; hence $\psi(\mathbf{x}_0,t) = 0$ whenever $f \equiv 0$ on $\overline{B}(\mathbf{x}_0, ct)$.
+\end{proof}
+
+\begin{lemma}[Massive Dirac Conservation Forces $F(s) = \kappa s^2$]\label{lem:dirac_quadratic}
+Let $F \in C^2([0,\infty))$ with $F(0)=0$ and $F(s) \ge 0$ satisfy $\Lambda(f) := \frac{d}{dt}\big|_{t=0} \int_{\mathbb{R}^3} F(|(e^{-iH_D t/\hbar}f)(\mathbf{x})|)\,d^3x = 0$ for every $f \in C_c^\infty(\mathbb{R}^3;\mathbb{C}^4)$. Then $F(s) = \kappa s^2$ for all $s \ge 0$.
+\end{lemma}
+\begin{proof}
+From $\partial_t\psi|_{t=0} = -c\boldsymbol{\alpha}\cdot\nabla f - \frac{imc^2}{\hbar}\beta f$, we have $\partial_t(|f|^2)|_{t=0} = 2\operatorname{Re}(f^\dagger \partial_t\psi|_{t=0}) = -c\nabla\cdot(f^\dagger\boldsymbol{\alpha}f)$ because $\beta$ is Hermitian ($\operatorname{Re}(-i f^\dagger\beta f) = 0$). On $\Omega = \{|f| > 0\}$, $\partial_t|f|\big|_{t=0} = -\frac{c}{2|f|}\nabla\cdot(f^\dagger\boldsymbol{\alpha}f)$. Thus
+\[
+0 = \Lambda(f) = -c\int_{\Omega} \frac{F'(|f|)}{2|f|}\,\nabla\cdot(f^\dagger\boldsymbol{\alpha}f)\,d^3x = \frac{c}{2}\int_{\Omega} \nabla\!\left(\frac{F'(|f|)}{|f|}\right) \cdot (f^\dagger\boldsymbol{\alpha}f)\,d^3x.
+\]
+Choose spinors of the polarized form $f(\mathbf{x}) = R(\mathbf{x}) u(\mathbf{x})$ where $R(\mathbf{x}) > 0$ on a ball $B \subset \Omega$ and $u(\mathbf{x}) = \frac{1}{\sqrt{2}}\binom{\chi}{e^{i\xi(\mathbf{x})}\sigma_1\chi} \in \mathbb{C}^4$ with unit 2-spinor $\chi = \binom{1}{0}$. Then $u^\dagger u = 1$, $|f(\mathbf{x})| = R(\mathbf{x})$, and $u^\dagger\alpha_1 u = \cos\xi(\mathbf{x})$, $u^\dagger\alpha_2 u = 0$, $u^\dagger\alpha_3 u = 0$. Setting $g(s) := F'(s)/s$, the identity $\int_B R^2 g'(R)(\partial_1 R)\cos\xi(\mathbf{x})\,d^3x = 0$ holds for \emph{every} smooth function $\xi(\mathbf{x})$ on $B$. Varying $\xi(\mathbf{x})$ freely over $C^\infty(B)$ forces the pointwise integrand coefficient $R(\mathbf{x})^2 g'(R(\mathbf{x}))\,\partial_1 R(\mathbf{x}) = 0$ across $B$. Choosing $R(\mathbf{x}) = s_0 + \varepsilon x_1$ ($\partial_1 R = \varepsilon \ne 0$) at $\mathbf{x}=\mathbf{0}$ for arbitrary $s_0 > 0$ immediately yields $g'(s_0) = 0$ for all $s_0 > 0$! Hence $F'(s)/s = 2\kappa$ is constant, and $F(0)=0$ gives $F(s) = \kappa s^2$.
+\end{proof}
+
+\begin{theorem}[The Born Density for Spin-$\frac{1}{2}$, Including Exclusion of Globally Renormalized Rules]\label{thm:dirac_renorm}
+Let $F \in C^2([0,\infty))$ satisfy $F(0)=0$, $F(s) > 0$ for $s > 0$, and define the globally renormalized spatial probability distribution
+\begin{equation}\label{eq:renorm_rule}
+P_F(D; \psi(t)) := \frac{\int_D F(|\psi(\mathbf{x},t)|)\,d^3x}{\Phi(\psi(t))}, \qquad \Phi(\psi(t)) := \int_{\mathbb{R}^3} F(|\psi(\mathbf{y},t)|)\,d^3y,
+\end{equation}
+under massive Dirac evolution $\psi(t) = e^{-iH_D t/\hbar}f$.
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+  \item \textbf{Unrenormalized Conservation:} If $\Phi(\psi(t))$ is time-independent, Lemma~\ref{lem:dirac_quadratic} forces $F(s) = \kappa s^2$.
+  \item \textbf{Causal Exclusion of Renormalized Non-Quadratic Rules (including $|\psi|^4/\int |\psi|^4\,d^3x$):} Because $|dx_4/dt| = c$ bounds physical signal propagation to light cones (Lemma~\ref{lem:speedbound} and Lemma~\ref{lem:dirac_props}(iii)), the regional detection probability $P_F(\widetilde{B}_1; \psi(t))$ inside an isolated causal cone $\widetilde{B}_1 = \{\mathbf{x} : \operatorname{dist}(\mathbf{x}, B_1) \le cT\}$ containing one wavepacket component $f_1 \in C_c^\infty(B_1;\mathbb{C}^4)$ cannot depend on the distant dispersion of a second causally disconnected wavepacket component $f_2 \in C_c^\infty(B_2;\mathbb{C}^4)$ when $\operatorname{dist}(B_1, B_2) > 2cT$ and $|t| < T$. This causal no-signaling constraint forces $\Phi(\psi(t))$ itself to be conserved for every $f \in C_c^\infty(\mathbb{R}^3;\mathbb{C}^4)$, whence $F(s) = \kappa s^2$ and $\widetilde{\rho}_F(\mathbf{x},t) = |\psi(\mathbf{x},t)|^2 / \int_{\mathbb{R}^3} |\psi(\mathbf{y},t)|^2\,d^3y$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (i) is Lemma~\ref{lem:dirac_quadratic}. For Part (ii), take any nonzero $f_1 \in C_c^\infty(B_1;\mathbb{C}^4)$, choose a second ball $B_2$ at distance $\operatorname{dist}(B_1, B_2) > 2cT$, and pick any nonzero $f_2 \in C_c^\infty(B_2;\mathbb{C}^4)$. For $f = f_1 + f_2$ and $|t| < T$, linearity and Lemma~\ref{lem:dirac_props}(iii) imply $\psi(t) = \psi_1(t) + \psi_2(t)$ where $\operatorname{supp}\psi_1(t) \subset \widetilde{B}_1$, $\operatorname{supp}\psi_2(t) \subset \widetilde{B}_2$, and $\widetilde{B}_1 \cap \widetilde{B}_2 = \emptyset$. Because $F(0)=0$, the denominator splits additively over the disjoint supports:
+\[
+\Phi(\psi(t)) = \Phi(\psi_1(t)) + \Phi(\psi_2(t)), \qquad P_F(\widetilde{B}_1; \psi(t)) = \frac{\Phi(\psi_1(t))}{\Phi(\psi_1(t)) + \Phi(\psi_2(t))}.
+\]
+Meanwhile, if only wavepacket $f_1$ were present (or if $f_2$ were replaced by its time-reversed counterpart $\Theta f_2 \in C_c^\infty(B_2;\mathbb{C}^4)$ inside the spacelike-separated region $B_2$), causal speed $|dx_4/dt| = c$ forbids events inside $\widetilde{B}_1$ during $|t| < T$ from changing their relative probability evolution due to replacing $f_2$ by $\Theta f_2$ inside $B_2$. Comparing preparation $f_1 + f_2$ with preparation $f_1 + \Theta f_2$,note that at $t = 0$, $|(\Theta f_2)(\mathbf{x})| = |f_2(\mathbf{x})|$ by Lemma~\ref{lem:dirac_props}(i), so $\Phi(\Theta f_2) = \Phi(f_2) > 0$, making the initial regional probability $P_F(\widetilde{B}_1; 0) = \Phi(f_1)/[\Phi(f_1) + \Phi(f_2)]$ \emph{identical} for both preparations!
+
+Causal invariance of $P_F(\widetilde{B}_1; t)$ on $|t| < T$ under replacing $f_2 \mapsto \Theta f_2$ at spacelike separation therefore requires
+\[
+\left.\frac{d}{dt} P_F(\widetilde{B}_1; \psi_{f_1+f_2}(t))\right|_{t=0} = \left.\frac{d}{dt} P_F(\widetilde{B}_1; \psi_{f_1+\Theta f_2}(t))\right|_{t=0}.
+\]
+Let $\dot{\Phi}(g) := \frac{d}{dt}\big|_{t=0}\Phi(e^{-iH_D t/\hbar}g)$. Differentiating $\Phi_1 / (\Phi_1 + \Phi_2)$ at $t=0$ and equating the two expressions (with equal $\Phi(f_1)$, $\dot{\Phi}(f_1)$, and $\Phi(f_2) = \Phi(\Theta f_2) > 0$) forces
+\begin{equation}\label{eq:theta_dot_equal}
+\dot{\Phi}(f_2) = \dot{\Phi}(\Theta f_2).
+\end{equation}
+On the other hand, by Lemma~\ref{lem:dirac_props}(i), $|(e^{-iH_D t/\hbar}\Theta f_2)(\mathbf{x})| = |(e^{+iH_D t/\hbar}f_2)(\mathbf{x})|$, so $\Phi(e^{-iH_D t/\hbar}\Theta f_2) = \Phi(e^{+iH_D t/\hbar}f_2)$ for all $t \in \mathbb{R}$! Differentiating with respect to $t$ at $t=0$ reverses the sign:
+\begin{equation}\label{eq:theta_dot_opposite}
+\dot{\Phi}(\Theta f_2) = -\dot{\Phi}(f_2).
+\end{equation}
+Combining \eqref{eq:theta_dot_equal} and \eqref{eq:theta_dot_opposite} yields $\dot{\Phi}(f_2) = -\dot{\Phi}(f_2)$, hence $\dot{\Phi}(f_2) = 0$ for every compactly supported $f_2 \in C_c^\infty(\mathbb{R}^3;\mathbb{C}^4)$! By Lemma~\ref{lem:dirac_quadratic}, $F(s) = \kappa s^2$ ($\kappa > 0$), eliminating $|\psi|^4/\int |\psi|^4\,d^3y$ and every other non-quadratic renormalized rule.
+\end{proof}
+
+---
+
+\section{Physical Detection Mechanism: Two-Sphere Collisions, Sesquilinear Overlap, and General Projectors}
+
+Having derived $P(D) = \int_D |\psi|^2\,d^3x$ independently along both channels, we now establish the physical mechanism by which nature computes $\psi^*\psi$ at a registration vertex and extend the law to general orthogonal subspace projections.
+
+\begin{lemma}[Head-On McGucken Sphere Collision Geometry and Opposite Phase Orientation]\label{lem:collision}
+Let an emitter at event $E$ launch an outgoing McGucken Sphere advancing with fourth-dimensional phase velocity $+ic$ and outward radial wavevector $+\mathbf{k}$ toward a registration vertex $P$, and let a receiving absorber mode centered at $P$ meet the arriving front head-on along $-\mathbf{k}$. Relative to the common spatial propagation axis at $P$, the two intersecting McGucken Sphere phase rotors carry opposite orientations ($+\theta$ versus $-\theta$), pairing an arriving forward amplitude $z = \psi_E(P)$ with a conjugate receiver sensitivity factor.
+\end{lemma}
+\begin{proof}
+Along the line segment $\overline{EP}$ directed by unit vector $\mathbf{n} = (\mathbf{x}_P - \mathbf{x}_E)/|\mathbf{x}_P - \mathbf{x}_E|$, the outgoing phase from $E$ varies spatially as $\exp(+i k\,\mathbf{n}\cdot\mathbf{x})$, whereas a reciprocal wave centered on the receiver facing $E$ along $-\mathbf{n}$ varies as $\exp(-i k\,\mathbf{n}\cdot\mathbf{x}) = [\exp(+i k\,\mathbf{n}\cdot\mathbf{x})]^*$. Reversing spatial propagation orientation at fixed $dx_4/dt = ic$ reverses the relative orientation between spatial advance and $x_4$ phase rotation in the $(\mathbf{n}, x_4)$ plane (Lemma~\ref{lem:operator_i}), implementing complex conjugation on the phase rotor.
+\end{proof}
+
+\begin{theorem}[Physical Wick Rotation and Quadratic Registration Rate at Vertex $P$]\label{thm:collision_wick}
+At a registration vertex $P$ where an emitter McGucken Sphere and a receiver McGucken Sphere intersect head-on:
+\begin{enumerate}[label=(\roman*)]
+  \item Each single sphere advances purely imaginarily in $x_4$ ($dx_4 = ic\,dt$), carrying complex oscillatory amplitude without real dissipation.
+  \item Head-on pairing of two orthogonal imaginary advances produces a real nonpositive product $(ic\,dt)(ic\,dt) = -c^2dt^2 \in \mathbb{R}$ (\emph{physical Wick rotation} $i\cdot(-i) = +1$ upon conjugate orientation).
+  \item When the absorber's effective reception functional $B(z)$ responds linearly and phase-covariantly to the incident complex amplitude $z = \psi(P)$ (proved below in Lemma~\ref{lem:absorber}), the paired vertex weight $W(P) = B(\psi(P))\psi(P) = \eta\overline{\psi(P)}\psi(P) = \eta|\psi(P)|^2$ is real and nonnegative.
+  \item All higher-degree local or globally renormalized amplitude powers ($|\psi|^4$, $|\psi|^p$ for $p \ne 2$, or $F(|\psi|)/\int F(|\psi|)\,d^3x$) are rigorously excluded by the radial dilation proof of Lemma~\ref{lem:geometric_dilation}(iii) on the Geometric Channel and by the dynamical conservation and causal light-cone proofs of Lemmas~\ref{lem:algebraic_wave}, \ref{lem:dirac_quadratic}, and Theorem~\ref{thm:dirac_renorm}(ii) on the Algebraic Channel.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Parts (i)--(ii) follow directly from Lemma~\ref{lem:minkowski}, Lemma~\ref{lem:operator_i}, and Lemma~\ref{lem:collision}: in $\mathbb{C}$, an isolated oscillatory factor $e^{i\theta}$ has complex phase, whereas pairing $e^{i\theta}$ with its oppositely oriented conjugate $e^{-i\theta}$ cancels the phase and produces the real positive invariant $e^{-i\theta}e^{i\theta} = 1$. Part (iii) follows immediately from $B(z) = \eta\bar{z}$ established in Lemma~\ref{lem:absorber}. Part (iv) invokes the already completed proofs of Lemma~\ref{lem:geometric_dilation}(iii), Lemma~\ref{lem:algebraic_wave}, Lemma~\ref{lem:dirac_quadratic}, and Theorem~\ref{thm:dirac_renorm}(ii), requiring no separate tensor-rank counting hypothesis.
+\end{proof}
+
+\begin{lemma}[Linear Phase-Covariant Receiver Response Forces Conjugate Pairing $B(z) = \eta\bar{z}$]\label{lem:absorber}
+Let $B: \mathbb{C} \to \mathbb{C}$ be an $\mathbb{R}$-linear effective receiver response amplitude such that the paired vertex registration rate $W(z) = B(z)z$ satisfies \textbf{(R1)} ($W(z) \in \mathbb{R}$), \textbf{(R2)} ($W(z) \ge 0$), and \textbf{(R3)} ($W(e^{i\alpha}z) = W(z)$ for all $\alpha \in \mathbb{R}$). Then there exists a unique real constant $\eta \ge 0$ such that
+\begin{equation}\label{eq:absorber_conj}
+B(z) = \eta\bar{z} \qquad \text{and} \qquad W(z) = \eta|z|^2 \qquad \forall z \in \mathbb{C}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every $\mathbb{R}$-linear map $B: \mathbb{C} \to \mathbb{C}$ decomposes uniquely into $\mathbb{C}$-linear and $\mathbb{C}$-antilinear parts: $B(z) = \mu z + \eta\bar{z}$ for fixed $\mu, \eta \in \mathbb{C}$. Then
+\[
+W(z) = B(z)z = \mu z^2 + \eta |z|^2.
+\]
+By \textbf{(R3)}, $W(iz) = W(z)$ for all $z \in \mathbb{C}$, which gives $-\mu z^2 + \eta|z|^2 = \mu z^2 + \eta|z|^2$, forcing $2\mu z^2 = 0$; setting $z = 1$ gives $\mu = 0$. Hence $W(z) = \eta|z|^2$. Evaluating at $z = 1$ and applying \textbf{(R1)}--\textbf{(R2)} forces $\eta = W(1) \in [0,\infty)$, yielding $B(z) = \eta\bar{z}$.
+\end{proof}
+
+\begin{lemma}[Sesquilinear Two-Branch Overlap $\psi_A\psi_B^*$ from Complexified Symmetric Metric and Reality]\label{lem:sesquilinear}
+Let $Q: \mathbb{C} \times \mathbb{C} \to \mathbb{C}$ be an $\mathbb{R}$-bilinear pairing of two superposed complex wavefront amplitudes $(\psi_A, \psi_B)$ at an event such that the diagonal registration weight $Q(\psi, \psi)$ satisfies \textbf{(R1)}--\textbf{(R3)} and yields the normalized Born density $Q(\psi,\psi) = |\psi|^2$, and the interference cross-weight of $\psi = \psi_A + \psi_B$ is symmetric, $Q(\psi_A,\psi_B) + Q(\psi_B,\psi_A) \in \mathbb{R}$. Under standard Hermitian symmetry $Q(\psi_B,\psi_A) = \overline{Q(\psi_A,\psi_B)}$ and $\mathbb{C}$-linearity in the second (forward) slot, $Q$ is uniquely the sesquilinear pairing
+\begin{equation}\label{eq:sesquilinear}
+Q(\psi_B, \psi_A) = \psi_B^* \psi_A, \qquad |\psi_A + \psi_B|^2 = |\psi_A|^2 + |\psi_B|^2 + 2\operatorname{Re}(\psi_B^*\psi_A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the polarization identity (Theorem~\ref{thm:hilbert}, applied pointwise in $\mathbb{C}$), a Hermitian sesquilinear form $Q: \mathbb{C}\times\mathbb{C} \to \mathbb{C}$ is uniquely determined by its quadratic diagonal $q(z) = Q(z,z)$ via $Q(z_1, z_2) = \frac{1}{4}\sum_{k=0}^3 i^k q(z_2 + i^k z_1)$. Since $q(z) = |z|^2$, Theorem~\ref{thm:hilbert}'s calculation gives $Q(\psi_B,\psi_A) = \psi_B^*\psi_A$, and expanding $q(\psi_A + \psi_B)$ yields \eqref{eq:sesquilinear}.
+\end{proof}
+
+\begin{theorem}[$PT_E$ Source-Receiver Reflection Equivalence]\label{thm:pte}
+Let $PT_E$ denote spatial inversion through the midpoint of emitter $E$ and receiver $P$ combined with reversal of causal sequence ($E \leftrightarrow P$, $t - t_0 \mapsto -(t - t_0)$). Under $dx_4/dt = ic$, $PT_E$ maps the forward emitter wavefront $\psi(\mathbf{x},t) = A\exp(i(\mathbf{p}\cdot\mathbf{x} - Et)/\hbar)$ into its conjugate $\psi^*(\mathbf{x},t)$ when time reversal acts antilinearly on the $x_4$ rotor, leaving the vertex transition weight $|\langle \phi_P, \psi_E\rangle|^2 = |\langle \psi_E, \phi_P\rangle|^2$ strictly reciprocal.
+\end{theorem}
+\begin{proof}
+Under $\mathbf{x} \mapsto -\mathbf{x}$, $t \mapsto -t$, the phase argument $(\mathbf{p}\cdot\mathbf{x} - Et)/\hbar$ preserves its real value, while antilinear reversal of the $x_4$ rotation direction maps $i \mapsto -i$, sending $\exp(i(\mathbf{p}\cdot\mathbf{x} - Et)/\hbar) \mapsto \exp(-i(\mathbf{p}\cdot\mathbf{x} - Et)/\hbar) = \psi^*(\mathbf{x},t)$. Taking the modulus squared of the inner product $\langle \phi_P, \psi_E\rangle = \overline{\langle \psi_E, \phi_P\rangle}$ gives $|\langle\phi_P,\psi_E\rangle|^2 = |\langle\psi_E,\phi_P\rangle|^2$.
+\end{proof}
+
+\begin{lemma}[Extension from Spatial Regions to Arbitrary Orthogonal Projectors and Mixed Ensembles]\label{lem:projectors}
+Let $\mathcal{H} = L^2(\mathbb{R}^3, d^3x)$ be the derived Hilbert space of Theorem~\ref{thm:hilbert}, and suppose any sharp measurement resolving an orthogonal decomposition $\mathcal{H} = \bigoplus_n \mathcal{H}_n$ can be implemented by unitary wave evolution $U_{\mathrm{app}}$ mapping the orthogonal subspaces $\mathcal{H}_n$ onto wavepackets supported in pairwise disjoint spatial detector regions $D_n \subset \mathbb{R}^3$ (as in Stern--Gerlach magnetic deflection, diffraction gratings, or time-of-flight momentum spectrometry). Then for every orthogonal projection operator $\hat{P}_n: \mathcal{H} \to \mathcal{H}_n$ and normalized state $\psi \in \mathcal{H}$,
+\begin{equation}\label{eq:general_born}
+P_\psi(\hat{P}_n) = \|\hat{P}_n\psi\|^2 = \langle \psi, \hat{P}_n\psi\rangle,
+\end{equation}
+and for an ensemble preparing normalized states $\{\psi_j\}$ with classical weights $\{w_j\}$ ($w_j \ge 0$, $\sum_j w_j = 1$), $\rho = \sum_j w_j |\psi_j\rangle\langle\psi_j|$ satisfies $P_\rho(\hat{P}_n) = \operatorname{Tr}(\rho\hat{P}_n)$.
+\end{lemma}
+\begin{proof}
+Decompose $\psi = \sum_n \hat{P}_n\psi$ orthogonally. By linearity and unitarity of $U_{\mathrm{app}}$ (Theorem~\ref{thm:hilbert}), $\phi_n := U_{\mathrm{app}}(\hat{P}_n\psi)$ is supported inside $D_n$ with $D_n \cap D_m = \emptyset$ for $n \ne m$, so $\mathbf{1}_{D_n}(U_{\mathrm{app}}\psi) = \phi_n$ pointwise almost everywhere. Applying the spatial Born rule (Theorems~\ref{thm:channel1} and~\ref{thm:channel2_scalar}) to the detector region $D_n$ after unitary sorting gives
+\[
+P_\psi(\hat{P}_n) = P_{U_{\mathrm{app}}\psi}(D_n) = \int_{D_n} |(U_{\mathrm{app}}\psi)(\mathbf{x})|^2\,d^3x = \int_{\mathbb{R}^3} |\phi_n(\mathbf{x})|^2\,d^3x = \|U_{\mathrm{app}}\hat{P}_n\psi\|^2 = \|\hat{P}_n\psi\|^2 = \langle\psi, \hat{P}_n\psi\rangle,
+\]
+since $\hat{P}_n^\dagger = \hat{P}_n$ and $\hat{P}_n^2 = \hat{P}_n$. Averaging over statistical ensemble weights $w_j$ yields $\sum_j w_j \langle\psi_j, \hat{P}_n\psi_j\rangle = \operatorname{Tr}\!\big((\sum_j w_j|\psi_j\rangle\langle\psi_j|)\hat{P}_n\big) = \operatorname{Tr}(\rho\hat{P}_n)$.
+\end{proof}
+
+---
+
+\section{Convergence and Independence of the Two Channels}
+
+Table~\ref{tab:independence} verifies step-by-step that the Geometric Channel (Section 5) and the Algebraic Channel (Section 6) share only the foundational McGucken Principle $dx_4/dt = ic$ and the non-quadratic event-arrival registration structure of Section 4, using completely disjoint intermediate mathematical machinery to arrive at the exact same exponent $p = 2$.
+
+\begin{table}[htbp]
+\centering
+\caption{Independence audit of the two McGucken Born-rule derivations ($dx_4/dt = ic$).}
+\label{tab:independence}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth} X X@{}}
+\toprule
+\textbf{McGucken Derivational Ingredient} & \textbf{McGucken Channel I: Geometric (Sec.\ 5)} & \textbf{McGucken Channel II: Algebraic (Sec.\ 6)} \\
+\midrule
+Foundational physical law & $dx_4/dt = ic$ (McGucken Sphere) & $dx_4/dt = ic$ (McGucken Phase) \\
+Wave dynamics employed & Radial massless null wave $\Box\psi = 0 \implies \psi = f(r-ct)/r$ & Massive Schr\"odinger, Klein--Gordon, and Dirac operators $H_D$ \\
+Symmetry group selecting measure & Spatial rotation group $SO(3)$ on $S^2$ (unique Haar measure) & $x_4$-shift $U(1)$ phase symmetry + antilinear $\Theta = \alpha_1\alpha_3 K$ \\
+Regularity required of $F(|\psi|)$ & Continuous $F \in C([0,\infty))$ (no differentiability needed) & Smooth $F \in C^2([0,\infty))$ on compactly supported test wavepackets \\
+Core mathematical mechanism forcing exponent $2$ & Radial dilation identity $R_1^2 F(a/R_1) = R_2^2 F(a/R_2)$ balancing $4\pi r^2$ area against $1/r$ amplitude & Elliptic conservation identity $\nabla\cdot(R^2\nabla[F'(R)/R]) = 0$ forcing $sF'(s) = 2F(s)$ \\
+Uses $1/r$ spherical shell area $4\pi r^2$? & \textbf{Yes} & \textbf{No} \\
+Uses $L^2$ inner product / unitarity to pick $p=2$? & \textbf{No} & \textbf{No} (derives conservation directly) \\
+Excludes renormalized rules $F/\int F$ (e.g.\ $|\psi|^4/\int|\psi|^4$)? & Excluded via local event arrival (R4)(a) & Explicitly excluded via causal light-cone speed $|dx_4/dt| = c$ (Theorem~\ref{thm:dirac_renorm}(ii)) \\
+Assumes $P = |\psi|^2$ anywhere? & \textbf{No} & \textbf{No} \\
+Derived probability density & $\rho_\psi = |\psi(\mathbf{x},t)|^2$ & $\rho_\psi = |\psi(\mathbf{x},t)|^2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+---
+
+\section{Experimental Tests and Falsifiable Predictions: Sorkin Multi-Slit Hierarchy}
+
+Because the McGucken Principle forces the quadratic sesquilinear density $|\sum_j \psi_j|^2 = \sum_j |\psi_j|^2 + 2\sum_{j<k}\operatorname{Re}(\psi_j^*\psi_k)$ (Lemma~\ref{lem:sesquilinear}), interference occurs strictly pairwise—reflecting pairwise head-on McGucken Sphere overlap at the registration vertex (Theorem~\ref{thm:collision_wick}).
+
+In Rafael Sorkin's quantum measure hierarchy \cite{Sorkin1994}, for three mutually exclusive aperture paths $A, B, C$, the third-order interference functional at detector position $\mathbf{x}$ is defined by
+\begin{equation}\label{eq:sorkin_I3}
+I_3(\mathbf{x}) := P_{ABC}(\mathbf{x}) - P_{AB}(\mathbf{x}) - P_{BC}(\mathbf{x}) - P_{CA}(\mathbf{x}) + P_A(\mathbf{x}) + P_B(\mathbf{x}) + P_C(\mathbf{x}) - P_\emptyset(\mathbf{x}).
+\end{equation}
+For any non-quadratic response $F(|\psi|) = |\psi|^p$ with $p \ne 2$ (for instance $p = 4$, where $|z_A+z_B+z_C|^4$ generates irreducible three-path cross terms $12|z_A|^2 \operatorname{Re}(z_B^*z_C)$), $I_3(\mathbf{x})$ is generically \emph{nonzero}. Under our derived theorem $F(s) = s^2$ with linear boundary superposition $\psi_{ABC} = \psi_A + \psi_B + \psi_C$ and vacuum darkness $P_\emptyset = 0$ (\textbf{R2}), algebraic expansion cancels every single-path and two-path term identically:
+\begin{equation}\label{eq:I3_zero}
+I_3(\mathbf{x}) = |\psi_A + \psi_B + \psi_C|^2 - |\psi_A+\psi_B|^2 - |\psi_B+\psi_C|^2 - |\psi_C+\psi_A|^2 + |\psi_A|^2 + |\psi_B|^2 + |\psi_C|^2 = 0.
+\end{equation}
+
+High-precision optical and single-photon experiments confirm \eqref{eq:I3_zero} within tight experimental bounds:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Heralded Single-Photon Triple-Slit Tests:} Sinha, Couteau, Jennewein, Laflamme, and Weihs \cite{Sinha2010} measured normalized Sorkin parameter $|\kappa_3| = |I_3|/\delta < 10^{-2}$ using heralded single photons, directly combining single-quantum exclusivity (Observation O3) with pairwise quadratic interference.
+  \item \textbf{Five-Path Interferometric Bounds:} Kauten, Keil, Kaufmann, Pressl, Brukner, and Weihs \cite{Kauten2017} bounded higher-order interferences $I_3, I_4, I_5$ down to the $10^{-5}$--$10^{-3}$ regime across single-photon and coherent optical regimes.
+  \item \textbf{Sub-Wavelength Boundary-Condition Correction:} Apparent small deviations $\kappa_{\mathrm{naive}} \ne 0$ in near-field or microwave triple-slit apertures are fully accounted for by exact Maxwell/Helmholtz boundary-integral non-additivity $\psi_{ABC} = \psi_A + \psi_B + \psi_C + \psi_{\mathrm{nonclassical}}$ from inter-slit surface waves, as demonstrated theoretically and experimentally in the microwave regime by Sinha et al.\ and Rengaraj, Prathwiraj, Sahoo, Somashekhar, and Sinha \cite{Rengaraj2018}—confirming that $P = |\psi_{ABC}|^2$ holds exactly when the true boundary-value McGucken wavefront $\psi_{ABC}$ is evaluated.
+\end{itemize}
+
+---
+
+\section{Comparison with Historical Born-Rule Derivations and Conclusion}
+
+Tables~\ref{tab:comparison} and~\ref{tab:upstream_audit} compare the cumulative scope, axiomatic inputs, and derived physical structures of the present derivation against the leading Born-rule derivations in the literature under identical methodological standards, placing the McGucken programme in the top row of Table~\ref{tab:comparison} and the leftmost data column of Table~\ref{tab:upstream_audit}.
+
+\begin{table}[htbp]
+\centering
+\caption{Programmatic comparison of foundational inputs and derived structures across Born-rule derivations (McGucken in top row).}
+\label{tab:comparison}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth} X X >{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+\textbf{Programme / Author} & \textbf{Unproved Physical \& Mathematical Inputs Assumed} & \textbf{What Is Actually Derived} & \textbf{Dual Channels?} \\
+\midrule
+\textbf{McGucken (Present Work)} & \textbf{1 Physical Law: Full McGucken Principle $dx_4/dt = ic$} (expanding $x_4$ sphere, action $h$, empirical single-event reception R1--R4) & \textbf{Minkowski metric, Lorentz group, Bohr's $\sqrt{-1}$ ($ic$ \& $i\hbar$), KG/Schr\"odinger/Dirac equations, $L^2(\mathbb{R}^3)$, $P = |\psi|^2$, exclusion of $F/\int F$, $P = \langle\psi,\hat{P}\psi\rangle$, and $I_3 = 0$} & \textbf{Yes (Geo.\ + Alg.)} \\
+\midrule
+Gleason (1957) \cite{Gleason1957} / Busch (2003) \cite{Busch2003} & Complex/real Hilbert space ($\dim \ge 3$ or effects), projection events, frame-noncontextual orthogonal additivity ($\ge 4$ postulates) & Trace representation $\mu(\hat{P}) = \operatorname{Tr}(\rho\hat{P})$ (spacetime \& wave equations unaddressed) & No \\
+Deutsch (1999) \cite{Deutsch1999} / Wallace (2012) \cite{Wallace2012} & Complex Hilbert space, unitary Everettian branching ontology, 6--10 rational decision-theory \& branching-indifference axioms ($\ge 9$ postulates) & Born-weighted utility preferences for rational agents & No \\
+Zurek (2005) \cite{Zurek2005} & Composite tensor-product Hilbert spaces, Schmidt entanglement, unitary swaps, symmetry-to-equiprobability \& fine-graining continuity ($\ge 6$ postulates) & Equiprobability via envariance and $|\alpha_i|^2$ subsystem weights & No \\
+Goldstein \& Struyve (2007) \cite{GoldsteinStruyve2007} & Schr\"odinger wave dynamics, Bohmian guidance trajectories, equivariance, postulated local functional class ($\ge 4$ postulates) & Uniqueness of $|\psi|^2/\|\psi\|^2$ equilibrium measure & No \\
+Lesovik (2014) \cite{Lesovik2014} / Nenashev (2014) \cite{Nenashev2014} & Complex Hilbert space, unitary Schr\"odinger evolution, postulated amplitude-dependent probability ($\ge 4$ postulates) & Exponent $p = 2$ from unitary norm redistribution & No \\
+Masanes, Galley \& M\"uller (2019) \cite{Masanes2019} & Finite-dimensional $SU(d)$ dynamics, finite state tomography, operational associative composition ($\ge 4$ postulates) & POVM trace probabilities within finite-dimensional operational framework & No \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Structure-by-structure audit showing every physical and mathematical element derived as a theorem of $dx_4/dt = ic$ by McGucken (leftmost data column) that competing Born-rule programmes must assume as unproved axioms or omit entirely.}
+\label{tab:upstream_audit}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.155\textwidth} X X X X X X@{}}
+\toprule
+\textbf{Physical or Mathematical Structure} & \textbf{McGucken ($dx_4/dt=ic$)} & \textbf{Gleason / Busch} & \textbf{Deutsch / Wallace} & \textbf{Zurek} & \textbf{Bohmian Uniq.} & \textbf{Lesovik / Nenashev} & \textbf{Masanes et al.} \\
+\midrule
+Minkowski interval $ds^2 = d\mathbf{x}^2 - c^2dt^2$ & \textbf{Derived} (Lem.\ \ref{lem:minkowski}) & Omitted & Omitted & Omitted & Omitted & Omitted & Omitted \\
+Lorentz boosts \& Poincar\'e group & \textbf{Derived} (Lems.\ \ref{lem:lorentz}--\ref{lem:poincare}) & Omitted & Omitted & Omitted & Omitted & Omitted & Omitted \\
+Causal light-cone speed bound $c$ & \textbf{Derived} (Lem.\ \ref{lem:speedbound}) & Omitted & Omitted & Omitted & Omitted & Omitted & Omitted \\
+Physical origin of $i=\sqrt{-1}$ ($ic$ \& $i\hbar$) & \textbf{Derived} (Lem.\ \ref{lem:operator_i}, Thm.\ \ref{thm:bohr_i}) & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} \\
+Compton $\omega_C$ \& de Broglie $p=\hbar k$ & \textbf{Derived} (Thms.\ \ref{thm:compton}--\ref{thm:debroglie}) & Omitted & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & Omitted \\
+Klein--Gordon \& d'Alembert equations & \textbf{Derived} (Thm.\ \ref{thm:kg}) & Omitted & Omitted & Omitted & Omitted & Omitted & Omitted \\
+Schr\"odinger wave equation & \textbf{Derived} (Thm.\ \ref{thm:schrodinger}) & Omitted & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} \\
+Dirac spin-$1/2$ relativistic equation & \textbf{Derived} (Thm.\ \ref{thm:dirac}) & Omitted & Omitted & Omitted & Omitted & Omitted & Omitted \\
+Conserved $L^2$ norm prior to probability & \textbf{Derived} (Thm.\ \ref{thm:norm_conservation}) & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} \\
+Inner product \& Hilbert space $\mathcal{H}$ & \textbf{Derived} (Thm.\ \ref{thm:hilbert}) & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} \\
+Global $U(1)$ phase invariance & \textbf{Derived} (Prop.\ \ref{prop:phase_inv}) & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} & \emph{Assumed} \\
+Geometric $4\pi r^2 \times r^{-2}$ selection of $p=2$ & \textbf{Derived} (Lem.\ \ref{lem:geometric_dilation}, Thm.\ \ref{thm:channel1}) & No & No & No & No & No & No \\
+Algebraic PDE conservation selection of $p=2$ & \textbf{Derived} (Lems.\ \ref{lem:algebraic_wave}, \ref{lem:dirac_quadratic}) & No & No & No & Equiv.\ assumed & Unitary split & Operational \\
+Causal exclusion of $F(|\psi|)/\int F(|\psi|)$ & \textbf{Derived} (Thm.\ \ref{thm:dirac_renorm}(ii)) & Frame add.\ & Decision ax.\ & Envariance & Locality ax.\ & Not excluded & Tomog.\ ax.\ \\
+Physical detection mechanism ($\psi^*\psi$) & \textbf{Derived} (Thm.\ \ref{thm:collision_wick}, Lem.\ \ref{lem:absorber}) & External & Branching & Decoherence & Trajectories & External & External \\
+Projective trace rule $P = \operatorname{Tr}(\rho\hat{P})$ & \textbf{Derived} (Lem.\ \ref{lem:projectors}) & Derived & Preferences & Subsystem & Equilibrium & Pure states & Derived \\
+\midrule
+\textbf{Unproved Starting Postulates} & \textbf{1 Physical Law} & \textbf{$\ge 4$ Axioms} & \textbf{$\ge 9$ Axioms} & \textbf{$\ge 6$ Axioms} & \textbf{$\ge 4$ Axioms} & \textbf{$\ge 4$ Axioms} & \textbf{$\ge 4$ Axioms} \\
+\textbf{Structures Deduced Upstream of $P=|\psi|^2$} & \textbf{11 Theorems} & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0--1} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Level-Playing-Field Evaluation Under Einstein's Criterion of Deductive Economy}
+
+Albert Einstein formulated the canonical criterion for comparing competing foundational theories across three primary texts:
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{``The grand aim of all science is to cover the greatest number of empirical facts by logical deduction from the smallest number of hypotheses or axioms.''} \cite{Einstein1950}
+  \item \emph{``It can scarcely be denied that the supreme goal of all theory is to make the irreducible basic elements as simple and as few as possible without having to surrender the adequate representation of a single datum of experience.''} \cite{Einstein1934}
+  \item \emph{``A theory is the more impressive the greater the simplicity of its premises is, the more different kinds of things it relates, and the more extended is its area of applicability.''} \cite{Einstein1949}
+\end{itemize}
+
+Evaluated on a level playing field under Einstein's deductive-output-to-axiomatic-input standard (Table~\ref{tab:comparison}), prior Born-rule derivations begin \emph{inside} an already postulated quantum formalism---assuming complex Hilbert spaces, projection lattices or operational effects, and unitary dynamics, plus auxiliary axioms (frame noncontextuality, decision-theoretic branching indifference, envariance equiprobability, or local equivariance)---solely to recover the probability weight at the final step without touching relativistic spacetime or the wave equations. By contrast, the McGucken Principle $dx_4/dt = ic$ begins upstream of both relativity and quantum mechanics from one empirical kinematic law and deduces Minkowski spacetime, the Lorentz group, Bohr's twin appearances of $\sqrt{-1}$ ($ic$ and $i\hbar$), the Klein--Gordon, Schr\"odinger, and Dirac equations, the mathematical $L^2(\mathbb{R}^3)$ norm, and two mathematically disjoint derivations of $P = |\psi|^2$ (while excluding globally renormalized rules such as $|\psi|^4/\int |\psi|^4\,d^3x$ via finite light-cone speed $|dx_4/dt| = c$), relating classical $1/r^2$ spherical radiation, Lorentzian geometry, and multi-slit quantum interference ($I_3 = 0$) from a single physical principle.
+
+\subsection{Conclusion}
+
+Why does nature square the wavefunction? Because the fourth dimension expands at the speed of light, $dx_4/dt = ic$, generating from every event an orthogonal phase rotor ($i = \sqrt{-1}$) and a spherically symmetric three-dimensional wavefront whose area expands as $4\pi r^2$ while linear wave propagation dilutes its amplitude as $1/r$. Along the Geometric Channel, $SO(3)$ symmetry and radial shell conservation force $(4\pi r^2)F(a/r)$ to be independent of $r$, yielding $F(s) = s^2$. Along the Algebraic Channel, relativistic wave equations derived from the same fourth-dimensional phase advance conserve $\int F(|\psi|)\,d^3x$ if and only if $sF'(s) = 2F(s)$, independently yielding $F(s) = s^2$, while the finite expansion speed $|dx_4/dt| = c$ excludes globally renormalized non-quadratic alternatives such as $|\psi|^4/\int |\psi|^4\,d^3x$. What stood for a century as an isolated statistical postulate is a necessary theorem of $dx_4/dt = ic$.
+
+\begin{thebibliography}{99}
+
+\bibitem{Born1926}
+Born, M. Zur Quantenmechanik der Sto\ss vorg\"ange. \emph{Zeitschrift f\"ur Physik} \textbf{37}, 863--867 (1926).
+
+\bibitem{Einstein1905SR}
+Einstein, A. Zur Elektrodynamik bewegter K\"orper. \emph{Annalen der Physik} \textbf{322} (10), 891--921 (1905).
+
+\bibitem{Einstein1905Photo}
+Einstein, A. \"Uber einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt. \emph{Annalen der Physik} \textbf{322} (6), 132--148 (1905).
+
+\bibitem{Minkowski1908}
+Minkowski, H. Raum und Zeit. \emph{Physikalische Zeitschrift} \textbf{10}, 104--111 (1909); address at Cologne, 21 September 1908.
+
+\bibitem{Bohr1937}
+Bohr, N. Causality and Complementarity. \emph{Philosophy of Science} \textbf{4} (3), 289--298 (1937); German version in \emph{Erkenntnis} \textbf{6}, 293--303 (1937).
+
+\bibitem{Huygens1690}
+Huygens, C. \emph{Trait\'e de la Lumi\`ere} (Pierre Vander Aa, Leiden, 1690).
+
+\bibitem{Planck1901}
+Planck, M. \"Uber das Gesetz der Energieverteilung im Normalspectrum. \emph{Annalen der Physik} \textbf{309} (3), 553--563 (1901).
+
+\bibitem{Compton1923}
+Compton, A.\,H. A quantum theory of the scattering of X-rays by light elements. \emph{Physical Review} \textbf{21} (5), 483--502 (1923).
+
+\bibitem{deBroglie1924}
+de Broglie, L. \emph{Recherches sur la th\'eorie des quanta}. Doctoral thesis, Universit\'e de Paris (1924); \emph{Annales de Physique} \textbf{10} (3), 22--128 (1925).
+
+\bibitem{Schrodinger1926}
+Schr\"odinger, E. Quantisierung als Eigenwertproblem. \emph{Annalen der Physik} \textbf{384} (4), 361--376 (1926).
+
+\bibitem{Dirac1928}
+Dirac, P.\,A.\,M. The quantum theory of the electron. \emph{Proceedings of the Royal Society of London A} \textbf{117} (778), 610--624 (1928).
+
+\bibitem{vonNeumann1932}
+von Neumann, J. \emph{Mathematische Grundlagen der Quantenmechanik} (Springer, Berlin, 1932).
+
+\bibitem{Gleason1957}
+Gleason, A.\,M. Measures on the closed subspaces of a Hilbert space. \emph{Journal of Mathematics and Mechanics} \textbf{6} (6), 885--893 (1957).
+
+\bibitem{Everett1957}
+Everett, H. ``Relative state'' formulation of quantum mechanics. \emph{Reviews of Modern Physics} \textbf{29} (3), 454--462 (1957).
+
+\bibitem{Hartle1968}
+Hartle, J.\,B. Quantum mechanics of individual systems. \emph{American Journal of Physics} \textbf{36} (8), 704--712 (1968).
+
+\bibitem{Farhi1989}
+Farhi, E., Goldstone, J. \& Gutmann, S. How probability arises in quantum mechanics. \emph{Annals of Physics} \textbf{192} (2), 368--382 (1989).
+
+\bibitem{CavesSchack2005}
+Caves, C.\,M. \& Schack, R. Properties of the frequency operator do not imply the quantum probability postulate. \emph{Annals of Physics} \textbf{315} (1), 123--146 (2005).
+
+\bibitem{Grangier1986}
+Grangier, P., Roger, G. \& Aspect, A. Experimental evidence for a photon anticorrelation effect on a beam splitter: a new light on single-photon interferences. \emph{Europhysics Letters} \textbf{1} (4), 173--179 (1986).
+
+\bibitem{Deutsch1999}
+Deutsch, D. Quantum theory of probability and decisions. \emph{Proceedings of the Royal Society of London A} \textbf{455} (1988), 3129--3137 (1999).
+
+\bibitem{Hardy2001}
+Hardy, L. Quantum theory from five reasonable axioms. Preprint at \url{https://arxiv.org/abs/quant-ph/0101012} (2001).
+
+\bibitem{Busch2003}
+Busch, P. Quantum states and generalized observables: a simple proof of Gleason's theorem. \emph{Physical Review Letters} \textbf{91} (12), 120403 (2003).
+
+\bibitem{Zurek2005}
+Zurek, W.\,H. Probabilities from entanglement, Born's rule $p_k = |\psi_k|^2$ from envariance. \emph{Physical Review A} \textbf{71} (5), 052105 (2005).
+
+\bibitem{SchlosshauerFine2005}
+Schlosshauer, M. \& Fine, A. On Zurek's derivation of the Born rule. \emph{Foundations of Physics} \textbf{35} (2), 197--213 (2005).
+
+\bibitem{GoldsteinStruyve2007}
+Goldstein, S. \& Struyve, W. On the uniqueness of quantum equilibrium in Bohmian mechanics. \emph{Journal of Statistical Physics} \textbf{128} (5), 1197--1209 (2007).
+
+\bibitem{Wallace2012}
+Wallace, D. \emph{The Emergent Multiverse: Quantum Theory according to the Everett Interpretation} (Oxford University Press, Oxford, 2012).
+
+\bibitem{Nenashev2014}
+Nenashev, A.\,V. Derivation of the Born rule from quantum dynamics and classical probability. \emph{Physica Scripta} \textbf{T163}, 014033 (2014).
+
+\bibitem{Lesovik2014}
+Lesovik, G.\,B. Derivation of the Born rule from the unitarity of quantum evolution. Preprint at \url{https://arxiv.org/abs/1411.6992} (2014).
+
+\bibitem{SebensCarroll2018}
+Sebens, C.\,T. \& Carroll, S.\,M. Self-locating uncertainty and the origin of probability in Everettian quantum mechanics. \emph{British Journal for the Philosophy of Science} \textbf{69} (1), 25--74 (2018).
+
+\bibitem{Masanes2019}
+Masanes, L., Galley, T.\,D. \& M\"uller, M.\,P. The measurement postulates of quantum mechanics are operationally redundant. \emph{Nature Communications} \textbf{10}, 1361 (2019).
+
+\bibitem{McGuckenPrinciple}
+McGucken, E. \emph{Quantum Mechanics Derived from the McGucken Principle $dx_4/dt = ic$: A Complete Derivation as a Chain of Theorems} (2026).
+
+\bibitem{Sorkin1994}
+Sorkin, R.\,D. Quantum mechanics as quantum measure theory. \emph{Modern Physics Letters A} \textbf{9} (33), 3119--3127 (1994).
+
+\bibitem{Sinha2010}
+Sinha, U., Couteau, C., Jennewein, T., Laflamme, R. \& Weihs, G. Ruling out multi-order interference in quantum mechanics. \emph{Science} \textbf{329} (5990), 418--421 (2010).
+
+\bibitem{Kauten2017}
+Kauten, T., Keil, R., Kaufmann, T., Pressl, B., Brukner, \v{C}. \& Weihs, G. Obtaining tight bounds on higher-order interferences with a 5-path interferometer. \emph{New Journal of Physics} \textbf{19} (3), 033017 (2017).
+
+\bibitem{Rengaraj2018}
+Rengaraj, G., Prathwiraj, U., Sahoo, S.\,N., Somashekhar, R. \& Sinha, U. Measuring the deviation from the superposition principle in interference experiments. \emph{New Journal of Physics} \textbf{20} (6), 063049 (2018).
+
+\bibitem{Glauber1963}
+Glauber, R.\,J. The quantum theory of optical coherence. \emph{Physical Review} \textbf{130} (6), 2529--2539 (1963).
+
+\bibitem{Einstein1934}
+Einstein, A. On the Method of Theoretical Physics (The Herbert Spencer Lecture, Oxford, June 10, 1933). \emph{Philosophy of Science} \textbf{1} (2), 163--169 (1934).
+
+\bibitem{Einstein1949}
+Einstein, A. Autobiographical Notes. In Schilpp, P.\,A. (ed.) \emph{Albert Einstein: Philosopher-Scientist}, Library of Living Philosophers, Vol.\ 7, pp.\ 1--95 ( Evanston, IL, 1949), p.\ 33.
+
+\bibitem{Einstein1950}
+Einstein, A., as quoted in Barnett, L. The Meaning of Einstein's New Theory. \emph{Life} \textbf{28} (2), 22 (January 9, 1950).
+
+\end{thebibliography}
+
+\end{document}

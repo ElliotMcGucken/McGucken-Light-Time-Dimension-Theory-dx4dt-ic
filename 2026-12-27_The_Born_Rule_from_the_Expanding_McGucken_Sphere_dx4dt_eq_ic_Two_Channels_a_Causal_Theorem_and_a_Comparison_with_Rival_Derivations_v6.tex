@@ -1,0 +1,810 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[framemethod=default]{mdframed}
+\usepackage{tocloft}
+\usepackage[raggedright]{titlesec}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\definecolor{mcg}{gray}{0.93}
+\usepackage[font=small,labelfont=bf]{caption}
+\numberwithin{equation}{section}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newenvironment{quotedresult}[1]{\par\medskip\noindent\textbf{#1.}\ \itshape}{\par\medskip}
+\providecommand{\tightlist}{}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\hypersetup{pdftitle={The Born Rule from the Expanding McGucken Sphere dx4/dt = ic: Geometric and Algebraic Derivations, Causal Registration, and a Comparison of Assumptions with Eleven Other Derivations},pdfauthor={Elliot McGucken}}
+\begin{document}
+\thispagestyle{empty}
+\begingroup
+\noindent{\Large\bfseries\raggedright\boldmath The Born Rule $P=|\psi|^{2}$ from the Expanding McGucken Sphere $dx_4/dt=ic$: Geometric and Algebraic Derivations, Causal Registration, and a Comparison of Assumptions with Eleven Other Derivations\par}
+\vspace{4pt}\hrule height 0.8pt\vspace{7pt}
+\noindent{\bfseries Elliot McGucken}\\
+{\small\itshape Light Time Dimension Theory}\\
+{\small \href{https://elliotmcguckenphysics.com}{elliotmcguckenphysics.com}\quad \href{mailto:drelliot@gmail.com}{drelliot@gmail.com}\quad 27 December 2026}
+\vspace{5pt}
+
+{\footnotesize\setlength{\parindent}{0pt}\setlength{\leftskip}{1.2cm}\setlength{\rightskip}{0.6cm}
+``More intellectual curiosity, versatility and yen for physics than Elliot McGucken's I have never seen in any senior or graduate student\ldots{} Originality, powerful motivation, and a can-do spirit make me think that McGucken is a top bet.''\\ --- John Archibald Wheeler, Joseph Henry Professor of Physics, Princeton University\par\vspace{3pt}
+``Guided by empirical data, the investigator rather develops a system of thought which, in general, is built up logically from a small number of fundamental assumptions, the so-called axioms. [\ldots] The theory finds the justification for its existence in the fact that it correlates a large number of single observations, and it is just here that the `truth' of the theory lies.''\\ --- Albert Einstein, \textit{Relativity: The Special and the General Theory} (1920) \cite{r19}\par}
+\vspace{5pt}
+\noindent{\small\textbf{Abstract.} The McGucken Principle states that the fourth dimension $x_4$ is expanding at the velocity of light: $dx_4/dt=ic$ as a spherically symmetric McGucken Sphere whose wavelength sets the action $h$ and whose volume defines relativity's null sphere and quantum mechanics' nonlocality. McGucken's Transport Route shows that a local count conserved on a wavefront of area $4\pi R^{2}$ and amplitude $\propto1/R$ equals $K|\psi|^{2}$, without a Hilbert space or any regularity assumption. Conservation of a measurable response on freely evolving Gaussian packets gives the same law algebraically. For three separated packets the Born rule, including its locality, follows when no registration can be influenced from spacelike separation. The rule extends to generalized and joint measurements recorded in position. The normalization is supplied by the nonlocality of the McGucken Sphere. The same principle yields the Minkowski metric. The complex amplitudes, Hilbert space, quantum evolution and composite systems that other derivations presuppose are derived from the same principle in cited theorems. Under Einstein's criterion of few fundamental assumptions correlating many observations, the McGucken Principle is favored over the assumptions of Gleason and Busch, whose theorems cover more measurements directly.\par}
+\vspace{4pt}
+\noindent{\small\textbf{Keywords:} Born rule; McGucken Principle; McGucken Sphere; quantum measurement; Huygens' principle; no-signaling; foundations of quantum mechanics\par}
+\vspace{3pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftaftertoctitleskip}{2pt}
+\setlength{\cftbeforesecskip}{0.5pt}
+\renewcommand{\cfttoctitlefont}{\small\bfseries}
+\renewcommand{\cftsecfont}{\footnotesize}\renewcommand{\cftsecpagefont}{\footnotesize}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\begin{mdframed}[linewidth=0.5pt,innertopmargin=4pt,innerbottommargin=4pt,innerleftmargin=7pt,innerrightmargin=7pt,skipabove=2pt,skipbelow=0pt]
+\footnotesize\tableofcontents
+\end{mdframed}
+\endgroup
+\clearpage
+\section{\texorpdfstring{The McGucken Principle \(dx_4/dt=ic\) and the Physical Origin of the Exponent Two in the Born Rule}{The McGucken Principle dx\_4/dt=ic and the Physical Origin of the Exponent Two in the Born Rule}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+In 1926 Born introduced the probability interpretation of the wavefunction \cite{r1}. The rule \(P=|\psi|^{2}\) has since been derived from additive measures on Hilbert space \cite{r2,r3}, from decision theory in the Everett interpretation \cite{r4,r5}, from symmetries of entangled states \cite{r6}, from no-signaling conditions on entangled systems \cite{r7}, from operational axioms \cite{r8,r9}, from equivariance in Bohmian mechanics \cite{r10}, from unitary evolution \cite{r11}, and from self-locating uncertainty \cite{r12}. Vaidman argues that the Born rule cannot be derived from the other postulates of quantum theory without additional assumptions \cite{r13}. Schlosshauer and Fine conclude from their analysis of Zurek's argument that any derivation requires a probabilistic input \cite{r14}.
+
+This paper develops McGucken's derivation, in which the exponent two arises from the expansion of the McGucken Sphere. A wavefront expanding at \(c\) from an event has area proportional to \(R^{2}\) and carries an amplitude proportional to \(1/R\). A local count that is conserved as the McGucken Sphere expands varies as the square of the amplitude.
+
+The paper establishes four results.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+
+\item
+  \textbf{Theorem 1, Geometric Channel.} McGucken's Transport Route (Theorem 15.1F of \cite{r15}, Lemma 7.1A of \cite{r18}) derives \(F(u)=Ku^{2}\) from spherical transport, for an arbitrary response function \(F\) and without a Hilbert space.
+\item
+  \textbf{Theorem 2, Algebraic Channel.} McGucken's conservation argument (Lemma 7.1 of \cite{r18}, Theorem 15.1 of \cite{r15}) derives the same function from free Schrödinger evolution. The version proved here assumes only that \(F\) is measurable and tests conservation on Gaussian packets.
+\item
+  \textbf{Theorem 3, causal registration.} For three separated wave packets, the dependence of each registration probability on the local amplitude alone, and the Born rule, follow from the condition that no registration probability can be changed from spacelike separation. The normalization of the probabilities is supplied by the nonlocality of the McGucken Sphere.
+\item
+  \textbf{Theorem 4, general measurements.} The position law extends to generalized measurements and to joint measurements on separated systems whenever outcomes are recorded in position.
+\end{enumerate}
+
+Sections 7 to 9 compare the derivation with eleven others by stated criteria, including Einstein's criterion of a small number of fundamental assumptions correlating a large number of observations \cite{r19}. The McGucken derivation identifies a geometric process in space that fixes the exponent. Theorem 1 presupposes less of the quantum formalism than every other derivation compared except Hardy's. The McGucken Principle also supplies the nonlocality that the normalization of probability over an extended wavefront requires, and yields the Minkowski metric. The theorems of Gleason and Busch cover measurements on a given Hilbert space with greater generality. Every derivation compared, including McGucken's, contains a premise connecting its formalism with probabilities or counts.
+
+\section{\texorpdfstring{The McGucken Principle \(dx_4/dt=ic\), the Expanding McGucken Sphere, and the Physical Premises about Detector Counts}{The McGucken Principle dx\_4/dt=ic, the Expanding McGucken Sphere, and the Physical Premises about Detector Counts}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\subsection{Postulate 4.1 of the McGucken Quantum Theorem Chain and Its Clauses of Spherical Symmetry and Per-Event Universality}
+
+McGucken states the principle in the quantum theorem chain as Postulate 4.1 \cite{r15}:
+
+\begin{quote}
+There is a four-dimensional McGucken \(\tfrac{dx_{4}}{dt}= ic\) Manifold \(M_{G}\) --- the spacetime of expanding McGucken Spheres at every point --- on which the fourth coordinate \(x_{4}\) satisfies, at every event \(p \in M_{G}\), \(\tfrac{dx_{4}}{dt}= ic\), read physically as the statement that the fourth dimension is expanding at the velocity of light, in a spherically symmetric manner, from every spacetime event.
+\end{quote}
+
+The full statement of the McGucken Principle, given at the head of each section, has four parts used in this paper: the expansion of \(x_4\) at \(c\) from every event, the spherical symmetry of the McGucken Sphere, the null sphere, and the nonlocality defined by the volume of the McGucken Sphere. In McGucken's words, two of its clauses are \cite{r15}:
+
+\begin{quote}
+\emph{Spherical symmetry} (P2). The \(x_{4}\)-expansion at any event is isotropic in the three spatial directions: the wavefront reached by the expansion from \(p\) after coordinate time \(t - t_p\) is a 2-sphere of radius \(c(t - t_p)\) centred at the spatial location of \(p\).
+\end{quote}
+
+\begin{quote}
+\textbf{per-event universality (C4).} The advance is the same at every event of the McGucken \(\tfrac{dx_{4}}{dt}= ic\) Manifold \(M_{G}\), with no event privileged over any other
+\end{quote}
+
+The McGucken Principle also supplies a physical mechanism for Huygens' principle, which is the point at which it differs from the prior art of Huygens, Kirchhoff and Hadamard: \(x_4\) expands spherically at \(c\) from every event, so every point of a wavefront is the source of a further McGucken Sphere. The wave equation \(\Box\psi=0\) for the wavefront amplitude is Lemma 5.6 of the theorem chain, and the Schrödinger equation is its Theorem 11.1 \cite{r15}. Both are used here as earlier theorems of the McGucken Principle.
+
+McGucken states the meaning of the nonlocality for registration as follows \cite{r18}. A detection, the collision of two McGucken Spheres,
+
+\begin{quote}
+registers at one event, the weight everywhere else on the wavefront is withdrawn in that same event (the nonlocality the McGucken Principle's statement defines by the McGucken Sphere's volume)
+\end{quote}
+
+The McGucken Sphere is accordingly one nonlocal whole for registration: a quantum carried by it registers at one event, and that registration holds for the entire wavefront. This is part of the McGucken Principle and is used in Section 5.3.
+
+\subsection{Local Registration and Conserved Registration: McGucken's Requirement (R4)}
+
+McGucken states the locality and conservation requirement on a probability density as requirement (R4) of \cite{r18}:
+
+\begin{quote}
+\textbf{(R4) Locality and conservation under \(x_4\)'s expansion.} (a) The density at an event B is a function of the wavefront at B; with (R3) this means \(P(x) = F(|\psi(x)|)\).
+\end{quote}
+
+\begin{quote}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+
+\item
+  The total \(\int P\, d^{3}x\) is the same at every time.
+\end{enumerate}
+\end{quote}
+
+Here (R3) is invariance under a global phase, which McGucken derives from the freedom to shift the \(x_4\)-origin when the expansion is the same from every event. The two parts are used below in the following forms.
+
+\textbf{Local registration.} The expected count per unit area (Theorem 1) or per unit volume (Theorem 2) at an event is a function \(F\) of the modulus \(|\psi|\) of the amplitude arriving at that event, the same function at every event.
+
+McGucken gives the physical ground for this premise in the proof of Theorem 15.1 \cite{r15}:
+
+\begin{quote}
+a detection is one event of the McGucken \(\tfrac{dx_{4}}{dt} = ic\) Manifold \(M_{G}\) --- the spacetime of expanding McGucken Spheres at every point --- and what arrives at that event is the McGucken Sphere wavefront reaching \(x\), so the count there depends on the amplitude there.
+\end{quote}
+
+The use of one function at every event is per-event universality (C4).
+
+\textbf{Conserved registration.} The expected total count per preparation is unchanged as an unobstructed wavefront propagates.
+
+For the expanding McGucken Sphere, McGucken identifies this with the conservation of the McGucken Sphere's weight along its expansion \cite{r18}:
+
+\begin{quote}
+the weight the source deposits on its McGucken Sphere crosses every patch of solid angle \(d\Omega\) once, at whatever radius the patch is placed.
+\end{quote}
+
+The use of identical detectors, a transparent region and independent repetitions of one preparation belongs to the specification of the experiment. Local registration and conserved registration are physical premises about counts, and neither specifies an exponent. Proposition 1 shows that conservation and phase invariance without local registration leave the exponent undetermined. Theorem 3 obtains local registration from causal registration for separated wave packets.
+
+\section{\texorpdfstring{The \(dx_4/dt=ic\) Geometric Channel: Derivation of the Born Exponent from Spherical Transport on the McGucken Sphere}{The dx\_4/dt=ic Geometric Channel: Derivation of the Born Exponent from Spherical Transport on the McGucken Sphere}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\subsection{McGucken's Transport Route: Theorem 15.1F of the Quantum Theorem Chain}
+
+The following is McGucken's Theorem 15.1F, quoted from the theorem chain \cite{r15}. His complete proof is reproduced in Appendix A.
+
+\begin{quote}
+\textbf{Theorem 15.1F} (Transport Route: the Born exponent from spherical transport on the McGucken Sphere wavefront; itself a theorem of \(\tfrac{dx_{4}}{dt}= ic\) through clause (P2) (spherical symmetry), which makes the locus reached from an event a \(2\)-sphere, the rate clause (C1), which fixes its radius at \(c(t - t_p)\), McGucken Sphere generation (C5), which sources that wavefront at the event, and per-event universality (C4), which puts the same expanding McGucken Sphere at every detector event of the comparison). \emph{Let an outgoing McGucken Sphere wavefront propagate in a transparent region, and let identical phase-insensitive detectors be placed on it, each subtending solid angle \(d\Omega\) and carrying a common local response density \(F(u)\) per unit area, where \(u = |\psi|\) is the local modulus of the amplitude the wavefront carries. Compare corresponding patches in independent repetitions of one preparation at radii \(R\) and \(sR\) with \(s > 1\), the inner detector being absent during the outer repetition, and require equal expected counts per incident preparation. Then} \begin{equation}F(u) \;=\; K\,u^{2}, \qquad K \ge 0,\end{equation} \emph{over the range of moduli connected by the available dilations, so the registered density on the McGucken Sphere wavefront is \(K|\psi|^{2}\), and the exponent \(2\) is fixed by the spherical transport of the McGucken Sphere alone.}
+\end{quote}
+
+\begin{theorem}
+
+Let an outgoing spherical wavefront have amplitude \(\psi(R,t)=f(R-ct)/R\). Assume local registration and conserved registration, with preparations of every strength available. Then \(F(u)=Ku^{2}\) for all \(u\ge 0\), with \(K\ge 0\).
+
+\end{theorem}
+
+\begin{proof} The McGucken Sphere centred on the emission event has radius \(R\) and area \(4\pi R^{2}\), so a patch of solid angle \(d\Omega\) has area \(R^{2}d\Omega\). For a spherically symmetric amplitude, \begin{equation}\frac{1}{c^{2}}\,\partial_t^{2}\psi-\partial_R^{2}\psi-\frac{2}{R}\,\partial_R\psi=0\end{equation} is equivalent to the one-dimensional wave equation for \(R\psi\). Its outgoing solution is \(R\psi=f(R-ct)\), so a given point of the pulse has modulus \(u\) at radius \(R\) and modulus \(u/s\) at radius \(sR\). Conservation of the count on corresponding patches gives \begin{equation}R^{2}F(u)=(sR)^{2}F(u/s),\qquad s>1.\end{equation} Hence \(F(u)/u^{2}=F(u/s)/(u/s)^{2}\). Any two positive moduli \(a<b\) are related by \(s=b/a\), so \(F(u)/u^{2}\) has a single value \(K\) on \(u>0\), and \(K\ge0\) because counts are non-negative. At \(u=0\) the relation reads \(F(0)=s^{2}F(0)\), so \(F(0)=0\).\end{proof}
+
+The argument fixes \(F\) pointwise. It does not assume that \(F\) is a power, a polynomial, continuous or measurable.
+
+\subsection{Exactness of the Inverse-Radius Amplitude Law in Three Spatial Dimensions}
+
+In \(d\) spatial dimensions the wavefront area varies as \(R^{d-1}\). Writing \(\psi=R^{-(d-1)/2}w\) in the radial wave equation gives \begin{equation}\frac{1}{c^{2}}\,\partial_t^{2}w=\partial_R^{2}w-\frac{(d-1)(d-3)}{4R^{2}}\,w .\end{equation} For \(d=3\) the last term vanishes at every radius, and the \(1/R\) transport is exact from the source outward. For \(d=2\) and for \(d\ge4\) it holds asymptotically at large \(R\). The McGucken Sphere expands into three spatial dimensions, where Theorem 1 requires no far-field approximation.
+
+The exponent is the ratio of the area power \(d-1\) to the amplitude power \((d-1)/2\), which equals 2 in every dimension \(d\ge2\) in which the transport law applies. The exponent is therefore independent of the number of spatial dimensions.
+
+\subsection{Extension of the Quadratic Response from One McGucken Sphere to Superposed Wavefronts}
+
+By local registration, \(F\) is the same function for every incident amplitude. The value \(F(u)=Ku^{2}\) found on the expanding McGucken Sphere therefore applies to any superposition of wavefronts arriving at an event, and interference enters through \(\psi\) before the modulus is taken. For a pair of amplitudes, \(F(|\psi_1+\psi_2|)=K\left(|\psi_1|^{2}+|\psi_2|^{2}+2\,\mathrm{Re}(\psi_1^{*}\psi_2)\right)\).
+
+\section{\texorpdfstring{The \(dx_4/dt=ic\) Algebraic Channel: Derivation of the Born Exponent from Conservation under Free Schrödinger Evolution}{The dx\_4/dt=ic Algebraic Channel: Derivation of the Born Exponent from Conservation under Free Schrödinger Evolution}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\subsection{McGucken's Lemma 7.1 and the Gaussian-Spreading Argument of Theorem 15.1}
+
+McGucken's Lemma 7.1 \cite{r18} states:
+
+\begin{quote}
+\textbf{Lemma 7.1 (Quadratic form from conservation under \(x_4\)'s expansion).} \emph{Let \(F\) be continuous on \([0, \infty)\) and twice continuously differentiable on \((0, \infty)\), with \(F(0) = 0\), \(F'\) bounded on bounded sets, and \(F(s)\) and \(sF'(s)\) both of order \(s^{\delta}\) as \(s \to 0\) for some \(\delta > 0\). If \(\int F(|\psi(x, t)|)\, d^{3}x\) is independent of \(t\) for every wavefront \(\psi(t) = W(t)f\) with \(f\) a Schwartz function, then \(F(s) = \kappa s^{2}\) for a constant \(\kappa\).}
+\end{quote}
+
+Here \(W(t)\) is the positive-energy Klein--Gordon propagation of the McGucken Sphere's wavefront. McGucken's proof, reproduced in full in Appendix C, includes the Schrödinger case. A second argument, in the proof of Theorem 15.1 \cite{r15}, obtains a power law \(f(u)=u^{c}\) from independent composition, \(f(uv)=f(u)f(v)\), and fixes \(c=2\) by the spreading of a free Gaussian packet:
+
+\begin{quote}
+The exponent the \(x_{4}\)-flux conserves is \(c = 2\) and no other.
+\end{quote}
+
+That argument is reproduced in Appendix B. Theorem 2 combines the two. It keeps the conservation hypothesis of Lemma 7.1 and the Gaussian packets of Theorem 15.1. It requires no differentiability of \(F\) and no composition premise, and it is restricted to free Schrödinger evolution, whereas Lemma 7.1 also covers Klein--Gordon propagation.
+
+\begin{theorem}
+
+Let \(F:[0,\infty)\to[0,\infty)\) be measurable, and let the registered weight \begin{equation}W(\psi)=\int_{\mathbb{R}^{3}}F(|\psi(\mathbf{x})|)\,d^{3}x\end{equation} be finite and constant in time for every Gaussian packet, of any amplitude and initial width, evolving under the free Schrödinger equation. Then \(F(u)=\kappa u^{2}\) for almost every \(u\), and for every \(u\) if \(F\) is continuous.
+
+\end{theorem}
+
+\begin{proof} \emph{Step 1: scaling.} A free Gaussian of initial width \(\sigma\) evolves with \begin{equation}|\psi(\mathbf{x},t)|=A\,\lambda^{-3/2}\exp\!\left(-\frac{|\mathbf{x}|^{2}}{2\sigma^{2}\lambda^{2}}\right),\qquad \lambda(t)=\sqrt{1+\left(\frac{\hbar t}{m\sigma^{2}}\right)^{2}},\end{equation} and \(\lambda\) takes every value in \([1,\infty)\). Define \begin{equation}G(A)=\int_{\mathbb{R}^{3}}F\!\left(A\,e^{-|\mathbf{y}|^{2}/2}\right)d^{3}y .\end{equation} The substitution \(\mathbf{x}=\sigma\lambda\mathbf{y}\) gives \(W=\sigma^{3}\lambda^{3}G(\lambda^{-3/2}A)\). Constancy in time gives \(G(\lambda^{-3/2}A)=\lambda^{-3}G(A)\) for all \(A>0\) and \(\lambda\ge1\), hence \(G(A)=G(1)A^{2}\) for all \(A>0\).
+
+\emph{Step 2: inversion.} Set \(\Phi(\tau)=F(e^{\tau})\) and \(H(\tau)=G(e^{\tau})=G(1)e^{2\tau}\). In spherical coordinates, with \(s=Ae^{-|\mathbf{y}|^{2}/2}\), \begin{equation}H(\tau)=4\sqrt{2}\,\pi\int_{-\infty}^{\tau}(\tau-\sigma)^{1/2}\,\Phi(\sigma)\,d\sigma .\end{equation} Integrate both sides against \((T-\tau)^{-1/2}\) over \(\tau<T\). All integrands are non-negative, so the order of integration may be exchanged, and \begin{equation}\int_{\sigma}^{T}(T-\tau)^{-1/2}(\tau-\sigma)^{1/2}\,d\tau=\frac{\pi}{2}\,(T-\sigma).\end{equation} The result is \begin{equation}\sqrt{\frac{\pi}{2}}\;G(1)\,e^{2T}=2\sqrt{2}\,\pi^{2}\int_{-\infty}^{T}(T-\sigma)\,\Phi(\sigma)\,d\sigma .\end{equation} Differentiating twice with respect to \(T\) gives \(\Phi(T)=\pi^{-3/2}G(1)\,e^{2T}\) for almost every \(T\). With \(\kappa=\pi^{-3/2}G(1)\) this is \(F(u)=\kappa u^{2}\) for almost every \(u>0\). Gaussian packets have no zeros, so they do not test \(F(0)\). A continuous \(F\) satisfies the relation at every \(u\), including \(F(0)=0\).\end{proof}
+
+For a normalized state and complete registration, \(\kappa=1\) and \begin{equation}P(D)=\int_{D}|\psi(\mathbf{x},t)|^{2}\,d^{3}x .\end{equation}
+
+\subsection{Derivational Independence of the Geometric Channel and the Algebraic Channel}
+
+The Geometric Channel derivation uses the area of the McGucken Sphere and the \(1/R\) transport of a wavefront amplitude governed by \(\Box\psi=0\). The Algebraic Channel derivation uses the spreading of packets under the Schrödinger equation. Neither proof contains a step of the other. Both use local registration and conserved registration.
+
+Goldstein and Struyve proved a related uniqueness theorem in Bohmian mechanics: \(|\psi|^{2}\) is the only equivariant distribution that is a local functional of \(\psi\) \cite{r10}. Their functional may depend on finitely many derivatives of \(\psi\), a wider class than that of Theorem 2, and their proof uses the Bohmian guidance equation, which Theorem 2 does not.
+
+\section{\texorpdfstring{Causal Registration at the Velocity of Light \(dx_4/dt=ic\) and the Derivation of Local Dependence on the Amplitude}{Causal Registration at the Velocity of Light dx\_4/dt=ic and the Derivation of Local Dependence on the Amplitude}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\subsection{A Normalized Quartic Probability Rule and the Necessity of a Registration Premise}
+
+\begin{proposition}
+
+There is a probability rule that is non-negative, normalized, invariant under a global phase, zero where the amplitude is zero, and conserved under spherical expansion, and that differs from the Born rule.
+
+\end{proposition}
+
+\begin{proof} Divide the wavefront into angular patches of equal solid angle with amplitudes \(a_j\) and set \begin{equation}P_j=\frac{|a_j|^{4}}{\sum_k|a_k|^{4}} .\end{equation} The first four properties hold by inspection. Expansion multiplies every \(a_j\) by the same factor \(1/s\), which cancels, so each \(P_j\) is conserved. For \(|a|^{2}=(\tfrac34,\tfrac14,0)\) the rule gives \(P_1=\tfrac{9}{10}\), where the Born rule gives \(\tfrac34\).\end{proof}
+
+The rule in Proposition 1 violates local registration: for \(|a|^{2}=(\tfrac34,\tfrac18,\tfrac18)\) it gives \(P_1=\tfrac{18}{19}\), although the amplitude in patch 1 is unchanged. A lossless beam splitter acting on patches 2 and 3 changes their weights from \((\tfrac14,0)\) to \((\tfrac18,\tfrac18)\). Under the quartic rule this operation changes the count in patch 1 from \(\tfrac{9}{10}\) to \(\tfrac{18}{19}\) at any separation.
+
+McGucken's Theorem 7.6C \cite{r18} excludes renormalized rules of this kind for spin-\(\tfrac12\) wavefronts by the finite rate \(c\) of the expansion of the McGucken Sphere. Its second part considers the rules \(\rho_F = F(|\psi|)/\int F(|\psi|)\, d^{3}x\) and states:
+
+\begin{quote}
+Impose regional constancy: if at \(t = 0\) the wavefront is \(f_1 + f_2\) with \(f_1\), \(f_2\) smooth, supported in balls \(B_1\) and \(B_2\) whose distance exceeds \(2cT\), then for \(|t| < T\) the probability of detection within distance \(cT\) of \(B_1\) does not depend on \(t\). Then \(F(s) = \kappa s^{2}\) and \(\rho_F = \psi^{\dagger}\psi/\langle\psi, \psi\rangle\).
+\end{quote}
+
+McGucken gives the physical ground \cite{r18}:
+
+\begin{quote}
+The McGucken Sphere expands at the finite rate \(c\), so the probability of detection in a region can change only when a wavefront crosses the boundary of that region.
+\end{quote}
+
+Theorem 7.6C assumes that the unnormalized density is a function of the local modulus. Theorem 3 below removes that assumption for separated packets, and assumes instead that beam-splitter operations on any two packets are available. The complete proof of Theorem 7.6C, with the lemmas on which it depends, is in Appendix C.
+
+\subsection{Derivation of the Born Rule for Three Separated Wave Packets from Causal Registration}
+
+Under the McGucken Principle, physical influences are carried by McGucken Spheres expanding at \(c\). The corresponding premise about registration is the following.
+
+\textbf{Causal registration.} The probability of registration at an event is unchanged by any operation performed at spacelike separation from it.
+
+\begin{theorem}
+
+Let a quantum be prepared in three wave packets with amplitudes \((a_1,a_2,a_3)\), \(\sum_j|a_j|^{2}=1\), which arrive at time \(t\) at three detectors at the vertices of an equilateral triangle. Assume that:
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  the registration probabilities \(P_j\) are functions of the amplitudes at time \(t\) and are invariant under a global phase;
+\item
+  \(P_1+P_2+P_3=1\), and \(P_j=0\) when \(a_j=0\);
+\item
+  any two packets can be combined at a lossless beam splitter that applies an arbitrary element of \(U(2)\) to their amplitudes;
+\item
+  causal registration holds.
+\end{enumerate}
+
+Then \(P_j=|a_j|^{2}\).
+
+\end{theorem}
+
+\begin{proof} Let the side of the triangle be \(\ell\). Light-speed packets that leave the midpoint of side 23 at time \(t-\ell/2c\) reach vertices 2 and 3 at time \(t\). The midpoint lies at distance \(\sqrt{3}\,\ell/2\) from vertex 1, which exceeds the distance \(\ell/2\) that a McGucken Sphere expands in the time \(\ell/2c\). A beam splitter at the midpoint is therefore spacelike separated from the registration at vertex 1. By (iii) and (iv), \(P_1\) is invariant under every \(U(2)\) acting on \((a_2,a_3)\). That group acts transitively on pairs with a given value of \(|a_2|^{2}+|a_3|^{2}=1-|a_1|^{2}\), so \(P_1\) depends on \(a_1\) alone. A phase change of \(a_1\) alone is a global phase combined with an element of \(U(2)\) on \((a_2,a_3)\), so by (i) \(P_1=g_1(|a_1|^{2})\). The same argument with the beam splitter at the midpoints of the other sides gives \(P_2=g_2(|a_2|^{2})\) and \(P_3=g_3(|a_3|^{2})\), with \(g_j(0)=0\) by (ii).
+
+Set \(p=|a_1|^{2}\) and \(q=|a_2|^{2}\). Normalization gives \begin{equation}g_1(p)+g_2(q)=1-g_3(1-p-q)=:h(p+q),\qquad p,q\ge0,\; p+q\le1 .\end{equation} Taking \(q=0\) gives \(g_1=h\), and taking \(p=0\) gives \(g_2=h\). Hence \(h(p+q)=h(p)+h(q)\). The function \(h\) takes values in \([0,1]\), and a bounded additive function on \([0,1]\) is linear, so \(h(p)=p\,h(1)\). Since \(h(1)=1-g_3(0)=1\), we obtain \(g_1(p)=g_2(p)=p\) and \(g_3(r)=1-h(1-r)=r\).\end{proof}
+
+The additivity step is McGucken's Lemma 7.6D \cite{r18}, which derives \(\mathrm{Pr}(P|\psi)=\|P\psi\|^{2}\) for every orthogonal projector from the premise that
+
+\begin{quote}
+the probability of the branch is a function \(f(x)\) of its squared length alone
+\end{quote}
+
+together with invariance of the probability under refinement of the branch. Theorem 3 derives that premise, for the three packets, from causal registration. It also obtains one response function for all three detectors, which are not assumed identical, and it assumes no continuity of the probabilities.
+
+\textbf{Logical scope.} The quadratic quantity \(\sum_j|a_j|^{2}\) enters Theorem 3 through (iii), as the quantity preserved by a lossless beam splitter, which is a property of the wave dynamics. The theorem identifies probability with that quantity. Causal registration is a premise about counts. The no-signaling theorem of the quantum chain, Theorem 36.19I of \cite{r15}, evaluates marginal probabilities with the Born rule and therefore cannot serve as this premise. Barnum derived the probabilities of Schmidt states of entangled bipartite systems from no-signaling, with continuity in the amplitudes assumed for the general case \cite{r7}. Theorem 3 concerns a single quantum in separated packets and uses neither entanglement nor continuity.
+
+\subsection{The Nonlocality of the McGucken Sphere, Single Registration, and the Normalization of Probability}
+
+Condition (ii) of Theorem 3, that the probabilities add to one, relates detectors that no signal connects. The McGucken Principle supplies it.
+
+\begin{proposition}
+
+Let one quantum be carried by one McGucken Sphere whose entire wavefront is covered by disjoint detectors that register every arriving quantum. By the nonlocality of the McGucken Sphere the quantum registers at one event, and that registration holds for the entire wavefront. Then the registration probabilities satisfy \(\sum_jP_j=1\) for detectors at any separation.
+
+\end{proposition}
+
+\begin{proof} Registration at one event for the entire wavefront makes registrations in different detectors mutually exclusive. Complete coverage by detectors that register every arriving quantum makes them exhaustive. The probabilities of mutually exclusive and exhaustive outcomes add to one.\end{proof}
+
+With Proposition 2, the normalization in Theorem 3 follows from the McGucken Principle and the experimental specification of complete detection. The nonlocality is a part of the McGucken Principle and is not derived from its other parts.
+
+McGucken's quantum chain states the corresponding property of the wavefunction and of the Born rule \cite{r15}. On the spatial slice \(\Sigma_t\) of the Minkowski spacetime generated by \(dx_4/dt=ic\):
+
+\begin{quote}
+\textbf{Theorem 36.19C} (Hilbert space carries spacelike-separated support). \emph{For any wavefunction \(\psi \in L^2(\Sigma_t)\) with \(\psi \not\equiv 0\) a.e., the essential support [\ldots] has positive Lebesgue measure, contains the continuum cardinality of points, and contains uncountably many pairs of distinct spatial points each pair being spacelike separated in \(M_{1,3}\).}
+\end{quote}
+
+\begin{quote}
+\textbf{Theorem 36.19F} (Born rule presupposes nonlocal coupling). \emph{The Born rule \(P(\mathbf{x}) = |\psi(\mathbf{x})|^2\), in its physics --- pointwise probability density, normalization \(\int P\,d^3 x = 1\), interference, applicability across spacelike-separated regions --- presupposes the nonlocal inner-product coupling of Theorem 36.19D.}
+\end{quote}
+
+The normalization gives the argument directly. By Theorem 36.19C the wavefront occupies regions at spacelike separation, and \(\int P\,d^{3}x=1\) is a single condition on all of them. An additive probability normalized over the wavefront therefore presupposes that a registration in one region excludes registration in every other. Gleason's measure is additive over orthogonal subspaces and normalized on the whole space. Applied to a spatially extended state, for which separated regions correspond to orthogonal subspaces, it assumes this exclusion without a physical source. The McGucken Principle identifies the source as the nonlocality of the McGucken Sphere.
+
+\section{Extension of the Born Rule to Generalized and Joint Measurements through Position Records of the McGucken Sphere}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+The outcomes considered here are recorded in the position of a physical system, such as a fired detector or a pointer. The position law is applied to the joint amplitude of system and apparatus on configuration space.
+
+\begin{theorem}
+
+Let a system in state \(\psi\) and an apparatus in state \(\chi\) evolve by a linear, norm-preserving map, \(V\psi=U(\psi\otimes\chi)\), and let outcome \(k\) be recorded when the configuration lies in a region \(D_k\), the regions being disjoint and exhaustive. If the position law holds for the joint amplitude, then \begin{equation}P(k)=\langle\psi,E_k\psi\rangle,\qquad E_k=V^{\dagger}\,\mathbf{1}_{D_k}V\ge0,\qquad \sum_kE_k=\mathbf{1}.\end{equation} If in addition \(V\varphi_k\) is supported in \(D_k\) for an orthonormal basis \(\{\varphi_k\}\), then \(P(k)=|\langle\varphi_k,\psi\rangle|^{2}\).
+
+\end{theorem}
+
+\begin{proof} The position law gives \(P(k)=\int_{D_k}|V\psi|^{2}=\langle V\psi,\mathbf{1}_{D_k}V\psi\rangle=\langle\psi,E_k\psi\rangle\). Each \(E_k\) is positive because \(\mathbf{1}_{D_k}\) is, and \(\sum_k E_k=V^{\dagger}V=\mathbf{1}\) because \(V\) preserves the norm. In the second case write \(\psi=\sum_jc_j\varphi_j\). Then \(\mathbf{1}_{D_k}V\psi=c_kV\varphi_k\), and \(P(k)=|c_k|^{2}\,\|V\varphi_k\|^{2}=|c_k|^{2}\).\end{proof}
+
+\begin{corollary}[joint measurements]
+
+Let two systems in a joint state \(\psi\) interact with separate apparatus through norm-preserving maps \(V_A\) and \(V_B\), and let outcomes \(k\) and \(l\) be recorded in regions \(D_k\) and \(D'_l\) of the two apparatus configurations. Then \begin{equation}P(k,l)=\langle\psi,(E_k\otimes F_l)\psi\rangle,\qquad E_k=V_A^{\dagger}\mathbf{1}_{D_k}V_A,\quad F_l=V_B^{\dagger}\mathbf{1}_{D'_l}V_B .\end{equation} The marginal \(\sum_lP(k,l)=\langle\psi,(E_k\otimes\mathbf{1})\psi\rangle\) is independent of the measurement on the second system.
+
+\end{corollary}
+
+\begin{proof} The joint record region is \(D_k\times D'_l\), and its indicator function is the product \(\mathbf{1}_{D_k}\otimes\mathbf{1}_{D'_l}\). Theorem 4 with \(V=V_A\otimes V_B\) gives the first formula. Summation over \(l\) uses \(\sum_lF_l=V_B^{\dagger}V_B=\mathbf{1}\).\end{proof}
+
+Theorem 4 gives the probability rule for generalized measurements and, in its second part, the rule for a non-degenerate observable. Corollary 1 gives the joint probabilities that enter Bell inequalities. McGucken's Lemma 7.6D \cite{r18} reaches every orthogonal projector by a different argument, from refinement of branches.
+
+\section{\texorpdfstring{Comparison of the McGucken \(dx_4/dt=ic\) Derivation with Eleven Other Derivations of the Born Rule}{Comparison of the McGucken dx\_4/dt=ic Derivation with Eleven Other Derivations of the Born Rule}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\subsection{Five Criteria: Physical Origin, State Space, Probability Premise, Further Commitments, and Generality}
+
+The derivations are compared by the following criteria.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+
+\item
+  \textbf{Physical origin of the exponent.} The physical process, if any is identified, whose geometry or dynamics yields the value 2.
+\item
+  \textbf{State space.} The space of states that is presupposed.
+\item
+  \textbf{Premise about probability or counts.} The assumption connecting the formalism with registered frequencies.
+\item
+  \textbf{Further commitments.} Any required interpretation, entanglement, environment or dynamical law.
+\item
+  \textbf{Generality.} The class of measurements covered by the result as proved.
+\end{enumerate}
+
+\subsection{Additive Probability Measures on Hilbert Space: Gleason (1957) and Busch (2003)}
+
+Gleason's theorem states that every countably additive measure on the closed subspaces of a separable Hilbert space of dimension at least three has the form \(\mathrm{tr}(\rho E)\) \cite{r2}. Busch proves the corresponding result for effects: a function \(v\) with \(0\le v(E)\le1\), \(v(I)=1\) and additivity over every sequence of effects with sum at most \(I\) has the form \(\mathrm{tr}(\rho E)\), in dimension two as well \cite{r3}. The premise in both cases is an additive probability assigned to each subspace or effect independently of the measurement context.
+
+\paragraph{The McGucken Principle \(dx_4/dt=ic\) reading.} In Gleason's setting the inner product, which defines orthogonality, is given before the theorem. Theorem 1 contains no inner product. Its exponent is the ratio of the power of \(R\) in the area of the McGucken Sphere to the power of \(1/R\) in the amplitude.
+
+\subsection{Decision Theory in the Everett Interpretation: Deutsch (1999) and Wallace (2009)}
+
+Deutsch derives the practical consequences of the probabilistic predictions from the non-probabilistic axioms of quantum theory and of classical decision theory \cite{r4}. Wallace proves a representation theorem in the Everett interpretation: an agent whose preferences satisfy axioms of ordering, diachronic consistency, macrostate and branching indifference, state supervenience and solution continuity, in a sufficiently rich decision problem, prefers acts according to expected utility computed with the Born weights \cite{r5}.
+
+\paragraph{The McGucken Principle \(dx_4/dt=ic\) reading.} Wallace's theorem determines rational preference among acts. Theorems 1 to 3 determine expected counts and registration probabilities in detectors, without the Everett interpretation.
+
+\subsection{Envariance and No-Signaling for Entangled States: Zurek (2005) and Barnum (2003)}
+
+Zurek obtains equal probabilities for the terms of an evenly entangled state from envariance. Unequal amplitudes with rational squared ratios are reduced to the equal case by fine-graining with an auxiliary system, and the remaining amplitudes are reached by continuity \cite{r6}. Schlosshauer and Fine identify among the assumptions of the argument that the probabilities of a subsystem are local to it and that paired Schmidt states are equally likely \cite{r14}. Barnum replaces part of the argument by no-signaling in both directions between the subsystems \cite{r7}.
+
+\paragraph{The McGucken Principle \(dx_4/dt=ic\) reading.} Theorem 3 uses the same physical idea as Barnum, that operations at a distance leave local probabilities unchanged, with the distance made precise by the light cone of the expansion at \(c\). It applies to a single quantum and reaches all amplitudes through the bounded additive equation \(h(p+q)=h(p)+h(q)\), so continuity is not assumed.
+
+\subsection{Operational Axioms and the Structure of Measurement: Hardy (2001) and Masanes, Galley and Müller (2019)}
+
+Hardy derives the quantum formalism for finite and countably infinite dimensions, including the trace rule, from five axioms concerning probabilities, simplicity, subspaces, composite systems and continuity \cite{r8}. The simplicity axiom selects \(K=N^{2}\) degrees of freedom among the possibilities \(K=N^{r}\). Masanes, Galley and Müller retain the Hilbert-space postulates for states, transformations and composite systems, and derive the measurement postulates from consistency conditions on outcome probabilities, including associativity of composition, together with the possibility of state estimation \cite{r9}. Kent disputes this conclusion and constructs alternative measurement postulates that he argues satisfy their assumptions \cite{r16}.
+
+\paragraph{The McGucken Principle \(dx_4/dt=ic\) reading.} Hardy's derivation, like Theorem 1, presupposes no Hilbert space. In these programmes the quadratic form follows from axioms about preparations, measurements and composition. In Theorem 1 it follows from the transport of a wavefront in space.
+
+\subsection{Conservation under Quantum Evolution: Goldstein and Struyve (2007) and Lesovik (2014)}
+
+Goldstein and Struyve prove that \(|\psi|^{2}\) is, up to normalization, the only equivariant density in Bohmian mechanics that is a local functional of \(\psi\) and finitely many of its derivatives \cite{r10}. Lesovik derives the rule from unitary evolution, with the stated assumption that probability is a function of the amplitude, by dividing regions into equivalent detector sites of equal amplitude and approximating general ratios by rational ones \cite{r11}.
+
+\paragraph{The McGucken Principle \(dx_4/dt=ic\) reading.} Theorems 1 and 2 share with Lesovik the premise that a count depends on the arriving amplitude, and share with Goldstein and Struyve the use of conservation. In Theorem 1 the continuous dilation of the McGucken Sphere relates any two positive amplitudes exactly, so no counting of sites or rational approximation is needed.
+
+\subsection{Self-Locating Uncertainty in the Everett Interpretation: Sebens and Carroll (2018)}
+
+Sebens and Carroll derive the rule as the rational assignment of credence in the interval after branching and before the observer learns the outcome. Their principle, in its quantum form, is that the probability of an outcome depends only on the reduced density matrix of the observer and the detector \cite{r12}.
+
+\paragraph{The McGucken Principle \(dx_4/dt=ic\) reading.} Causal registration is the counterpart of that principle for registered frequencies. It restricts the operations to those at spacelike separation and does not refer to credence or branches.
+
+\subsection{Tabulated Premises, Commitments and Generality of Each Derivation}
+
+Tables~\ref{tab:1}, \ref{tab:2} and~\ref{tab:3} apply the five criteria.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\caption{Physical origin, premises and generality: McGucken, Gleason and Busch, Deutsch and Wallace, Zurek and Barnum.}\label{tab:1}
+\begin{tabularx}{\textwidth}{@{}>{\columncolor{mcg}\hsize=1.05\hsize}L>{\hsize=0.8\hsize}L>{\hsize=1.05\hsize}L>{\hsize=1.0\hsize}L>{\hsize=1.1\hsize}L@{}}
+\toprule
+\textbf{McGucken (Theorems 1--4)} & \textbf{Criterion} & \textbf{Gleason; Busch} & \textbf{Deutsch; Wallace} & \textbf{Zurek; Barnum} \\
+\midrule
+Transport on the McGucken Sphere: area \(R^{2}\), amplitude \(1/R\) & \textbf{Physical origin of the exponent} & None given & None given & Symmetry of entangled states \\ \arrayrulecolor{black!22}\hline
+None in Theorem 1; \(\psi\) on space in Theorems 2 and 3 & \textbf{State space presupposed} & Hilbert space; dimension at least 3 for Gleason, any for Busch & Hilbert space & Hilbert space with tensor products \\ \arrayrulecolor{black!22}\hline
+Local and conserved registration; or causal and complete registration & \textbf{Premise about probability or counts} & Additive, context-independent measure on subspaces or effects & Axioms of rational preference; richness of available acts & Zurek: subsystem state fixes its probabilities; Schmidt partners perfectly correlated; continuity. Barnum: no signaling both ways; continuity \\ \arrayrulecolor{black!22}\hline
+None & \textbf{Further commitments} & None & Everett interpretation & Entanglement; system and environment \\ \arrayrulecolor{black!22}\hline
+Position; general measurements through position records & \textbf{Generality as proved} & All projective (Gleason) or generalized (Busch) measurements & Preferences among acts in a quantum decision problem & Schmidt states of a system entangled with another \\ \arrayrulecolor{black}
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\caption{Physical origin, premises and generality: McGucken, Hardy, Masanes--Galley--Müller, Sebens--Carroll.}\label{tab:2}
+\begin{tabularx}{\textwidth}{@{}>{\columncolor{mcg}\hsize=1.05\hsize}L>{\hsize=0.8\hsize}L>{\hsize=1.05\hsize}L>{\hsize=1.0\hsize}L>{\hsize=1.1\hsize}L@{}}
+\toprule
+\textbf{McGucken (Theorems 1--4)} & \textbf{Criterion} & \textbf{Hardy} & \textbf{Masanes--Galley--Müller} & \textbf{Sebens--Carroll} \\
+\midrule
+Transport on the McGucken Sphere: area \(R^{2}\), amplitude \(1/R\) & \textbf{Physical origin of the exponent} & None given & None given & None given \\ \arrayrulecolor{black!22}\hline
+None in Theorem 1; \(\psi\) on space in Theorems 2 and 3 & \textbf{State space presupposed} & None; reconstructed & Hilbert space, unitaries, tensor products & Hilbert space with subsystems \\ \arrayrulecolor{black!22}\hline
+Local and conserved registration; or causal and complete registration & \textbf{Premise about probability or counts} & Five axioms, including simplicity, which selects \(K=N^{2}\) & Consistent outcome functions with associative composition; possibility of state estimation & Outcome probability depends only on the reduced state of observer and detector \\ \arrayrulecolor{black!22}\hline
+None & \textbf{Further commitments} & None & None & Everett interpretation \\ \arrayrulecolor{black!22}\hline
+Position; general measurements through position records & \textbf{Generality as proved} & Finite and countably infinite dimension; the whole formalism & All measurements; state estimation is assumed for finite-dimensional systems & Credence after branching and before observation \\ \arrayrulecolor{black}
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\caption{Physical origin, premises and generality: McGucken, Goldstein--Struyve, Lesovik.}\label{tab:3}
+\begin{tabularx}{\textwidth}{@{}>{\columncolor{mcg}\hsize=1.1\hsize}L>{\hsize=0.8\hsize}L>{\hsize=1.05\hsize}L>{\hsize=1.05\hsize}L@{}}
+\toprule
+\textbf{McGucken (Theorems 1--4)} & \textbf{Criterion} & \textbf{Goldstein--Struyve} & \textbf{Lesovik} \\
+\midrule
+Transport on the McGucken Sphere: area \(R^{2}\), amplitude \(1/R\) & \textbf{Physical origin of the exponent} & Equivariance under the Bohmian flow & Conservation of the norm \\ \arrayrulecolor{black!22}\hline
+None in Theorem 1; \(\psi\) on space in Theorems 2 and 3 & \textbf{State space presupposed} & Wavefunctions on configuration space & Wavefunctions with unitary evolution \\ \arrayrulecolor{black!22}\hline
+Local and conserved registration; or causal and complete registration & \textbf{Premise about probability or counts} & Density is a local functional of \(\psi\) and is equivariant & Probability is a function of the amplitude; equivalent sites are equally likely; rational approximation \\ \arrayrulecolor{black!22}\hline
+None & \textbf{Further commitments} & Bohmian guidance equation & None \\ \arrayrulecolor{black!22}\hline
+Position; general measurements through position records & \textbf{Generality as proved} & Configurations of \(N\) spinless particles & Position regions divided into equivalent sites \\ \arrayrulecolor{black}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Entries for the other derivations are drawn from references \cite{r3,r4,r5,r6,r7,r8,r9,r10,r11,r12} and, for Gleason, from \cite{r2} as stated in \cite{r3}.
+
+\section{Einstein's Criterion of Few Fundamental Assumptions and Many Correlated Observations Applied to the Derivations of the Born Rule}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\subsection{Einstein's Statements on the Number of Fundamental Assumptions and the Range of Observations}
+
+In 1920 Einstein described the construction and justification of a physical theory as follows \cite{r19}:
+
+\begin{quote}
+Guided by empirical data, the investigator rather develops a system of thought which, in general, is built up logically from a small number of fundamental assumptions, the so-called axioms. We call such a system of thought a \emph{theory}. The theory finds the justification for its existence in the fact that it correlates a large number of single observations, and it is just here that the ``truth'' of the theory lies.
+\end{quote}
+
+He continued \cite{r19}:
+
+\begin{quote}
+Corresponding to the same complex of empirical data, there may be several theories, which differ from one another to a considerable extent.
+\end{quote}
+
+In 1919 he distinguished constructive theories from theories of principle, to which he assigned the theory of relativity \cite{r20}:
+
+\begin{quote}
+The merit of constructive theories is their comprehensiveness, adaptability, and clarity, that of the theories of principle, their logical perfection, and the security of their foundation.
+\end{quote}
+
+In the Herbert Spencer Lecture of 1933 he gave the aim of theory as basic elements ``as simple and as few as possible'', subject to the adequate representation of every datum of experience \cite{r21}.
+
+\subsection{The Quantum Formalism and the Probability Premises Presupposed by Each Derivation}
+
+Table~\ref{tab:4} separates what each derivation presupposes of the quantum formalism from its premises about probability or counts. Every hypothesis that the theorem uses is listed. Experimental specifications such as identical detectors, repeated preparations, an unobstructed region and complete detection are omitted for every derivation. The McGucken Principle \(dx_4/dt=ic\) enters Theorem 1 as the source of the spherical wavefront and its \(1/R\) amplitude, and enters Theorem 3 also through its nonlocality and its limiting velocity \(c\).
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\caption{Quantum formalism presupposed and premises about probability or counts in each derivation. Deutsch's derivation is represented by Wallace's formal version.}\label{tab:4}
+\begin{tabularx}{\textwidth}{@{}>{\hsize=0.75\hsize}L>{\hsize=1.15\hsize}L>{\hsize=1.25\hsize}L>{\hsize=0.85\hsize}L@{}}
+\toprule
+\textbf{Derivation} & \textbf{Quantum formalism presupposed} & \textbf{Premises about probability or counts} & \textbf{Conclusion as proved} \\
+\midrule
+\rowcolor{mcg}\textbf{McGucken, Theorem 1} & None. The McGucken Principle supplies a spherical wavefront of \(1/R\) amplitude & Local registration; conserved registration & Response \(Ku^{2}\) \\ \arrayrulecolor{black!22}\hline
+\rowcolor{mcg}\textbf{McGucken, Theorem 2} & None beyond Table 5. Wavefunctions and free Schrödinger evolution are supplied by Theorems 36.10 and 11.1 of \cite{r15} & Local registration; conserved registration & Position law \\ \arrayrulecolor{black!22}\hline
+\rowcolor{mcg}\textbf{McGucken, Theorem 3} & Amplitudes with \(U(2)\) operations on pairs of packets. The McGucken Principle supplies nonlocal single registration and the limiting velocity \(c\) & Phase-invariant functions of the amplitudes; no registration at zero amplitude; causal registration & Born rule for three separated packets \\ \arrayrulecolor{black!22}\hline
+Gleason & Hilbert space of dimension at least 3; outcomes as closed subspaces & Normalized, non-negative and countably additive measure, independent of context & All projective measurements \\ \arrayrulecolor{black!22}\hline
+Busch & Hilbert space; outcomes as effects & Normalized, bounded and additive measure, independent of context & All generalized measurements \\ \arrayrulecolor{black!22}\hline
+Wallace & States; unitary evolution; composite systems; Everettian branching & Four richness axioms and six rationality axioms for an agent & Expected utility with Born weights \\ \arrayrulecolor{black!22}\hline
+Zurek & States; unitary evolution; composite systems with an environment & Facts 1, 2 and 3; perfect correlation of Schmidt partners; continuity & Schmidt states \\ \arrayrulecolor{black!22}\hline
+Barnum & States; unitary evolution; entangled composite systems & No signaling in both directions; continuity & Schmidt states \\ \arrayrulecolor{black!22}\hline
+Hardy & None & Axioms on probabilities, simplicity, subspaces, composite systems and continuity & Quantum formalism, finite and countable dimension \\ \arrayrulecolor{black!22}\hline
+Masanes--Galley--Müller & States; unitary transformations; composite systems & Closure of outcome functions; associative and consistent composition; state estimation & Measurement postulates \\ \arrayrulecolor{black!22}\hline
+Goldstein--Struyve & Wavefunctions; Schrödinger evolution; Bohmian guidance equation & Local functional of \(\psi\); equivariance & Configuration density \\ \arrayrulecolor{black!22}\hline
+Lesovik & Wavefunctions; unitary evolution & Function of the amplitude; equal and additive probabilities of equivalent sites; continuity & Position law \\ \arrayrulecolor{black!22}\hline
+Sebens--Carroll & States; unitary evolution; composite systems; Everettian branching with decoherence & Dependence on the reduced state of observer and detector; identical state of the observer on every branch & Credence after branching \\ \arrayrulecolor{black}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A total number of assumptions is not assigned, because it depends on how each is divided. Hilbert space, for example, comprises a complex vector space, an inner product and completeness, and the McGucken Principle comprises the parts named in Section 2. What each derivation presupposes can be compared directly.
+
+Theorem 1 presupposes no quantum state space, no inner product, no composite systems and no unitary evolution. Among the other derivations this holds only for Hardy's. Gleason and Busch begin with Hilbert space. Zurek, Barnum, Deutsch, Wallace, and Sebens and Carroll begin with states, unitary evolution and composite systems, and the last three also with Everettian branching. Masanes, Galley and Müller begin with states, transformations and composite systems. Goldstein and Struyve, and Lesovik, begin with wavefunctions and their evolution. With the exception of Hardy's, every other derivation compared here therefore presupposes more of the quantum formalism than Theorem 1.
+
+\subsection{The Range of Observations Correlated by Each Set of Assumptions}
+
+Every derivation in Table~\ref{tab:4} yields the same rule. Within their common domain they predict the same observations: the inverse-square law for single quanta, the absence of third-order interference, and the statistics of position measurements. These observations do not distinguish the derivations. Gleason, Busch, Hardy, and Masanes, Galley and Müller extend the rule directly to measurements that Theorems 1 to 3 reach only through Theorem 4.
+
+The second part of Einstein's criterion concerns the observations that follow from the same assumptions. The assumptions of Gleason and Busch yield the probability rule. They contain no statement about space, time or the velocity of light. The McGucken Principle \(dx_4/dt=ic\) also yields the metric of spacetime.
+
+\begin{proposition}
+
+Let the line element in the four coordinates have the Euclidean form \(ds^{2}=dx_1^{2}+dx_2^{2}+dx_3^{2}+dx_4^{2}\). Then \(dx_4/dt=ic\) gives the Minkowski metric \(ds^{2}=dx_1^{2}+dx_2^{2}+dx_3^{2}-c^{2}dt^{2}\), whose null surfaces from an event are the McGucken Spheres of radius \(c\,|t|\).
+
+\end{proposition}
+
+\begin{proof} The McGucken Principle gives \(dx_4=ic\,dt\), so \(dx_4^{2}=-c^{2}dt^{2}\). Substitution gives the metric. The condition \(ds^{2}=0\) from the origin gives \(x_1^{2}+x_2^{2}+x_3^{2}=c^{2}t^{2}\), a sphere of radius \(c\,|t|\).\end{proof}
+
+This is the argument of McGucken's Theorem 36.2 \cite{r15}, with the Euclidean form of the line element stated as a premise. The relativistic interval, the light cone, the single registration of a spatially extended quantum, and the Born rule are thus correlated by one physical principle together with the stated premises. McGucken's derivations of the quantum formalism from \(dx_4/dt=ic\) are collected in Section 8.4. The Dirac equation is derived from \(dx_4/dt=ic\) in a further theorem chain \cite{r15}, which is not treated in this paper.
+
+\subsection{\texorpdfstring{Elements of the Quantum Formalism Presupposed by Other Derivations and Derived from the McGucken Principle \(dx_4/dt=ic\)}{Elements of the Quantum Formalism Presupposed by Other Derivations and Derived from the McGucken Principle dx\_4/dt=ic}}
+
+The McGucken Principle \(dx_4/dt=ic\) is the source from which McGucken derives the elements of the quantum formalism that other derivations of the Born rule presuppose. McGucken tabulates the inputs of a wider range of programmes, with the theorem of \(dx_4/dt=ic\) that derives each, in Table IV.4.B of \cite{r18}. Table~\ref{tab:5} lists the elements presupposed by the eleven derivations compared here, with McGucken's theorem for each and every further input that its proof uses. Table~\ref{tab:6} gives the same information for each derivation.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\caption{Elements presupposed by other derivations of the Born rule and their derivation from the McGucken Principle \(dx_4/dt=ic\). Bold type marks the theorem that supplies the element. Deutsch's derivation is represented by Wallace's formal version.}\label{tab:5}
+\begin{tabularx}{\textwidth}{@{}>{\columncolor{mcg}\hsize=1.2\hsize}L>{\hsize=0.8\hsize}L>{\hsize=1.05\hsize}L>{\hsize=0.95\hsize}L@{}}
+\toprule
+\textbf{McGucken: source in \(dx_4/dt=ic\)} & \textbf{Element of the formalism} & \textbf{Presupposed by} & \textbf{Further inputs of McGucken's proof} \\
+\midrule
+\textbf{Theorem 36.10} \cite{r15}: the perpendicularity of \(x_4\), carried by \(i\) in \(dx_4=ic\,dt\) & Complex amplitudes & Gleason, Busch (within Hilbert space); Deutsch, Wallace, Zurek, Barnum, Masanes--Galley--Müller, Goldstein--Struyve, Lesovik, Sebens--Carroll & Value and \(x_4\)-derivative as the two components of the projection; analyticity in \(x_4\) \\ \arrayrulecolor{black!22}\hline
+\textbf{Theorems 36.15 and 36.17} \cite{r15}: overlap of forward and conjugate \(x_4\)-phases on the spatial slice; \textbf{Theorem 6.1} \cite{r22}: representation of the derived commutator & Inner product and Hilbert space & Gleason, Busch, Deutsch, Wallace, Zurek, Barnum, Masanes--Galley--Müller, Sebens--Carroll & Completeness of \(L^{2}\); for Theorem 6.1, the Stone--von Neumann theorem \\ \arrayrulecolor{black!22}\hline
+\textbf{Theorem 11.1} \cite{r15}: McGucken Spheres generated at every point of the wavefront, each with the Compton phase & Schrödinger evolution & Goldstein--Struyve & External potential \(V(\mathbf x)\); non-relativistic limit \\ \arrayrulecolor{black!22}\hline
+\textbf{Theorem 9.2} \cite{r22}: conservation of \(\int|\psi|^{2}d^{3}x\) under the derived Schrödinger evolution & Unitary evolution & Deutsch, Wallace, Zurek, Barnum, Masanes--Galley--Müller, Lesovik, Sebens--Carroll & Self-adjointness of the Hamiltonian, by Kato's theorem for the potentials it covers \\ \arrayrulecolor{black!22}\hline
+\textbf{Corollary 11.6} \cite{r22}: independent expansion of \(x_4\) from the events of each system & Composite systems as tensor products & Deutsch, Wallace, Zurek, Barnum, Masanes--Galley--Müller, Sebens--Carroll & Square-integrable amplitudes on the product of the two spaces \\ \arrayrulecolor{black!22}\hline
+\textbf{Proposition 2}: the nonlocality of the McGucken Sphere & Total probability one over a spatially extended wavefront & Gleason, Busch & Complete detection \\ \arrayrulecolor{black!22}\hline
+\textbf{Theorem 3}: the limiting velocity \(c\) of the expansion & Dependence of a probability on the local amplitude & Lesovik; Goldstein--Struyve (local functional) & Causal registration; \(U(2)\) operations; three separated packets \\ \arrayrulecolor{black!22}\hline
+\textbf{Proposition 3}: \(dx_4^{2}=(ic\,dt)^{2}=-c^{2}dt^{2}\) & Minkowski metric & Not derived in any of the eleven & Euclidean form of the line element in four coordinates \\ \arrayrulecolor{black!22}\hline
+\textbf{Not required} by Theorems 1 to 4 & Everettian branching & Deutsch, Wallace, Sebens--Carroll & --- \\ \arrayrulecolor{black!22}\hline
+\textbf{Not required} by Theorems 1 to 4 & Axioms for rational agents & Deutsch, Wallace & --- \\ \arrayrulecolor{black!22}\hline
+\textbf{Not required} by Theorems 1 to 4 & Separation of system and environment & Zurek & --- \\ \arrayrulecolor{black!22}\hline
+\textbf{Not required} by Theorems 1 to 4 & Bohmian guidance equation & Goldstein--Struyve & --- \\ \arrayrulecolor{black!22}\hline
+\textbf{Not required} by Theorems 1 to 4 & Self-locating uncertainty & Sebens--Carroll & --- \\ \arrayrulecolor{black}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\caption{Status of each element in each derivation. A dash marks an element that is not used or not addressed.}\label{tab:6}
+\begin{tabularx}{\textwidth}{@{}>{\hsize=1.15\hsize}L>{\hsize=0.85\hsize}L>{\hsize=0.92\hsize}L>{\hsize=0.85\hsize}L>{\hsize=1.13\hsize}L>{\hsize=1.2\hsize}L>{\hsize=0.9\hsize}L@{}}
+\toprule
+\textbf{Derivation} & \textbf{Complex amplitudes} & \textbf{Hilbert space} & \textbf{Quantum evolution} & \textbf{Composite systems} & \textbf{Nonlocal single registration} & \textbf{Minkowski metric} \\
+\midrule
+\rowcolor{mcg}\textbf{McGucken} & \textbf{derived} & \textbf{derived} & \textbf{derived} & \textbf{derived} & \textbf{part of the McGucken Principle} & \textbf{derived} \\ \arrayrulecolor{black!22}\hline
+Gleason & assumed & assumed & --- & --- & assumed in the normalized measure & --- \\ \arrayrulecolor{black!22}\hline
+Busch & assumed & assumed & --- & --- & assumed in the normalized measure & --- \\ \arrayrulecolor{black!22}\hline
+Deutsch & assumed & assumed & assumed & assumed & --- & --- \\ \arrayrulecolor{black!22}\hline
+Wallace & assumed & assumed & assumed & assumed & --- & --- \\ \arrayrulecolor{black!22}\hline
+Zurek & assumed & assumed & assumed & assumed & --- & --- \\ \arrayrulecolor{black!22}\hline
+Barnum & assumed & assumed & assumed & assumed & --- & --- \\ \arrayrulecolor{black!22}\hline
+Hardy & \textbf{derived} & \textbf{derived} & \textbf{derived} & from an axiom on composite systems & --- & --- \\ \arrayrulecolor{black!22}\hline
+Masanes--Galley--Müller & assumed & assumed & assumed & assumed & --- & --- \\ \arrayrulecolor{black!22}\hline
+Goldstein--Struyve & assumed & wavefunctions assumed & assumed & --- & --- & --- \\ \arrayrulecolor{black!22}\hline
+Lesovik & assumed & wavefunctions assumed & assumed & --- & --- & --- \\ \arrayrulecolor{black!22}\hline
+Sebens--Carroll & assumed & assumed & assumed & assumed & --- & --- \\ \arrayrulecolor{black}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The theorems cited in Table~\ref{tab:5} do not use the Born rule as a probability statement. The inner product is positive because \(|\psi|^{2}\ge0\). The Schrödinger equation requires the normalization of the short-time kernel of the McGucken Sphere,
+\begin{equation}K_\varepsilon=\mathcal N_\varepsilon\exp\!\left[\frac{i}{\hbar}\left(\frac{m(\mathbf x-\mathbf x')^{2}}{2\varepsilon}-V\varepsilon\right)\right].\end{equation}
+
+Step 2 of McGucken's Lemma 11.10 \cite{r15} determines \(\mathcal N_\varepsilon\) from the requirement that a uniform amplitude remain uniform under the spherically symmetric expansion. This gives
+\begin{equation}\mathcal N_\varepsilon=\left(\frac{m}{2\pi i\hbar\varepsilon}\right)^{3/2}.\end{equation}
+
+This value is obtained without reference to probability. The second moment of the kernel is \(i\hbar\varepsilon/m\) in each direction, and the terms of first order in \(\varepsilon\) are the Schrödinger equation. The conservation of \(\int|\psi|^{2}d^{3}x\) then follows as a property of that equation. The Born rule may therefore be derived from these results without circularity.
+
+Hardy obtains the Hilbert space formalism from axioms on probabilities. The remaining ten derivations presuppose it in whole or in part. Of the twelve derivations in Table~\ref{tab:6}, only McGucken's yields the Minkowski metric.
+
+\subsection{Results of the Comparison under Equal Criteria}
+
+The results are collected in Table~\ref{tab:7}.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\caption{Results of the comparison by criterion.}\label{tab:7}
+\begin{tabularx}{\textwidth}{@{}>{\columncolor{mcg}\hsize=1.0\hsize}L>{\hsize=0.95\hsize}L>{\hsize=1.05\hsize}L@{}}
+\toprule
+\textbf{McGucken} & \textbf{Criterion} & \textbf{Other derivations} \\
+\midrule
+\textbf{Expansion of the McGucken Sphere} (Theorem 1) & Geometric process in space that fixes the exponent & None identified \\ \arrayrulecolor{black!22}\hline
+\textbf{No quantum formalism presupposed} (Theorem 1) & Least quantum formalism presupposed & Hardy: none presupposed; the other ten presuppose the elements in Table 6 \\ \arrayrulecolor{black!22}\hline
+\textbf{The nonlocality of the McGucken Sphere} (Proposition 2) & Physical source of nonlocal single registration & None identified \\ \arrayrulecolor{black!22}\hline
+\textbf{Derived} (Proposition 3) & Minkowski metric from the same principle & Not derived \\ \arrayrulecolor{black!22}\hline
+\textbf{Derived} (Theorem 3), for three separated packets & Dependence on the local amplitude obtained from a causal condition for a single quantum & Assumed by Lesovik and by Goldstein--Struyve \\ \arrayrulecolor{black!22}\hline
+\textbf{Derived} (Theorem 11.1 \cite{r15}) & Schrödinger evolution from the same principle & Hardy obtains the allowed transformations, without a Hamiltonian; the others assume evolution or do not use it \\ \arrayrulecolor{black!22}\hline
+Generalized measurements through position records (Theorem 4) & Generality of the measurements covered & Gleason, Busch, Hardy and Masanes--Galley--Müller cover abstract measurements directly \\ \arrayrulecolor{black}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Einstein's criterion has two parts, and the McGucken Principle meets both more fully than the assumptions of Gleason and Busch. Theorem 1 presupposes less of the quantum formalism, and the complex amplitudes and the Hilbert space with which Gleason and Busch begin are theorems of the McGucken Principle \(dx_4/dt=ic\) (Table~\ref{tab:5}). The same principle yields the Minkowski metric and supplies the nonlocal single registration that an additive normalized probability assumes for spatially extended states. The same holds with respect to Deutsch, Wallace, Zurek, Barnum, Sebens and Carroll, Goldstein and Struyve, and Lesovik, whose assumptions include items of the quantum formalism that Table~\ref{tab:5} lists as theorems of the McGucken Principle, and yield no spacetime metric.
+
+Hardy, and Masanes, Galley and Müller, obtain more of the quantum measurement formalism than is proved here, and the McGucken Principle obtains the spacetime metric and a physical source of nonlocality, which their axioms do not address. Gleason's and Busch's theorems cover more measurements directly than Theorems 1 to 3. The remaining comparison under Einstein's criterion is with the combined postulates of special relativity and quantum mechanics, and extends to the complete theorem chains of \cite{r15} and \cite{r22}.
+
+\section{\texorpdfstring{Logical Scope of the McGucken \(dx_4/dt=ic\) Derivation and Experimental Tests of Its Physical Premises}{Logical Scope of the McGucken dx\_4/dt=ic Derivation and Experimental Tests of Its Physical Premises}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+\subsection{Comparative Results on Physical Origin, State Space, Probability Premise and Generality}
+
+\textbf{Physical origin.} In the McGucken derivation the exponent is fixed by a geometric process in space, the growth of the area of the McGucken Sphere as \(R^{2}\) with the decrease of the amplitude as \(1/R\). In the derivations of Gleason, Busch, Deutsch, Wallace, Hardy, and Masanes, Galley and Müller it follows from axioms on measures, preferences or operations. In those of Zurek and Barnum it follows from symmetry or no-signaling for entangled states, and in those of Goldstein and Struyve and of Lesovik from conservation under quantum evolution.
+
+\textbf{State space.} Theorem 1 uses a wave amplitude and the area of a sphere, and presupposes no Hilbert space, tensor product or operator. Hardy's derivation also presupposes no Hilbert space. The others compared here take Hilbert space or a wavefunction space as given.
+
+\textbf{Probability premise.} Gleason and Busch assume additivity and independence of context. Wallace assumes axioms of rational preference. Zurek assumes that a subsystem's probabilities are determined by its state and that Schmidt partners are perfectly correlated. Masanes, Galley and Müller assume associativity and the possibility of state estimation. Lesovik assumes dependence on the amplitude. McGucken assumes local and conserved registration in Theorems 1 and 2, and causal and complete registration in Theorem 3, which are statements about detector counts.
+
+\textbf{Generality.} Busch's theorem applies to every generalized measurement on a Hilbert space, and Gleason's to every projective measurement in dimension at least three. Theorem 4 reaches generalized measurements through position records and depends on a description of the apparatus. Goldstein and Struyve allow dependence of the density on derivatives of \(\psi\), which Theorem 2 excludes by hypothesis. Hardy and Masanes, Galley and Müller derive the wider measurement formalism, including composite systems.
+
+\subsection{\texorpdfstring{Contribution of the McGucken Principle \(dx_4/dt=ic\) to Each Theorem and the Remaining Open Problems}{Contribution of the McGucken Principle dx\_4/dt=ic to Each Theorem and the Remaining Open Problems}}
+
+The McGucken Principle \(dx_4/dt=ic\) supplies the source of the wavefront at every event, its spherical form, its rate \(c\), the equivalence of all events, and the causal limit. The mathematics of Theorem 1 holds in any theory with an outgoing spherical wavefront of \(1/R\) amplitude, and that of Theorem 2 in any theory with the free Schrödinger equation. The relation between \(1/R\) amplitudes and \(R^{2}\) areas also fixes the intensity of light in classical wave optics, and the Transport Route applies it to an unknown response of single-quantum counts. The theorems therefore do not by themselves distinguish the McGucken Principle experimentally from other theories with the same wave equations. The McGucken Principle provides the physical mechanism of the wavefront: the spherical expansion of \(x_4\) at \(c\) from every event.
+
+McGucken derives the ingredients of the registration premises as follows \cite{r18}. Dependence on the modulus comes from (R3), the freedom to shift the \(x_4\)-origin. Conservation comes from the conservation of the McGucken Sphere's weight along its expansion. Locality, (R4)(a), is referred to Theorem 7.4 of \cite{r18}, which describes the Born density at an event as the overlap there of the forward and conjugate \(x_4\)-expansions. The proof of Theorem 7.4 rests on Theorem 7.2 of \cite{r18}, which uses (R4)(a). Locality therefore requires a ground independent of Theorem 7.4.
+
+Two steps remain open. The first is a derivation, from \(dx_4/dt=ic\) alone, that expected detector counts are proportional to the conserved weight of the McGucken Sphere. The second is a derivation of locality that does not begin from the Born density. Theorem 3 supplies the second for separated packets, given the nonlocality of the McGucken Sphere, causal registration, complete detection and the availability of beam-splitter operations. Proposition 1 shows that a derivation must exclude normalized non-quadratic rules.
+
+The corresponding steps are premises in the other derivations. Gleason and Busch assume that a normalized, additive probability independent of context is assigned to subspaces or effects, and do not derive the existence, additivity or context independence of that probability from Hilbert space \cite{r2,r3}. Lesovik assumes that probability is a function of the amplitude \cite{r11}, and Goldstein and Struyve assume a local functional of \(\psi\) \cite{r10}. In Zurek's derivation, Schlosshauer and Fine identify the locality of probabilities and the equal likelihood of Schmidt partners as assumptions \cite{r14}. None of the derivations compared here obtains the connection between its formalism and registered frequencies without a premise of this kind. On this point the McGucken derivation and the others have the same logical status.
+
+\subsection{Inverse-Square, Third-Order Interference and Spacelike-Separation Tests of the Registration Premises}
+
+For a response \(F(u)\propto u^{2+\epsilon}\), the total count from an unobstructed source varies with radius as \(R^{-\epsilon}\), and the ratio of counts at radii \(sR\) and \(R\) is \(s^{-\epsilon}\). Tests of the inverse-square law with single quanta therefore bound \(\epsilon\). For three paths \(A\), \(B\), \(C\) the combination \begin{equation}P_{ABC}-P_{AB}-P_{BC}-P_{AC}+P_A+P_B+P_C\end{equation} vanishes identically for \(F(u)=Ku^{2}\), while for \(F(u)=Ku^{4}\) it does not. Such combinations belong to the hierarchy of sum rules of Sorkin's generalized measure theory \cite{r17}. Causal registration can be tested by inserting a beam splitter in two distant paths and comparing the count in a third: the quartic rule of Proposition 1 predicts a change from \(\tfrac{9}{10}\) to \(\tfrac{18}{19}\), and the Born rule predicts \(\tfrac34\) in both cases.
+
+\section{Conclusion: The Born Exponent as the Exponent of a Conserved Local Count on the Expanding McGucken Sphere}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically symmetric McGucken Sphere whose wavelength sets the action \(h\) and whose volume defines relativity's null sphere and quantum mechanics' nonlocality.
+
+In the Geometric Channel, McGucken's Transport Route gives \(F(u)=Ku^{2}\) as the only local response whose count is conserved while the area of the McGucken Sphere grows as \(R^{2}\) and its amplitude falls as \(1/R\). In the Algebraic Channel, conservation under free Schrödinger evolution gives the same function. For separated packets, causal registration at the velocity \(c\) gives the Born rule without assuming local dependence. Position records extend the rule to generalized and joint measurements.
+
+The derivation rests on explicit physical premises about counts, as each of the other derivations rests on a premise connecting its formalism with probability. Under Einstein's criterion it presupposes less of the quantum formalism than every other derivation compared except Hardy's, and the same principle yields the Minkowski metric and supplies the nonlocality on which the normalization of probability over an extended wavefront depends. Its distinguishing feature is the geometric process that fixes the exponent. A derivation of the connection between amplitudes and registered counts without such a premise is an open problem for every derivation compared here. For the McGucken derivation it takes the form of deriving the proportionality of counts to the conserved weight of the McGucken Sphere from \(dx_4/dt=ic\) alone. The extension of Theorem 3 from separated packets to arbitrary wavefronts is also open.
+
+\appendix
+\section{\texorpdfstring{McGucken's Proof of Theorem 15.1F, the Transport Route of the \(dx_4/dt=ic\) Geometric Channel}{McGucken's Proof of Theorem 15.1F, the Transport Route of the dx\_4/dt=ic Geometric Channel}}
+
+Reproduced from \cite{r15}. Theorem, lemma and clause numbers are those of the source.
+
+\begin{proof} Everything below descends from the physical expansion of \(x_{4}\) at the velocity of light, \(\tfrac{dx_{4}}{dt}= ic\), in a spherically symmetric manner, from every event of the McGucken \(\tfrac{dx_{4}}{dt}= ic\) Manifold \(M_{G}\) --- the spacetime of expanding McGucken Spheres at every point, each McGucken Sphere expanding with a wavelength that sets the action \(h\) and with a volume that defines relativity's null sphere and quantum mechanics' nonlocality. \textbf{Step 1: The wavefront and the measure a detector patch occupies on it, on clause (P2) (spherical symmetry) with the rate clause (C1).} By McGucken Sphere generation (C5) the McGucken Principle \(\tfrac{dx_{4}}{dt}= ic\) sources at the event \(p\) the expanding McGucken Sphere whose wavefront at lab time \(t\) is the \(2\)-sphere \begin{equation}M^{+}_{p}(t) \;=\; \{\mathbf{x} \in \mathbb{R}^3 : |\mathbf{x} - \mathbf{x}_p| = c(t - t_p)\},\end{equation} the same locus Lemma 5.6 constructs, itself a theorem of \(\tfrac{dx_{4}}{dt}= ic\) through McGucken Sphere generation at every event (QB1) with iterated Huygens composition (QB2). Writing \(R = c(t - t_p)\) for its radius, the area element on this wavefront is \(R^{2}\sin\theta\,d\theta\,d\varphi = R^{2}d\Omega\), and the whole wavefront carries area \(\int_{0}^{\pi}\!\!\int_{0}^{2\pi} R^{2}\sin\theta\,d\varphi\,d\theta = 4\pi R^{2}\). A detector subtending solid angle \(d\Omega\) at radius \(R\) therefore occupies area \(R^{2}d\Omega\) on the McGucken Sphere wavefront, and this is the only place the radius enters the count besides the amplitude.
+
+\textbf{Step 2: The \(1/R\) transport of the amplitude, from the wave equation the McGucken Sphere wavefront satisfies.} By Lemma 5.6 the wavefront amplitude satisfies \(\Box\psi = 0\) off the source-loci. Under clause (P2) (spherical symmetry) the radial part reduces exactly: for any \(\psi(R,t)\), \begin{equation}\partial_R^{2}\bigl(R\,\psi\bigr) \;=\; R\Bigl(\partial_R^{2}\psi + \tfrac{2}{R}\,\partial_R\psi\Bigr),\end{equation} so \(w = R\psi\) satisfies the one-dimensional wave equation \(w_{tt} = c^{2}w_{RR}\) in three spatial dimensions. A purely outgoing solution is \(w = f(R - ct)\), which satisfies \(w_{tt} = c^{2}w_{RR}\) identically, and corresponding points of one pulse therefore carry \begin{equation}|\psi| \;=\; \frac{|f|}{R}.\end{equation} The \(1/R\) law is supplied here by the wave equation of Lemma 5.6 together with the outgoing condition. Taking it instead from the detector counts of Step 3 would make the argument circular, since Step 4 determines those counts.
+
+\textbf{Step 3: Equal expected counts across a dilation, on per-event universality (C4).} Per-event universality (C4) puts an expanding McGucken Sphere at every detector event of the comparison on the same footing, so the response density \(F\) is one and the same function at both radii. Corresponding patches subtend the same \(d\Omega\), carry moduli \(u\) at \(R\) and \(u/s\) at \(sR\) by Step 2, and occupy areas \(R^{2}d\Omega\) and \((sR)^{2}d\Omega\) by Step 1. Equal expected counts per incident preparation give \begin{equation}R^{2}F(u)\,d\Omega \;=\; (sR)^{2}F(u/s)\,d\Omega .\end{equation} For any two moduli \(0 < a < b\) connected by an available dilation, setting \(u = b\) and \(s = b/a\) returns \begin{equation}\frac{F(b)}{b^{2}} \;=\; \frac{F(a)}{a^{2}},\end{equation} so the ratio \(F(u)/u^{2}\) takes one value across that range. The same equation at \(u = 0\) reads \(R^{2}F(0) = (sR)^{2}F(0)\) with \(s > 1\), whose only solution is \(F(0) = 0\).
+
+\textbf{Step 4: The exponent, and its uniqueness among power responses, on clause (P2) (spherical symmetry) with the rate clause (C1).} Writing \(K\) for the common value of \(F(u)/u^{2}\) gives \(F(u) = Ku^{2}\), and \(K \ge 0\) because expected counts are non-negative. No polynomial form and no differentiability of \(F\) is assumed at any point: only the dilations the preparation makes available. The two competing powers of the radius here are both the expanding McGucken Sphere's own: the \(R^{2}\) of the wavefront area that clause (P2) (spherical symmetry) and the rate clause (C1) fix at Step 1, against the \(R^{-1}\) of the amplitude that McGucken Sphere generation (C5) carries on that same wavefront at Step 2. The exponent is the only one a power response can carry, since for \(F(u) = Ku^{n}\) the two sides of Step 3 stand in the ratio \begin{equation}\frac{(sR)^{2}F(u/s)}{R^{2}F(u)} \;=\; s^{\,2-n},\end{equation} which equals \(1\) for every \(s > 1\) exactly when \(n = 2\); at \(n = 1\) the ratio is \(s\) and at \(n = 3\) it is \(1/s\), so a linear or cubic response fails the equal-count requirement at every dilation. The registered density on the wavefront is therefore \(K|\psi|^{2} = K\psi_{0}^{2}/R^{2}\) for a pulse of peak modulus \(\psi_{0}\) at unit radius, and integrating it over the whole wavefront gives \begin{equation}\int_{0}^{\pi}\!\!\int_{0}^{2\pi} \frac{K\psi_{0}^{2}}{R^{2}}\,R^{2}\sin\theta\,d\varphi\,d\theta \;=\; 4\pi K\psi_{0}^{2},\end{equation} a quantity with no dependence on \(R\), which is the conservation the equal-count hypothesis of Step 3 encodes.
+
+\textbf{Step 5: McGucken anchoring, and the relation to the other two routes.} Every input of this derivation is the McGucken Sphere's own spherical transport: clause (P2) (spherical symmetry) gives the \(2\)-sphere wavefront, the rate clause (C1) fixes its radius at \(c(t - t_p)\), McGucken Sphere generation (C5) sources it at the event, per-event universality (C4) makes one response density serve every detector event, and Lemma 5.6 supplies the \(1/R\) amplitude law through McGucken Sphere generation at every event (QB1) with iterated Huygens composition (QB2). Huygens, Kirchhoff and Hadamard state the spherical-wavefront composition as a principle of wave propagation; McGucken differs from that prior art in providing a physical mechanism for Huygens' principle --- \(x_{4}\)'s spherical expansion at \(c\) from every event --- and it is that mechanism which puts the \(R^{2}d\Omega\) measure and the \(1/R\) modulus on the same wavefront here. The Transport Route reaches \(P = |\psi|^{2}\) without the rank-2 metric counting of the Metric Route and without the norm structure and conservation of the Norm Route of Theorem 15.1D: it passes through neither Theorem 36.2 nor Lemma 36.13 as a step, so it shares with those two routes only the McGucken Principle it starts from and the equation it arrives at.\end{proof}
+
+\section{\texorpdfstring{McGucken's Composition and Gaussian-Spreading Arguments from the Proof of Theorem 15.1, the \(dx_4/dt=ic\) Algebraic Channel}{McGucken's Composition and Gaussian-Spreading Arguments from the Proof of Theorem 15.1, the dx\_4/dt=ic Algebraic Channel}}
+
+Reproduced from \cite{r15}, Theorem 15.1, Step 4 and the Gaussian passage of Step 5. Numbers in brackets inside the quotation are those of the source.
+
+\textbf{Step 4: Composition under independent products (R4) and the multiplicative Cauchy equation.} The factorisation that drives this step is the factorisation of the \(x_{4}\)-advance: two independent matter branches each advance at \(+ic\) with their own phase, so the joint amplitude on the wavefront is the product of the two amplitudes, and the unknown \(f\) therefore acts on a modulus that multiplies. For two independent subsystems with \(\Psi(x_1, x_2) = \psi_1(x_1)\psi_2(x_2)\), the joint probability factors: \(P_{12}(x_1, x_2) = P_1(x_1)P_2(x_2)\).
+
+\emph{The reduction to a function of the modulus.} Two premises are needed, and the second is supplied by the McGucken Principle rather than by R1--R3 alone. The first is that \(P(x)\) is a function of \(\psi\) at \(x\) and at no other point: a detection is one event of the McGucken \(\tfrac{dx_{4}}{dt} = ic\) Manifold \(M_{G}\) --- the spacetime of expanding McGucken Spheres at every point --- and what arrives at that event is the McGucken Sphere wavefront reaching \(x\), so the count there depends on the amplitude there. The second is R3. Global \(U(1)\) invariance on its own is weaker than pointwise modulus dependence: the quantity \(\mathrm{Re}\bigl(\psi(x)\overline{\psi(y)}\bigr)\) is unchanged under \(\psi \to e^{i\alpha}\psi\) while taking different values on two states of identical modulus, so it satisfies R3 without being a function of \(|\psi(x)|\). With the pointwise premise in place, however, R3 applies at each event separately: for fixed \(\psi(x)\) the orbit of the phase is the entire circle of radius \(|\psi(x)|\), and a function constant on each such circle factors through the radius. Hence \(P(x) = f(|\psi(x)|)\) for some \(f: \mathbb{R}_{\ge 0} \to \mathbb{R}_{\ge 0}\). Substituting into the factorization and using \(|\psi_1\psi_2| = |\psi_1|\cdot|\psi_2|\): \begin{equation}f(uv) = f(u)\,f(v) \quad \text{for all } u, v \ge 0.\end{equation} \emph{Boundary value at \(u = 0\).} Setting \(v = 0\): \(f(0) = f(0)f(v) = f(0)f(0) = f(0)^2\), hence \(f(0) \in \{0, 1\}\). The case \(f(0) = 1\) closes from the same identity, with no operational premise required: \(f(0) = f(0)f(v)\) holds for every \(v \ge 0\), so \(f(0) = 1\) gives \(f(v) = 1\) for every \(v\), and the constant density \(P \equiv 1\) has \(\int_{\mathbb{R}^3} P\,d^3x = \infty\) against the unit \(x_{4}\)-flux through the spatial slice that Theorem 36.15 Step 7 supplies, itself a theorem of \(\tfrac{dx_{4}}{dt}= ic\) through clause (P1) (invariance) with monotonicity (P3), the inner product being the off-diagonal forward--conjugate overlap. Hence \(f(0) = 0\). \emph{Multiplicative non-degeneracy on \(\mathbb{R}_{>0}\).} If \(f(u_0) = 0\) for some \(u_0 > 0\), then for every \(v > 0\), \(f(u_0 v) = f(u_0)f(v) = 0\), so \(f \equiv 0\) on \(u_0\mathbb{R}_{>0} = \mathbb{R}_{>0}\), giving the degenerate solution \(P \equiv 0\) everywhere. Excluding this degenerate case (which corresponds to the null wavefunction \(\psi \equiv 0\)), \(f > 0\) on \(\mathbb{R}_{>0}\). \emph{Logarithmic substitution.} For \(u, v > 0\) with \(f(u), f(v) > 0\), take logarithms: setting \(g(\log u) := \log f(u)\), the multiplicative equation becomes the additive Cauchy equation \(g(s+t) = g(s) + g(t)\) on \(\mathbb{R}\). Smoothness of \(\psi \mapsto P(\psi)\) under the continuous time-evolution of Schrödinger (Theorem~11.1, itself a theorem of \(\tfrac{dx_{4}}{dt}= ic\) through the Compton cycle whose action is \(h\) by the wavelength clause (C3) with the \(x_{4}\)-phase that the perpendicularity marker (C2) carries, the conserved current being the \(x_{4}\)-flux) forces \(f\), and hence \(g\), to be continuous, hence Lebesgue-measurable. By Theorem~3.9, whose two hypotheses are discharged by \(\tfrac{dx_{4}}{dt}= ic\), additivity being the composition law of the \(x_{4}\)-expansion at the same rate \(ic\) at every event by clause (P1) (invariance) and measurability following from the smoothness of the iterated McGucken Sphere generation of Proposition 4.11 (Hewitt--Stromberg {[}163{]} Theorem~17.16), the only measurable solutions of the additive Cauchy equation are linear: \(g(s) = c\,s\) for some constant \(c \in \mathbb{R}\). Therefore \(f(u) = u^c\) on \(\mathbb{R}_{>0}\), and \(f(|\psi|) = |\psi|^c\) on the support of \(\psi\), with the \(f(0) = 0\) boundary value extending the formula to \(|\psi| = 0\) by continuity (for \(c > 0\)).
+
+For \(c \neq 2\) an explicit witness closes the exponent, and it is the free spreading of the McGucken Sphere wavefront that supplies it. Take the free Gaussian packet on the spatial slice of \(\Sigma = \{x_{4} = ict\}\), whose width spreads as \(\sigma(t) = \sigma\sqrt{1 + (\hbar t/m\sigma^{2})^{2}}\) under the propagation that iterated Huygens composition of the expanding McGucken Sphere generates, the \(\hbar/m\) in that width being the reduced Compton wavelength \(\ell_C = \hbar/(mc)\) times the velocity of light at which \(x_{4}\) expands, the Compton cycle whose action is \(h\) by the wavelength clause (C3). Then \begin{equation}\int_{\mathbb{R}} |\psi|^{c}\,dx \;=\; \frac{\sqrt{2}}{m\sqrt{c}}\,\sigma^{-c/2-1}\,(\sqrt{m}\,\sigma)^{c}\,\bigl[\pi(\hbar^{2}t^{2} + m^{2}\sigma^{4})\bigr]^{\frac{1}{2}-\frac{c}{4}},\end{equation} whose time derivative is \(\tfrac{1}{2}\hbar^{2}t\,(2-c)\,[\hbar^{2}t^{2}+m^{2}\sigma^{4}]^{-c/4-1/2}\) times the remaining constants. That derivative vanishes for every \(t\) if and only if \(c = 2\). A continuity equation of the required form would make \(\int P^{(c)}\) constant in \(t\), so no such equation exists for \(c \neq 2\): at \(c = 1\) the integral grows as \((\hbar^{2}t^{2}+m^{2}\sigma^{4})^{1/4}\) and at \(c = 4\) it falls as \((\hbar^{2}t^{2}+m^{2}\sigma^{4})^{-1/2}\), while at \(c = 2\) it is exactly \(1\) at every \(t\). The exponent the \(x_{4}\)-flux conserves is \(c = 2\) and no other.
+
+\section{McGucken's Lemmas 7.1, 7.1A, 7.6A, 7.6B and 7.6D and Theorem 7.6C on the Uniqueness of the Quadratic Density: Statements and Proofs}
+
+Statements and proofs are reproduced in full from \cite{r18}. Numbers in square brackets inside the quoted text, and theorem numbers, are those of \cite{r18}. Channel notes, closing anchor paragraphs, and the parenthetical descriptions that \cite{r18} attaches to cited theorems are omitted.
+
+\subsection{Lemma 7.1: The Quadratic Form from Conservation under Klein--Gordon and Schrödinger Propagation}
+
+\begin{quotedresult}{Lemma 7.1 (Quadratic form from conservation under $x_4$'s expansion)} Let \(F\) be continuous on \([0,\infty)\) and twice continuously differentiable on \((0,\infty)\), with \(F(0)=0\), \(F'\) bounded on bounded sets, and \(F(s)\) and \(sF'(s)\) both of order \(s^{\delta}\) as \(s\to0\) for some \(\delta>0\). If \(\int F(|\psi(x,t)|)\,d^{3}x\) is independent of \(t\) for every wavefront \(\psi(t)=W(t)f\) with \(f\) a Schwartz function, then \(F(s)=\kappa s^{2}\) for a constant \(\kappa\).
+
+\end{quotedresult}
+
+\emph{Notation for the proof.} \(\hat R\) is the operator that multiplies the Fourier transform by \(r(k)=\omega_C+c|k|^{2}/2\mu-\omega(k)\), where \(\omega(k)=c(|k|^{2}+\mu^{2})^{1/2}\) and \(\omega_C=c\mu\) is the Compton frequency of Proposition 2.2. For \(x\ge0\), \(0\le1+x/2-(1+x)^{1/2}\le x^{2}/8\), which gives \(0\le r(k)\le c|k|^{4}/(8\mu^{3})\).
+
+\begin{proof} Throughout, \(\psi(t)=W(t)f\) is the McGucken Sphere's wavefront carried forward by \(x_4\)'s expansion, \(W(t)=\exp(-it\Omega)\) with \(\Omega=c(-\nabla^{2}+\mu^{2})^{1/2}\) the positive-energy square root of the Klein--Gordon operator of Theorem 9.0 of {[}1{]} (requirement (R4)(b) above), and \(\int F(|\psi|)\,d^{3}x\) is a candidate expression for the McGucken Sphere's weight on the spatial slice, the quantity Lemma 6.6C of {[}25{]} conserves along the expansion. Take a profile \(f=g\,e^{i\theta}\) with \(g>0\) a Gaussian and \(\theta\) a real smooth function with bounded derivatives, and its dilations \(f_\lambda(x)=f(x/\lambda)\), \(\lambda\ge1\).
+
+\emph{Step 1, the derivative.} Since the McGucken Sphere's wavefront obeys \(\partial\psi/\partial t=-i\Omega\psi\) and \(|f|>0\), the derivative of \(|\psi|\) at \(t=0\) is \(\mathrm{Im}(e^{-i\theta}\Omega f)\), and the difference quotients of \(F(|\psi|)\) are dominated by an integrable function, because \(F'\) is bounded on the range of \(|\psi|\) and \(\psi\), \(\Omega\psi\) are Schwartz functions uniformly for \(t\) in a bounded interval. Hence \begin{equation}\frac{d}{dt}\int F(|\psi|)\,d^{3}x=\int F'(g)\,\mathrm{Im}(e^{-i\theta}\Omega f)\,d^{3}x,\qquad t=0 .\end{equation}
+
+\emph{Step 2, splitting \(\Omega\).} By the bound just stated, the generator of the McGucken Sphere's propagation splits as \(\Omega=\omega_C+(c/2\mu)(-\nabla^{2})-\hat R\), with \(\omega_C=mc^{2}/\hbar\) the Compton frequency of the McGucken Sphere's \(x_4\)-oscillation, where \(\hat R\) multiplies the Fourier transform by \(r(k)\) with \(0\le r(k)\le c|k|^{4}/(8\mu^{3})\). The term \(\omega_C\) contributes \(\mathrm{Im}(e^{-i\theta}\omega_Cf)=0\).
+
+\emph{Step 3, the main term.} For the McGucken Sphere's wavefront \(f=g\,e^{i\theta}\), \(\mathrm{Im}(e^{-i\theta}(-\nabla^{2}f))=-(1/g)\nabla\cdot(g^{2}\nabla\theta)\). Integrating by parts twice, with \(H(s)=sF'(s)-2F(s)\), so that \(H'(s)=sF''(s)-F'(s)\), and with no boundary terms because \(H(g)\) and \(gF'(g)\) are of order \(g^{\delta}\) and \(g\) is a Gaussian, \begin{equation}\int\frac{F'(g)}{g}\left(-\nabla\cdot(g^{2}\nabla\theta)\right)d^{3}x=\int\nabla(H(g))\cdot\nabla\theta\,d^{3}x=-\int H(g)\,\nabla^{2}\theta\,d^{3}x .\end{equation}
+
+\emph{Step 4, scaling.} For the dilated wavefront \(f_\lambda\), the McGucken Sphere's profile read at \(\lambda\) times the radius, the main term equals \(-(c/2\mu)\,\lambda\int H(g)\nabla^{2}\theta\,d^{3}x\), since the volume element contributes \(\lambda^{3}\) and the Laplacian \(\lambda^{-2}\). The remainder is bounded by \begin{equation}\sup|F'(g)|\cdot\|(1+|x|^{2}/\lambda^{2})^{-1}\|_2\cdot\|(1+|x|^{2}/\lambda^{2})\hat Rf_\lambda\|_2\le C\lambda^{3/2}\cdot\lambda^{3/2-4}=C\lambda^{-1},\end{equation} because \(\lambda^{4}r(k/\lambda)\) and its first two derivatives are bounded by polynomials in \(|k|\) uniformly in \(\lambda\ge1\).
+
+\emph{Step 5, conclusion.} Conservation of the McGucken Sphere's weight (requirement (R4)(b), Lemma 6.6C of {[}25{]}) makes the derivative vanish for every \(\lambda\). Dividing by \(\lambda\) and letting \(\lambda\to\infty\) gives \(\int H(g)\nabla^{2}\theta\,d^{3}x=0\) for every admissible \(\theta\), in particular for every smooth \(\theta\) of compact support. So \(H(g(x))\) is a continuous weakly harmonic function on \(\mathbb{R}^{3}\) that tends to \(H(0)=0\) at infinity, and it vanishes identically by the maximum principle. A Gaussian of height \(a\) takes every value in \((0,a]\), so \(H(s)=0\) for all \(s>0\). Then \(sF'(s)=2F(s)\), whose solutions are \(F(s)=\kappa s^{2}\).\end{proof}
+
+For the Schrödinger propagation of Theorem 9.2 of {[}1{]}, \(\Omega\) is replaced by \(-(\hbar/2m)\nabla^{2}\) up to the rest-energy constant, Steps 2 and 4 are void, and Step 3 alone gives \(\int H(g)\nabla^{2}\theta\,d^{3}x=0\).
+
+\subsection{Lemma 7.1A: Spherical Transport and the Born Exponent for One Free McGucken Sphere}
+
+\begin{quotedresult}{Lemma 7.1A (Spherical transport and the Born exponent: the dilation form of the Conservation Route for one free McGucken Sphere)} Consider one outgoing McGucken Sphere in a transparent region, sourced at an event \(p\), with wavefront radius \(R=ct\) at coordinate time \(t\) after \(p\). A detector patch subtending solid angle \(d\Omega\) at \(p\) has area \(R^{2}d\Omega\). Compare corresponding patches in independent repetitions of the same preparation, at radii \(R\) and \(sR\) with \(s>1\), the inner detector absent during the outer experiment. Assume: (1) the modulus \(u\) of the outgoing amplitude falls as \(1/R\); (2) identical detectors have a common local response density \(F(u)\) that depends on the modulus alone; (3) corresponding patches register equal expected counts per incident preparation. Then \begin{equation}F(u)=Ku^{2},\qquad K\ge0 .\end{equation}
+
+\end{quotedresult}
+
+\begin{proof} Equal expected counts on corresponding patches of the McGucken Sphere's wavefront, at radii \(R\) and \(sR\), give \begin{equation}R^{2}F(u)\,d\Omega=(sR)^{2}F(u/s)\,d\Omega .\end{equation} For any two moduli \(0<a<b\) that the McGucken Sphere's wavefront takes at radii \(R\) and \(sR\), take \(u=b\) and \(s=b/a\); then \(u/s=a\) and the equation reads \(R^{2}F(b)=(b/a)^{2}R^{2}F(a)\), so that \(F(b)/b^{2}=F(a)/a^{2}\). The ratio \(F(u)/u^{2}\) is therefore the same constant \(K\) at every accessible modulus. At \(u=0\) the same equation gives \(F(0)=s^{2}F(0)\) for every \(s>1\), so \(F(0)=0\), and \(K\ge0\) because \(F\) is a count density. The conclusion holds over the whole range of moduli connected by the available dilations, and no polynomial form, no differentiability and no small-modulus condition on \(F\) is assumed.\end{proof}
+
+\subsection{Lemma 7.6A: The Dirac Matrices, the Dirac Continuity Equation and Light-Cone Support}
+
+\begin{quotedresult}{Lemma 7.6A (The Dirac matrices, the Dirac continuity equation, and light-cone support)} (i) In the Dirac representation of the \(\gamma^{\mu}\) of Theorem 9.1 of {[}25{]}, \(\beta=\gamma^{0}=\mathrm{diag}(1,1,-1,-1)\) and \(\alpha_j=[[0,\sigma_j],[\sigma_j,0]]\) (the block matrix with \(\sigma_j\) off the diagonal), so that \(\alpha_1\), \(\alpha_3\), \(\beta\) are real matrices and \(\alpha_2\) is imaginary; each \(\alpha_j\) is Hermitian with eigenvalues \(\pm1\), and \(\alpha_1\alpha_3\) is unitary, anticommutes with \(\alpha_1\) and \(\alpha_3\), and commutes with \(\alpha_2\) and \(\beta\). (ii) For a solution of \(i\hbar\,\partial_t\psi=H_D\psi\), the density \(\rho=\psi^{\dagger}\psi\) satisfies \(\partial_t\rho=-c\,\nabla\cdot(\psi^{\dagger}\alpha\psi)\), so \(\int\rho\,d^{3}x\) is conserved. (iii) If \(f\) vanishes outside the ball \(B(x_0,R)\), then \(\exp(-iH_Dt/\hbar)f\) vanishes outside \(B(x_0,R+c|t|)\): the wavefront advances at most at the rate \(c\).
+
+\end{quotedresult}
+
+\begin{proof} The matrices are those of the Dirac equation of the McGucken Sphere's spin-\(\tfrac12\) wavefront, Theorem 9.1 of {[}25{]}. (i) is read off the matrices: \(\sigma_1\), \(\sigma_3\) are real and \(\sigma_2\) is imaginary; \((\alpha_1\alpha_3)^{\dagger}(\alpha_1\alpha_3)=\alpha_3\alpha_1\alpha_1\alpha_3=1\); \(\alpha_1(\alpha_1\alpha_3)=\alpha_3=-(\alpha_1\alpha_3)\alpha_1\) and likewise for \(\alpha_3\); \(\alpha_2\) anticommutes with each factor, so it commutes with the product, and the same holds for \(\beta\). (ii) For the spin-\(\tfrac12\) wavefront of the Dirac equation of Theorem 9.1 of {[}25{]}, \(\partial_t\rho=(\partial_t\psi)^{\dagger}\psi+\psi^{\dagger}\partial_t\psi=(i/\hbar)[(H_D\psi)^{\dagger}\psi-\psi^{\dagger}H_D\psi]\); the \(\beta mc^{2}\) terms cancel because \(\beta\) is Hermitian, and the \(\alpha\cdot\hat p\) terms give \((i/\hbar)(-i\hbar c)[-(\nabla\psi)^{\dagger}\cdot\alpha\psi-\psi^{\dagger}\alpha\cdot\nabla\psi]=-c\,\nabla\cdot(\psi^{\dagger}\alpha\psi)\). (iii) Let \(B(t)=B(x_0,R+c(T-t))\) for \(0\le t\le T\) and \(E(t)=\int_{B(t)}\rho\,d^{3}x\). Differentiating, with \(n\) the outward normal and \(dS\) the surface element, \begin{equation}E'(t)=\int_{B(t)}\partial_t\rho\,d^{3}x-c\oint_{\partial B(t)}\rho\,dS=-c\oint_{\partial B(t)}\left(\psi^{\dagger}(n\cdot\alpha)\psi+\psi^{\dagger}\psi\right)dS\le0,\end{equation} because \(n\cdot\alpha\) is Hermitian with eigenvalues \(\pm1\), so \(|\psi^{\dagger}(n\cdot\alpha)\psi|\le\psi^{\dagger}\psi\). Now take any point \(y\) at distance \(d>c\,t_1\) from the support of \(f\) and apply this with the shrinking balls \(B(y,d-ct)\), \(0\le t\le t_1\): \(E(0)=0\) and \(E'\le0\) give \(E(t_1)=0\), so \(\psi(y,t_1)=0\); the same holds for \(t<0\) by the symmetry \(t\to-t\), \(\psi\to\psi^{*}\) with \(\alpha_2\to-\alpha_2\). The rate \(c\) at which the balls shrink is the rate \(|dx_4/dt|=c\) of the McGucken Principle, so (iii) states that the spin-\(\tfrac12\) wavefront advances no faster than the McGucken Sphere itself.\end{proof}
+
+\subsection{Lemma 7.6B: Uniqueness of the Conserved Quadratic Density for Four-Component Wavefronts}
+
+\begin{quotedresult}{Lemma 7.6B (The quadratic density is the only conserved one, for four-component wavefronts)} Let \(F\) be continuous on \([0,\infty)\) and twice continuously differentiable on \((0,\infty)\), with \(F(0)=0\) and with \(F'\) and \(sF''\) bounded on bounded sets. Write \(|\psi|=(\psi^{\dagger}\psi)^{1/2}\). If the derivative at \(t=0\) of \(\int F(|\psi(x,t)|)\,d^{3}x\) vanishes for every wavefront \(\psi(t)=\exp(-iH_Dt/\hbar)f\) with \(f\) smooth and of compact support, then \(F(s)=\kappa s^{2}\).
+
+\end{quotedresult}
+
+\begin{proof} The wavefront \(\psi(t)=\exp(-iH_Dt/\hbar)f\) is the spin-\(\tfrac12\) wavefront of the McGucken Sphere, Theorem 9.1 of {[}25{]}, and \(\int F(|\psi|)\,d^{3}x\) is a candidate expression for the weight it carries on the spatial slice. Put \(\rho=\psi^{\dagger}\psi\) and \(G(\rho)=F(\rho^{1/2})\), and \(K(s)=sG'(s)-G(s)\), so that \(K'(s)=sG''(s)\) and \(K(0)=0\).
+
+\emph{Step 1, the derivative.} By Lemma 7.6A(ii), the continuity equation of the McGucken Sphere's spin-\(\tfrac12\) wavefront, \(\partial\rho/\partial t=-c\,\nabla\cdot(\psi^{\dagger}\alpha\psi)\). The difference quotients of \(F(|\psi|)\) are dominated by \(\sup|F'|\cdot\sup|\partial\psi/\partial t|\), which is integrable. Where \(f\ne0\) they converge to \(G'(\rho)\,\partial\rho/\partial t\). Where \(f=0\), also \(\partial\psi/\partial t=-(i/\hbar)H_Df=0\) at \(t=0\) because \(H_D\) is a differential operator, so \(|\psi(x,t)|\) is of order \(t^{2}\) and the quotient tends to zero. Hence the derivative at \(t=0\) is \(-c\int G'(\rho)\,\nabla\cdot(\psi^{\dagger}\alpha\psi)\,d^{3}x\).
+
+\emph{Step 2, a family of profiles.} Let \(u_+=(1,0,0,1)/\sqrt2\) and \(u_-=(1,0,0,-1)/\sqrt2\), spin profiles of the McGucken Sphere's wavefront, the eigenvectors of \(\alpha_1\) with eigenvalues \(+1\) and \(-1\). Take \(f=g(x)[\cos\chi(x)\,u_++\sin\chi(x)\,u_-]\) with \(g\ge0\) smooth of compact support and \(\chi\) real and smooth. A direct computation with the matrices of Lemma 7.6A(i) gives \(\rho=g^{2}\) and \(\psi^{\dagger}\alpha\psi=g^{2}(\cos2\chi,0,0)\).
+
+\emph{Step 3, integration by parts.} The derivative of the McGucken Sphere's candidate weight is \begin{equation}-c\int G'(g^{2})\,\partial_1(g^{2}\cos2\chi)\,d^{3}x=c\int\partial_1(K(g^{2}))\cos2\chi\,d^{3}x .\end{equation} The boundary terms vanish because \(g\) has compact support and \(sG'(s)\to0\) as \(s\to0\).
+
+\emph{Step 4, conclusion.} If this vanishes for every \(\chi\), that is for every spin profile the McGucken Sphere's spin-\(\tfrac12\) wavefront can carry, then \(\int\partial_1(K(g^{2}))\,w\,d^{3}x=0\) for every smooth \(w\) with \(|w|<1\) (take \(\chi=\arccos(w)/2\), so that \(\cos2\chi=w\)), so \(K(g(x)^{2})\) does not depend on \(x_1\). It equals \(K(0)=0\) outside the support of \(g\), so it vanishes everywhere. Multiplying \(g\) by constants covers every value \(s>0\), so \(K=0\), hence \(G''=0\), \(G(\rho)=\kappa\rho\), and \(F(s)=\kappa s^{2}\).\end{proof}
+
+\subsection{Theorem 7.6C: Exclusion of Renormalized Non-Quadratic Rules by the Finite Rate of Expansion}
+
+\begin{quotedresult}{Theorem 7.6C (The Born density for spin-$\tfrac12$, including rules that renormalize)} (i) If the detection density is \(\rho=F(|\psi|)\) with \(F\) as in Lemma 7.6B and its total is conserved by the propagation, then \(\rho=\kappa\,\psi^{\dagger}\psi\). (ii) Consider instead the renormalized rules \(\rho_F=F(|\psi|)/\int F(|\psi|)\,d^{3}x\), with \(F\) as in Lemma 7.6B, \(F\ge0\) and not identically zero. Impose regional constancy: if at \(t=0\) the wavefront is \(f_1+f_2\) with \(f_1\), \(f_2\) smooth, supported in balls \(B_1\) and \(B_2\) whose distance exceeds \(2cT\), then for \(|t|<T\) the probability of detection within distance \(cT\) of \(B_1\) does not depend on \(t\). Then \(F(s)=\kappa s^{2}\) and \(\rho_F=\psi^{\dagger}\psi/\langle\psi,\psi\rangle\). (iii) The density \(\psi^{\dagger}\psi/\langle\psi,\psi\rangle\) satisfies regional constancy.
+
+\end{quotedresult}
+
+\begin{proof} Each part reads the McGucken Sphere's spin-\(\tfrac12\) wavefront, its conserved weight (i) and its finite rate \(c\) (ii)--(iii). (i) Lemma 7.6B. (ii) Write \(\Phi(\psi)=\int F(|\psi|)\,d^{3}x\). By Lemma 7.6A(iii), the finite rate \(c\) of the McGucken Sphere's expansion applied to the spin-\(\tfrac12\) wavefront, for \(|t|<T\) the two pieces \(\psi_1(t)\), \(\psi_2(t)\) stay within distance \(cT\) of \(B_1\) and \(B_2\) and have disjoint supports. Since \(F(0)=0\), the probability of the first region is \(\Phi(\psi_1(t))/(\Phi(\psi_1(t))+\Phi(\psi_2(t)))\). Its constancy means \(\Phi(\psi_1(t))/\Phi(\psi_2(t))\) is constant. \(\Phi\) is invariant under translations, so any two profiles of compact support can be placed in such balls, and the logarithmic derivative \(\Lambda(f)\) of \(\Phi(\psi(t))\) at \(t=0\) is the same number for every profile \(f\) of compact support. Let \((\Theta f)(x)=\alpha_1\alpha_3f^{*}(x)\), with \(f^{*}\) the complex conjugate. By Lemma 7.6A(i), \(\alpha_1\), \(\alpha_3\) and \(\beta\) are real and \(\alpha_2\) is imaginary, and the matrix \(\alpha_1\alpha_3\) is unitary, anticommutes with \(\alpha_1\) and \(\alpha_3\), and commutes with \(\alpha_2\) and \(\beta\); complex conjugation sends \(\hat p=-i\hbar\nabla\) to \(-\hat p\) and \(\alpha_2\) to \(-\alpha_2\). Therefore \(H_D\Theta=\Theta H_D\), and since \(\Theta\) is antilinear, \(\exp(-iH_Dt/\hbar)\Theta f=\Theta\exp(+iH_Dt/\hbar)f\). Also \(|\Theta f|=|f|\) pointwise. Hence \(\Phi((\Theta f)(t))=\Phi(f(-t))\) and \(\Lambda(\Theta f)=-\Lambda(f)\). Since \(\Lambda\) is the same for all profiles, \(\Lambda=0\), and Lemma 7.6B gives \(F(s)=\kappa s^{2}\). (iii) For \(F(s)=s^{2}\), \(\Phi(\psi_j(t))=\langle\psi_j,\psi_j\rangle\) is conserved for each piece by Lemma 7.6A(ii).\end{proof}
+
+\textbf{Supplement to the proof of (ii).} The logarithmic derivative \(\Lambda(f)\) is defined when \(\Phi(f)>0\). If \(\Phi(f)=0\), then \(t\mapsto\Phi(\psi(t))\) is non-negative and has a minimum at \(t=0\). It is differentiable there by Step 1 of Lemma 7.6B, so its derivative vanishes, and the hypothesis of Lemma 7.6B holds for that profile as well.
+
+\subsection{Lemma 7.6D: The Probability of Every Orthogonal Projector from Additivity on Squared Lengths}
+
+\begin{quotedresult}{Lemma 7.6D (From the position density to every projector: additivity on squared lengths in the McGucken Hilbert space)} Let \(\psi\) be a normalized state in the McGucken Hilbert space of Theorem 6.1, and let \(P\) be an orthogonal projector onto a closed subspace, the exclusive branch of the preparation that \(P\) selects. Write \(x=\|P\psi\|^{2}\) for the squared Hilbert-space length of that branch, \(0\le x\le1\). Assume: (1) the probability of the branch is a function \(f(x)\) of its squared length alone; (2) a lossless refinement of the branch into orthogonal sub-branches \(P=P_1+P_2\), \(P_1P_2=0\), leaves the probability of the branch unchanged when the sub-branch labels are ignored; (3) arbitrary such refinements are available; (4) \(f(1)=1\). Then \begin{equation}\mathrm{Pr}(P\,|\,\psi)=\|P\psi\|^{2}=\langle\psi,P\psi\rangle .\end{equation}
+
+\end{quotedresult}
+
+\begin{proof} The branch \(P\psi\) is a portion of the McGucken Sphere's weight, read in the McGucken Hilbert space of Theorem 6.1. Orthogonality adds squared lengths: for \(P=P_1+P_2\) with \(P_1P_2=0\), \(\|P\psi\|^{2}=\|P_1\psi\|^{2}+\|P_2\psi\|^{2}\), which is Pythagoras in the inner product of the McGucken Hilbert space of Theorem 6.1 of {[}1{]}, the completion of the \(x_4\)-projections of Definition 2.6. Exclusivity adds probabilities: the sub-branches are mutually exclusive outcomes, and by premise (2) their probabilities sum to the probability of the branch. Hence, with \(x=\|P_1\psi\|^{2}\) and \(y=\|P_2\psi\|^{2}\), \begin{equation}f(x+y)=f(x)+f(y),\qquad x,y\ge0,\; x+y\le1 .\end{equation} Since \(f\ge0\) (the McGucken Sphere's weight on a branch is non-negative), \(f\) is non-decreasing: \(f(x+y)-f(x)=f(y)\ge0\). Dividing the unit branch into \(n\) equal orthogonal sub-branches, available by premise (3), gives \(n\,f(1/n)=f(1)=1\), so \(f(1/n)=1/n\), and adding \(m\) of them gives \(f(m/n)=m/n\). For real \(x\) in \([0,1]\) choose rationals \(m/n\le x\le m'/n'\); monotonicity gives \(m/n\le f(x)\le m'/n'\), and letting the rationals close on \(x\) gives \(f(x)=x\). Therefore \(\mathrm{Pr}(P\,|\,\psi)=\|P\psi\|^{2}=\langle\psi,P\psi\rangle\), using \(P=P^{2}=P^{\dagger}\) for the last equality. For \(P=P_D\) the squared length is \(\int_D|\psi|^{2}\,dV\).\end{proof}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{r1} M. Born, ``Zur Quantenmechanik der Stoßvorgänge,'' \emph{Zeitschrift für Physik} \textbf{37}, 863--867 (1926). \url{https://doi.org/10.1007/BF01397477}
+
+\bibitem{r2} A. M. Gleason, ``Measures on the Closed Subspaces of a Hilbert Space,'' \emph{Journal of Mathematics and Mechanics} \textbf{6}, 885--893 (1957). \url{https://doi.org/10.1512/iumj.1957.6.56050}
+
+\bibitem{r3} P. Busch, ``Quantum States and Generalized Observables: A Simple Proof of Gleason's Theorem,'' \emph{Physical Review Letters} \textbf{91}, 120403 (2003). \url{https://arxiv.org/abs/quant-ph/9909073}
+
+\bibitem{r4} D. Deutsch, ``Quantum Theory of Probability and Decisions,'' \emph{Proceedings of the Royal Society A} \textbf{455}, 3129--3137 (1999). \url{https://arxiv.org/abs/quant-ph/9906015}
+
+\bibitem{r5} D. Wallace, ``A Formal Proof of the Born Rule from Decision-Theoretic Assumptions'' (2009). \url{https://arxiv.org/abs/0906.2718}
+
+\bibitem{r6} W. H. Zurek, ``Probabilities from Entanglement, Born's Rule from Envariance,'' \emph{Physical Review A} \textbf{71}, 052105 (2005). \url{https://arxiv.org/abs/quant-ph/0405161}
+
+\bibitem{r7} H. Barnum, ``No-Signalling-Based Version of Zurek's Derivation of Quantum Probabilities: A Note on `Environment-Assisted Invariance, Entanglement, and Probabilities in Quantum Physics'\,'' (2003). \url{https://arxiv.org/abs/quant-ph/0312150}
+
+\bibitem{r8} L. Hardy, ``Quantum Theory From Five Reasonable Axioms'' (2001). \url{https://arxiv.org/abs/quant-ph/0101012}
+
+\bibitem{r9} Ll. Masanes, T. D. Galley and M. P. Müller, ``The Measurement Postulates of Quantum Mechanics Are Operationally Redundant,'' \emph{Nature Communications} \textbf{10}, 1361 (2019). \url{https://doi.org/10.1038/s41467-019-09348-x}
+
+\bibitem{r10} S. Goldstein and W. Struyve, ``On the Uniqueness of Quantum Equilibrium in Bohmian Mechanics,'' \emph{Journal of Statistical Physics} \textbf{128}, 1197--1209 (2007). \url{https://arxiv.org/abs/0704.3070}
+
+\bibitem{r11} G. B. Lesovik, ``Derivation of the Born Rule from the Unitarity of Quantum Evolution'' (2014). \url{https://arxiv.org/abs/1411.6992}
+
+\bibitem{r12} C. T. Sebens and S. M. Carroll, ``Self-Locating Uncertainty and the Origin of Probability in Everettian Quantum Mechanics,'' \emph{The British Journal for the Philosophy of Science} \textbf{69}, 25--74 (2018). \url{https://arxiv.org/abs/1405.7577}
+
+\bibitem{r13} L. Vaidman, ``Derivations of the Born Rule,'' in \emph{Quantum, Probability, Logic} (Springer, 2020). \url{https://philsci-archive.pitt.edu/15943/}
+
+\bibitem{r14} M. Schlosshauer and A. Fine, ``On Zurek's Derivation of the Born Rule,'' \emph{Foundations of Physics} \textbf{35}, 197--213 (2005). \url{https://arxiv.org/abs/quant-ph/0312058}
+
+\bibitem{r15} E. McGucken, \emph{Quantum Mechanics Derived from the McGucken Principle: A Complete Derivation as a Chain of Theorems, with Appendix A} (2026). Published version: \url{https://elliotmcguckenphysics.com/2026/04/26/quantum-mechanics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-quantum-mechanics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-d/}. Text quoted here: file dated 21 December 2026 in the corpus repository, \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic}
+
+\bibitem{r16} A. Kent, ``The Measurement Postulates of Quantum Mechanics Are Not Redundant,'' \emph{Quantum} \textbf{9}, 1749 (2025). \url{https://arxiv.org/abs/2307.06191}
+
+\bibitem{r17} R. D. Sorkin, ``Quantum Mechanics as Quantum Measure Theory,'' \emph{Modern Physics Letters A} \textbf{9}, 3119--3127 (1994). \url{https://arxiv.org/abs/gr-qc/9401003}
+
+\bibitem{r18} E. McGucken, \emph{The Born Rule \(P=|\psi|^{2}\) as a Theorem of the McGucken Principle \(dx_4/dt=ic\): The Century of Postulation and Reconstruction from Born 1926 to Masanes--Galley--Müller 2019 and Neumaier 2025}, version 19 (22 December 2026), in the corpus repository. \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic}
+
+\bibitem{r19} A. Einstein, \emph{Relativity: The Special and the General Theory}, translated by R. W. Lawson, third edition (Methuen, London, 1920), Appendix III. \url{https://www.gutenberg.org/ebooks/36114}
+
+\bibitem{r20} A. Einstein, ``Time, Space, and Gravitation,'' \emph{The Times} (London), 28 November 1919; reprinted in \emph{Science} \textbf{51}, 8--10 (1920). \url{https://en.wikisource.org/wiki/Time,_Space,_and_Gravitation}
+
+\bibitem{r21} A. Einstein, ``On the Method of Theoretical Physics,'' \emph{Philosophy of Science} \textbf{1}, 163--169 (1934), p.~165. \url{https://www.jstor.org/stable/184387}
+
+\bibitem{r22} E. McGucken, \emph{Minkowski Space and Hilbert Space Derived and Unified via the McGucken Principle \(dx_4/dt=ic\)} (2026). \url{https://elliotmcguckenphysics.com/2026/07/05/minkowski-space-and-hilbert-space-derived-and-unified-via-the-mcgucken-principle/}
+\end{thebibliography}
+\end{document}
