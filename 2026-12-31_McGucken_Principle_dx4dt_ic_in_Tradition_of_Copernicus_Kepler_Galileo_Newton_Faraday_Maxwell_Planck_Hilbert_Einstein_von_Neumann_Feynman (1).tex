@@ -1,0 +1,2043 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{xurl}\usepackage{etoolbox}\AtBeginEnvironment{longtable}{\fontsize{10}{12}\selectfont}\setlength{\emergencystretch}{3em}
+\AtBeginDocument{\hypersetup{pdftitle={The McGucken Principle dx₄/dt = ic in the Tradition of Copernicus, Kepler, Galileo, Newton, Faraday, Maxwell, Planck, Hilbert, Einstein, von Neumann, and Feynman},pdfauthor={Dr. Elliot McGucken}}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The McGucken Principle dx\_4/dt = ic in the Tradition of Copernicus, Kepler, Galileo, Newton, Faraday, Maxwell, Planck, Hilbert, Einstein, von Neumann, and Feynman},
+  pdfauthor={Dr.~Elliot McGucken},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The McGucken Principle \(dx_4/dt = ic\) in the Tradition of
+Copernicus, Kepler, Galileo, Newton, Faraday, Maxwell, Planck, Hilbert,
+Einstein, von Neumann, and Feynman}
+\author{Dr.~Elliot McGucken}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{quote}
+``More intellectual curiosity, versatility and yen for physics than
+Elliot McGucken's I have never seen in any senior or graduate student.
+Originality, powerful motivation, and a can-do spirit make me think that
+McGucken is a top bet for graduate school in physics.''
+
+--- John Archibald Wheeler, Princeton University, 1990 {[}1{]}
+\end{quote}
+
+\begin{quote}
+``A theory is the more impressive the greater the simplicity of its
+premises is, the more different kinds of things it relates, and the more
+extended is its area of applicability.''
+
+--- Albert Einstein, \emph{Autobiographical Notes}, 1949 {[}2{]}
+\end{quote}
+
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
+
+The McGucken Principle states that the fourth dimension \(x_4\) is
+expanding at the velocity of light: \(dx_4/dt = ic\) as a spherically
+symmetric McGucken Sphere whose wavelength sets the action \(h\) and
+whose volume defines relativity's null sphere and quantum mechanics'
+nonlocality.
+
+In 1543 Copernicus set the Earth in motion, and in 1948 Feynman rebuilt
+quantum mechanics on the action. The eleven physicists and
+mathematicians treated below, from Copernicus to Feynman, shared one
+method: they sought the smallest number of physical principles from
+which the largest number of phenomena follows. This section takes them
+in order of date. Each subsection states what the McGucken Principle
+\(dx_4/dt = ic\) says of the matter at hand, records what the earlier
+author did and wrote, and names the McGucken theorem in which the same
+method is carried forward, together with the further inputs that theorem
+uses.
+
+\hypertarget{the-written-record-of-the-mcgucken-principle-19982026}{%
+\subsection{1. The Written Record of the McGucken Principle,
+1998--2026}\label{the-written-record-of-the-mcgucken-principle-19982026}}
+
+The McGucken Principle \(dx_4/dt = ic\) has been in the written record
+since 1998, and the comparison made in this section was opened by
+McGucken in 2009.
+
+McGucken began the work as a Princeton undergraduate with John Archibald
+Wheeler, P. J. E. Peebles and Joseph Taylor {[}3, 4{]}. The first
+written formulation is Appendix B of his 1998 doctoral dissertation,
+``Physics for Poets: The Law of Moving Dimensions.'' It begins from
+Einstein's two postulates, restates them as the law that the time
+dimension is moving or expanding relative to the three spatial
+dimensions, and obtains the rate \(dx/dt = c\) {[}5{]}. On July 17, 2001
+he posted the law publicly to two physics newsgroups under the question
+``Is time a moving dimension, expanding at a rate c relative to the
+three spatial dimensions?'' {[}6, 7{]}. Further postings followed in
+August 2001 and April 2003 {[}8, 9{]}. In the summer of 2005 the
+postings named the fourth dimension itself as the one that expands, at
+the rate of \(c\) and in quantized units of the Planck length {[}10,
+11{]}. The public discussion continued through 2006 and 2007 {[}12,
+13{]}. The equation stands in the subject line of the posting of
+December 15, 2007, written dx(4)/dt = ic, and again in that of March 9,
+2008, whose subject is quantum nonlocality as the nonlocality of the
+expanding fourth dimension {[}14, 15{]}.
+
+In August 2008 McGucken's first essay for the Foundational Questions
+Institute, dedicated to the memory of Wheeler, stated the principle as
+\(dx_4/dt = ic\) and presented time as a phenomenon emerging from the
+expansion of the fourth dimension {[}16{]}. The essay of September 2009
+placed the principle in the company to which the present section
+returns. Its title reads ``What is Ultimately Possible in Physics?
+Physics! A Hero's Journey with Galileo, Newton, Faraday, Maxwell,
+Planck, Einstein, Schrödinger, Bohr, and the Greats towards Moving
+Dimensions Theory. E pur si muove!'' {[}17{]}. Three further essays
+followed. That of 2010--2011 joined the \(i\hbar\) of quantum mechanics
+to the \(ic\) of relativity through a fourth dimension expanding with a
+discrete wavelength, that of 2012 argued against the identification of
+time with the fourth dimension, and that of 2013 returned to Wheeler
+{[}18--20{]}. The five essays are collected in {[}21{]}.
+
+Books followed in 2016 and 2017 {[}22--26{]}. The derivations have
+appeared at elliotmcguckenphysics.com since September 2024, beginning
+with the McGucken Proof {[}27{]}. The complete bibliography of 160
+articles, each with its full URL, closes the References: the articles
+not cited individually are {[}89--207{]}.
+
+\hypertarget{copernicus-the-motion-of-the-earth-as-a-physical-fact}{%
+\subsection{2. Copernicus: The Motion of the Earth as a Physical
+Fact}\label{copernicus-the-motion-of-the-earth-as-a-physical-fact}}
+
+The McGucken Principle \(dx_4/dt = ic\) states a physical motion: the
+fourth dimension advances at the velocity of light from every event. The
+coordinate relation \(x_4 = ict\) is the integrated record of that
+motion.
+
+In 1543 Copernicus published \emph{De revolutionibus orbium coelestium}.
+He assigned one physical motion to the Earth, and the retrograde loops
+of the planets, known since antiquity, followed from it. He gave his
+reason in Book I, chapter 10: nature ``frequently prefers to endow a
+single thing with many effects'' {[}28{]}. An unsigned preface, added by
+Andreas Osiander during printing, presented the moving Earth as a
+mathematical convenience for calculation {[}29{]}. Copernicus held the
+motion to be real {[}30{]}.
+
+In 1908 Minkowski wrote the fourth coordinate as \(x_4 = ict\) {[}31{]},
+and the relation has since been taught largely as a notational device.
+McGucken reads it as Copernicus read the motion of the Earth. From the
+rate \(dx_4/dt = ic\), together with the sum of squares over the four
+dimensions, the Lorentzian signature follows as Theorem A of the
+McGucken Proof, and the constancy of the velocity of light follows as
+Theorem B {[}32{]}. One motion is endowed with many effects.
+
+McGucken published this reading of \(x_4 = ict\) and the proof drawn
+from it in September and October 2024, and set out the proof step by
+step in February 2026 {[}27, 33--35{]}.
+
+\hypertarget{kepler-physical-causes-in-place-of-geometrical-description}{%
+\subsection{3. Kepler: Physical Causes in Place of Geometrical
+Description}\label{kepler-physical-causes-in-place-of-geometrical-description}}
+
+The McGucken Principle \(dx_4/dt = ic\) supplies a cause for the
+propagation of light: every event is the source of an expanding McGucken
+Sphere.
+
+In 1609 Kepler titled his work on Mars \emph{New Astronomy, Based upon
+Causes, or Celestial Physics} {[}36{]}. The predictive astronomy he
+inherited described planetary positions by combinations of circles.
+Kepler asked what moves the planets, worked from the observations of
+Tycho Brahe, and arrived at the ellipse and the law of areas.
+
+In 1690 Huygens published the construction by which every point of a
+wavefront acts as the source of a new spherical wave. Kirchhoff gave it
+an integral theorem, and Hadamard determined the equations for which it
+holds sharply. McGucken differs from this prior art in providing a
+physical mechanism for Huygens' Principle: \(x_4\) expands at \(c\),
+spherically, from every event, so every point of a wavefront is itself
+the apex of a McGucken Sphere {[}37{]}. The wave equation is Theorem QM
+T1 of the quantum mechanics theorem chain {[}38{]}. Kepler's question,
+what physical cause produces the geometry, is the question the McGucken
+Principle answers for light.
+
+McGucken gave the expansion of \(x_4\) as the physical mechanism of
+special relativity, of the Principle of Least Action and of Huygens'
+Principle in a series of papers of April 2026 {[}37, 39, 40{]}.
+
+\hypertarget{galileo-the-declaration-of-a-new-motion-and-the-judgment-of-experience}{%
+\subsection{4. Galileo: The Declaration of a New Motion and the Judgment
+of
+Experience}\label{galileo-the-declaration-of-a-new-motion-and-the-judgment-of-experience}}
+
+The McGucken Principle \(dx_4/dt = ic\) declares a new motion in nature:
+the fourth dimension is expanding at the velocity of light from every
+event.
+
+Galileo declared for the motion of the Earth, and on June 22, 1633 the
+Inquisition sentenced him for it {[}41{]}. He was made to abjure, and he
+spent the rest of his life under house arrest {[}42{]}. Tradition gives
+him the reply \emph{E pur si muove}, ``and yet it moves.'' The words
+first appear in print in Giuseppe Baretti's \emph{The Italian Library}
+of 1757, more than a century after the trial, and no earlier printed
+record of them is known {[}43{]}. They have lasted because they state
+his position exactly: a sentence can compel a man to recant, and the
+Earth goes on moving.
+
+Perhaps the greatest and most dangerous act in physics is to introduce a
+new motion. Copernicus and Galileo introduced the motion of the Earth.
+McGucken introduces the motion of the fourth dimension,
+\(dx_4/dt = ic\). And yet it moves.
+
+Under that house arrest Galileo completed the \emph{Two New Sciences},
+published in 1638. He defined naturally accelerated motion as motion
+that gains equal increments of speed in equal times, deduced that the
+distances fallen grow as the squares of the times, and tested the
+deduction with a ball on an inclined plane. He was guided by the
+conviction that nature employs ``only those means which are most common,
+simple and easy'' {[}44{]}. Einstein named this submission of theory to
+experience as Galileo's gift to physics:
+
+\begin{quote}
+``Pure logical thinking cannot yield us any knowledge of the empirical
+world; all knowledge of reality starts from experience and ends in it.
+Propositions arrived at by purely logical means are completely empty as
+regards reality. Because Galileo saw this, and particularly because he
+drummed it into the scientific world, he is the father of modern physics
+--- indeed, of modern science altogether.'' {[}45{]}
+\end{quote}
+
+McGucken follows the same sequence. The measured behavior of light is
+the starting point: a photon moves at \(c\) for every inertial observer,
+spreads as a spherically symmetric wavefront, and has no advance along
+\(x_4\). The McGucken Proof reasons from these facts to the expansion of
+the fourth dimension, and then deduces time dilation, length contraction
+and the energy--momentum relation from the single rate {[}32{]}. The
+theory begins in experience, and the predictions of Section 13 return it
+there.
+
+The resistance to a moving fourth dimension is remarkable in view of
+what physicists already accept. Many ascribe physical reality to the
+four-dimensional spacetime that Minkowski wrote with \(x_4 = ict\), and
+conclude from it that the universe is a static block in which past,
+present and future all exist equally {[}46{]}. Einstein credited
+Minkowski's four-dimensional formulation with making general relativity
+possible: without it, he wrote, the general theory ``would perhaps have
+got no farther than its long clothes'' {[}47{]}, the long clothes being
+those of an infant. General relativity in turn teaches that the geometry
+of spacetime is dynamical. Dimensions in the neighborhood of a mass bend
+and curve relative to dimensions in regions far from any mass, the
+distances between galaxies grow as space expands, and gravitational
+waves stretch and compress space as they pass. Many physicists accept,
+then, that \(x_4\) is real, that it enabled general relativity, and that
+dimensions can bend, curve and move. Yet to suggest that \(x_4\) itself
+moves relative to \(x_1\), \(x_2\) and \(x_3\) somehow inspires, in the
+author's experience, deep rage.
+
+The McGucken \(dx_4/dt = ic\) framework states exactly how the two kinds
+of motion are related. By the McGucken-Invariance Lemma, Theorem GR T2,
+the rate \(dx_4/dt = ic\) is independent of the spacetime metric and is
+the same near a mass and far from one; the three spatial dimensions
+\(x_1x_2x_3\) bend and curve in response to mass {[}48{]}. Gravitational
+waves, Theorem GR T17, and the expansion of space, Theorem GR T18,
+belong to the spatial dimensions {[}48{]}. The fourth dimension advances
+through them all at \(c\). \emph{E pur si muove.}
+
+McGucken closed the title of his 2009 essay with these same words of
+Galileo's tradition, \emph{E pur si muove!} {[}17{]}. The motion they
+declare had by then been in the written record for eleven years {[}5{]}.
+
+\hypertarget{newton-known-laws-deduced-from-one-cause}{%
+\subsection{5. Newton: Known Laws Deduced from One
+Cause}\label{newton-known-laws-deduced-from-one-cause}}
+
+The McGucken Principle \(dx_4/dt = ic\) states one cause for effects
+that physics has assigned to separate postulates.
+
+In 1687 Newton published the \emph{Principia} and deduced the three laws
+Kepler had already found from the laws of motion and universal
+gravitation. His first Rule of Reasoning, in the wording of the later
+editions, declares that ``Nature is pleased with simplicity, and affects
+not the pomp of superfluous causes'' {[}49{]}. The planetary laws were
+known. Newton's achievement was to show that they, the tides, and the
+fall of bodies near the Earth have one cause.
+
+McGucken's general relativity theorem chain is written in this form. The
+Einstein field equations are Theorem GR T11, reached along the Algebraic
+Channel and the Geometric Channel; the Schwarzschild solution is Theorem
+GR T12; and the perihelion advance is Theorem GR T16,
+\(\Delta\phi = 6\pi GM/[a(1-e^2)c^2]\) per orbit, which gives 43
+arcseconds per century for Mercury {[}48{]}. The chain names its further
+inputs. Along the Algebraic Channel these are Lovelock's classification
+theorem, the variational identity of Noether's second theorem, and the
+Newtonian limit, which fixes the coupling constant (Corollary 9.2 of
+{[}48{]}).
+
+McGucken derived Newton's law of universal gravitation from
+\(dx_4/dt = ic\) in April 2026, followed by general relativity as a
+chain of theorems and by inertial mass and Newton's laws of motion
+{[}50--53{]}.
+
+\hypertarget{faraday-the-physical-reality-of-the-field-and-the-common-origin-of-the-forces}{%
+\subsection{6. Faraday: The Physical Reality of the Field and the Common
+Origin of the
+Forces}\label{faraday-the-physical-reality-of-the-field-and-the-common-origin-of-the-forces}}
+
+The McGucken Principle \(dx_4/dt = ic\) places a physical process at
+every event of spacetime. The McGucken Sphere is present throughout the
+region between bodies.
+
+In 1845 Faraday opened his paper on the magnetization of light with an
+opinion he described as almost a conviction, that the various forms of
+the forces of matter ``have one common origin'' {[}54{]}. His lines of
+force gave physical reality to the space between magnets and charges.
+The same conviction led him to seek, and to find, an action of magnetism
+upon light.
+
+McGucken extends both ideas. The field at a point becomes the expansion
+of \(x_4\) at an event, and the common origin of the forces is that
+expansion. The electromagnetic potential is the connection on the bundle
+of \(x_4\)-orientations, and gravitation is the curvature of the three
+spatial dimensions measured against the invariant advance of \(x_4\)
+{[}48, 55{]}. The orientation \(+ic\) holds at every event and gives
+that bundle a global section, and the No-Monopole Theorem follows:
+magnetic monopoles do not exist {[}55{]}. The detection of one monopole
+would refute the theorem.
+
+McGucken has treated Coulomb's and Gauss's spheres as the McGucken
+Sphere, with the inverse-square law and Gauss's law as theorems, and has
+carried the argument from Huygens' and Faraday's candles to the
+generation of algebra and geometry {[}56, 57{]}.
+
+\hypertarget{maxwell-the-unification-of-separate-laws-and-the-identification-of-light}{%
+\subsection{7. Maxwell: The Unification of Separate Laws and the
+Identification of
+Light}\label{maxwell-the-unification-of-separate-laws-and-the-identification-of-light}}
+
+The McGucken Principle \(dx_4/dt = ic\) identifies the velocity of light
+with the rate at which the fourth dimension expands.
+
+In 1865 Maxwell joined the laws of electricity and magnetism in one
+system of field equations. The equations gave a wave whose velocity
+agreed with the measured velocity of light, and Maxwell concluded that
+light is ``an electromagnetic disturbance propagated through the field
+according to electromagnetic laws'' {[}58{]}. A number already measured
+in optics had appeared in a theory of electricity, and the agreement
+showed the two subjects to be one.
+
+McGucken identifies the same number a second time. The velocity \(c\)
+that Maxwell found in electromagnetism, and that Einstein placed at the
+head of relativity, is the rate of \(x_4\)'s advance. Maxwell's
+equations are themselves a theorem of the McGucken \(dx_4/dt = ic\)
+framework: the homogeneous pair is the Bianchi identity of the curvature
+of the \(x_4\)-orientation bundle, and the inhomogeneous pair is the
+Euler--Lagrange system of the Maxwell action coupled to the matter
+current {[}55{]}.
+
+McGucken first reconstructed Maxwell's equations from the expansion of
+\(x_4\) in April 2026, and in the same month derived the \(U(1)\) gauge
+symmetry and the Lagrangian of quantum electrodynamics {[}59--61{]}.
+
+\hypertarget{planck-the-quantum-of-action}{%
+\subsection{8. Planck: The Quantum of
+Action}\label{planck-the-quantum-of-action}}
+
+The McGucken Principle \(dx_4/dt = ic\) carries the quantum of action
+within it: the wavelength of the expanding McGucken Sphere sets \(h\).
+
+In 1900 Planck obtained the spectrum of black-body radiation by
+assigning energy to oscillators in elements proportional to frequency.
+In 1931 he recalled that the step had been ``purely a formal
+assumption'' {[}62{]}. The formal assumption held the first appearance
+of \(h\), and with it the beginning of quantum physics.
+
+McGucken gives the quantum of action a geometrical source. The
+Planck--Einstein relation \(E = \hbar\omega\) is Theorem QM T3: the
+wavefront of the McGucken Sphere carries the action \(h\) per cycle, and
+the advance of \(x_4\) at the rate \(c\) makes the cycles accrue in
+coordinate time {[}38{]}.
+
+McGucken joined \(h\) to the discrete wavelength of \(x_4\)'s expansion
+in the essay of 2010--2011, and gave the paper of April 2026 to the
+setting of both constants, \(c\) and \(h\), by the expansion {[}18,
+63{]}.
+
+\hypertarget{hilbert-the-axiomatic-treatment-of-physics}{%
+\subsection{9. Hilbert: The Axiomatic Treatment of
+Physics}\label{hilbert-the-axiomatic-treatment-of-physics}}
+
+The McGucken Principle \(dx_4/dt = ic\) is one physical law from which
+mathematical physics is to be deduced, the form of theory Hilbert asked
+for.
+
+In 1900 Hilbert placed the axiomatization of physics sixth among his
+problems for the new century. He explained the program himself: physics
+should seek ``by a small number of axioms to include as large a class as
+possible of physical phenomena'' {[}64{]}.
+
+McGucken addresses the Sixth Problem directly. The paper devoted to it
+takes \(dx_4/dt = ic\) as its source law, constructs the free quantum
+fields of spin 0 and spin \(\tfrac12\), and proves for the free scalar
+field of positive mass the six Wightman properties (Theorem 5.4) and for
+both fields the connection between spin and statistics (Theorem 5.11)
+{[}65{]}. Hilbert's criterion has two parts, the number of axioms and
+the extent of the phenomena. The McGucken Principle is one law, and
+Table 1 records the range of what is derived from it.
+
+McGucken's companion paper on the Sixth Problem develops the McGucken
+Space and the McGucken Operator generated by the same axiom, and a
+further paper sets the axiom before the experimental record {[}66,
+67{]}.
+
+\hypertarget{einstein-physical-meaning-in-an-accepted-equation-and-the-goal-of-theory}{%
+\subsection{10. Einstein: Physical Meaning in an Accepted Equation, and
+the Goal of
+Theory}\label{einstein-physical-meaning-in-an-accepted-equation-and-the-goal-of-theory}}
+
+The McGucken Principle \(dx_4/dt = ic\) gives physical meaning to an
+equation that was already in every textbook of relativity.
+
+In 1905 Einstein took Planck's quantum, introduced as a formal step, and
+proposed that light itself consists of energy quanta {[}68{]}. The
+proposal met resistance for years. In 1916 Millikan confirmed Einstein's
+photoelectric equation with great accuracy while declining to accept the
+light quantum on which it rested {[}69{]}. The Nobel Prize for 1921,
+awarded in 1922, honored the law of the photoelectric effect {[}70{]}.
+McGucken's reading of \(x_4 = ict\) is the same step taken with a
+different equation. A relation accepted as formal is read as a statement
+about nature, and the fourth dimension is found to be expanding at the
+velocity of light.
+
+In 1905 Einstein also published special relativity, whose predictions
+coincided with those of Lorentz's ether theory {[}71{]}, and which
+rested on two principles. In November 1915 he deduced from general
+relativity the 43 arcseconds per century in the perihelion of Mercury
+{[}72{]}, an anomaly astronomers had known since the nineteenth century.
+Both achievements derived known results from simpler premises. In 1933
+he stated the aim in general terms: the goal of theory is to make its
+basic elements ``as simple and as few as possible'' while representing
+every datum of experience {[}45{]}. In the same lecture he kept
+experience as the judge of any mathematical construction {[}45{]}.
+
+McGucken accepts both halves of that standard. The premise is one
+equation, \(dx_4/dt = ic\), whose consequences include Einstein's own
+two postulates of 1905 {[}32{]}. The judgment of experience is met by
+the predictions of Section 13.
+
+McGucken obtained relativity from the expansion of the fourth dimension
+in the dissertation of 1998 {[}5{]}, stated the principle as
+\(dx_4/dt = ic\) in the essays of 2008 and 2012 {[}16, 19{]}, gave a
+book to the derivation in 2017 {[}25{]}, and returned to it in 2024
+{[}73{]}.
+
+\hypertarget{von-neumann-one-mathematical-structure-for-quantum-mechanics}{%
+\subsection{11. von Neumann: One Mathematical Structure for Quantum
+Mechanics}\label{von-neumann-one-mathematical-structure-for-quantum-mechanics}}
+
+The McGucken Principle \(dx_4/dt = ic\) gives a physical source for the
+Hilbert space in which quantum mechanics is written.
+
+In 1932 von Neumann published the \emph{Mathematische Grundlagen der
+Quantenmechanik}. Matrix mechanics and wave mechanics had been created
+separately, and he set out to prove with full rigor that they are the
+same theory {[}74{]}. He did so by placing both in abstract Hilbert
+space, of which each is a representation. The calculations of quantum
+mechanics were already known, and the unity beneath them was new.
+
+McGucken takes the question one level further, to the origin of the
+Hilbert space. Theorem 6.1 of the Minkowski--Hilbert paper obtains it
+along the Algebraic Channel, as the unique irreducible representation of
+the canonical commutation relation derived from \(dx_4/dt = ic\); the
+uniqueness is the theorem of Stone and von Neumann. Theorem 6.1.5
+obtains it along the Geometric Channel, as the completion of the
+superpositions of McGucken Sphere wavefronts on a spatial slice. Theorem
+10.6 then identifies Hilbert space and Minkowski spacetime as two
+representations of the one surface on which \(dx_4/dt = ic\) holds
+{[}75{]}.
+
+McGucken published the derivation of the Hilbert space in four papers
+between May and July 2026 {[}75--78{]}.
+
+\hypertarget{feynman-known-results-from-a-new-physical-point-of-view}{%
+\subsection{12. Feynman: Known Results from a New Physical Point of
+View}\label{feynman-known-results-from-a-new-physical-point-of-view}}
+
+The McGucken Principle \(dx_4/dt = ic\) supplies the physical process
+that the sum over paths describes: each path is a chain of McGucken
+Spheres.
+
+In 1948 Feynman published the path-integral formulation of quantum
+mechanics. He told his readers that it was mathematically equivalent to
+the existing formulations and that it contained ``no fundamentally new
+results'' {[}79{]}. He valued the new point of view for the problems it
+might open, and his formulation became a principal instrument of quantum
+field theory.
+
+McGucken derives Feynman's formulation. The path integral is Theorem QM
+T15, obtained along the Geometric Channel by composing McGucken Sphere
+wavefronts slice by slice, each path carrying the phase that the advance
+of \(x_4\) gives it {[}38{]}. The Feynman diagrams follow as iterated
+Huygens propagation with interaction, and the \(+i\varepsilon\) of the
+propagator is the sign of \(+ic\) {[}80{]}. Feynman stated a rule for
+summing over paths, and McGucken names what travels along them.
+
+McGucken connected Feynman's many paths to Huygens' Principle and the
+expansion of \(x_4\) in August 2025, and derived the path integral in
+April and again in October 2026 {[}81--83{]}.
+
+\hypertarget{the-mcgucken-principle-before-the-judgment-of-experience}{%
+\subsection{13. The McGucken Principle Before the Judgment of
+Experience}\label{the-mcgucken-principle-before-the-judgment-of-experience}}
+
+The McGucken Principle \(dx_4/dt = ic\) commits itself to results that
+observation can refute.
+
+Newton's theory was confirmed by the return of Halley's comet, Maxwell's
+by the waves Hertz produced, and Einstein's by the deflection of
+starlight. The derivation of known laws from one principle earned each
+theory its hearing, and new observation secured it. McGucken places the
+following predictions on the same footing.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Gravitational entanglement.} Two masses that have never shared a
+  common local origin cannot be entangled through gravitation.
+  Observation of such entanglement would refute the First McGucken Law
+  of Nonlocality {[}84, 85{]}.
+\item
+  \emph{Residual diffusion at zero temperature.} Under the Compton
+  coupling of matter to \(x_4\)'s advance, a residual diffusion persists
+  as \(T \to 0\). For two species with damping rates \(\gamma_A\) and
+  \(\gamma_B\) the residuals stand in the ratio
+  \((\gamma_B/\gamma_A)^2\), independent of their masses. A residual
+  that depends on mass would rule out this form of the coupling {[}86,
+  87{]}.
+\item
+  \emph{The Hubble constant from gravitational-wave sirens.} The value
+  inferred from standard sirens declines with redshift, from about
+  73--74 km/s/Mpc nearby toward 68--69 km/s/Mpc beyond \(z = 0.5\). The
+  absence of any dependence beyond about 1 km/s/Mpc would refute the
+  mechanism of cumulative stretching {[}88{]}.
+\item
+  \emph{Magnetic monopoles and proton decay.} Neither occurs. The
+  detection of either would refute the corresponding theorem {[}55{]}.
+\end{enumerate}
+
+\textbf{Table 1.} The McGucken theorem or prediction corresponding to
+each author's achievement.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4444}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1717}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3838}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+McGucken Principle \(dx_4/dt = ic\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Author and date
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Achievement carried forward
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+The advance of \(x_4\) as a physical motion; Theorems A and B {[}32{]} &
+Copernicus, 1543 & One physical motion with many effects \\
+Physical mechanism of Huygens' Principle; QM T1 {[}37, 38{]} & Kepler,
+1609 & Astronomy based upon causes \\
+The motion of \(x_4\) declared and submitted to experience; relativistic
+kinematics from one rate {[}32{]} & Galileo, 1633--1638 & The motion of
+the Earth; the law of fall tested by experiment \\
+GR T11, T12 and T16 {[}48{]} & Newton, 1687 & Known laws deduced from
+one cause \\
+The McGucken Sphere at every event; No-Monopole Theorem {[}55{]} &
+Faraday, 1845 & The reality of the field; one origin of the forces \\
+\(c\) as the rate of \(x_4\)'s expansion; Maxwell's equations as a
+theorem {[}55{]} & Maxwell, 1865 & Electricity, magnetism and light
+united \\
+QM T3, \(E = \hbar\omega\) from the McGucken Sphere's wavelength
+{[}38{]} & Planck, 1900 & The quantum of action \\
+Free quantum fields from one source law; Theorems 5.4 and 5.11 {[}65{]}
+& Hilbert, 1900 & Few axioms, many phenomena \\
+Physical reading of \(x_4 = ict\); Einstein's two postulates as theorems
+{[}32{]} & Einstein, 1905--1933 & Physical meaning in a formal equation;
+fewest premises \\
+Theorems 6.1, 6.1.5 and 10.6 {[}75{]} & von Neumann, 1932 & One
+structure beneath two theories \\
+QM T15 and the Feynman diagrams {[}38, 80{]} & Feynman, 1948 & Known
+results from a new physical view \\
+\end{longtable}
+
+Copernicus gave the Earth its motion, and McGucken gives the fourth
+dimension its own. Between them stand the authors of this section, each
+of whom enlarged physics by finding fewer principles beneath more
+phenomena. The McGucken Principle \(dx_4/dt = ic\) is offered in their
+spirit and submitted to the judge they all accepted, which is
+experience.
+
+\hypertarget{references}{%
+\subsection{References}\label{references}}
+
+\hypertarget{works-cited}{%
+\subsubsection{Works Cited}\label{works-cited}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  J. A. Wheeler, Joseph Henry Professor of Physics, Princeton
+  University, letter of recommendation for Elliot McGucken (December 13,
+  1990).
+  \url{https://fqxi.org/data/forum-attachments/ja_wheeler_recommendation_mcgucken2.jpg}
+\item
+  A. Einstein, ``Autobiographical Notes,'' trans. P. A. Schilpp, in
+  \emph{Albert Einstein: Philosopher-Scientist}, ed.~P. A. Schilpp (Open
+  Court, 1949), p.~33. Quoted at
+  \url{https://todayinsci.com/E/Einstein_Albert/EinsteinAlbert-Physics-Quotations.htm}
+\item
+  E. McGucken, \emph{Princeton Afternoons with Noble and Nobel
+  Physicists (the Birth of dx\(_4\)/dt=ic) \& A Paper on Quantum
+  Entanglement with John Archibald Wheeler and Joseph Taylor at
+  Princeton University --- Within a Context: A Discussion of Paradoxes
+  in Quantum Theory between Curiosity and Perseverance} (October 21,
+  2024).
+  \url{https://elliotmcguckenphysics.com/2024/10/21/princeton-afternoons-with-noble-and-nobel-physicists-the-birth-of-dx4-dtic-a-paper-on-quantum-entanglement-with-john-archibald-wheeler-and-joseph-taylor-at-princeton-university/}
+\item
+  E. McGucken, \emph{A Brief History of Dr.~Elliot McGucken's Principle
+  of the Fourth Expanding Dimension dx\(_4\)/dt=ic: Princeton and
+  Beyond} (April 11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/a-brief-history-of-dr-elliot-mcguckenstheory-of-the-fourth-expanding-dimension-princeton-and-beyond/}
+\item
+  E. McGucken, \emph{Multiple Unit Artificial Retina Chipset to Aid the
+  Visually Impaired and Enhanced Holed-Emitter CMOS Phototransistors},
+  Ph.D.~dissertation, University of North Carolina at Chapel Hill
+  (1998), UMI 9840958; Appendix B, ``Physics for Poets: The Law of
+  Moving Dimensions,'' pp.~153--156.
+  \url{https://www.google.com/books/edition/Multiple_Unit_Artificial_Retina_Chipset/M9eEGwAACAAJ}
+\item
+  E. McGucken, ``The Law of Moving Dimensions,'' Usenet,
+  sci.physics.relativity (July 17, 2001).
+  \url{https://groups.google.com/g/sci.physics.relativity/c/OaQrCvvj3C4}
+\item
+  E. McGucken, ``The Law of Moving Dimensions---Please Give Feedback.
+  Thanks!,'' Usenet, sci.physics (July 17, 2001).
+  \url{https://groups.google.com/g/sci.physics/c/DOGvVYSUdfs/m/gb-jms53Rm0J}
+\item
+  E. McGucken, ``The Law of Moving Dimensions: Revised (8/16/2001),''
+  Usenet, sci.physics (August 16, 2001).
+  \url{https://groups.google.com/g/sci.physics/c/25dQeiavszk/m/5dtGRxk-MPAJ}
+\item
+  E. McGucken, ``Theory of Moving Dimensions: The time dimension is
+  expanding relative to the three spatial dimensions,'' Usenet,
+  sci.physics (April 6, 2003).
+  \url{https://groups.google.com/g/sci.physics/c/lQz3IA_2GAA/m/JXC_MehX3HcJ}
+\item
+  E. McGucken, ``Moving Dimensions Theory Book Due Out in Fall 05--Very
+  Rough Draft: 4th Dimensions Expanding Relative to 3 Spatial
+  Dimensions,'' Usenet, sci.physics (July 19, 2005).
+  \url{https://groups.google.com/g/sci.physics/c/5o6dk2H2NIo/m/v2hdvzJF93gJ}
+\item
+  E. McGucken, Moving Dimensions Theory posting stating the General and
+  Specific Postulates, Usenet, sci.physics.relativity (August 3, 2005).
+  \url{https://groups.google.com/g/sci.physics.relativity/c/uTJFBVuM2nA/m/hkRICp4gF20J}
+\item
+  E. McGucken, ``On The Novelty and Genius of Moving Dimensions Theory:
+  Its Superiority to String Theory and Loop Quantum Gravity,'' Usenet,
+  sci.physics.relativity (August 29, 2006).
+  \url{https://groups.google.com/g/sci.physics.relativity/c/QeIG-RwiX_A}
+\item
+  E. McGucken and other contributors, ``Moving Dimensions Theory--The
+  New Paradigm that Unifies Relativity, Quantum Mechanics, and
+  Statistical Mechanics,'' Usenet, sci.physics (August 25--October 22,
+  2007).
+  \url{https://groups.google.com/g/sci.physics/c/53UdGXAdFrk?hl=en}
+\item
+  E. McGucken, ``Moving Dimensions Theory : The fourth dimension is
+  expanding relative to the three spatial dimensions: dx(4)/dt = ic,''
+  Usenet, sci.physics (December 15, 2007).
+  \url{https://groups.google.com/g/sci.physics/c/Th8yjK3pqJU/m/LrRxo9bM6BAJ}
+\item
+  E. McGucken, ``Does Relativity Imply Quantum Mechanics' Nonlocality?
+  The Nonlocality of the Fourth Expanding Dimension: dx\(_4\)/dt = ic \&
+  Moving Dimensions Theory,'' Usenet, sci.physics (March 9, 2008).
+  \url{https://groups.google.com/g/sci.physics/c/-p8D78m53So/m/qJa-pNN1YDIJ}
+\item
+  E. McGucken, ``Time as an Emergent Phenomenon: Traveling Back to the
+  Heroic Age of Physics (In Memory of John Archibald Wheeler),''
+  Foundational Questions Institute Essay Contest (August 2008).
+  \url{https://forums.fqxi.org/d/238}
+\item
+  E. McGucken, ``What is Ultimately Possible in Physics? Physics! A
+  Hero's Journey with Galileo, Newton, Faraday, Maxwell, Planck,
+  Einstein, Schrödinger, Bohr, and the Greats towards Moving Dimensions
+  Theory. E pur si muove!,'' Foundational Questions Institute Essay
+  Contest (September 16, 2009). \url{https://forums.fqxi.org/d/511}
+\item
+  E. McGucken, ``On the Emergence of QM, Relativity, Entropy, Time,
+  i\(\hbar\), and ic from the Foundational, Physical Reality of a Fourth
+  Dimension x\(_{4}\) Expanding with a Discrete (Digital) Wavelength at
+  c Relative to Three Continuous (Analog) Spatial Dimensions,''
+  Foundational Questions Institute Essay Contest (2010--2011).
+  \url{https://forums.fqxi.org/d/873}
+\item
+  E. McGucken, ``MDT's dx\(_{4}\)/dt = ic Triumphs Over the Wrong
+  Physical Assumption that Time is a Dimension,'' Foundational Questions
+  Institute Essay Contest (2012). \url{https://forums.fqxi.org/d/1429}
+\item
+  E. McGucken, ``Where is the Wisdom we have lost in Information?
+  Returning Wheeler's Honor and Philo-Sophy---the Love of Wisdom---to
+  Physics,'' Foundational Questions Institute Essay Contest (2013).
+  \url{https://forums.fqxi.org/d/1879}
+\item
+  E. McGucken, \emph{Light, Time, Dimension Theory --- Dr.~Elliot
+  McGucken's Five Foundational Papers 2008--2013--Exalting the
+  Principle: The Fourth Dimension is Expanding at the Rate of c Relative
+  to the Three Spatial Dimensions: dx\(_4\)/dt=ic: With PDF Download}
+  (May 6, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/06/light-time-dimension-theory-dr-elliot-mcguckens-five-foundational-papers-2008-2013-exalting-the-principle-the-fourth-dimension-is-expanding-at-th/}
+\item
+  E. McGucken, \emph{Light Time Dimension Theory: The Foundational
+  Physics Unifying Einstein's Relativity and Quantum Mechanics} (45EPIC
+  Hero's Odyssey Mythology Press, 2016).
+  \url{https://www.amazon.com/Light-Time-Dimension-Theory-Foundational/dp/B0D2NNN6PW/}
+\item
+  E. McGucken, \emph{The Physics of Time} (45EPIC Hero's Odyssey
+  Mythology Press, 2017).
+  \url{https://www.amazon.com/Physics-Time-Mechanics-Relativity-Thermodynamics/dp/B0F2PZCW6B/}
+\item
+  E. McGucken, \emph{Quantum Entanglement and Einstein's Spooky Action
+  at a Distance Explained: The Nonlocality of the Fourth Expanding
+  Dimension} (2017).
+  \url{https://www.amazon.com/Quantum-Entanglement-Einsteins-Distance-Explained/dp/1521055262}
+\item
+  E. McGucken, \emph{Einstein's Relativity Derived from LTD Theory's
+  Principle: The Fourth Dimension is Expanding at the Velocity of Light
+  c} (2017). \url{https://www.amazon.com/dp/B06WRRJ7YG}
+\item
+  E. McGucken, \emph{The Triumph of LTD Theory and Physics over String
+  Theory, the Multiverse, Inflation, Supersymmetry, M-Theory, LQG, and
+  Failed Pseudoscience} (45EPIC Hero's Odyssey Mythology Press, 2017).
+  \url{https://www.amazon.com/dp/B01N19KO3A}
+\item
+  E. McGucken, \emph{THE MCGUCKEN PROOF: THE FOURTH DIMENSION IS
+  EXPANDING AT THE VELOCITY OF LIGHT C: dx\(_4\)/dt=ic} (September 13,
+  2024).
+  \url{https://elliotmcguckenphysics.com/2024/09/13/the-art-of-connection-2/}
+\item
+  N. Copernicus, \emph{De revolutionibus orbium coelestium} (Nuremberg,
+  1543), Book I, ch.~10, f.~9r; English translation by E. Rosen.
+  \url{https://reed.edu/math-stats/wieting/mathematics537/DeRevolutionibus.pdf}
+\item
+  ``\emph{De revolutionibus orbium celestium},'' \emph{Nature}, on
+  Osiander's anonymous introduction.
+  \url{https://www.nature.com/articles/34342}
+\item
+  Linda Hall Library, ``Andreas Osiander,'' \emph{Scientist of the Day}.
+  \url{https://www.lindahall.org/about/news/scientist-of-the-day/andreas-osiander/}
+\item
+  On Minkowski's introduction of \(x_4 = ict\) in 1908: ``Minkowski's
+  Geometric Explanation of Lorentz Contraction,'' §4.1,
+  arXiv:2608.20138. \url{https://arxiv.org/pdf/2608.20138}
+\item
+  E. McGucken, \emph{The McGucken Principle and Proof: The Fourth
+  Dimension Is Expanding at the Velocity of Light dx\(_4\)/dt=ic as a
+  Foundational Law of Physics} (April 15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/the-mcgucken-principle-and-proof-the-fourth-dimension-is-expanding-at-the-velocity-of-light-dx4-dtic-as-a-foundational-law-of-physics/}
+\item
+  E. McGucken, \emph{Einstein, Minkowski, x\(_4\)=ict, and The McGucken
+  Proof of The Fourth Dimension's Expansion at the Velocity of Light c:
+  dx\(_4\)/dt=ic} (September 13, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/09/13/einstein-minkowski-x4ict-and-the-mcgucken-proof-of-the-fourth-dimensions-expansion-at-the-velocity-of-light-c-dx4-dtic/}
+\item
+  E. McGucken, \emph{Einstein, Minkowski, x\(_4\)=ict, and The McGucken
+  Proof of The Fourth Dimension's Expansion at the Velocity of Light c:
+  dx\(_4\)/dt=ic} (October 30, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/10/30/einstein-minkowski-x4ict-and-the-mcgucken-proof-of-the-fourth-dimensions-expansion-at-the-velocity-of-light-c-dx4-dtic-2/}
+\item
+  E. McGucken, \emph{The McGucken Proof --- A step-by-step logical
+  analysis of Dr.~Elliot McGucken's six-step proof that the fourth
+  dimension expands at c} (February 16, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/02/16/the-mcgucken-proof-a-step-by-step-logical-analysis-of-dr-elliot-mcguckens-six-step-proof-that-the-fourth-dimension-expands-at-c/}
+\item
+  J. Kepler, \emph{Astronomia Nova} AITIOLOGETOS \emph{seu physica
+  coelestis} (1609). \url{https://en.wikipedia.org/wiki/Astronomia_nova}
+\item
+  E. McGucken, \emph{The McGucken Principle (dx\(_{4}\)/dt = ic) as the
+  Physical Mechanism Underlying Huygens' Principle, the Principle of
+  Least Action, Noether's Theorem, and the Schrödinger Equation} (April
+  11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-as-the-physical-mechanism-underlying-huygens-principle-the-principle-of-least-action-noethers-theorem-and-the-schrodinger-equation/}
+\item
+  E. McGucken, \emph{QUANTUM MECHANICS DERIVED FROM THE MCGUCKEN
+  PRINCIPLE: A Unique, Simple, and Complete Derivation of Quantum
+  Mechanics as a Chain of Theorems of the McGucken Principle of a Fourth
+  Expanding Dimension dx\(_{4}\)/dt = ic: A Formal Derivation from First
+  Geometric Principle dx\(_{4}\)/dt = ic to the Schrödinger and Dirac
+  Equations, the Born Rule, Quantum Nonlocality, and the Full
+  Feynman-Diagram Apparatus, with the Postulates of Quantum Mechanics
+  Reduced to Theorems and the Hamiltonian--Lagrangian,
+  Heisenberg--Schrödinger, Wave--Particle, and Locality--Nonlocality
+  Dualities Generated as Parallel Sibling Consequences of a Single
+  Geometric Principle} (April 26, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/26/quantum-mechanics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-quantum-mechanics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-d/}
+  Version cited for theorem numbers (December 21, 2026; Theorems QM T1,
+  T3 and T15):
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/2026-12-21_Quantum_Mechanics_Derived_from_the_McGucken_Principle_A_Complete_Derivation_as_a_Chain_of_Theorems_with_Appendix_A_v9.md}
+\item
+  E. McGucken, \emph{How the McGucken Principle and Equation ---
+  dx\(_{4}\)/dt = ic --- Provides a Physical Mechanism for Special
+  Relativity, the Principle of Least Action, Huygens' Principle, the
+  Schrödinger Equation, the Second Law of Thermodynamics, Quantum
+  Nonlocality and Entanglement, Vacuum Energy, Dark Energy, and Dark
+  Matter} (April 10, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/10/282/}
+\item
+  E. McGucken, \emph{Deriving The Principle of Least Action and Huygens'
+  Principle from The McGucken Principle --- The Fourth Dimension is
+  Expanding at the Velocity of Light c: dx\(_4\)/dt=ic} (April 10,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/10/deriving-the-principle-of-least-action-and-huygens-principle-from-the-mcgucken-principle-the-fourth-dimension-is-expanding-at-the-velocity-of-light-c-dx4-dtic/}
+\item
+  \emph{Documents in the Case of Galileo: Indictment, Sentence and
+  Abjuration of 1633}.
+  \url{https://hti.osu.edu/sites/hti.osu.edu/files/documents_in_the_case_of_galileo_0.pdf}
+\item
+  ``The Galileo Affair,'' MacTutor History of Mathematics Archive,
+  University of St Andrews.
+  \url{https://mathshistory.st-andrews.ac.uk/SH/galileo_sh.pdf}
+\item
+  M. Livio, ``Did Galileo Truly Say, `And Yet It Moves'? A Modern
+  Detective Story,'' \emph{Scientific American} (2020); G. Baretti,
+  \emph{The Italian Library} (London, 1757), p.~52.
+  \url{https://www.scientificamerican.com/blog/observations/did-galileo-truly-say-and-yet-it-moves-a-modern-detective-story/}
+\item
+  G. Galilei, \emph{Dialogues Concerning Two New Sciences} (1638),
+  trans. H. Crew and A. de Salvio (Macmillan, 1914), Third Day, p.~161.
+  \url{https://brianhill.github.io/newton/resources/DialoguesConcerningTwoNewSciences-Excerpt02.pdf}
+\item
+  A. Einstein, ``On the Method of Theoretical Physics,'' Herbert Spencer
+  Lecture, Oxford, June 10, 1933; \emph{Philosophy of Science} 1 (1934)
+  163--169.
+  \url{https://bibbase.org/network/publication/einstein-onthemethodoftheoreticalphysics-1934};
+  reprinted text, pp.~271--274:
+  \url{https://sites.pitt.edu/~jdnorton/teaching/Einstein_graduate/2590_Einstein_2015/pdfs/Einstein_Method_Physics.pdf}
+\item
+  E. McGucken, \emph{The McGucken Principle dx\(_{4}\)/dt = ic as the
+  Completion of Kaluza--Klein: How dx\(_{4}\)/dt = ic Reveals
+  Kaluza--Klein's Fifth Dimension as the Emergent Parameter t of the
+  Fourth Dimension's Expansion, Unifying Gravity, Relativity, Quantum
+  Mechanics,Thermodynamics, and the Arrow of Time, Deriving the
+  Electromagnetic U(1), Maxwell's Equations, Charge Quantisation, Exact
+  Photon Masslessness, and the Monopole Prohibition on the Phase Circle
+  of x\(_{4}\)'s Oscillation, Deriving the Cylinder Condition as an
+  Identity and the Kaluza--Klein Radius as the One-Tick McGucken Sphere
+  Dressed by the Fine-Structure Constant, and Resolving the Radion, the
+  Planck-Mass Tower, the Mass--Charge Catastrophe, the Chirality No-Go,
+  and the Vacuum Instabilities of the Static Fifth Dimension} (October
+  13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/10/13/the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-as-the-completion-of-kaluza-klein-how-dx\%e2\%82\%84-dt-ic-reveals-kaluza-kleins-fifth-dimension-as-the-emergent-parameter-t-of-the/}
+  Version cited for theorem numbers (manuscript file; §IX, The Block
+  Universe and the Reality of Time's Flow):
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/The_McGucken_Principle_dx4_dt_ic_as_the_Completion_of_Kaluza-Klein_How_dx4_dt_ic_Reveals_the_Fifth_Dimension_as_the_Emergent_Parameter_t_paste-ready\%20\%281\%29.md}
+\item
+  A. Einstein, \emph{Relativity: The Special and General Theory}, trans.
+  R. W. Lawson (Methuen, 1920), §XVII, ``Minkowski's Four-Dimensional
+  Space.''
+  \url{https://www.marxists.org/reference/archive/einstein/works/1910s/relative/ch17.htm}
+\item
+  E. McGucken, \emph{General Relativity Derived from the McGucken
+  Principle dx\(_4\)/dt=ic: Deriving General Relativity as Two
+  Independent Theorem Chains Descending from dx\(_4\)/dt=ic Along Both
+  the Geometric and Algebraic Channels of dx\(_4\)/dt=ic's Duality in
+  the Spirit of Newton's Principia and Euclid's Elements} (July 5,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/07/05/general-relativity-derived-from-the-mcgucken-principle-dx4-dtic-deriving-general-relativity-as-two-independent-theorem-chains-descending-from-dx4-dtic-along-both-the-geometric-and-algebraic-channel/}
+  Version cited for theorem numbers (December 20, 2026; Corollary 9.2
+  and Theorems GR T2, T11, T12, T16, T17 and T18):
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/2026-12-20_General_Relativity_Derived_from_the_McGucken_Principle_dx4dt-ic_the_Geometric_and_Algebraic_Channels_of_McGucken_Duality\%20\%281\%29.md}
+\item
+  I. Newton, \emph{The Mathematical Principles of Natural Philosophy},
+  Book III, Rule I.
+  \url{https://sites.pitt.edu/~jdnorton/teaching/2682_confirmation/2010/Principia_fragments/Principia_Bk3_to_Prop_15.pdf}
+\item
+  E. McGucken, \emph{A Derivation of Newton's Law of Universal
+  Gravitation from the McGucken Principle of the Fourth Expanding
+  Dimension dx\(_4\)/dt=ic} (April 11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/a-derivation-of-newtons-law-of-universal-gravitation-from-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dtic/}
+\item
+  E. McGucken, \emph{The McGucken Principle (dx\(_{4}\)/dt = ic) as the
+  Physical Foundation of General Relativity: An Enhanced Treatment with
+  Explicit Derivations, the ADM Formalism, Gravitational Waves, Black
+  Holes, and the Semiclassical Limit} (April 11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-as-the-physical-foundation-of-general-relativity-spatial-curvature-the-invariant-fourth-dimension-gravitational-redshift-gravitational-time-dilation-a/}
+\item
+  E. McGucken, \emph{GENERAL RELATIVITY DERIVED FROM THE MCGUCKEN
+  PRINCIPLE: A Unique, Simple, and Complete Derivation of General
+  Relativity as a Chain of Theorems of the McGucken Principle of a
+  Fourth Expanding Dimension dx\(_{4}\)/dt = ic: A Formal Derivation
+  from First Geometric Principle dx\(_{4}\)/dt = ic to the Einstein
+  Field Equations and Their Canonical Solutions, with the Postulates of
+  General Relativity Reduced to Theorems and the Equivalence Principle,
+  Geodesic Hypothesis, Christoffel Connection, Stress-Energy
+  Conservation, and No-Graviton Conclusion All Generated as Parallel
+  Sibling Consequences of a Single Geometric Principle} (April 26,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/26/general-relativity-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-general-relativity-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension/}
+\item
+  E. McGucken, \emph{Inertia from the McGucken Principle dx\(_{4}\)/dt =
+  ic: A Chain-of-Theorems Derivation of Inertial Mass, Newton's Laws,
+  the Equivalence Principle, and the Geodesic Principle from the
+  Physical Fact that the Fourth Dimension is Expanding at the Velocity
+  of Light in a Spherically Symmetric Manner from Every Spacetime Event,
+  with the Penrose No-Go Argument Dissolved by the No-Graviton Theorem
+  and Over-Determination of Both QM and GR from a Single Principle} (May
+  8, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/08/inertia-from-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-a-chain-of-theorems-derivation-of-inertial-mass-newtons-laws-the-equivalence-principle-and-the-geodesic-principle-from-the-physical-fact-t/}
+\item
+  M. Faraday, ``On the magnetization of light and the illumination of
+  magnetic lines of force,'' \emph{Experimental Researches in
+  Electricity}, Nineteenth Series, ¶2146 (read November 20, 1845).
+  \url{https://archive.org/download/b21498453/b21498453.pdf}
+\item
+  E. McGucken, \emph{The dx\(_{4}\)/dt = ic Derivation of the Standard
+  Model Gauge Group and Higgs Sector G\_SM = U(1)\_Y \(\times\) SU(2)\_L
+  \(\times\) SU(3)\_c (with the Higgs as Field-Theoretic Pointer to +ic)
+  as Theorems of The McGucken Principle dx\(_{4}\)/dt = ic} (May 16,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/16/the-dx\%e2\%82\%84-dt-ic-derivation-of-the-standard-model-gauge-group-and-higgs-sector-g_sm-u1_y-x-su2_l-x-su3_c-with-the-higgs-as-field-theoretic-pointer-to-ic-as-theorems-of-the/}
+  Version cited for theorem numbers (December 24, 2026; Maxwell,
+  No-Monopole and No-Proton-Decay theorems):
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/2026-12-24_McGucken_Standard_Model_Gauge_Group_and_Higgs_Sector_from_dx4dt_ic.tex}
+\item
+  E. McGucken, \emph{The McGucken Sphere Throughout Physics: Every
+  Sphere of Huygens, Young, Newton, Coulomb, Gauss, Einstein, Minkowski,
+  Bloch, Penrose and Bekenstein as the Expanding Fourth Dimension
+  dx\(_{4}\)/dt = ic, with the Inverse-Square Law and Gauss's Law as
+  Theorems of the McGucken Sphere} (November 13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/11/13/the-mcgucken-sphere-throughout-physics-every-sphere-of-huygens-young-newton-coulomb-gauss-einstein-minkowski-bloch-penrose-and-bekenstein-as-the-expanding-fourth-dimension-dx\%e2\%82\%84-dt-ic/}
+\item
+  E. McGucken, \emph{Algebra, Geometry and Arithmetic as Dynamical
+  Shadows of the McGucken Sphere dx\(_{4}\)/dt = ic: From the Physics of
+  Light to the Reciprocal Generation of Mathematics: The Quest for the
+  Simplest Physical Principle Capable of Generating the Greatest
+  Diversity of Mathematical and Physical Phenomena: From Huygens' and
+  Faraday's Candles to the Reciprocal Generation of Algebra and
+  Geometry, Quantum Mechanics, General Relativity, Thermodynamics and
+  Arithmetic} (December 28, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/12/28/algebra-geometry-and-arithmetic-as-dynamical-shadows-of-the-mcgucken-sphere-dx\%e2\%82\%84-dt-ic-from-the-physics-of-light-to-the-reciprocal-generation-of-mathematics-the-quest-for-the-simplest-phys/}
+\item
+  J. C. Maxwell, ``A Dynamical Theory of the Electromagnetic Field,''
+  \emph{Philosophical Transactions} 155 (1865); see M. Longair,
+  \emph{Phil. Trans. R. Soc. A} 373 (2015) 20140473.
+  \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4360095}
+\item
+  E. McGucken, \emph{The McGucken Principle and the Derivation of
+  Maxwell's Equations: A Detailed Geometric Reconstruction} (April 14,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/14/the-mcgucken-principle-and-the-derivation-of-maxwells-equations-a-detailed-geometric-reconstruction/}
+\item
+  E. McGucken, \emph{Gauge Symmetry, Maxwell's Equations, and the
+  Einstein--Hilbert Action as Theorems of a Single Geometric
+  Postulate--Deriving the Standard Model Lagrangians and General
+  Relativity from the Expanding Fourth Dimension dx\(_{4}\)/dt = ic}
+  (April 14, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/14/gauge-symmetry-maxwells-equations-and-the-einstein-hilbert-action-as-theorems-of-a-single-geometric-postulate-deriving-the-standard-model-lagrangians-and-general-relativity-from-th/}
+\item
+  E. McGucken, \emph{Quantum Electrodynamics from the McGucken Principle
+  of a Fourth Expanding Dimension dx\(_{4}\)/dt = ic: Local
+  x\(_{4}\)-Phase Invariance, the U(1) Gauge Structure, Maxwell's
+  Equations, and the QED Lagrangian} (April 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/19/quantum-electrodynamics-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-local-x\%e2\%82\%84-phase-invariance-the-u1-gauge-structure-maxwells-equations-and-the-qed/}
+\item
+  M. Planck, letter to R. W. Wood, October 7, 1931, cited in T. S. Kuhn,
+  \emph{Black-Body Theory and the Quantum Discontinuity}.
+  \url{https://en.wikiquote.org/wiki/Max_Planck}
+\item
+  E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding
+  Dimension dx\(_4\)/dt=ic Sets the Constants c (the Velocity of Light)
+  and h (Planck's Constant)} (April 11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx4-dtic-sets-the-constants-c-the-velocity-of-light-and-h-plancks-constant/}
+\item
+  D. Hilbert, ``Mathematical Problems'' (1900), Problem 6; text at
+  \url{https://cs.nyu.edu/pipermail/fom/2004-January/007819.html}
+\item
+  E. McGucken, \emph{Hilbert's Sixth Problem Solved Via The McGucken
+  Axiom dx\(_{4}\)/dt = ic: On the Axiomatic Foundations of Physics and
+  the McGucken Principle dx\(_{4}\)/dt = ic as the Source-Law of
+  Spacetime, Hilbert Space, and the Operator Hierarchy: Deriving
+  Mathematical Physics---General Relativity, Quantum Mechanics,
+  Thermodynamics, Spacetime, Symmetry, and Action---as Chains of
+  Theorems Descending from an Axiom} (May 7, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/07/hilberts-sixth-problem-solved-via-the-mcgucken-axiom-dx\%e2\%82\%84-dt-ic-on-the-axiomatic-foundations-of-physics-and-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-as-the-sourc/}
+  Version cited for theorem numbers (v27, November 26, 2026; Theorems
+  5.4 and 5.11):
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/2026-11-26_Hilberts_Sixth_Problem_Solved_Via_The_McGucken_Axiom_dx4dt_ic_On_the_Axiomatic_Foundations_of_Physics_and_McGucken_Principle_as_Source-Law_v27.md}
+\item
+  E. McGucken, \emph{Hilbert's Sixth Problem Solved via The McGucken
+  Axiom dx\(_{4}\)/dt = ic and its Generation of the McGucken Space
+  \(\mathcal{M}\)\_G and Operator D\_M: A New Categorical Foundation for
+  the Axiomatic Derivation of Mathematical Physics which Completes the
+  Erlangen Programme: Deriving General Relativity, Quantum Mechanics,
+  Thermodynamics, Spacetime, Symmetry, and Action as Chains of Theorems
+  Descending from the Axiom dx\(_{4}\)/dt = ic} (May 7, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/07/hilberts-sixth-problem-solved-via-the-mcgucken-axiom-dx\%e2\%82\%84-dt-ic-and-its-generation-of-the-mcgucken-space-\%e2\%84\%b3_g-and-operator-d_m-a-new-categorical-foundation-for-the-axiomatic-derivat-2/}
+\item
+  E. McGucken, \emph{The McGucken Principle
+  \(d\)\(x\)\(_{4}\)/\(d\)\(t\) = \(i\)\(c\) Experimentally Verified to
+  a Bayesian Likelihood Ratio \(\gtrsim\) 10\(^{141}\): Deriving General
+  Relativity and Quantum Mechanics as Independent Theorem Chains
+  Descending from \(d\)\(x\)\(_{4}\)/\(d\)\(t\) = \(i\)\(c\) in the
+  Spirit of Newton's \(P\)\(r\)\(i\)\(n\)\(c\)\(i\)\(p\)\(i\)\(a\) and
+  Euclid's \(E\)\(l\)\(e\)\(m\)\(e\)\(n\)\(t\)\(s\):
+  \(d\)\(x\)\(_{4}\)/\(d\)\(t\) = \(i\)\(c\) as the Axiom Solving
+  Hilbert's Sixth Problem} (May 13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/13/the-mcgucken-principle-\%f0\%9d\%91\%91\%f0\%9d\%91\%a5\%e2\%82\%84-\%f0\%9d\%91\%91\%f0\%9d\%91\%a1-\%f0\%9d\%91\%96\%f0\%9d\%91\%90-experimentally-verified-to-a-bayesian-likelihood-ratio-\%e2\%89\%b3-10\%c2\%b9\%e2\%81\%b4\%c2\%b9-d/}
+\item
+  A. Einstein, \emph{Annalen der Physik} 17 (1905) 132; see ``Einstein's
+  impact on the physics of the twentieth century,''
+  arXiv:physics/0507107. \url{https://arxiv.org/pdf/physics/0507107}
+\item
+  G. Holton, ``Millikan's Measurement of Planck's Constant,''
+  \emph{Physics} 18, 12.
+  \url{https://physics.aps.org/articles/pdf/10.1103/Physics.18.12}
+\item
+  The Nobel Prize in Physics 1921.
+  \url{https://www.nobelprize.org/prizes/physics/1921/summary/}
+\item
+  P. Acuña, ``On the Empirical Equivalence between Special Relativity
+  and Lorentz's Ether Theory.''
+  \url{https://typeset.io/pdf/on-the-empirical-equivalence-between-special-relativity-and-2gcwyegt7l.pdf}
+\item
+  G. Weinstein, ``Einstein and the problem of confirmation by previously
+  known evidence,'' arXiv:2201.00807.
+  \url{https://arxiv.org/pdf/2201.00807}
+\item
+  E. McGucken, \emph{The McGucken Derivation of Relativity: Simply put:
+  dx\(_4\)/dt=ic: Ergo Relativity} (October 16, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/10/16/the-mcgucken-derivation-of-relativity-simply-put-dx4-dtic-ergo-relativity/}
+\item
+  ``Quantum theory and functional analysis,'' arXiv:1911.06630, on von
+  Neumann's axiomatization. \url{https://arxiv.org/pdf/1911.06630}
+\item
+  E. McGucken, \emph{Minkowski Space and Hilbert Space Derived and
+  Unified via the McGucken Principle dx\(_{4}\)/dt = ic: How the Born
+  Rule, Schrödinger Equation, Hilbert Space, Lorentzian Spacetime
+  Metric, Einstein Field Equations, and the Six Wightman Axioms of
+  Relativistic Quantum Field Theory (W1 Hilbert Space, W2 Poincaré
+  Covariance, W3 Microcausality, W4 Field Operator Distributions, W5
+  Unique Poincaré-Invariant Vacuum, W6 Spectrum Condition) Descend as
+  Theorem Chains from dx\(_{4}\)/dt = ic, with dx\(_{4}\)/dt = ic
+  Recoverable from Each Derived Structure, and the Two Einstein
+  Postulates of Special Relativity, the Equivalence Principle, and the
+  Five Dirac--von Neumann Axioms as Derived Theorems and Corollaries}
+  (July 5, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/07/05/minkowski-space-and-hilbert-space-derived-and-unified-via-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-how-the-born-rule-schrodinger-equation-hilbert-space-lorentzian-spacetime-metric-einstein-fiel/}
+  Version cited for theorem numbers (v259, December 22, 2026; Theorems
+  6.1, 6.1.5 and 10.6):
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/2026-12-22_Minkowski_Space_and_Hilbert_Space_Derived_and_Unified_via_the_McGucken_Principle_dx4dt_eq_ic_How_the_Born_Rule_Schrodinger_Equation_Hilbert_Space_v259.md}
+\item
+  E. McGucken, \emph{Novel, Unifying Geometric Derivations of the Born
+  Rule P=\textbar{}\(\psi\)\textbar{}\(^{2}\), the Canonical Commutation
+  Relation {[}\(\hat q\),\(\hat p\){]}=i\(\hbar\), the Hilbert Space
+  \(\mathcal{H}\), and the Uncertainty Principle \(\sigma\)\(_{x}\)
+  \(\sigma\)\(_{p}\) \(\ge\) \(\hbar\)/2 from the McGucken Principle of
+  the Fourth Expanding Dimension dx\(_{4}\)/dt = ic} (May 7, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/07/novel-unifying-geometric-derivations-of-the-born-rule-p\%cf\%88\%c2\%b2-the-canonical-commutation-relation-q\%cc\%82p\%cc\%82i\%e2\%84\%8f-the-hilbert-space-\%f0\%9d\%93\%97-and-the-uncertainty-principle-2/}
+\item
+  E. McGucken, \emph{The Hilbert Space of Quantum Mechanics as a Theorem
+  of the McGucken Principle dx\(_{4}\)/dt = ic} (May 8, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/08/the-hilbert-space-of-quantum-mechanics-as-a-theorem-of-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic/}
+\item
+  E. McGucken, \emph{Deriving the Hilbert Space and Born Rule from a
+  Foundational Geometric, Physical Principle dx\(_{4}\)/dt = ic:
+  Cogeneration of the Hilbert Space, the Born Rule, the Canonical
+  Commutation Relation, the Uncertainty Principle, and the Schrödinger
+  Equation from the McGucken Principle of the Fourth Expanding Dimension
+  dx\(_{4}\)/dt = ic. And The Five Dirac--von Neumann Axioms as
+  Corollaries of dx\(_{4}\)/dt = ic} (May 30, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/30/deriving-the-hilbert-space-and-born-rule-from-a-foundational-geometric-physical-principle-dx\%e2\%82\%84-dt-ic-cogeneration-of-the-hilbert-space-the-born-rule-the-canonical-commutation-relation-th/}
+\item
+  R. P. Feynman, ``Space-Time Approach to Non-Relativistic Quantum
+  Mechanics,'' \emph{Reviews of Modern Physics} 20 (1948) 367--387.
+  \url{https://doi.org/10.1103/revmodphys.20.367}
+\item
+  E. McGucken, \emph{Feynman Diagrams as Theorems of the McGucken
+  Principle: Propagators, Vertices, Loops, Wick Contractions, and the
+  Dyson Expansion as Iterated Huygens-with-Interaction on the Expanding
+  Fourth Dimension} (April 23, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/23/feynman-diagrams-as-theorems-of-the-mcgucken-principle-propagators-vertices-loops-wick-contractions-and-the-dyson-expansion-as-iterated-huygens-with-interaction-on-the-expanding-fourth-dimension/}
+\item
+  E. McGucken, \emph{The Derivation of Entropy's Increase and Time's
+  Arrow from the McGucken Principle of a Fourth Expanding Dimension
+  dx\(_4\)/dt=ic. A deeper connection between Brownian Motion's Random
+  Walk, Feynman's Many Paths, Increasing Entropy, and Huygens'
+  Principle} (August 25, 2025).
+  \url{https://elliotmcguckenphysics.com/2025/08/25/the-derivation-of-entropys-increase-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx4-dtic-a-deeper-connection-between-brownian-motions-random-walk-feynmans/}
+\item
+  E. McGucken, \emph{A Derivation of Feynman's Path Integral from the
+  McGucken Principle of the Fourth Expanding Dimension dx\(_4\)/dt = ic}
+  (April 15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/a-derivation-of-feynmans-path-integral-from-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dt-ic/}
+\item
+  E. McGucken, \emph{A Derivation of Feynman's Path Integral from the
+  McGucken Principle of the Fourth Expanding Dimension dx\(_{4}\)/dt =
+  ic : How Huygens' Principle, Feynman's Many Paths, Brownian Motion,
+  and Entropy's Increase All Emerge from a Single Geometric Postulate}
+  (October 14, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/10/14/a-derivation-of-feynmans-path-integral-from-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-how-huygens-principle-feynmans-many-paths-brownian-motion-and-entrop/}
+\item
+  E. McGucken, \emph{The McGucken Nonlocality Principle: All quantum
+  nonlocality begins in locality as found in dx\(_4\)/dt=ic} (September
+  14, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/09/14/the-mcgucken-nonlocality-principle-all-quantum-nonlocality-begins-in-locality-as-found-in-dx4-dtic/}
+\item
+  E. McGucken, \emph{How the McGucken Principle dx\(_{4}\)/dt = ic
+  Successfully Predicts Outcomes in Five Quantum Mechanics / General
+  Relativity / Thermodynamics Experiments while Deriving QM, GR, and
+  Thermo as Theorems of dx\(_{4}\)/dt = ic: Empirical Verifications of
+  McGucken's Predictions for Quantum Clocks in Superposition,
+  Gravitational Time Dilation, Superposed Thermodynamic Arrows, the
+  Quantum Equivalence Principle, and Gravitationally Induced
+  Entanglement Experiments} (May 16, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/16/how-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-successfully-predicts-outcomes-in-five-quantum-mechanics-general-relativity-thermodynamics-experiments-while-deriving-qm-gr-and-thermo-as-theorems/}
+  Version cited for theorem numbers (v40; §7.4):
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/McGucken_Principle_dx4dt_ic_Predicts_Five_QM_GR_Thermo_Experiments_Deriving_QM_GR_Thermo_from_dx4dt_ic_v40.md}
+\item
+  E. McGucken, \emph{A Compton Coupling Between Matter and the Expanding
+  Fourth Dimension: A Proposed Matter Interaction for the McGucken
+  Principle, with Consequences for Diffusion and Entropy} (April 18,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/18/a-compton-coupling-between-matter-and-the-expanding-fourth-dimension-a-proposed-matter-interaction-for-the-mcgucken-principle-with-consequences-for-diffusion-and-entropy/}
+\item
+  E. McGucken, \emph{The Compton--de Broglie Coupling as a Forced
+  Consequence of \(dx_4/dt = ic\)} (v37, December 22, 2026), §14.14.
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/12-22-2026_The_Compton-de_Broglie_Coupling_as_a_Forced_Consequence_of_dx4dt_ic_Historical_Pedigree_Phase-Harmony_Zitterbewegung_Four-Fold_Ontology_v37.md}
+\item
+  E. McGucken, \emph{The McGucken Cosmology dx\(_{4}\)/dt = ic Outranks
+  Every Major Cosmological Model in the Combined Empirical Record (and
+  McGucken accomplishes this with Zero Free Dark-Sector Parameters):
+  First-Place Finish in All Available Rankings Across Twelve Independent
+  Observational Tests for Dark-Sector and Modified-Gravity Frameworks
+  --- The Empirical Signature of the McGucken Symmetry, Lagrangian, and
+  Principle dx\(_{4}\)/dt = ic} (May 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-cosmology-dx\%e2\%82\%84-dt-ic-outranks-every-major-cosmological-model-in-the-combined-empirical-record-and-mcgucken-accomplishes-this-with-zero-free-dark-sector-parameters-first-place-3/}
+  Version cited for theorem numbers (v91, December 24, 2026; §XIV.4e,
+  Prediction P9):
+  \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/2026-12-24_McGucken_Cosmology_dx4_dt_ic_Fourth_Dimension_Expanding_at_Velocity_of_Light_First_Place_Twelve_Tests_Zero_Free_Dark_Sector_Params_v91.tex}
+\end{enumerate}
+
+\hypertarget{complete-bibliography-of-the-mcgucken-papers-20242026-articles-in-addition-to-those-cited-above}{%
+\subsubsection{Complete Bibliography of the McGucken Papers, 2024--2026:
+Articles in Addition to Those Cited
+Above}\label{complete-bibliography-of-the-mcgucken-papers-20242026-articles-in-addition-to-those-cited-above}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{88}
+\tightlist
+\item
+  E. McGucken, \emph{Einstein Light Cone Spacetime Sculptures
+  Photography and The Proof of Light, Time, Dimension Theory's Principle
+  dx\(_4\)/dt=ic : The McGucken Principle and Equation} (September 14,
+  2024).
+  \url{https://elliotmcguckenphysics.com/2024/09/14/einstein-light-cone-spacetime-sculptures-photography-and-the-proof-of-light-time-dimension-theorys-principle-dx4-dtic-the-mcgucken-principle-and-equation/}
+\item
+  E. McGucken, \emph{FINDING QUANTUM MECHANICS IN THE LIGHT CONE: THE
+  MCGUCKEN LIGHT CONE} (September 14, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/09/14/finding-quantum-mechanics-in-the-light-cone-the-mcgucken-light-cone/}
+\item
+  E. McGucken, \emph{Any Entangled Particles Must Exist in a McGucken
+  Sphere} (September 14, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/09/14/any-entangled-particles-must-exist-in-a-mcgucken-sphere/}
+\item
+  E. McGucken, \emph{The Triumph of LTD Theory and Physics over String
+  Theory, the Multiverse, Inflation, Supersymmetry, M-Theory, LQG, and
+  Failed Pseudoscience: How dx\(_4\)/dt=ic} (October 16, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/10/16/the-triumph-of-ltd-theory-and-physics-over-string-theory-the-multiverse-inflation-supersymmetry-m-theory-lqg-and-failed-pseudoscience-how-dx4-dtic/}
+\item
+  E. McGucken, \emph{THE MCGUCKEN PRINCIPLE: THE FOURTH DIMENSION IS
+  EXPANDING AT THE VELOCITY OF LIGHT C: dx\(_4\)/dt=ic \& THE MCGUCKEN
+  PROOF OF THE FOURTH DIMENSION'S EXPANSION AT THE RATE OF C:
+  dx\(_4\)/dt=ic} (October 25, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/10/25/the-mcgucken-principle-the-fourth-dimension-is-expanding-at-the-velocity-of-light-c-dx4-dtic-the-mcgucken-proof-of-the-fourth-dimensions-expansion-at-the-rate-of-c-dx4-dtic/}
+\item
+  E. McGucken, \emph{Dante Envisioned the McGucken Principle of the
+  Fourth Expanding Dimension dx\(_4\)/dt=ic: The Fourth Dimension is
+  Expanding at the Velocity of Light c} (October 26, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/10/26/dante-envisioned-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dtic-the-fourth-dimension-is-expanding-at-the-velocity-of-light-c/}
+\item
+  E. McGucken, \emph{The McGucken Sphere represents the expansion of the
+  fourth dimension x\(_4\) at the rate of c, as given by Einstein's/
+  Minkowski's/ Poincare's x\(_4\)=ict or McGucken's dx\(_4\)/dt=ic}
+  (November 9, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/11/09/the-mcgucken-sphere-represents-the-expansion-of-the-fourth-dimension-x4-at-the-rate-of-c-as-given-by-einsteins-minkowskis-poincares-x4ict-or-mcguckens-dx4-dtic/}
+\item
+  E. McGucken, \emph{As All ``Quantum Eraser'' Experiments take Place
+  within a McGucken Sphere given by dx\(_4\)/dt=ic, All ``Quantum
+  Eraser'' Experiments Exhibit the Same Basic Physics Observed in the
+  Double Slit Experiment which also Takes Place in a McGucken Sphere}
+  (November 27, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/11/27/as-all-quantum-eraser-experiments-take-place-within-a-mcgucken-sphere-given-by-dx4-dtic-all-quantum-eraser-experiments-exhibit-the-same-basic-physics-observed-in/}
+\item
+  E. McGucken, \emph{The Second McGucken Principle of Nonlocality: Only
+  systems of particles with intersecting light spheres, with each light
+  sphere having originated from each respective particle, can ever be
+  entangled. Any Entangled Particles Must Exist in a McGucken Sphere.
+  The McGucken Sphere is defined as a sphere whose radius expands at the
+  velocity of light c, as given by radius x\(_4\)=ict. So it is that the
+  fourth dimension expands at the velocity of light dx\(_4\)/dt=ic}
+  (December 13, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/12/13/the-second-mcgucken-principles-of-nonlocality-only-systems-of-particles-with-intersecting-light-spheres-with-each-light-sphere-having-originated-from-each-respective-particle-can-ever-be-entangled/}
+\item
+  E. McGucken, \emph{The McGucken Equivalence: Quantum Nonlocality and
+  Relativity Both Emerge From the Expansion of the Fourth Dimension at
+  the Velocity of Light--- how Quantum Nonlocality and Entanglement are
+  found in Relativity's Time Dilation and Length Contraction} (December
+  29, 2024).
+  \url{https://elliotmcguckenphysics.com/2024/12/29/the-mcgucken-equivalence-of-quantum-nonlocality-and-relativity-how-quantum-nonlocality-and-entanglement-are-found-in-relativitys-time-dilation-and-length-contraction/}
+\item
+  E. McGucken, \emph{The Abstracts of McGucken's Five Seminal Papers on
+  Light, Time, Dimension Theory (2008--2013) and The McGucken
+  Principle--The Fourth Dimension is Expanding at the Rate of c Relative
+  to the Three Spatial Dimensions dx\(_4\)/dt=ic} (March 8, 2025).
+  \url{https://elliotmcguckenphysics.com/2025/03/08/the-abstracts-of-mcguckens-five-seminal-papers-on-light-time-dimension-theory-2008-2013-and-the-mcgucken-principle-the-fourth-dimension-is-expanding-at-the-rate-of-c-relat/}
+\item
+  E. McGucken, \emph{Light, Time, Dimension Theory --- Dr.~Elliot
+  McGucken's Five Foundational Papers 2008--2013--Exalting the
+  Principle: The Fourth Dimension is Expanding at the Rate of c Relative
+  to the Three Spatial Dimensions: dx\(_4\)/dt=ic} (March 10, 2025).
+  \url{https://elliotmcguckenphysics.com/2025/03/10/light-time-dimension-theory-dr-elliot-mcguckens-five-foundational-papers-2008-2013-exalting-the-principle-the-fourth-dimension-is-expanding-at-the-rate/}
+\item
+  E. McGucken, \emph{The McGucken Principles, Postulates, Equations, and
+  Proofs: An Examination of Light Time Dimension Theory} (June 26,
+  2025).
+  \url{https://elliotmcguckenphysics.com/2025/06/26/the-mcgucken-principles-postulates-equations-and-proofs-an-examination-of-light-time-dimension-theory/}
+\item
+  E. McGucken, \emph{The McGucken Invariance} (August 25, 2025).
+  \url{https://elliotmcguckenphysics.com/2025/08/25/the-mcgucken-invariance/}
+\item
+  E. McGucken, \emph{The McGucken Invariance: Revisiting Einstein's
+  Relativity of Simultaneity: Download Papers PDFs} (November 27, 2025).
+  \url{https://elliotmcguckenphysics.com/2025/11/27/the-mcgucken-invariance-revisiting-einsteins-relativity-of-simultaneity-download-papers-pdfs/}
+\item
+  E. McGucken, \emph{Two Theories, One Standard: String Theory and the
+  McGucken Principle ``The Fourth Dimension is Expanding at the Rate of
+  c dx\(_{4}\)/dt=ic'' Evaluated Against the Classical Criteria of
+  Physical Science} (April 9, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/09/two-theories-one-standard-string-theory-and-the-mcgucken-principle-the-fourth-dimension-is-expanding-at-the-rate-of-c-dx\%e2\%82\%84-dtic-evaluated-against-the-classical-criteria-of/}
+\item
+  E. McGucken, \emph{The Singular Missing Physical
+  Mechanism--dx\(_{4}\)/dt = ic: How the Principle of the Expanding
+  Fourth Dimension Gives Rise to the Constancy and Invariance of the
+  Velocity of Light c; the Second Law of Thermodynamics; Time, Its Flow,
+  Its Arrows and Asymmetries; Quantum Nonlocality, Entanglement, and the
+  McGucken Equivalence; the Principle of Least Action; Huygens'
+  Principle; the Schrödinger Equation; the McGucken Sphere and the Law
+  of Nonlocality; Vacuum Energy, Dark Energy, and Dark Matter; and the
+  Deeper Physical Reality from Which All of Special Relativity Naturally
+  Arises} (April 10, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/10/the-missing-physical-mechanism-how-the-principle-of-the-expanding-fourth-dimension-dx\%e2\%82\%84-dt-ic-gives-rise-to-the-constancy-and-invariance-of-the-velocity-of-light-c-the-s/}
+\item
+  E. McGucken, \emph{The Fourth Dimension Is Expanding at the Speed of
+  Light--How the McGucken Principle and Equation --- dx\(_{4}\)/dt = ic
+  --- Exalts Special Relativity, the Principle of Least Action, Huygens'
+  Principle, and the Schrödinger Equation} (April 10, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/10/the-fourth-dimension-is-expanding-at-the-speed-of-light-how-the-mcgucken-principle-and-equation-dx\%e2\%82\%84-dt-ic-exalts-special-relativity-the-principle-of-least-action-huyge/}
+\item
+  E. McGucken, \emph{The McGucken Principle as the Completion of
+  Kaluza--Klein: How dx\(_4\)/dt = ic Reveals the Dynamic Character of
+  the Fifth Dimension and Unifies Gravity, Relativity, Quantum
+  Mechanics, Thermodynamics, and the Arrow of Time} (April 11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/the-mcgucken-principle-as-the-completion-of-kaluza-klein-how-dx4-dt-ic-reveals-the-dynamic-character-of-the-fifth-dimension-and-unifies-gravity-relativity-quantum-mech/}
+\item
+  E. McGucken, \emph{The McGucken Principle (dx\(_{4}\)/dt = ic) as the
+  Physical Mechanism Underlying Verlinde's Entropic Gravity: A Unified
+  Derivation of Gravity, Entropy, and the Holographic Principle from a
+  Single Geometric Postulate} (April 11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-as-the-physical-mechanism-underlying-verlindes-entropic-gravity-a-unified-derivation-of-gravity-entropy-and-the-holographic-principle-from-a-single-ge/}
+\item
+  E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding
+  Dimension (dx\(_{4}\)/dt = ic) Finally Resolves the Twins Paradox}
+  (April 11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-finally-resolves-the-twins-paradox/}
+\item
+  E. McGucken, \emph{A Derivation of the Uncertainty Principle
+  \(\Delta\)x\(\Delta\)p \(\ge\) \(\hbar\)/2 from the McGucken Principle
+  of a Fourth Expanding Dimension dx\(_{4}\)/dt = ic --The Expanding
+  Fourth Dimension, the Imaginary Unit, and the Uncertainty Principle}
+  (April 11, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/11/a-derivation-of-the-uncertainty-principle-\%ce\%b4x\%ce\%b4p-\%e2\%89\%a5-\%e2\%84\%8f-2-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-the-expanding-fourth-dimension-th/}
+\item
+  E. McGucken, \emph{The McGucken Principle (dx\(_{4}\)/dt = ic) an
+  Alternative to Loop Quantum Gravity: A Comprehensive Comparison
+  Demonstrating Greater Explanatory Power, Greater Economy, and Greater
+  Unification from a Single Geometric Postulate} (April 12, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/12/the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-as-a-superior-alternative-to-loop-quantum-gravity-a-comprehensive-comparison-demonstrating-greater-explanatory-power-greater-economy-and-greater-unifica/}
+\item
+  E. McGucken, \emph{The McGucken Principle of a Fourth Expanding
+  Dimension (dx\(_{4}\)/dt = ic) as the Foundational Physical Mechanism
+  Underlying String-Like Behavior: How Points Become Vibrating
+  Wavefronts Without Extra Dimensions} (April 12, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/12/the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-as-the-foundational-physical-mechanism-underlying-string-like-behavior-how-points-become-vibrating-wavefronts-without-extr/}
+\item
+  E. McGucken, \emph{The McGucken Principle of a Fourth Expanding
+  Dimension (dx\(_{4}\)/dt = ic) as a Physical Mechanism underlying
+  Penrose's Twistor Theory} (April 12, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/12/the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-as-a-physical-mechanism-underlying-penroses-twistor-theory/}
+\item
+  E. McGucken, \emph{The McGucken Principle of a Fourth Expanding
+  Dimension (dx\(_{4}\)/dt = ic) as a Candidate Physical Mechanism for
+  Jacobson's Thermodynamic Spacetime, Verlinde's Entropic Gravity, and
+  Marolf's Nonlocality Constraint (And So Much More)} (April 12, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/12/the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-as-a-candidate-physical-mechanism-for-jacobsons-thermodynamic-spacetime-verlindes-entropic-gravity-and-marolfs-nonl/}
+\item
+  E. McGucken, \emph{The Solution to the CMB Preferred Frame Problem:The
+  McGucken Principle of a Fourth Expanding Dimension dx\(_4\)/dt=ic. One
+  Principle = All of Relativity} (April 12, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/12/the-solution-to-the-cmb-preferred-frame-problemthe-mcgucken-principle-of-a-fourth-expanding-dimension-dx4-dtic-one-principle-all-of-relativity/}
+\item
+  E. McGucken, \emph{One Principle Solves Eleven Cosmological Mysteries:
+  How the McGucken Principle of the Fourth Expanding Dimension
+  (dx\(_{4}\)/dt = ic) Resolves the Greatest Open Problems in Cosmology,
+  Including the Low-Entropy Initial Conditions Problem} (April 13,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/13/one-principle-solves-eleven-cosmological-mysteries-how-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-resolves-the-greatest-open-problems-in-cosmology-inclu/}
+\item
+  E. McGucken, \emph{The McGucken Principle of a Fourth Expanding
+  Dimension (dx\(_4\)/dt=ic) as the Physical Mechanism Underlying the
+  Three Sakharov Conditions: A Geometric Resolution of Baryogenesis and
+  the Matter--Antimatter Asymmetry} (April 13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/13/the-mcgucken-principle-of-a-fourth-expanding-dimension-dx4-dtic-as-the-physical-mechanism-underlying-the-three-sakharov-conditions-a-geometric-resolution-of-baryogenesis-and-the-matter-ant/}
+\item
+  E. McGucken, \emph{How the McGucken Principle of the Fourth Expanding
+  Dimension (dx\(_{4}\)/dt = ic) Accounts for the Standard Model's
+  Broken Symmetries, Time's Arrows and Asymmetries, and Much More}
+  (April 13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/13/how-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-accounts-for-the-standard-models-broken-symmetries-times-arrows-and-asymmetries-and-much-more/}
+\item
+  E. McGucken, \emph{The McGucken Principle of a Fourth Expanding
+  Dimension (dx\(_{4}\)/dt = ic) as a Natural Furthering of Woit's
+  Euclidean Twistor Unification} (April 13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/13/the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-as-a-natural-furthering-of-woits-euclidean-twistor-unification/}
+\item
+  E. McGucken, \emph{A Formal Derivation of the Standard Model
+  Lagrangians and General Relativity from McGucken's Principle of the
+  Fourth Expanding Dimension dx\(_{4}\)/dt = ic: Gauge Symmetry,
+  Maxwell's Equations, and the Einstein--Hilbert Action as Theorems of a
+  Single Geometric Postulate} (April 14, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/14/a-formal-derivation-of-the-standard-model-lagrangians-and-general-relativity-from-mcguckens-principle-of-the-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-gauge-symmetry-maxwell/}
+\item
+  E. McGucken, \emph{The McGucken Principle and the Deeper Spacetime
+  Reality Behind Noether's Theorem} (April 14, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/14/the-mcgucken-principle-and-the-deeper-spacetime-reality-behind-noethers-theorem/}
+\item
+  E. McGucken, \emph{A Geometric Derivation of the Born Rule P =
+  \textbar{}\(\psi\)\textbar2 from the McGucken Principle of the Fourth
+  Expanding Dimension dx\(_4\)/dt = ic} (April 15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/a-geometric-derivation-of-the-born-rule-p-\%cf\%882-from-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dt-ic/}
+\item
+  E. McGucken, \emph{The McGucken-Bell Experiment: Detecting Absolute
+  Motion Through Three-Dimensional Space via Directional Modulation of
+  Quantum Entanglement Correlations: A Proposed Experiment Based on the
+  McGucken Principle of the Fourth Expanding Dimension dx\(_4\)/dt = ic}
+  (April 15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/the-mcgucken-bell-experiment-detecting-absolute-motion-through-three-dimensional-space-via-directional-modulation-of-quantum-entanglement-correlations-a-proposed-experiment-based-on-the-mcgucken-pri/}
+\item
+  E. McGucken, \emph{The McGucken Principle of the Fourth Expanding
+  Dimension (dx\(_4\)/dt = ic) as the Resolution of the Vacuum Energy
+  Problem and the Cosmological Constant} (April 15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dt-ic-as-the-resolution-of-the-vacuum-energy-problem-and-the-cosmological-constant/}
+\item
+  E. McGucken, \emph{Dark Matter as Geometric Mis-Accounting: How the
+  McGucken Principle of the Fourth Expanding Dimension (dx\(_4\)/dt =
+  ic) Generates Flat Rotation Curves, the Tully-Fisher Relation, and
+  Enhanced Gravitational Lensing Without Dark Matter Particles} (April
+  15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/dark-matter-as-geometric-mis-accounting-how-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dt-ic-generates-flat-rotation-curves-the-tully-fisher-relation-and-enhanced-gr/}
+\item
+  E. McGucken, \emph{The McGucken Principle of the Fourth Expanding
+  Dimension (dx\(_4\)/dt = ic) as a Geometric Resolution of the Horizon
+  Problem, the Flatness Problem, and the Homogeneity of the Cosmic
+  Microwave Background --- Without Inflation} (April 15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dt-ic-as-a-geometric-resolution-of-the-horizon-problem-the-flatness-problem-and-the-homogeneity-of-the-cosmic-microwave-bac/}
+\item
+  E. McGucken, \emph{The McGucken Invariance in Einstein's
+  Lightning--Train Thought Experiment: Lorentz--Covariant Construction
+  and Measurement-Based Universal Simultaneity} (April 15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/the-mcgucken-invariance-in-einsteins-lightning-train-thought-experiment-lorentz-covariant-construction-and-measurement-based-universal-simultaneity/}
+\item
+  E. McGucken, \emph{The McGucken Invariance \& Einstein's Simultaneity:
+  How Different Trains Can Agree on ``Now.''} (April 15, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/15/the-mcgucken-invariance-einsteins-simultaneity-how-different-trains-can-agree-on-now/}
+\item
+  E. McGucken, \emph{Quantum Nonlocality and Probability from the
+  McGucken Principle of a Fourth Expanding Dimension --- How dx\(_4\)/dt
+  = ic Provides the Physical Mechanism Underlying the Copenhagen
+  Interpretation as well as Relativity, Entropy, Cosmology, and the
+  Constants of Nature} (April 16, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/16/quantum-nonlocality-and-probability-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-how-dx4-dt-ic-provides-the-physical-mechanism-underlying-the-copenhagen-interpr/}
+\item
+  E. McGucken, \emph{The McGucken Principle as the Physical Foundation
+  of the Holographic Principle and AdS/CFT: How dx\(_4\)/dt = ic
+  Naturally Leads to Boundary Encoding of Bulk Information: How
+  dx\(_4\)/dt = ic Naturally Leads to Boundary Encoding of Bulk
+  Information} (April 17, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/17/the-mcgucken-principle-as-the-physical-foundation-of-the-holographic-principle-and-ads-cft-how-dx4-dt-ic-naturally-leads-to-boundary-encoding-of-bulk-information-how-dx4-d/}
+\item
+  E. McGucken, \emph{The Born Rule as a Geometric Theorem of the
+  Expanding Fourth Dimension: A Derivation from Spacetime Geometry via
+  the McGucken Principle-- How P = \textbar{}\(\psi\)\textbar2 Follows
+  from the SO(3) Symmetry of the McGucken Sphere, and How This Differs
+  from Gleason, Deutsch-Wallace, Zurek, Hardy} (April 17, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/17/the-born-rule-as-a-geometric-theorem-of-the-expanding-fourth-dimension-a-derivation-from-spacetime-geometry-via-the-mcgucken-principle-how-p-\%cf\%882-follows-from-the-so3-symmetry/}
+\item
+  E. McGucken, \emph{The McGucken Nonlocality Principle: All Quantum
+  Nonlocality Begins in Locality, and All Double Slit, Entanglement,
+  Quantum Eraser, and Delayed Choice Experiments Exist in McGucken
+  Spheres} (April 17, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/17/the-mcgucken-nonlocality-principle-all-quantum-nonlocality-begins-in-locality-and-all-double-slit-quantum-eraser-and-delayed-choice-experiments-exist-in-mcgucken-spheres/}
+\item
+  E. McGucken, \emph{A Derivation of the Canonical Commutation Relation
+  {[}q, p{]} = i\(\hbar\) from the McGucken Principle of the Fourth
+  Expanding Dimension dx\(_4\)/dt = ic} (April 17, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/17/a-derivation-of-the-canonical-commutation-relation-q-p-i\%e2\%84\%8f-from-the-mcgucken-principle-of-the-fourth-expanding-dimension-dx4-dt-ic/}
+\item
+  E. McGucken, \emph{The McGucken Principle as the Physical Foundation
+  of Holography and AdS/CFT-- How dx\(_{4}\)/dt = ic Naturally Leads to
+  Boundary Encoding of Bulk Information, the Derivation of \(\hbar\)
+  from c, G, and the Physical Identification \(\lambda\)\(_{8}\) =
+  l\(_{p}\), and the Formal Identification of dx\(_{4}\)/dt = ic as the
+  Geometric Source of Quantum Nonlocality} (April 18, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/18/the-mcgucken-principle-as-the-physical-foundation-of-the-holographic-principle-and-ads-cft-how-dx\%e2\%82\%84-dt-ic-naturally-leads-to-boundary-encoding-of-bulk-information-including-derivat/}
+\item
+  E. McGucken, \emph{How The McGucken Principle Exalts Relativity,
+  Photon Entropy on the McGucken Sphere, and a Testable Mechanism for
+  Thermodynamic Entropy} (April 18, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/18/how-the-mcgucken-principle-exalts-relativity-photon-entropy-on-the-mcgucken-sphere-and-a-testable-mechanism-for-thermodynamic-entropy/}
+\item
+  E. McGucken, \emph{The McGucken Quantum Formalism versus the
+  Transactional Interpretation: A Comprehensive Comparison, with
+  Discussion of Maudlin's Contributions, the Born Rule Derivations, and
+  How the McGucken Principle dx\(_{4}\)/dt = ic Provides a Physical
+  Mechanism Beneath the Copenhagen Formalism} (April 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/19/the-mcgucken-quantum-formalism-versus-the-transactional-interpretation-a-comprehensive-comparison-with-discussion-of-maudlins-contributions-the-born-rule-derivations-and-how-the-mcgucken-princip/}
+\item
+  E. McGucken, \emph{The Cabibbo Angle from Quark Mass Ratios in the
+  McGucken Principle Framework: A Partial Version 2 Derivation of the
+  CKM Matrix from dx\(_{4}\)/dt = ic and a Geometric Reading of the
+  Gatto-Fritzsch Relation} (April 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/19/the-cabibbo-angle-from-quark-mass-ratios-in-the-mcgucken-principle-framework-a-partial-version-2-derivation-of-the-ckm-matrix-from-dx\%e2\%82\%84-dt-ic-and-a-geometric-reading-of-the-gatto-fritzsch-re/}
+\item
+  E. McGucken, \emph{The CKM Complex Phase and the Jarlskog Invariant
+  from the McGucken Principle of a Fourth Expanding Dimension
+  dx\(_{4}\)/dt = ic: Compton-Frequency Interference, the
+  Kobayashi-Maskawa Three-Generation Requirement as a Geometric Theorem,
+  and Numerical Verification at Version 1 Scope} (April 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/19/the-ckm-complex-phase-and-the-jarlskog-invariant-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-compton-frequency-interference-the-kobayashi-maskawa-three-generation/}
+\item
+  E. McGucken, \emph{Second Quantization of the Dirac Field from the
+  McGucken Principle of a Fourth Expanding Dimension dx\(_{4}\)/dt = ic:
+  Creation and Annihilation Operators as x\(_{4}\)-Orientation
+  Operators, Fermion Statistics as a Theorem, and Pair Processes as
+  x\(_{4}\)-Orientation Flips} (April 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/19/second-quantization-of-the-dirac-field-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-creation-and-annihilation-operators-as-x\%e2\%82\%84-orientation-operators-fermion/}
+\item
+  E. McGucken, \emph{The Geometric Origin of the Dirac Equation:
+  Spin-\(\tfrac12\), the SU(2) Double Cover, and the Matter-Antimatter
+  Structure from the McGucken Principle of a Fourth Expanding Dimension
+  dx\(_{4}\)/dt = ic} (April 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/19/the-geometric-origin-of-the-dirac-equation-spin-\%c2\%bd-the-su2-double-cover-and-the-matter-antimatter-structure-from-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic/}
+\item
+  E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding
+  Dimension Derives the Results of Hawking's ``Particle Creation by
+  Black Holes'' (1975): dx\(_{4}\)/dt = ic as the Physical Mechanism
+  Underlying Hawking Radiation, the Hawking Temperature, the
+  Bekenstein--Hawking Formula S = A/4, the Refined Generalized Second
+  Law, and Black-Hole Evaporation} (April 20, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/20/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-derives-the-results-of-hawkings-particle-creation-by-black-holes-1975-dx\%e2\%82\%84-dt-ic-as-the-physical-mechanism-underlying-hawki/}
+\item
+  E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding
+  Dimension Derives the Results of Bekenstein's ``Black Holes and
+  Entropy'' (1973): dx\(_{4}\)/dt = ic as the Physical Mechanism
+  Underlying Black-Hole Entropy, the Area Law, the Bit-Per-8\(\pi\)
+  \(\ell\)\_P\(^{2}\) Coefficient, the Generalized Second Law, and
+  Entropy as Missing Information} (April 20, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/20/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-derives-the-results-of-bekensteins-black-holes-and-entropy-1973-dx\%e2\%82\%84-dt-ic-as-the-physical-mechanism-underlying-black-hole/}
+\item
+  E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding
+  Dimension Resolves the Open Problems of Witten's Twistor Programme:
+  dx\(_{4}\)/dt = ic as the Physical Mechanism Underlying Perturbative
+  Gauge Theory as a String Theory in Twistor Space, Conformal
+  Supergravity in Twistor-String Theory, Parity Invariance for Strings
+  in Twistor Space, and the 1978 Twistor Formulation of Classical
+  Yang--Mills Theory} (April 20, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/20/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-resolves-the-open-problems-of-wittens-twistor-programme-dx\%e2\%82\%84-dt-ic-as-the-physical-mechanism-underlying-perturbative-gauge-theory/}
+\item
+  E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding
+  Dimension Gives Rise to Twistor Space: dx\(_{4}\)/dt = ic as the
+  Physical Mechanism Underlying Penrose's Twistor Theory} (April 20,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/20/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-gives-rise-to-twistor-space-dx\%e2\%82\%84-dt-ic-as-the-physical-mechanism-underlying-penroses-twistor-theory/}
+\item
+  E. McGucken, \emph{The Wick Rotation as a Theorem of dx\(_{4}\)/dt =
+  ic: How the McGucken Principle of the Fourth Expanding Dimension
+  Provides the Physical Mechanism Underlying the Wick Rotation and All
+  of Its Applications Throughout Physics} (April 20, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/20/the-wick-rotation-as-a-theorem-of-dx\%e2\%82\%84-dt-ic-how-the-mcgucken-principle-of-the-fourth-expanding-dimension-provides-the-physical-mechanism-underlying-the-wick-rotation-and-all-of-its-applicat/}
+\item
+  E. McGucken, \emph{McGucken Holography for FRW and de Sitter Space
+  from a Single Master Principle: dx\(_{4}\)/dt = ic, the McGucken
+  Sphere, Cosmological Holography, an Explicit Horizon Surface Term, and
+  a Testable Departure from the Hubble-Horizon Entropy} (April 20,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/20/mcgucken-holography-for-frw-and-de-sitter-space-from-a-single-master-principle-dx\%e2\%82\%84-dt-ic-the-mcgucken-sphere-cosmological-holography-an-explicit-horizon-surface-term-and-a-testable-depa/}
+\item
+  E. McGucken, \emph{Conservation Laws as Shadows of dx\(_{4}\)/dt = ic:
+  A Formal Development of the McGucken Principle of the Fourth Expanding
+  Dimension as a Geometric Antecedent to the Symmetries Underlying
+  Noether's Theorem} (April 20, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/20/conservation-laws-as-shadows-of-dx\%e2\%82\%84-dt-ic-a-formal-development-of-the-mcgucken-principle-of-the-fourth-expanding-dimension-as-a-geometric-antecedent-to-the-symmetries-underlying-noethers/}
+\item
+  E. McGucken, \emph{The McGucken Quantum Formalism versus Bohmian
+  Mechanics: A Comprehensive Comparison, with Discussion of the Pilot
+  Wave, the Quantum Potential, the Preferred Foliation Problem, the Born
+  Rule Derivations, and How the McGucken Principle dx\(_{4}\)/dt = ic
+  Provides a Physical Mechanism Underlying the Copenhagen Formalism}
+  (April 20, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/20/the-mcgucken-quantum-formalism-versus-bohmian-mechanics-a-comprehensive-comparison-with-discussion-of-the-pilot-wave-the-quantum-potential-the-preferred-foliation-problem-the-born-rule-derivation/}
+\item
+  E. McGucken, \emph{A Derivation of the de Broglie Relation p =
+  h/\(\lambda\) from the McGucken Principle dx\(_{4}\)/dt = ic:
+  Wave-Particle Duality as a Geometric Consequence of the Expanding
+  Fourth Dimension, with a Comparative Analysis of the Heuristic,
+  Covariant-Relativistic, and Geometric-Algebra Approaches} (April 21,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/21/a-derivation-of-the-de-broglie-relation-p-h-\%ce\%bb-from-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-wave-particle-duality-as-a-geometric-consequence-of-the-expanding-fourth-dimension-with-a-compara/}
+\item
+  E. McGucken, \emph{The McGucken Principle of a Fourth Expanding
+  Dimension Exalts and Unifies The Conservation Laws: How the Symmetries
+  of Noether's Theorem, the Conservation Laws of the Poincaré, U(1),
+  SU(2), SU(3), Diffeomorphism Groups, and the Imaginary Structure of
+  Quantum Theory and Complexification of Physics arise from
+  dx\(_{4}\)/dt = ic} (April 21, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/21/the-mcgucken-principle-of-a-fourth-expanding-dimension-exalts-and-unifies-the-conservation-laws-how-the-symmetries-of-noethers-theorem-the-conservation-laws-of-the-poincare-u1-su2-su3-di/}
+\item
+  E. McGucken, \emph{A Novel Geometric Derivation of the Canonical
+  Commutation Relation {[}q, p{]} = i\(\hbar\) Based on the McGucken
+  Principle dx\(_4\)/dt=ic: A Comparative Analysis of Derivations of
+  {[}q, p{]} = i\(\hbar\) in Gleason, Hestenes, Adler, and the McGucken
+  Quantum Formalism} (April 21, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/21/a-novel-geometric-derivation-of-the-canonical-commutation-relation-q-p-i\%e2\%84\%8f-based-on-the-mcgucken-principle-a-comparative-analysis-of-derivations-of-q-p-i\%e2\%84\%8f-in-gleason-hestene/}
+\item
+  E. McGucken, \emph{Theorems of dx\(_{4}\)/dt = ic: How the McGucken
+  Principle of a Fourth Expanding Dimension Derives Leonard Susskind's
+  Six Black Hole Programmes: Holographic Principle, Complementarity,
+  Stretched Horizon, String Microstates, ER = EPR, and Complexity}
+  (April 21, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/21/six-theorems-of-dx\%e2\%82\%84-dt-ic-how-the-mcgucken-principle-of-a-fourth-expanding-dimension-derives-leonard-susskinds-black-hole-programmes-holographic-principle-complementarity-stretc/}
+\item
+  E. McGucken, \emph{String Theory Dynamics from dx\(_{4}\)/dt = ic: The
+  Results of Witten's ``String Theory Dynamics in Various Dimensions''
+  as Theorems of the McGucken Principle --- Why the Extra Spatial
+  Dimensions of String Theory Are Not Required, and How the
+  Eleven-Dimensional M-Theory Unification Follows from McGucken's Fourth
+  Expanding Dimension} (April 22, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/22/string-theory-dynamics-from-dx\%e2\%82\%84-dt-ic-the-results-of-wittens-string-theory-dynamics-in-various-dimensions-as-theorems-of-the-mcgucken-principle-why-the-extra-spatial-dimensi/}
+\item
+  E. McGucken, \emph{The Amplituhedron from dx\(_{4}\)/dt = ic: Positive
+  Geometry, Emergent Locality and Unitarity, Dual Conformal Symmetry,
+  the Yangian, and the Absence of Spacetime as Theorems of the McGucken
+  Principle of McGucken's Fourth Expanding Dimension} (April 22, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/22/the-amplituhedron-from-dx\%e2\%82\%84-dt-ic-positive-geometry-emergent-locality-and-unitarity-dual-conformal-symmetry-the-yangian-and-the-absence-of-spacetime-as-theorems-of-the-mcgucken-principle/}
+\item
+  E. McGucken, \emph{AdS/CFT from dx\(_{4}\)/dt = ic: The GKP--Witten
+  Dictionary as Theorems of the McGucken Principle --- Holography, the
+  Master Equation Z\_CFT{[}\(\varphi\)\(_{0}\){]} =
+  Z\_AdS{[}\(\varphi\)\textbar\_\(\partial\) = \(\varphi\)\(_{0}\){]},
+  the Dimension-Mass Relation, the Hawking--Page Transition, and the
+  Ryu--Takayanagi Formula as Consequences of McGucken's Fourth Expanding
+  Dimension} (April 22, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/22/ads-cft-from-dx\%e2\%82\%84-dt-ic-the-gkp-witten-dictionary-as-theorems-of-the-mcgucken-principle-holography-the-master-equation-z_cft\%cf\%86\%e2\%82\%80-z_ads\%cf\%86_\%e2\%88\%82/}
+\item
+  E. McGucken, \emph{The Deeper Foundations of Quantum Mechanics: How
+  The McGucken Principle Uniquely Generates the Hamiltonian and
+  Lagrangian Formulations of Quantum Mechanics, Wave/Particle Duality,
+  the Schrödinger and Heisenberg Pictures, and Locality and Nonlocality
+  all from dx\(_{4}\)/dt = ic} (April 23, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/23/the-deeper-foundations-of-quantum-mechanics-how-the-mcgucken-principle-uniquely-generates-the-hamiltonian-and-lagrangian-formulations-of-quantum-mechanics-wave-particle-duality-the-schrodinger-and/}
+\item
+  E. McGucken, \emph{The McGucken Principle dx\(_4\)/dt=ic as the Common
+  Foundation of the Conservation Laws and the Second Law of
+  Thermodynamics: A Remarkable and Counter-Intuitive Unification} (April
+  23, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/23/the-mcgucken-principle-as-the-common-foundation-of-the-conservation-laws-and-the-second-law-of-thermodynamics-a-remarkable-and-counter-intuitive-unification/}
+\item
+  E. McGucken, \emph{The Unique McGucken Lagrangian: All Four Sectors
+  --- Free-Particle Kinetic, Dirac Matter, Yang-Mills Gauge,
+  Einstein-Hilbert Gravitational --- Forced by the McGucken Principle
+  dx\(_{4}\)/dt = ic: A Derivation of the Least-Action Functional for
+  Physics from the Single Geometric Principle dx\(_{4}\)/dt = ic, with a
+  History of Lagrangian Methods from Maupertuis to Witten and a Formal
+  Uniqueness Proof} (April 23, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/23/the-unique-mcgucken-lagrangian-all-four-sectors-free-particle-kinetic-dirac-matter-yang-mills-gauge-einstein-hilbert-gravitational-forced-by-the-mcgucken-principle-dx\%e2\%82\%84-2/}
+\item
+  E. McGucken, \emph{Deriving Thermodynamics as a Theorem of the
+  McGucken Principle dx\(_{4}\)/dt = ic: Resolving Einstein's Unease ---
+  The Probability Measure as Haar Measure, Ergodicity as
+  Huygens-Wavefront Identity, and the Second Law as Strict dS/dt
+  \textgreater{} 0} (April 24, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/24/deriving-thermodynamics-as-a-theorem-of-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-resolving-einsteins-unease-the-probability-measure-as-haar-measure-ergodicity-as-huygens-wavefront-iden/}
+\item
+  E. McGucken, \emph{The McGucken Principle as the Unique Physical
+  Kleinian Foundation: How dx\(_{4}\)/dt = ic Uniquely Generates the
+  Seven McGucken Dualities of Physics --- (1) Hamiltonian/Lagrangian,
+  (2) Noether Conservation Laws / Second Law of Thermodynamics, (3)
+  Heisenberg/Schrödinger, (4) Wave/Particle, (5) Locality/Nonlocality,
+  (6) Rest Mass / Energy of Spatial Motion, and (7) Time/Space --- as
+  Theorems of the Kleinian Correspondence Between Algebra and Geometry,
+  and Why It Is Unique} (April 24, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/24/the-mcgucken-principle-as-the-unique-physical-kleinian-foundation-how-dx\%e2\%82\%84-dt-ic-uniquely-generates-the-seven-mcgucken-dualities-of-physics-1-hamiltonian-lagrangian-2-noether/}
+\item
+  E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding
+  Dimension Generates and Unifies the Dual A-B Channel Structure of
+  Physics: (A: Hamiltonian Operator Formulation \& B: Lagrangian Path
+  Integral) and (A: Noether Conservation Laws \& B: Second Law of
+  Thermodynamics) and (A: Heisenberg PicturHow the McGucken Principle of
+  a Fourth Expanding Dimension Generates and Unifies the Dual A-B
+  Channel Structure of Physics: (A: Hamiltonian Operator Formulation \&
+  B: Lagrangian Path Integral) and (A: Noether Conservation Laws \& B:
+  Second Law of Thermodynamics) and (A: Heisenberg Picture \& B:
+  Schrödinger Picture) and (A: Particle Aspect \& B: Wave Aspect) and
+  (A: Local Microcausality \& B: Nonlocal Bell Correlations) and (A:
+  Rest Mass \& B: Energy of Spatial Motion) and (A: Time \& B: Space)
+  via dx\(_{4}\)/dt = ic} (April 24, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/24/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-generates-and-unifies-the-dual-a-b-channel-structure-of-physics-a-hamiltonian-operator-formulation-b-lagrangian-path-integral-and/}
+\item
+  E. McGucken, \emph{The Exhaustiveness of the Seven McGucken Dualities:
+  A Three-Form Proof via Closure-by-Exhaustion, Categorical Terminality,
+  and Empirical Audit --- Establishing that the Seven Dualities of
+  Physics (Hamiltonian/Lagrangian, Conservation/Second Law,
+  Heisenberg/Schrödinger, Wave/Particle, Locality/Nonlocality,
+  Mass/Energy, Time/Space) Form a Closed and Terminal Catalog of
+  Kleinian-Pair Dualities Descending from dx\(_4\)/dt = ic} (April 25,
+  2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/25/the-exhaustiveness-of-the-seven-mcgucken-dualities-a-three-form-proof-via-closure-by-exhaustion-categorical-terminality-and-empirical-audit-establishing-that-the-seven-dualities-of-physic/}
+\item
+  E. McGucken, \emph{McGucken Quantum Formalism: The Novel Mathematical
+  Structure of Dual-Channel Quantum Theory underlying the Physical
+  McGucken Principle of a Fourth Expanding Dimension dx\(_{4}\)/dt = ic:
+  A Comprehensive Survey of Prior Art in Quantum Theory and
+  Identification of the Novel Categorical Claim --- Companion Paper to
+  McGucken Geometry} (April 25, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/25/mcgucken-quantum-formalism-the-novel-mathematical-structure-of-dual-channel-quantum-theory-underlying-the-physical-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-a-comprehens/}
+\item
+  E. McGucken, \emph{McGucken Geometry: The Novel Mathematical Structure
+  of Moving-Dimension Geometry underlying the Physical McGucken
+  Principle of a Fourth Expanding Dimension dx\(_{4}\)/dt = ic} (April
+  25, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/25/mcgucken-geometry-the-novel-mathematical-structure-of-moving-dimension-geometry-underlying-the-physical-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic/}
+\item
+  E. McGucken, \emph{A Unique, Simple, and Complete Derivation of
+  Thermodynamics as a Chain of Theorems of the McGucken Principle of a
+  Fourth Expanding Dimension dx\(_{4}\)/dt = ic : Closing Einstein's
+  Three Gaps in the Boltzmann-Gibbs Programme --- The Probability
+  Measure as Haar Measure on ISO(3), Ergodicity as Huygens-Wavefront
+  Identity, and the Second Law as the Strict Theorem dS/dt
+  \textgreater{} 0 from a Single Geometric Principle} (April 25, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/25/a-unique-simple-and-complete-derivation-of-thermodynamics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-closing-einsteins-three-gaps/}
+\item
+  E. McGucken, \emph{A Unique, Simple, and Complete Derivation of
+  Quantum Mechanics as a Chain of Theorems of the McGucken Principle of
+  a Fourth Expanding Dimension dx\(_{4}\)/dt = ic A Formal Derivation
+  from First Geometric Principle to the Schrödinger and Dirac Equations,
+  the Born Rule, and Quantum Nonlocality} (April 25, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/25/a-unique-simple-and-complete-derivation-of-quantum-mechanics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-a-formal-derivation-from-first-geome/}
+\item
+  E. McGucken, \emph{A Unique, Simple, and Complete Derivation of
+  General Relativity as a Chain of Theorems of the McGucken Principle of
+  a Fourth Expanding Dimension dx\(_{4}\)/dt = ic} (April 25, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/25/a-unique-simple-and-complete-derivation-of-general-relativity-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic/}
+\item
+  E. McGucken, \emph{The McGucken--Kleinian Programme as the Geometric
+  Foundation of Constructor Theory: A Categorical Formalization} (April
+  25, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/25/the-mcgucken-kleinian-programme-as-the-geometric-foundation-of-constructor-theory-a-categorical-formalization/}
+\item
+  E. McGucken, \emph{The McGucken Lagrangian as Unique, Simplest, and
+  Most Complete: A Multi-Field Mathematical Proof (McGucken vs.~Newton,
+  Maxwell, Einstein-Hilbert, Dirac, Yang-Mills, Standard Model, and
+  String Theory)} (April 25, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/25/the-mcgucken-lagrangian-as-unique-simplest-and-most-complete-a-multi-field-mathematical-proof/}
+\item
+  E. McGucken, \emph{The McGucken Duality \& THE MCGUCKEN PRINCIPLE AS
+  GRAND UNIFICATION: How dx\(_{4}\)/dt = ic Unifies General Relativity,
+  Quantum Mechanics, and Thermodynamics as Theorems of a Single
+  Physical, Geometric Principle} (April 26, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/26/the-mcgucken-duality-the-mcgucken-principle-as-grand-unification-how-dx\%e2\%82\%84-dt-ic-unifies-general-relativity-quantum-mechanics-and-thermodynamics-as-theorems-of-a-single-physical-geom/}
+\item
+  E. McGucken, \emph{THERMODYNAMICS DERIVED FROM THE MCGUCKEN PRINCIPLE:
+  A Unique, Simple, and Complete Derivation of Thermodynamics as a Chain
+  of Theorems of the McGucken Principle of a Fourth Expanding Dimension
+  dx\(_{4}\)/dt = ic} (April 26, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/26/thermodynamics-derived-from-the-mcgucken-principle-a-unique-simple-and-complete-derivation-of-thermodynamics-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx/}
+\item
+  E. McGucken, \emph{A Unique, Simple, and Complete Derivation of
+  General Relativity as a Chain of Theorems of the McGucken Principle of
+  a Fourth Expanding Dimension dx\(_{4}\)/dt = ic} (April 26, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/26/a-unique-simple-and-complete-derivation-of-general-relativity-as-a-chain-of-theorems-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-2/}
+\item
+  E. McGucken, \emph{The McGucken Sphere as Spacetime's Foundational
+  Atom: Deriving Arkani-Hamed's Amplituhedron and Penrose's Twistors as
+  Theorems of the McGucken Principle dx\(_4\)/dt=ic} (April 27, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/27/the-mcgucken-sphere-as-spacetimes-foundational-atom-deriving-arkani-hameds-amplituhedron-and-penroses-twistors-as-theorems-of-the-mcgucken-principle-dx4-dtic/}
+\item
+  E. McGucken, \emph{The McGucken Sphere as Spacetime's Foundational
+  Atom: A Complete Constructive Derivation of Twistor Space, the
+  Positive Grassmannian, and the Amplituhedron from dx\(_4\)/dt=ic}
+  (April 27, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/27/the-mcgucken-sphere-as-spacetimes-foundational-atom-a-complete-constructive-derivation-of-twistor-space-the-positive-grassmannian-and-the-amplituhedron-from-dx4-dtic/}
+\item
+  E. McGucken, \emph{The McGucken Symmetry
+  \(\mathbf{d}\)\(\mathbf{x}\)\(\mathbf{4}\)/\(\mathbf{d}\)\(\mathbf{t}\)=\(\mathbf{i}\)\(\mathbf{c}\)
+  --- The Father Symmetry of Physics --- Completing Klein's 1872
+  Erlangen Programme while Deriving Lorentz, Poincaré, Noether, Wigner,
+  Gauge, Quantum-Unitary, CPT, Diffeomorphism, Supersymmetry, and the
+  Standard String-Theoretic Dualities and Symmetries as Theorems of the
+  McGucken Principle} (April 28, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/28/the-mcgucken-symmetry-\%f0\%9d\%90\%9d\%f0\%9d\%90\%b1\%f0\%9d\%9f\%92-\%f0\%9d\%90\%9d\%f0\%9d\%90\%ad\%f0\%9d\%90\%a2\%f0\%9d\%90\%9c-the-father-symmetry-of-physics-completing-kleins-187/}
+\item
+  E. McGucken, \emph{The McGucken Space and McGucken Operator Generated
+  by dx\(_4\)/dt=ic: Simultaneous Space-Operator Generation and the
+  Source Structure of All Mathematical Physics --- A New Category
+  Completes the Erlangen Programme} (April 29, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-space-and-mcgucken-operator-generated-by-dx4-dtic-simultaneous-space-operator-generation-and-the-source-structure-of-all-mathematical-physics-a-new-category-completes-the/}
+\item
+  E. McGucken, \emph{The McGucken Operator DM : The Simplest, Most
+  Complete, and Most Powerful Source Operator in Physics: A Formal
+  Theory of How dx\(_4\)/dt=ic Co-Generates Space, Dynamics, Time
+  Evolution, Wick Rotation, Lorentzian Wave Propagation, Schrödinger
+  Evolution, Dirac Factorization, Gauge Covariance, Commutator
+  Structure, and More} (April 29, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-operator-dm-the-source-operator-that-co-generates-space-dynamics-and-the-operator-hierarchy/}
+\item
+  E. McGucken, \emph{The McGucken Space \(\mathcal{M}\)G: The Simplest,
+  Most Complete, and Most Powerful Source Space in Physics: A Formal
+  Theory of How dx\(_4\)/dt=ic Generates Spacetime, Metric Structure,
+  Hilbert Space, Phase Space, Spinor Space, Gauge-Bundle Space, Fock
+  Space, Operator Algebras, and More} (April 29, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/29/the-mcgucken-space-\%e2\%84\%b3g-the-source-space-that-generates-spacetime-hilbert-space-and-the-physical-arena-hierarchy/}
+\item
+  E. McGucken, \emph{The Double Completion of Klein's 1872 Erlangen
+  Programme via the McGucken Principle dx\(_4\)/dt=ic: Two Structurally
+  Independent Routes from dx\(_4\)/dt=ic to the Klein Pair
+  (ISO(1,3),SO+(1,3)) and Its Categorical Subsumption, with a
+  Unification of Group Theory and Category Theory via the Physical
+  McGucken Principle} (April 30, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/30/the-double-completion-of-kleins-1872-erlangen-programme-via-the-mcgucken-principle-dx4-dtictwo-structurally-independent-routes-from-dx4-dtic-to-the-klein-pair-iso13/}
+\item
+  E. McGucken, \emph{The Double Completion of Felix Klein's Erlangen
+  Programme via the McGucken Principle in Both Group Theory and Category
+  Theory: dx\(_4\)/dt=ic as the Source Law of Mathematical Physics, with
+  a Unification of GT \& CT} (April 30, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/04/30/the-double-completion-of-felix-kleins-erlangen-programme-via-the-mcgucken-principle-in-both-group-theory-and-category-theory-dx4-dtic-as-the-source-law-of-mathematical-physics-wi/}
+\item
+  E. McGucken, \emph{The McGucken Principle dx\(_4\)/dt=ic Necessitates
+  the Wick Rotation and i Throughout Physics: A Reduction of Thirty-Four
+  Independent Inputs of Quantum Field Theory, Quantum Mechanics, and
+  Symmetry Physics to a Single Physical Principle, with the Imaginary
+  Unit i Identified Across All of Physics --- Including Penrose's
+  Twistors, the Arkani-Hamed--Trnka Amplituhedron, Feynman Diagrams,
+  AdS/CFT, String Theory, and the Extra Dimensions of Kaluza--Klein,
+  String Theory, M-Theory, and AdS/CFT --- as the Algebraic Signature of
+  the Fourth Expanding Dimension} (May 1, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/01/the-mcgucken-principle-dx4-dtic-necessitates-the-wick-rotation-and-i-throughout-physics-a-reduction-of-thirty-four-independent-inputs-of-quantum-field-theory-quantum-mechanics-and-symmetry-physics/}
+\item
+  E. McGucken, \emph{The McGucken Cosmology dx\(_4\)/dt = ic Outranks
+  Every Major Cosmological Model in the Combined Empirical Record (and
+  McGucken accomplishes this with Zero Free Dark-Sector Parameters):
+  First-Place Finish in All Available Rankings Across Twelve Independent
+  Observational Tests for Dark-Sector and Modified-Gravity Frameworks
+  --- The Empirical Signature of the McGucken Symmetry, Lagrangian, and
+  Principle dx\(_4\)/dt = ic} (May 1, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/01/the-mcgucken-cosmology-dx4-dt-ic-outranks-every-major-cosmological-model-in-the-combined-empirical-record-and-mcgucken-accomplishes-this-with-zero-free-dark-sector-parameters-first-place-finish-i/}
+\item
+  E. McGucken, \emph{Novel Reciprocal-Generation McGucken Category McG
+  built on dx\(_{4}\)/dt = ic: Three Theorems on the Source-Pair
+  (\(\mathcal{M}\)\_G, D\_M) --- Mutual Containment, Reciprocal
+  Generation, and the Containment-Generation Equivalence, Establishing a
+  New Categorical Foundation for Mathematical Physics which Completes
+  the Erlangen Programme} (May 2, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/02/novel-reciprocal-generation-mcgucken-category-mcg-built-on-dx\%e2\%82\%84-dt-ic-three-theorems-on-the-source-pair-\%e2\%84\%b3_g-d_m-mutual-containment-reciprocal-generation-and-the-contai/}
+\item
+  E. McGucken, \emph{A Categorical No-Embedding Theorem for McGucken
+  Geometry Underlying The McGucken Principle that the Fourth Dimension
+  is Expanding at the Velocity of Light dx\(_{4}\)/dt = ic: The
+  Moving-Dimension Manifold Category \(\mathcal{M}\) Is the Terminal
+  Subcategory of Axis-Dynamics Frameworks Satisfying the Formal
+  Privileged-Element Predicates} (May 3, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/03/a-categorical-no-embedding-theorem-for-mcgucken-geometry-underlying-the-mcgucken-principle-that-the-fourth-dimension-is-expanding-at-the-velocity-of-light-dx\%e2\%82\%84-dt-ic-the-moving-dimension-man/}
+\item
+  E. McGucken, \emph{The McGucken Geometry: A Novel Mathematical
+  Category Exalted by the Physical Principle dx\(_{4}\)/dt = ic, Wherein
+  an Axis Such as x\(_{4}\) Is Physically Expanding in a Spherically
+  Symmetric Manner Relative to Three Other Axes x\(_{1}\), x\(_{2}\),
+  x\(_{3}\): A New Geometric Category with Equivalent
+  Differential-Geometric, Jet-Bundle, and Cartan-Geometric Formulations}
+  (May 3, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/03/the-mcgucken-geometry-a-novel-mathematical-category-exalted-by-the-physical-principle-dx\%e2\%82\%84-dt-ic-wherein-an-axis-such-as-x\%e2\%82\%84-is-physically-expanding-in-a-spherically-symmetric-manner/}
+\item
+  E. McGucken, \emph{Connes' Spectral Triple Geometry derived as
+  Theorems of the McGucken Principle dx\(_{4}\)/dt = ic: McGucken Space,
+  the McGucken--Dirac Spectral Triple, the Spectral Distance Theorem,
+  the Spectral Action--Lagrangian Correspondence, and the Riemannian
+  Reconstruction Theorem as Theorems of dx\(_{4}\)/dt = ic, with the
+  Almost-Commutative Internal Algebra A\_F as Empirical-Input Encoding}
+  (May 3, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/03/connes-spectral-triple-geometry-derived-as-theorems-of-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-mcgucken-space-the-mcgucken-dirac-spectral-triple-the-spectral-distance-theorem-the-spec/}
+\item
+  E. McGucken, \emph{The McGucken Geometry: A Novel Mathematical
+  Category Exalted by the Principle-Axiom dx\(_{4}\)/dt = ic, Wherein an
+  Axis Is Physically Expanding in a Spherically Symmetric Manner and
+  Exalting General Relativity, Quantum Mechanics, and Thermodynamics: A
+  New Geometric Category with Equivalent Differential-Geometric,
+  Jet-Bundle, and Cartan-Geometric Formulations, in Which the McGucken
+  Sphere Generates Spacetime and Gravitational, Quantum, and
+  Thermodynamic Phenomena} (May 5, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/05/the-mcgucken-geometry-a-novel-mathematical-category-exalted-by-the-principle-axiom-dx\%e2\%82\%84-dt-ic-wherein-an-axis-is-physically-expanding-in-a-spherically-symmetric-manner-and-exalting-general/}
+\item
+  E. McGucken, \emph{General Relativity and Quantum Mechanics Unified as
+  Theorems of the McGucken Principle: The Fourth Dimension is Expanding
+  at the Velocity of Light dx\(_{4}\)/dt = ic: Deriving GR \& QM from a
+  First Principle in the Spirit of Euclid's Elements and Newton's
+  Principia Mathematica} (May 5, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/05/general-relativity-and-quantum-mechanics-unified-as-theorems-of-the-mcgucken-principle-the-fourth-dimension-is-expanding-at-the-velocity-of-light-dx\%e2\%82\%84-dt-ic-deriving-gr-qm-from-a-firs/}
+\item
+  E. McGucken, \emph{Vanquishing Infinities and Singularities via the
+  Continuous and Discrete McGucken Spacetime Geometry: Two Theorems of
+  the McGucken Principle dx\(_{4}\)/dt = ic: Finite One-Loop QED Vacuum
+  Polarization on a Hybrid Continuous--Discrete Measure, and Axiomatic
+  Foreclosure of the Schwarzschild--Kruskal Interior} (May 5, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/05/vanquishing-infinities-and-singularities-via-the-continuous-and-discrete-mcgucken-spacetime-geometry-two-theorems-of-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-finite-one-loop-qed-vacuum-polarizatio/}
+\item
+  E. McGucken, \emph{The Ontic Derivation of Quantum Mechanics from
+  dx\(_{4}\)/dt = ic: The Commutator, the Uncertainty Principle, the
+  Wavepacket Spread, and the Ground State as Kinematic Theorems of
+  x\(_{4}\)-Advance, with a Comprehensive Catalogue of Unexplained and
+  Poorly Explained Physical Phenomena Resolved by the McGucken
+  Principle} (May 8, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/08/the-ontic-derivation-of-quantum-mechanics-from-dx\%e2\%82\%84-dt-ic-the-commutator-the-uncertainty-principle-the-wavepacket-spread-and-the-ground-state-as-kinematic-theorems-of-x\%e2\%82\%84-advance/}
+\item
+  E. McGucken, \emph{Lorentz Invariance and Quantum Nonlocality as One
+  Geometric Fact of dx\(_{4}\)/dt = ic: The McGucken Sphere Uniqueness
+  Theorem} (May 8, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/08/lorentz-invariance-and-quantum-nonlocality-as-one-geometric-fact-of-dx\%e2\%82\%84-dt-ic-the-mcgucken-sphere-uniqueness-theorem/}
+\item
+  E. McGucken, \emph{GR's Einstein Field Equations, QM's Canonical
+  Commutation Relation, and the Second Law of Thermodynamics Unified as
+  Three Instances of One Theorem of dx\(_{4}\)/dt = ic: The Unification
+  of Classical Statistical Mechanics, Quantum Mechanics, and Gravity as
+  Lorentzian and Euclidean Signature-Readings of Iterated McGucken
+  Sphere Propagation, and dx\(_{4}\)/dt = ic as the Source of Holography
+  and AdS/CFT} (May 12, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/12/grs-einstein-field-equations-qms-canonical-commutation-relation-and-the-second-law-of-thermodynamics-unified-as-three-instances-of-one-theorem-of-dx\%e2\%82\%84-dt-ic-the-unification-of-classica/}
+\item
+  E. McGucken, \emph{Reciprocal Generation and Huygens' Principle in
+  Mathematics and Physics Fathered by dx\(_{4}\)/dt = ic: The
+  Reciprocally-Generative Properties of the McGucken Space-Operator Pair
+  (\(\mathcal{M}\)\_G, D\_M), Whence Operators Generate Spaces of
+  Generative Operators in Mathematics, and Points Generate Spherical
+  Wavefronts of Generative Points in Physics, All Created by and
+  Containing the Creator dx\(_{4}\)/dt = ic: Huygens as Holography and
+  AdS/CFT} (May 12, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/12/reciprocal-generation-and-huygens-principle-in-mathematics-and-physics-fathered-by-dx\%e2\%82\%84-dt-ic-the-reciprocally-generative-properties-of-the-mcgucken-space-operator-pair-\%e2\%84\%b3_g-d_m-2/}
+\item
+  E. McGucken, \emph{The McGucken Point/Sphere dx\(_{4}\)/dt = ic as
+  Emergent Spacetime's Foundational Atom Generating Gravity, Quantum
+  Mechanics, the Lorentzian Spacetime Metric, the QFT Vacuum, and
+  Entanglement: Penrose's Twistors, Jacobson's
+  Einstein-Equation-of-State, Witten's Holographic Entropy, Verlinde's
+  Entropic Gravity, Van Raamsdonk's Entanglement-Builds-Spacetime,
+  Maldacena's ER=EPR, and Arkani-Hamed's Amplituhedron as Theorem-Chains
+  of the Single Principle dx\(_{4}\)/dt = ic} (May 13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/13/the-mcgucken-point-sphere-dx\%e2\%82\%84-dt-ic-as-emergent-spacetimes-foundational-atom-generating-gravity-quantum-mechanics-the-lorentzian-spacetime-metric-the-qft-vacuum-and-entanglement-penro/}
+\item
+  E. McGucken, \emph{THE PHYSICS OF TIME: Time and Its Arrows,
+  Symmetries, and Asymmetries Derived and Unified as Theorems of the
+  McGucken Principle dx\(_{4}\)/dt = ic: The Second Law of
+  Thermodynamics and Conservation Laws, Quantum Unitarity and
+  Nonlocality, the Cosmological Arrow, the Radiative Arrow, the
+  Psychological/Biological Arrow, and the QuTime's Arrows, Symmetries,
+  and Asymmetries Explained and Exalted across Quantum Mechanics,
+  General Relativity, Thermodynamics, Entropy, Symmetry, Action, and
+  Spacetime} (May 16, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/16/the-physics-of-time-time-and-its-arrows-symmetries-and-asymmetries-derived-and-unified-as-theorems-of-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-the-second-law-of-thermodynamics-and-conservation-l/}
+\item
+  E. McGucken, \emph{The McGucken Point McP dx\(_{4}\)/dt = ic: The
+  Axiomatic Atom of Spacetime, General Relativity, Quantum Mechanics,
+  The Symmetries \& Conservation Laws, Action, Nonlocality,
+  Entanglement, the Vacuum, Thermodynamics' 2nd Law, Time and All its
+  Arrows and Asymmetries, and Universal Holography and AdS/CFT ---
+  Solving Hilbert's Sixth Problem and Completing the Erlangen Programme}
+  (May 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-point-mcp-dx\%e2\%82\%84-dt-ic-the-axiomatic-atom-of-spacetime-general-relativity-quantum-mechanics-the-symmetries-conservation-laws-action-nonlocality-entanglement-the-vacuu/}
+\item
+  E. McGucken, \emph{The McGucken Category McG\(_{6}\) as the
+  Foundational, Structurally Complete, and Unique Category for the
+  Positive-Geometry Programme: Penrose Twistor Space, the Positive
+  Grassmannian, the Amplituhedron, and Feynman Diagrams as
+  Categorically-Equivalent Descents from dx\(_{4}\)/dt = ic ---
+  Completing the Categorical Quest Identified by Arkani-Hamed:
+  Predictive Scope from the Planck Scale to the Hubble Scale --- The
+  Standard Model Lagrangian, the Eight Higgs Theorems, Quark Color, and
+  the First-Place-Finish McGucken Cosmology as Theorems of dx\(_{4}\)/dt
+  = ic} (May 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/19/the-mcgucken-category-mcg\%e2\%82\%86-as-the-foundational-structurally-complete-and-unique-category-for-the-positive-geometry-programme-penrose-twistor-space-the-positive-grassmannian-the-amplituhed/}
+\item
+  E. McGucken, \emph{Proofs that Quantum Mechanics and Relativity Force
+  the McGucken Principle dx\(_{4}\)/dt = ic: Multiple Independent
+  Mathematical, Physical, and Intersecting Proofs That the Fourth
+  Dimension Expands at the Velocity of Light in a Spherically Symmetric
+  Manner from Every Spacetime Event} (May 30, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/30/proofs-that-quantum-mechanics-and-relativity-force-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-multiple-independent-mathematical-physical-and-intersecting-proofs-that-the-fourth-dimension-expands-at/}
+\item
+  E. McGucken, \emph{The Imaginary i Has Become the Destroyer of
+  Information: dx\(_{4}\)/dt = ic's Duality Demonstrates the Schrödinger
+  Equation Contains the Second Law of Thermodynamics Alongside Unitarity
+  --- The Measurement Problem and Hawking--Susskind Paradox Both
+  Dissolved} (May 31, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/31/the-imaginary-i-has-become-the-destroyer-of-information-dx\%e2\%82\%84-dt-ics-duality-demonstrates-the-schrodinger-equation-contains-the-second-law-of-thermodynamics-alongside-unitarity-th/}
+\item
+  E. McGucken, \emph{From Wick to McWick: The Wick Rotation Exalted as a
+  Physical Theorem of the McGucken Principle of a Fourth Expanding
+  Dimension dx\(_{4}\)/dt = ic --- The Wick Rotation in Quantum
+  Mechanics, General Relativity, Thermodynamics, The Symmetries, and
+  Physics as the Signature of the Deeper, Unifying Physical Reality of
+  dx\(_{4}\)/dt = ic} (May 31, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/05/31/from-wick-to-mcwick-the-wick-rotation-exalted-as-a-physical-theorem-of-the-mcgucken-principle-of-a-fourth-expanding-dimension-dx\%e2\%82\%84-dt-ic-the-wick-rotation-in-quantum-mechanics-gen-2/}
+\item
+  E. McGucken, \emph{The Clay Navier--Stokes Millennium Prize Problem
+  Solved Through the McGucken Principle dx\(_{4}\)/dt = ic:
+  Navier--Stokes and Thermodynamics Derived as Theorem Chains Descending
+  from dx\(_{4}\)/dt = ic: The Deeper Physics Demonstrating Why
+  Singularity Blowups Are Not Observed in Navier--Stokes: The Second Law
+  of Thermodynamics and Absence of Navier--Stokes Singularity Blowups
+  Forced by dx\(_{4}\)/dt = ic} (July 5, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/07/05/the-clay-navier-stokes-millennium-prize-problem-solved-through-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-navier-stokes-and-thermodynamics-derived-as-theorem-chains-descending-from-dx/}
+\item
+  E. McGucken, \emph{The McGucken dx\(_{4}\)/dt = ic Formulation of
+  Quantum Field Theory: Deriving General Relativity, Quantum Mechanics,
+  Thermodynamics, the Standard Model Gauge Group, the Higgs Sector, the
+  Wightman Axioms, and the Yang-Mills Mass-Gap Manifold as Theorems}
+  (September 9, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/09/09/the-mcgucken-dx\%e2\%82\%84-dt-ic-formulation-of-quantum-field-theory-deriving-general-relativity-quantum-mechanics-thermodynamics-the-standard-model-gauge-group-the-higgs-sector-the-wightman-axi/}
+\item
+  E. McGucken, \emph{`Gravity is the Born Rule' \& The McGucken
+  dx\(_{4}\)/dt=ic Entropy --- `Gravity = Entropy,' `Entropy = Born
+  Rule,' and `Gravity = Born Rule' because Gravity, the Born Rule,
+  Entropy, the Second Law, and the Uncertainty Principle (General
+  Relativity, Quantum Mechanics, and Thermodynamics) All Descend as
+  Theorem Chains from the Same Foundational Physical Principle
+  dx\(_{4}\)/dt = ic. It Is Natural and Inevitable that `Gravity is
+  Entropy,' `the Born Rule is Entropy,' `the Uncertainty Principle
+  Follows from the Third Law,' and `Gravity is the Born Rule,' As All
+  Are Related to the McGucken Sphere dx\(_{4}\)/dt = ic's Expansion
+  Which Carries the Universe's Foundational Entropy --- The McGucken
+  Entropy --- the Logarithm S = k ln \(\Omega\) of the Count \(\Omega\)
+  of States of the Expanding McGucken Sphere} (September 12, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/09/12/gravity-is-the-born-rule-the-mcgucken-dx\%e2\%82\%84-dtic-entropy-gravity-entropy-entropy-born-rule-and-gravity-born-rule-because-gravity-the-born-rule-entropy/}
+\item
+  E. McGucken, \emph{The Born Rule P =
+  \textbar{}\(\psi\)\textbar{}\(^{2}\) as a Theorem of the McGucken
+  Principle dx\(_{4}\)/dt = ic: The Century of Postulation and
+  Reconstruction from Born 1926 to Masanes--Galley--Müller 2019 and
+  Neumaier 2025, the Five McGucken-Sphere Routes to the Exponent 2, and
+  the Derivation along the dx\(_{4}\)/dt = ic Algebraic Channel and the
+  dx\(_{4}\)/dt = ic Geometric Channel of the McGucken Duality}
+  (November 13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/11/13/the-born-rule-p-\%cf\%88\%c2\%b2-as-a-theorem-of-the-mcgucken-principle-dx\%e2\%82\%84-dt-ic-the-century-of-postulation-and-reconstruction-from-born-1926-to-masanes-galley-muller-2019/}
+\item
+  E. McGucken, \emph{Entropy Is Gravity and Thermodynamics Is Gravity
+  Because Entropy, Gravity, and Thermodynamics All Descend as Theorem
+  Chains from the Common Foundational Physical Reality of the McGucken
+  Principle dx\(_{4}\)/dt = ic: Why Jacobson, Verlinde, Padmanabhan,
+  Bianconi, and Dorau--Much Found That Gravity Already Knows About
+  Thermodynamics} (November 13, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/11/13/entropy-is-gravity-and-thermodynamics-is-gravity-because-entropy-gravity-and-thermodynamics-all-descend-as-theorem-chains-from-the-common-foundational-physical-reality-of-the-mcgucken-principle-dx/}
+\item
+  E. McGucken, \emph{Deriving and Unifying General Relativity, Quantum
+  Mechanics, and Thermodynamics as Theorem Chains Descending from the
+  McGucken Principle dx\(_4\)/dt=ic : The GeometricAlgebraic and
+  Algebraic Dual Channels of the McGucken Sphere} (December 19, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/12/19/deriving-and-unifying-general-relativity-quantum-mechanics-and-thermodynamics-as-theorem-chains-descending-from-the-mcgucken-principle-dx4-dtic/}
+\item
+  E. McGucken, \emph{The McGucken Principle and Sphere dx\(_4\)/dt=ic.
+  The fourth dimension is expanding at the velocity of light c as a
+  spherically-symmetric wavefront carrying the action h with its volume
+  defining relativity's null sphere and quantum nonlocality} (December
+  26, 2026).
+  \url{https://elliotmcguckenphysics.com/2026/12/26/the-mcgucken-principle-and-sphere-dx4-dtic-the-fourth-dimension-is-expanding-at-the-velocity-of-light-c-as-a-spherically-symmetric-wavefront-carrying-the-action-h-with-its-volume-defining-relativity/}
+\end{enumerate}
+
+\end{document}

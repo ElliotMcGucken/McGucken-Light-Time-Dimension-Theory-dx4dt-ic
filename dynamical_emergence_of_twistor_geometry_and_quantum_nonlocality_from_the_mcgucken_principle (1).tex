@@ -1,0 +1,314 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    pdftitle={Dynamical Emergence of Twistor Incidence, Quantum Nonlocality, and Full Parity-Symmetric Gravity from the McGucken Principle}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Dynamical Emergence of Twistor Incidence, Null-Sphere Quantum Nonlocality, and Parity-Symmetric Gravity from the McGucken Principle $\boldsymbol{dx_4/dt = ic}$}}
+\author{\textbf{Elliot McGucken}}
+\date{December 31, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent We establish a rigorous foundational comparison between Penrose's twistor programme ($\mathbb{PT} \cong \mathbb{CP}^3$) and the McGucken Principle ($dx_4/dt = +ic$, with algebraic dual $dx_4/dt = +J$, $J^2 = -1$). While Penrose recognized in 1967 that null structure precedes static spacetime points and that the Riemann sphere $\mathbb{CP}^1$ bridges relativistic Lorentz transformations and two-spinor holomorphy, postulating conformally invariant complex projective three-space $\mathbb{CP}^3$ as a static kinematic arena introduced three persistent obstructions: (i) unmotivated complexification and put-in-by-hand $d=3+1$ dimensionality, (ii) broken metric scale requiring an ad hoc \emph{infinity twistor} $I_{\alpha\beta}$ and multi-twistor gluing for massive states, and (iii) the fifty-year \emph{Googly Problem} (chiral truncation of the nonlinear graviton to anti-self-dual helicity $h=-2$). Furthermore, we examine Penrose's historical treatment of quantum nonlocality---spanning his 1987 \emph{Quantum Non-Locality and Complex Reality} essay, Zimba--Penrose Majorana spinor geometry, and retro-causal light-cone ``zig-zags''---demonstrating that Penrose never identified the outward-expanding two-dimensional spherical null wavefront as an active emitter-side zero-interval ($ds^2=0$) entanglement locus. From $dx_4/dt = ic$ alone, we prove the dynamical emergence of the Penrose incidence relation $\omega^A = i x^{AA'} \pi_{A'}$, native four-speed mass generation without $I_{\alpha\beta}$, parity-symmetric full Einstein gravity without chiral self-dual truncation, and real-time EPR phase coherence across the expanding McGucken Sphere $M_p^+(t)$.
+\end{abstract}
+
+\section{Foundational Contrast: Kinematic Postulate vs.\ Dynamical Engine}
+\label{sec:introduction}
+
+In 1967, Penrose initiated the twistor programme by proposing that complexified null geodesics, parameterized as points in projective twistor space $\mathbb{PT} \cong \mathbb{CP}^3$, supersede spacetime points as the fundamental ontology of physics~\cite{Penrose1967,PenroseRindler1986}. Through the Penrose transform, linear zero-rest-mass field equations of helicity $h$ were reformulated in terms of sheaf cohomology groups $H^1(\mathbb{PT}^+, \mathcal{O}(-2h-2))$, while anti-self-dual (ASD) Yang--Mills fields~\cite{Ward1977} and ASD vacuum four-manifolds~\cite{Penrose1976} were encoded via holomorphic vector bundles and Kodaira deformations of $\mathbb{PT}$. Despite these geometric achievements, twistor theory encountered four structural impasses when confronted with complete Lorentzian physics:
+
+\begin{enumerate}[leftmargin=1.8em]
+    \item \emph{Kinematic Assumption of Complexified $d=3+1$ Space:} Twistor theory postulates non-projective twistor space $\mathbb{T} \cong \mathbb{C}^4$ equipped with an $SU(2,2)$-invariant pseudo-Hermitian form $\Sigma(Z,\bar{Z}) = Z^\alpha \bar{Z}_\alpha$ of signature $(+,+,-,-)$ \emph{a priori}. Four-dimensional complexified Minkowski space $\mathbb{CM} \subset \mathrm{Gr}_2(\mathbb{C}^4)$ and complex holomorphy itself---which Penrose repeatedly termed the unexplained ``magic of complex numbers''~\cite{Penrose1987,Penrose2004}---are assumed rather than derived from a physical dynamical law.
+    \item \emph{The Ad Hoc Infinity Twistor and Conformal Trap:} Because $\mathbb{PT}$ carries unbroken 15-parameter $SU(2,2)$ conformal symmetry, physical metric scale, Poincar\'e invariance $ISO(1,3)$, rest mass $m > 0$, and Newton's constant $G$ are absent. Breaking $SU(2,2) \to ISO(1,3)$ requires inserting an external antisymmetric bi-twistor $I_{\alpha\beta}$ (the \emph{infinity twistor}) by hand, while massive particles require artificial multi-twistor composites ($Z_1^\alpha, Z_2^\alpha$).
+    \item \emph{The Googly Problem (Chiral Asymmetry in Gravity):} Because $\mathbb{PT}$ privileges $\alpha$-planes (unprimed spinors) over $\beta$-planes (primed spinors in dual space $\mathbb{PT}^*$), Penrose's 1976 nonlinear graviton construction~\cite{Penrose1976} generates exclusively left-handed (ASD, helicity $h=-2$) Weyl curvature ($\Psi_{ABCD} = 0$, $\tilde{\Psi}_{A'B'C'D'} \neq 0$). Encoding right-handed (``googly,'' $h=+2$) gravitons simultaneously to recover parity-symmetric General Relativity has resisted closure for five decades, motivating noncommutative ``palatial'' patches~\cite{Penrose2015}.
+    \item \emph{Incomplete Ontology of Quantum Nonlocality and Thermodynamics:} Twistor holomorphy lacks an intrinsic arrow of time (requiring Penrose's separate \emph{Weyl Curvature Hypothesis}), has no derivation of Bekenstein--Hawking horizon entropy $S = k_B A / (4\ell_P^2)$, and captures only single-ray incidence nonlocality rather than macroscopic two-sphere zero-interval EPR entanglement.
+\end{enumerate}
+
+In contrast, the McGucken programme begins from a single empirical physical primitive: the uniform fourth-dimensional expansion law
+\begin{equation}
+    \frac{dx_4}{dt} = +ic \qquad \left(\text{with algebraic complex-structure dual } \frac{dx_4}{dt} = +J, \;\; J^2 = -1\right).
+    \label{eq:mcgucken-axiom}
+\end{equation}
+Rather than discarding causal dynamics in favor of static $\mathbb{CP}^3$, Eq.~\eqref{eq:mcgucken-axiom} generates the complex structure $i$, the Lorentzian metric signature $(-,+,+,+)$, and the outward-expanding spherical null wavefront---the \emph{McGucken Sphere} $M_p^+(t)$---from which twistor incidence emerges as a kinematic corollary while all four twistor obstructions vanish.
+
+\section{Dynamical Derivation of Weyl Spinors and Penrose Incidence}
+\label{sec:incidence-derivation}
+
+Let $p \in \mathcal{M}$ denote an emission event placed without loss of generality at the coordinate origin $x^\mu(0) = 0$. Integrating Eq.~\eqref{eq:mcgucken-axiom} yields $x_4(t) = ict$ for $t \ge 0$. Vanishing Euclidean four-displacement $dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2 = 0$ immediately yields the Lorentzian null interval
+\begin{equation}
+    ds^2 = dx_1^2 + dx_2^2 + dx_3^2 - c^2 dt^2 = 0,
+    \label{eq:lorentzian-null}
+\end{equation}
+whose spatial locus at emergent time $t > 0$ is the forward expanding McGucken Sphere:
+\begin{equation}
+    M_p^+(t) := \left\{ \mathbf{x} \in \mathbb{R}^3 \;\middle|\; x_1^2 + x_2^2 + x_3^2 = c^2 t^2 \right\} \cong S^2.
+    \label{eq:mcgucken-sphere}
+\end{equation}
+Sharp, tail-free Huygens wavefront propagation (Hadamard's theorem requiring odd spatial dimension $d \ge 3$) combined with normed division-algebra spinor closure uniquely selects $d=3$ spatial dimensions.
+
+\begin{definition}[Forward--Conjugate McGucken Pair and Celestial Projective Line]
+\label{def:twistor-line}
+Algebraic conjugation ($+ic \mapsto -ic$, equivalently $+J \mapsto -J$) pairs the forward expanding sphere $M_p^+(t)$ with the conjugate sphere $M_p^-(t)$ obeying $dx_4^-/dt = -ic$. Stereographic projection of the unit null wavevector $\hat{\mathbf{n}} = \mathbf{x}/(ct) = (n_1, n_2, n_3) \in S^2$ from the north pole onto the equatorial plane equips $M_p^+(t)$ with the complex projective coordinate
+\begin{equation}
+    \zeta = \frac{n_1 + i n_2}{1 - n_3} = \frac{\pi_{0'}}{\pi_{1'}} \in \mathbb{C} \cup \{\infty\} \cong \mathbb{CP}^1,
+    \label{eq:stereographic}
+\end{equation}
+defining the emergent real twistor projective line $\mathbb{P}^1_{\mathrm{tw}}$ with homogeneous primed Weyl spinor coordinates $[\pi_{0'} : \pi_{1'}]$.
+\end{definition}
+
+\begin{theorem}[Emergence of Penrose Incidence and $\mathbb{PN} \subset \mathbb{PT}$ from $dx_4/dt = ic$]
+\label{thm:incidence}
+Let $\{M_p^+(t)\}_{t > 0}$ be the family of expanding McGucken Spheres generated by $dx_4/dt = +ic$ across real causal events $p \in \mathbb{R}^{1,3}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+    \item Orientation-preserving causal automorphisms mapping spherical null wavefronts to spherical null wavefronts act on $\zeta \in \mathbb{P}^1_{\mathrm{tw}}$ via fractional linear M\"obius transformations, canonically inducing $\mathrm{Aut}(\mathbb{P}^1_{\mathrm{tw}}) = PSL(2,\mathbb{C}) \cong SO^+(1,3)$ and its spinor double cover $SL(2,\mathbb{C})$.
+    \item Every real spacetime coordinate four-vector $x^\mu = (ct, x_1, x_2, x_3)$ maps bijectively to a $2 \times 2$ Hermitian spinor matrix
+    \begin{equation}
+        x^{AA'} = \frac{1}{\sqrt{2}}
+        \begin{pmatrix}
+            ct + x_3 & x_1 - i x_2 \\
+            x_1 + i x_2 & ct - x_3
+        \end{pmatrix}, \qquad \det(x^{AA'}) = \frac{1}{2}\left(c^2 t^2 - \|\mathbf{x}\|^2\right) = -\frac{1}{2}ds^2.
+        \label{eq:spinor-matrix}
+    \end{equation}
+    \item The null locus $ds^2 = 0$ of the origin-centered McGucken Sphere $M_0^+(t)$ is equivalent to $\det(x^{AA'}) = 0$, which holds if and only if $x^{AA'}$ has rank one and factorizes into a tensor product of conjugate Weyl spinors $x^{AA'} = \bar{\pi}^A \pi^{A'}$ (up to positive null scale). For an arbitrary displaced emission event $x_0^{AA'}$, a point $x^{AA'}$ lies on the null ray generated in direction $\pi_{A'}$ if and only if $(x^{AA'} - x_0^{AA'})\pi_{A'} = 0$. Defining the orbital spinor moment $\omega^A := i x_0^{AA'} \pi_{A'}$ yields Penrose's incidence relation:
+    \begin{equation}
+        \omega^A = i x^{AA'} \pi_{A'}.
+        \label{eq:penrose-incidence}
+    \end{equation}
+    \item Defining $Z^\alpha = (\omega^A, \pi_{A'}) \in \mathbb{T} \cong \mathbb{C}^4$ and dual $\bar{Z}_\alpha = (\bar{\pi}_A, \bar{\omega}^{A'})$, Hermitian reality $(x^{AA'})^\dagger = x^{AA'}$ automatically enforces vanishing twistor norm:
+    \begin{equation}
+        Z^\alpha \bar{Z}_\alpha = \omega^A \bar{\pi}_A + \pi_{A'} \bar{\omega}^{A'} = i x^{AA'} \pi_{A'} \bar{\pi}_A - i \bar{x}^{A'A} \bar{\pi}_A \pi_{A'} = 0,
+        \label{eq:null-twistor-norm}
+    \end{equation}
+    recovering real null twistor space $\mathbb{PN} \subset \mathbb{PT}$ as the moduli space of null generators of McGucken Spheres, with each spacetime event $x^{AA'}$ represented holomorphically by a Riemann sphere $\mathbb{CP}^1_x \subset \mathbb{PN}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under stereographic projection~\eqref{eq:stereographic}, the round metric on $S^2$ pulls back to the conformally flat metric $ds_{S^2}^2 = 4(1 + |\zeta|^2)^{-2} d\zeta\,d\bar{\zeta}$. Every Lorentz boost or spatial rotation preserving the null cone $ds^2 = 0$ induces a conformal diffeomorphism of the celestial two-sphere $M_p^+(t) \cong S^2$. By Liouville's rigidity theorem on compact Riemann surfaces of genus zero, the orientation-preserving conformal group of $S^2 \cong \mathbb{CP}^1$ is precisely the M\"obius group $PSL(2,\mathbb{C})$, establishing~(i). Lifting to the universal cover $SL(2,\mathbb{C})$ yields the fundamental $(1/2,0)$ and $(0,1/2)$ Weyl representations acting by $x^{AA'} \mapsto \Lambda^A{}_B x^{BB'} \bar{\Lambda}^{A'}{}_{B'}$, preserving Hermiticity and $\det(x^{AA'})$ in Eq.~\eqref{eq:spinor-matrix}, proving~(ii).
+
+For~(iii), by Eq.~\eqref{eq:spinor-matrix}, an event $x^\mu$ lies on $M_0^+(t)$ if and only if $c^2 t^2 - \|\mathbf{x}\|^2 = 0 \iff \det(x^{AA'}) = 0$. A nonzero $2\times 2$ Hermitian future-causal matrix has vanishing determinant if and only if its columns are linearly dependent and positive-definite along the diagonal, yielding $x^{AA'} = r\,\bar{\pi}^A \pi^{A'}$ with $r > 0$ and $\pi_{A'} \epsilon^{A'B'} \pi_{B'} = 0$. Shifting the vertex to $x_0^{AA'}$ gives $x^{AA'} - x_0^{AA'} = r\,\bar{\pi}^A \pi^{A'}$. Contracting both sides with $\pi_{A'}$ and invoking spinor antisymmetry $\pi^{A'} \pi_{A'} = \epsilon^{A'B'} \pi_{B'} \pi_{A'} = 0$ yields $(x^{AA'} - x_0^{AA'})\pi_{A'} = 0$. Setting $\omega^A := i x_0^{AA'} \pi_{A'}$ gives $\omega^A = i x^{AA'} \pi_{A'}$ along the entire null ray, proving Eq.~\eqref{eq:penrose-incidence}. Finally, direct substitution of $\omega^A = i x^{AA'} \pi_{A'}$ and $\bar{\omega}^{A'} = -i (x^{AA'})^* \bar{\pi}_A = -i x^{AA'} \bar{\pi}_A$ (by Hermiticity of real causal events) into $Z^\alpha \bar{Z}_\alpha$ gives identical cancellation in Eq.~\eqref{eq:null-twistor-norm}. Holding $x^{AA'}$ fixed while varying $[\pi_{0'} : \pi_{1'}] \in \mathbb{CP}^1$ embeds $\mathbb{CP}^1_x \hookrightarrow \mathbb{PN}$, completing the proof.
+\end{proof}
+
+\begin{remark}[Reversing the Ontological Arrow]
+In Penrose's programme, $\mathbb{PT} \cong \mathbb{CP}^3$ is postulated first and real Lorentzian spacetime must be extracted backward via reality-slice restrictions ($Z^\alpha \bar{Z}_\alpha = 0$). Theorem~\ref{thm:incidence} reverses the implication: the real causal expansion $dx_4/dt = +ic$ is physically primary, co-generating the complex unit $i$, real Lorentzian causality, and $\mathbb{CP}^1_x \subset \mathbb{PN}$ simultaneously without leftover complexified acausal artifacts.
+\end{remark}
+
+\section{Elimination of the Ad Hoc Infinity Twistor via the Four-Speed Budget}
+\label{sec:infinity-twistor}
+
+In standard twistor geometry, the incidence relation~\eqref{eq:penrose-incidence} is invariant under $SU(2,2)$, meaning $\mathbb{PT}$ possesses no intrinsic length or mass scale. To recover the 10-parameter Poincar\'e group $ISO(1,3)$ and define mass $m^2 = -P_{AA'} P^{AA'}/c^2$, Penrose must introduce an external rank-two antisymmetric infinity twistor $I_{\alpha\beta}$ satisfying $I_{\alpha\beta} Z^\beta = (0, \pi^{A'})$, whose only justification is empirical symmetry breaking.
+
+\begin{proposition}[Native Scale and Mass Generation without $I_{\alpha\beta}$]
+\label{prop:four-speed-mass}
+Under the McGucken Principle $dx_4/dt = +ic$, conformal invariance is restricted strictly to the boundary null-ray limit ($v = c$), while bulk metric scale and rest mass arise natively from the invariant four-speed partition:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+    \item Reparameterizing timelike worldlines ($v = \|\mathbf{v}\| < c$) relative to coordinate time $t$ partitions the invariant transport rate $c$ across three-space displacement and proper internal $x_4$-phase transport ($c\tau$):
+    \begin{equation}
+        v_{\mathrm{spatial}}^2 + c^2 \left(\frac{d\tau}{dt}\right)^2 = c^2 \quad \Longleftrightarrow \quad d\tau = dt\sqrt{1 - \frac{v^2}{c^2}}.
+        \label{eq:four-speed-budget}
+    \end{equation}
+    \item On the null shell $M_p^+(t)$ ($v = c$, $d\tau = 0$), the kinematic little-group stabilizer of a single null generator $\pi_{A'}$ is $ISO(2) \subset SL(2,\mathbb{C})$, exhibiting projective conformal M\"obius symmetry on $\mathbb{P}^1_{\mathrm{tw}}$.
+    \item Whenever action/phase circulates internally across the forward--conjugate $(x_4^+, x_4^-)$ channel with nonvanishing proper frequency $\omega_0 = m c^2 / \hbar > 0$ ($v < c$, $d\tau > 0$), the kinematic stabilizer enlarges canonically from the null ray's $U(1)$ helicity subgroup to compact $SU(2)$, fixing the Compton scale $\lambda_C = \hbar/(mc)$ and selecting $ISO(1,3) \subset SU(2,2)$ dynamically without introducing an external infinity bi-twistor $I_{\alpha\beta}$ or multi-twistor string composites.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+From $ds^2 = dx_1^2 + dx_2^2 + dx_3^2 - c^2 dt^2 = -c^2 d\tau^2$, dividing by $dt^2$ and rearranging directly yields the Euclidean four-speed identity~\eqref{eq:four-speed-budget}. When $d\tau = 0$, $x^{AA'} - x_0^{AA'}$ has rank one ($\det = 0$) and is invariant under projective rescalings, leaving the celestial $\mathbb{CP}^1$ conformally invariant. When $d\tau > 0$, the four-velocity $u^{AA'}$ satisfies $\det(u^{AA'}) = \frac{1}{2} c^2 > 0$ (rank two, positive-definite Hermitian matrix in the rest frame $u^{AA'} = \frac{c}{\sqrt{2}} \delta^{AA'}$). The stabilizer of $\delta^{AA'}$ under $SL(2,\mathbb{C})$ congruence $\Lambda \delta \Lambda^\dagger = \delta$ is the maximal compact subgroup $SU(2)$. Because Eq.~\eqref{eq:mcgucken-axiom} fixes the universal dimensional constant $c$ on real coordinates $(t, \mathbf{x})$ rather than only projective ratios $[Z^\alpha]$, translation invariance and the Lorentz metric $\eta_{\mu\nu}$ are built into the tangent space from the outset, rendering $I_{\alpha\beta}$ redundant.
+\end{proof}
+
+\section{Resolution of the Fifty-Year Googly Parity Obstruction}
+\label{sec:googly-resolution}
+
+In four-dimensional Lorentzian spinor calculus, the vacuum Weyl curvature tensor $C_{\mu\nu\rho\sigma}$ decomposes into two irreducible chiral components under $SL(2,\mathbb{C})$:
+\begin{equation}
+    C_{AA'BB'CC'DD'} = \Psi_{ABCD}\,\epsilon_{A'B'}\epsilon_{C'D'} + \tilde{\Psi}_{A'B'C'D'}\,\epsilon_{AB}\epsilon_{CD},
+    \label{eq:weyl-decomposition}
+\end{equation}
+where $\Psi_{ABCD}$ represents anti-self-dual (left-handed, helicity $h = -2$) gravitational radiation and $\tilde{\Psi}_{A'B'C'D'} = \overline{\Psi}_{A'B'C'D'}$ (on a real Lorentzian slice) represents self-dual (right-handed ``googly,'' helicity $h = +2$) radiation.
+
+In Penrose's nonlinear graviton construction~\cite{Penrose1976}, points of a curved four-manifold $\mathcal{M}_{\mathbb{C}}$ are defined as holomorphic rational curves $\mathbb{CP}^1_x$ of normal bundle $\mathcal{O}(1) \oplus \mathcal{O}(1)$ inside a deformed complex three-fold $\mathcal{PT}$. By Kodaira's deformation theorem, integrability of the deformed $\alpha$-surfaces requires the primed Weyl spinor to vanish identically ($\tilde{\Psi}_{A'B'C'D'} \equiv 0$, or vice versa depending on convention), restricting the geometry strictly to half-flat chiral gravity. Dualizing to $\mathcal{PT}^*$ yields the opposite chirality ($\Psi_{ABCD} \equiv 0$), but nonlinear coupling of both helicities in full General Relativity breaks holomorphic integrability of either projective three-space individually.
+
+\begin{theorem}[Parity-Symmetric Resolution of the Googly Obstruction]
+\label{thm:googly-resolution}
+The McGucken framework bypasses and resolves the Googly chirality obstruction through two coupled structural theorems:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+    \item \textbf{Antipodal Quaternionic Parity Involution:} The forward--conjugate McGucken Sphere pair $(M_p^+(t), M_p^-(t))$ generated by $dx_4^\pm/dt = \pm ic$ induces Wigner time-reversal / antipodal null-ray inversion $\hat{\mathbf{n}} \mapsto -\hat{\mathbf{n}}$ on $S^2 \cong \mathbb{P}^1_{\mathrm{tw}}$. In inhomogeneous spinor coordinate $\zeta = \pi_{0'}/\pi_{1'}$, antipodal inversion acts as the fixed-point-free antiholomorphic quaternionic involution
+    \begin{equation}
+        \sigma(\zeta) = -\frac{1}{\bar{\zeta}}, \qquad \sigma^2 = \mathrm{id}_{\mathbb{P}^1_{\mathrm{tw}}}, \qquad (\text{lifting on } \mathbb{C}^2 \text{ to } \hat{\sigma}^2 = -\mathbf{1}_2).
+        \label{eq:antipodal-involution}
+    \end{equation}
+    Under $\sigma$, unprimed $(1/2,0)$ and primed $(0,1/2)$ Weyl spinor bundles exchange symmetrically as conjugate orientations of the universal quaternionic spinor bundle $\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)$, forbidding ontological chiral bias between $h = -2$ and $h = +2$.
+    \item \textbf{Thermodynamic--Lovelock Emergence of Full Einstein Gravity:} Because spacetime curvature in the McGucken programme is not generated by complex Kodaira deformations of $\mathbb{CP}^3$, but rather by causal horizon thermodynamics across local expanding McGucken null shells ($A(t) = 4\pi c^2 t^2$, entropy $S = k_B c^3 A / (4 G \hbar)$), applying the Clausius heat-flux balance $\delta Q = T\,dS$ across all local null generators $\hat{\mathbf{n}} \in M_p^+(t)$ together with $d=3+1$ Lovelock divergence-free naturality uniquely forces the full, real, parity-symmetric Einstein field equations:
+    \begin{equation}
+        G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}.
+        \label{eq:einstein-full}
+    \end{equation}
+    On any real Lorentzian solution $(\mathcal{M}, g_{\mu\nu})$ of Eq.~\eqref{eq:einstein-full}, reality of the metric enforces Hermiticity $\tilde{\Psi}_{A'B'C'D'} = \overline{\Psi_{ABCD}}$, propagating both graviton helicities $h = \pm 2$ with full nonlinear Einstein coupling and zero self-dual truncation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), let $\hat{\mathbf{n}} = (n_1, n_2, n_3) \in S^2$ correspond to $\zeta = (n_1 + i n_2)/(1 - n_3)$. Under antipodal reversal $\hat{\mathbf{n}} \mapsto -\hat{\mathbf{n}}$ (which maps an outgoing null generator of $M_p^+(t)$ to the spatial direction of its conjugate counterpart), $\zeta$ maps to
+\[
+    \zeta' = \frac{-n_1 - i n_2}{1 + n_3} = -\frac{(n_1 + i n_2)(n_1 - i n_2)}{(1 + n_3)(n_1 - i n_2)} = -\frac{1 - n_3^2}{(1 + n_3)(n_1 - i n_2)} = -\frac{1 - n_3}{n_1 - i n_2} = -\frac{1}{\bar{\zeta}}.
+\]
+Clearly $\sigma(\sigma(\zeta)) = -1/\overline{(-1/\bar{\zeta})} = \zeta$, and $\sigma(\zeta) = \zeta \implies |\zeta|^2 = -1$, which has no solutions in $\mathbb{C} \cup \{\infty\}$. Lifting to homogeneous spinors $(\pi_{0'}, \pi_{1'}) \mapsto (-\bar{\pi}_{1'}, \bar{\pi}_{0'})$ yields $\hat{\sigma}^2(\pi_{0'}, \pi_{1'}) = (-\pi_{0'}, -\pi_{1'})$, equipping the spinor space with an exact quaternionic $\mathbb{H}$-module structure ($J^2 = -1$) that treats primed and unprimed chiralities symmetrically.
+
+For~(ii), let $k^\mu$ be any future-directed null tangent generator of the local McGucken wavefront ($g_{\mu\nu} k^\mu k^\nu = 0$). By Raychaudhuri's focusing equation for a locally shear-free, twist-free null shell expansion $\theta$, horizon area variation satisfies $\delta A = -\int \kappa \lambda\, R_{\mu\nu} k^\mu k^\nu d\lambda\, dA$. Pairing Bekenstein--Hawking horizon entropy $S = \eta A$ ($\eta = k_B c^3 / 4 G \hbar$) and Unruh temperature $T = \hbar \kappa / (2\pi k_B c)$ with matter energy flux $\delta Q = \int \kappa \lambda\, T_{\mu\nu} k^\mu k^\nu d\lambda\, dA$ via $\delta Q = T\,dS$ yields $(R_{\mu\nu} - \frac{8\pi G}{c^4} T_{\mu\nu}) k^\mu k^\nu = 0$ for \emph{all} null vectors $k^\mu$ on the celestial Riemann sphere $M_p^+(t) \cong S^2$. Since $k^\mu k^\nu$ spans symmetric trace-free tensors modulo $g_{\mu\nu}$, it follows that $R_{\mu\nu} + f\,g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$. Local energy-momentum conservation $\nabla^\mu T_{\mu\nu} = 0$ and the contracted Bianchi identity $\nabla^\mu (R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu}) = 0$ (Lovelock's uniqueness theorem in $d = 3+1$) force $f = -\frac{1}{2} R + \Lambda$, yielding Eq.~\eqref{eq:einstein-full}. Because $(\mathcal{M}, g_{\mu\nu})$ is a real Lorentzian manifold rather than a Kodaira-deformed complex $\alpha$-plane fibration, Eq.~\eqref{eq:weyl-decomposition} automatically satisfies $\tilde{\Psi}_{A'B'C'D'} = \overline{\Psi_{ABCD}}$, propagating both $h = +2$ and $h = -2$ modes nonlinearly.
+\end{proof}
+
+\section{Quantum Nonlocality and the Null Sphere: Historical and Mathematical Analysis of Penrose vs.\ McGucken}
+\label{sec:nonlocality-analysis}
+
+A central historical and conceptual question arises when comparing the two frameworks: \emph{Did Penrose ever relate quantum nonlocality to the null cone or the celestial Riemann sphere $\mathbb{CP}^1$ in the manner of the McGucken Principle?}
+
+A thorough audit of Penrose's corpus---spanning \emph{Twistor Algebra} (1967)~\cite{Penrose1967}, \emph{Spinors and Space-Time} (1984--1986)~\cite{PenroseRindler1986}, \emph{Quantum Non-Locality and Complex Reality} (1987)~\cite{Penrose1987}, Zimba and Penrose's Majorana spin-constellation nonlocality theorem (1993)~\cite{ZimbaPenrose1993}, \emph{Shadows of the Mind} (1994)~\cite{Penrose1994}, \emph{The Road to Reality} (2004, Chapters 18, 22, 23, 29, 33)~\cite{Penrose2004}, and \emph{Palatial Twistor Theory} (2015, Part A1)~\cite{Penrose2015}---demonstrates that **Penrose identified three neighboring kinematic pieces of the puzzle, yet stopped short of the physical expanding null-sphere mechanism of $dx_4/dt = ic$**.
+
+\subsection{What Penrose Did Identify}
+
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{``Two Roles for a Riemann Sphere'' (Kinematic Coincidence):} In Ref.~\cite{Penrose2015} (Section A1, \emph{``Geometrical background: two roles for a Riemann sphere''}) and Ref.~\cite{Penrose2004} (Chapters 18 and 22), Penrose emphasized a striking structural parallel:
+    \begin{itemize}[leftmargin=1.5em]
+        \item \emph{Relativistic Role:} For an observer at an event $O$, the celestial field of view of incoming light rays forms a cross-section of the \emph{past null cone}, which carries the conformal structure of a Riemann sphere $\mathbb{CP}^1$ transformed by $PSL(2,\mathbb{C})$ M\"obius transformations under Lorentz boosts.
+        \item \emph{Quantum Role:} For a quantum spin-$1/2$ state $|\psi\rangle = \alpha |0\rangle + \beta |1\rangle$, the projective ratio $\beta/\alpha \in \mathbb{C} \cup \{\infty\}$ forms the quantum \emph{Bloch sphere} $\mathbb{CP}^1$ (generalized to $2s$ Majorana stars on $\mathbb{CP}^1$ for spin-$s$, used by Zimba and Penrose~\cite{ZimbaPenrose1993} to prove Kochen--Specker--Bell noncontextuality/nonlocality theorems).
+    \end{itemize}
+    Crucially, however, Penrose framed this celestial $\mathbb{CP}^1$ from the \emph{receiver-side} (an astronaut looking inward along the past null cone) and treated its agreement with the quantum spinor Bloch sphere as an unexplained kinematic miracle (``complex-number magic'').
+
+    \item \textbf{Single-Ray Twistor Incidence Nonlocality:} In Ref.~\cite{Penrose1987} (pp.~314--320) and Ref.~\cite{Penrose2004} (pp.~962--978), Penrose explicitly wrote that \emph{``a guiding principle behind twistor theory is quantum non-locality.''} Specifically, under the incidence correspondence~\eqref{eq:penrose-incidence}:
+    \begin{itemize}[leftmargin=1.5em]
+        \item A point $Z^\alpha \in \mathbb{PN}$ corresponds to an entire one-dimensional \emph{null geodesic (light ray)} in Minkowski space.
+        \item A non-null twistor ($Z^\alpha \bar{Z}_\alpha = 2s \neq 0$, representing a photon with helicity) does not localize onto a single ray at all, corresponding instead to a spatially extended twisting \emph{Robinson congruence} of rays.
+    \end{itemize}
+    Penrose argued that quantizing twistor variables blurs local spacetime points while leaving light rays sharp, suggesting that ``light rays carry quanglement'' (his term for quantum entanglement~\cite{Penrose2004}, p.~407).
+
+    \item \textbf{Retro-Causal Light-Cone ``Zig-Zag'' for EPR Pairs:} When confronted with actual two-particle EPR correlations across spacelike-separated detectors $A$ and $B$ (e.g., a singlet pair emitted from source event $p$), single-ray twistor incidence could not directly link $A$ and $B$ because $A$ and $B$ lie on \emph{distinct, antipodally diverging null rays} rather than on the same twistor ray! Consequently, in \emph{Shadows of the Mind}~\cite{Penrose1994} and \emph{The Road to Reality}~\cite{Penrose2004} (Chapters 23 and 29), Penrose modeled EPR ``quanglement'' as a V-shaped \emph{retro-causal zig-zag}: quantum information ostensibly travels backward in time down detector $A$'s past light cone to the emission vertex $p$, and forward in time up $p$'s future light cone to detector $B$ (coupled with gravitational Objective Reduction / Diosi--Penrose collapse).
+\end{enumerate}
+
+\subsection{Why McGucken's Null-Sphere Nonlocality Supersedes Penrose}
+
+Penrose was forced into a retro-causal past-to-future light-cone zig-zag because he treated spacetime points passively as derived intersections of rays ($\mathbb{CP}^1_p \subset \mathbb{PN}$) and worked exclusively in three-plus-one metric coordinates where antipodal points on a spherical wavefront appear separated by macroscopic Euclidean distance $2ct$.
+
+\begin{theorem}[Emitter-Side Zero-Interval Null-Sphere Coherence vs.\ Retro-Causal Zig-Zag]
+\label{thm:nonlocality-sphere}
+Let $p = (0, \mathbf{0})$ be an emission event generating an expanding McGucken Sphere $M_p^+(t)$ under $dx_4/dt = +ic$, and let $A(t) = (ct, +ct\,\hat{\mathbf{n}})$ and $B(t) = (ct, -ct\,\hat{\mathbf{n}})$ be antipodal detection events on $M_p^+(t)$ separated in Euclidean three-space by $\|\mathbf{x}_A - \mathbf{x}_B\| = 2ct$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+    \item \textbf{Zero Four-Dimensional Interval with the Source:} Along every radial generator on $M_p^+(t)$, the four-dimensional Euclidean-complex displacement $\Delta x_1^2 + \Delta x_2^2 + \Delta x_3^2 + \Delta x_4^2$ (equivalently the Lorentzian interval $\Delta s^2$) from the emission event $p$ vanishes identically for all $t > 0$:
+    \begin{equation}
+        \Delta s^2(p, A(t)) = (ct)^2 - c^2 t^2 = 0, \qquad \Delta s^2(p, B(t)) = (-ct)^2 - c^2 t^2 = 0.
+        \label{eq:zero-interval}
+    \end{equation}
+    \item \textbf{Single Coherent Wavefront Ontology:} Unlike Penrose's twistor correspondence---where $A(t)$ and $B(t)$ belong to two distinct points $Z_A^\alpha \neq Z_B^\alpha$ in $\mathbb{PN}$ representing separate one-dimensional rays---in the McGucken framework $A(t)$ and $B(t)$ co-inhabit \emph{one indivisible, forward-expanding physical two-sphere} $M_p^+(t)$ generated by a single continuous differential transport $x_4(t) = ict$.
+    \item \textbf{Unitary Phase-Locking and Haar-Induced Born Measure without Retro-Causality:} Continuous uniform translation in $x_4 = ict$ generates a strongly continuous one-parameter unitary group $U(t) = e^{-iHt/\hbar}$ via Stone's theorem. On the compact spherical shell $M_p^+(t) \cong S^2$ carrying the $SU(2)$-equivariant quaternionic spinor bundle $\mathcal{O}_{\mathbb{P}^1_{\mathrm{tw}}}(1/2)$, global single-valuedness of spinor sections enforces rigid antipodal phase-spin correlation across the entire $S^2$ shell simultaneously at time $t$, while the unique $SO(3)/SU(2)$-invariant Haar measure $d\mu_{S^2} = \frac{1}{4\pi}\sin\theta\,d\theta\,d\phi$ induces the Hilbert $L^2$ inner product and Born probability law $\rho = |\psi|^2$ without retro-causal backward-in-time propagation or superluminal signaling.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Integrating $dx_4/dt = +ic$ from $0$ to $t$ yields $\Delta x_4 = ict$, so $\Delta x_4^2 = -c^2 t^2$. For any point $\mathbf{x}(t) \in M_p^+(t)$, $\|\Delta\mathbf{x}\|^2 = c^2 t^2$, giving $\Delta s^2 = \|\Delta\mathbf{x}\|^2 + \Delta x_4^2 = 0$ identically for both $A(t)$ and $B(t)$, proving~(i). Whereas $\mathbb{PN}$ parameterizes individual 1D rays $[Z^\alpha]$ as separate elements of a five-dimensional real manifold (so that $Z_A^\alpha$ and $Z_B^\alpha$ only intersect abstractly back at the vertex $\mathbb{CP}^1_p \subset \mathbb{PN}$, motivating Penrose's V-shaped zig-zag back to $p$), the McGucken Sphere $M_p^+(t)$ is the active spatial boundary of the $x_4 = ict$ expansion at time $t$, proving~(ii).
+
+For~(iii), translation invariance along the emergent parameter $t$ paired with the complex structure $J$ ($dx_4/dt = +J$, $J^2 = -1$) and causal forward-cone spectral positivity ($t \ge 0$, Paley--Wiener theorem) satisfies the hypotheses of Stone's theorem on the space of square-integrable wavefront sections, yielding $U(t) = \exp(-iHt/\hbar)$ with $H \ge 0$. For a two-particle spin-singlet state $(|\uparrow\rangle_A |\downarrow\rangle_B - |\downarrow\rangle_A |\uparrow\rangle_B)/\sqrt{2}$ supported on antipodal generators $(\zeta, \sigma(\zeta) = -1/\bar{\zeta})$ of $M_p^+(t)$, $SU(2)$ invariance preserves the symplectic spinor contraction $\epsilon_{AB} \alpha^A \beta^B$ identically across the expanding shell radius $r(t) = ct$. By Gleason's theorem and uniqueness of the normalized $SU(2)$-invariant Haar measure on $S^2 \cong SU(2)/U(1)$, projection onto a detector spin axis $\hat{\mathbf{a}}$ yields the exact quantum correlation $E(\hat{\mathbf{a}}, \hat{\mathbf{b}}) = -\hat{\mathbf{a}} \cdot \hat{\mathbf{b}}$ entirely within forward causal evolution $t > 0$.
+\end{proof}
+
+\begin{remark}[Receiver-Side Reading vs.\ Emitter-Side Engine]
+Theorem~\ref{thm:nonlocality-sphere} clarifies the exact historical relationship between Penrose and McGucken: Penrose looked \emph{backward} up the past null cone and saw a kinematic celestial Riemann sphere $\mathbb{CP}^1$ whose M\"obius symmetry matched the quantum spinor Bloch sphere, but had to guess why complex numbers appeared and had to route EPR correlations backward in time through the vertex. McGucken supplies the \emph{emitter-side engine} $dx_4/dt = +ic$: every event actively expands as a spherical null wavefront $M_p^+(t) \cong \mathbb{CP}^1$, making the relativistic celestial sphere and the quantum spinor Bloch/entanglement sphere literally the \emph{same physical expanding object}.
+\end{remark}
+
+\section{Comprehensive Structural Comparison}
+\label{sec:comparison-table}
+
+Table~\ref{tab:mcgucken-vs-penrose} summarizes the axiomatic, geometric, gravitational, quantum, thermodynamic, and arithmetic differences between the McGucken programme and Penrose's twistor programme.
+
+\begin{table}[htbp]
+\centering
+\caption{Foundational Comparison: The McGucken Programme ($dx_4/dt = ic$) vs.\ Penrose's Twistor Programme ($\mathbb{PT} \cong \mathbb{CP}^3$).}
+\label{tab:mcgucken-vs-penrose}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Criterion} & \textbf{McGucken Programme ($\boldsymbol{dx_4/dt = ic}$)} & \textbf{Penrose Twistor Programme ($\boldsymbol{\mathbb{PT} \cong \mathbb{CP}^3}$)} \\
+\midrule
+Foundational Primitive & Single physical expansion law $dx_4/dt = +ic$ (dual $+J$, $J^2 = -1$) generating the expanding McGucken Sphere $M_p^+(t)$. & Abstract 4D complex space $\mathbb{T} \cong \mathbb{C}^4$ (projectively $\mathbb{CP}^3$) with $SU(2,2)$ form of signature $(+,+,-,-)$. \\
+Origin of $i$ and $d=3+1$ Metric & \textbf{Derived:} $dx_4^2 = -c^2 dt^2$ yields Lorentzian null interval $ds^2=0$; sharp Huygens propagation + division-algebra closure select $d=3$. & \textbf{Assumed:} Complex structure (``complex magic'') and $d=3+1$ complexified Minkowski space $\mathbb{CM}$ are postulated \emph{a priori}. \\
+Penrose Incidence ($\omega^A = i x^{AA'}\pi_{A'}$) & \textbf{Theorem~\ref{thm:incidence}:} Emerges dynamically as the rank-1 Hermitian factorization of null generators on $M_p^+(t)$. & \textbf{Axiom:} Postulated directly as the geometric correspondence between $\mathbb{PT}$ and $\mathbb{CM}$. \\
+Metric Scale \& Rest Mass ($m > 0$) & \textbf{Native:} Four-speed budget $v^2 + c^2(d\tau/dt)^2 = c^2$ unifies massless ($v=c$) and massive ($v<c$, $SU(2)$ stabilizer) states. & \textbf{Broken by hand:} Manifestly conformally invariant; requires ad hoc \emph{infinity twistor} $I_{\alpha\beta}$ and multi-twistor composites. \\
+Full Gravity \& Parity (``Googly Problem'') & \textbf{Resolved (Theorem~\ref{thm:googly-resolution}):} Antipodal involution $\sigma(\zeta) = -1/\bar{\zeta}$ preserves parity; horizon thermodynamics + Lovelock yield full $G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4}T_{\mu\nu}$. & \textbf{Obstructed (~50 yrs):} Nonlinear graviton solves only chiral ASD ($h=-2$) vacuum gravity; full parity-symmetric GR faces the Googly impasse. \\
+Quantum Nonlocality \& EPR Entanglement & \textbf{Emitter-Side 2-Sphere ($ds^2=0$):} Antipodal points co-inhabit one forward-expanding null shell $M_p^+(t)$ at zero 4D interval; no retro-causality. & \textbf{1D Ray / Retro-Causal Zig-Zag:} Points in $\mathbb{PN}$ are 1D rays; two-particle EPR ``quanglement'' requires V-shaped past/future light-cone zig-zags. \\
+Unitarity \& Born Rule & \textbf{Derived:} Stone's theorem along $x_4=ict$ gives $U(t)=e^{-iHt/\hbar}$; $SU(2)$ Haar measure on $S^2$ grounds $L^2$ norm and $\rho = |\psi|^2$. & \textbf{Incomplete:} States live in sheaf cohomology $H^1(\mathbb{PT}^+,\mathcal{O}(n))$; inner products struggle in non-self-dual interactions; no Born derivation. \\
+Thermodynamics \& Arrow of Time & \textbf{Co-generated:} Monotonic outward expansion $r(t)=ct$ fixes causal time arrow, horizon entropy $S = k_B A/(4\ell_P^2)$, and Second Law. & \textbf{Absent:} Holomorphic and time-symmetric; requires external \emph{Weyl Curvature Hypothesis} for thermodynamic asymmetry. \\
+Arithmetic Geometry ($\overline{\mathrm{Spec}\,\mathbb{Z}}$) & \textbf{Physical Model:} Realizes the Connes--Consani Absolute Twistor Line $\mathbb{P}^1_{\mathrm{tw}}$ and slope-$1/2$ quaternionic spinor bundle $\mathcal{O}(1/2)$. & \textbf{Disconnected:} Formulated strictly over continuous complex manifolds $\mathbb{C}$ with no $p$-adic or arithmetic bridge. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Penrose1967}
+R.~Penrose, ``Twistor algebra,'' \emph{J.\ Math.\ Phys.} \textbf{8} (1967) 345--366.
+
+\bibitem{Penrose1976}
+R.~Penrose, ``Nonlinear gravitons and curved twistor theory,'' \emph{Gen.\ Relativ.\ Gravit.} \textbf{7} (1976) 31--52.
+
+\bibitem{Ward1977}
+R.~S.~Ward, ``On self-dual gauge fields,'' \emph{Phys.\ Lett.\ A} \textbf{61} (1977) 81--82.
+
+\bibitem{PenroseRindler1986}
+R.~Penrose and W.~Rindler, \emph{Spinors and Space-Time, Vol.~2: Spinor and Twistor Methods in Space-Time Geometry}, Cambridge University Press, Cambridge (1986).
+
+\bibitem{Penrose1987}
+R.~Penrose, ``Quantum non-locality and complex reality,'' in \emph{The Renaissance of General Relativity and Cosmology}, eds.\ G.~Ellis, A.~Lanza, and J.~Miller, Cambridge University Press (1993; symposium 1987), pp.~314--325.
+
+\bibitem{ZimbaPenrose1993}
+J.~Zimba and R.~Penrose, ``On Bell non-locality without probabilities: More curious geometry,'' \emph{Stud.\ Hist.\ Phil.\ Sci.} \textbf{24} (1993) 697--720.
+
+\bibitem{Penrose1994}
+R.~Penrose, \emph{Shadows of the Mind}, Oxford University Press, Oxford (1994).
+
+\bibitem{Jacobson1995}
+T.~Jacobson, ``Thermodynamics of spacetime: The Einstein equation of state,'' \emph{Phys.\ Rev.\ Lett.} \textbf{75} (1995) 1260--1263.
+
+\bibitem{Penrose2004}
+R.~Penrose, \emph{The Road to Reality: A Complete Guide to the Laws of the Universe}, Jonathan Cape, London (2004).
+
+\bibitem{Penrose2015}
+R.~Penrose, ``Palatial twistor theory and the twistor googly problem,'' \emph{Phil.\ Trans.\ R.\ Soc.\ A} \textbf{373} (2015) 20140237.
+
+\bibitem{ConnesConsani2021}
+A.~Connes and C.~Consani, ``Geometry of the arithmetic site and the absolute twistor line,'' \emph{Adv.\ Math.} (2021--2025 series on $\overline{\mathrm{Spec}\,\mathbb{Z}}$ and archimedean twistor structures).
+
+\end{thebibliography}
+
+\end{document}

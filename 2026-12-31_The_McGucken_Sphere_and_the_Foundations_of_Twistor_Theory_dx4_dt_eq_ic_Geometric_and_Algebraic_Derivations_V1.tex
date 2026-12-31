@@ -1,0 +1,728 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,microtype,xurl}
+\definecolor{ink}{RGB}{22,57,81}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage{enumitem}
+\setlist{leftmargin=*,itemsep=3pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{The McGucken Sphere and twistor theory}}
+\fancyhead[R]{\small 31 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\CP}{\mathbb{CP}}\newcommand{\PT}{\mathbb{PT}}
+\newcommand{\OO}{\mathcal O}\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\MP}{\frac{\dd x_4}{\dd t}=ic}
+\newcommand{\G}{\par\medskip\noindent\textbf{Geometric channel.} }
+\newcommand{\A}{\par\medskip\noindent\textbf{Algebraic channel.} }
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\su}{\mathfrak{su}}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{ink}\textsc{Mathematical physics \hfill Research study \quad V1 \quad 31 December 2026}}
+\par\medskip\hrule
+\begin{center}
+{\LARGE $\displaystyle\MP$}\\[9pt]
+{\huge\bfseries The McGucken Sphere and the\\[3pt] Foundations of Twistor Theory}\\[10pt]
+{\large Geometric and algebraic derivations of incidence, Einstein scale,\\ gravitational helicity and scattering from a physical expansion law}
+\end{center}
+\begin{quote}
+\small\textbf{The physical principle.} In Elliot McGucken's formulation the fourth dimension expands at the velocity of light from every spacetime event as a spherically symmetric wavefront. Its wavelength sets the action $h$ per cycle. Its volume defines relativity's null sphere and quantum mechanics' nonlocality \cite{Q,D}. The expansion has a direction. The integrated coordinate $x_4=ict$ records that advance.
+\end{quote}
+\begin{abstract}
+Which structures that enter twistor theory as geometric data follow from the physical development of a McGucken Sphere? We reconstruct the flat incidence correspondence by complexifying the wavefront cuts and, separately, by factoring a quadratic displacement. The moving apex is essential. Its translations single out a one-dimensional space of alternating forms on twistor space. This yields the flat infinity twistor up to normalization. We give two ways of recovering metric normalization, by causal volume and by the phase of a calibrated massive clock, and exhibit the parallel conformal scale associated with the vacuum Einstein equations in McGucken's two gravitational chains.
+
+The quantum chain distinguishes common preparation, mediated transfer and the increase of causal reach. We calculate the New York--Los Angeles experiment with and without a shared resource. The gravitational chain supplies two transverse modes. We reconstruct both complex Weyl curvatures from spatial initial data and determine when their null planes integrate. The resulting test separates a physical account of the complementary helicity from a holomorphic reconstruction of a general Einstein metric. We also derive the massless contour equations, the gauge and gravitational integrability conditions, explicit instantons, momentum-twistor distances, tree recursion and examples of gauge and gravitational amplitudes. The proof dependencies distinguish recovery of these results in specified sectors from a unique derivation of their interacting theories. In particular, a sign-blind algebraic channel cannot select a sign-sensitive output. This restriction follows from McGucken's own content-asymmetry theorem.
+\end{abstract}
+\noindent\small\textbf{Keywords}\quad McGucken Principle, null congruences, infinity twistor, Penrose transform, Einstein metric, nonlocality, gravitational amplitudes.\normalsize
+\clearpage
+\begingroup\setlength{\fboxsep}{11pt}\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\tableofcontents\end{minipage}}\endgroup
+\section{The physical question and the meaning of a derivation}
+An emitter at $p$ prepares a front. A second event $q$ can lie on that front, to its future inside the front, or beyond its reach. A family of experiments can also compare the periods of two clocks placed at the apex, the changing areas of cuts, or the response to curvature of neighboring generators. These experiments involve different information. A reconstruction of twistor theory from the Sphere must specify which measurements enter each step.
+
+Penrose's 1967 algebra gives a null line a location as well as a direction \cite{Pen}. In the inverse correspondence an event can be recovered as a family of incident rays. The relevant comparison therefore concerns the whole family of McGucken Spheres, their apexes, their relative displacement and the advance of their phases. An isolated celestial sphere is an insufficient comparator on either side.
+
+McGucken gives a particularly definite formulation in \cite[Theorem III.1 and Propositions X.4--X.6]{P}, \cite[Theorems 6--12 and 28--31]{F} and \cite[\S\S IX.17, IX.24]{D}. We ask three questions of each proposed identification. What physical data determine it? Which changes of those data leave the proposed answer invariant? Can the inverse construction recover what was used? These tests apply equally to a construction beginning with a complex threefold and to one beginning with the expansion law.
+\clearpage
+\section{The full McGucken Principle and the two derivational chains}
+\subsection{Physical content and conventions}
+Postulate 4.1 and Remarks 4.2--4.3 of \cite{Q} give the starting data. We spell out the clauses because each has a different mathematical consequence.
+\begin{enumerate}
+\item At each event the fourth coordinate advances at the invariant rate $ic$, independent of the local matter content.
+\item The advance from an event is isotropic in the three spatial directions. In its flat local description the front at elapsed time $T$ has radius $cT$.
+\item The advance is monotone in the increasing parameter. The physical prescription chooses the outgoing branch.
+\item Inertial descriptions must agree on the law. The proper orthochronous Lorentz action on displacements is the symmetry identified in Theorem 4.6 of \cite{Q}. We derive the relevant quadratic form below.
+\item Every event is an origin of the law. In particular the construction can be repeated after translating the apex.
+\end{enumerate}
+The wavefront has wavelength $\lambda$, frequency $\nu=c/\lambda$, angular frequency $\omega=2\pi\nu$ and phase. Its action per period is $h$, so action per radian is $\hbar=h/(2\pi)$. With the phase convention $\varphi=S/\hbar$ the magnitude of the phase change per cycle is $2\pi$. A rest clock of mass $m$ has $\lambda_C=h/(mc)$ and $\omega_C=mc^2/\hbar$. Remark 4.2 also assigns the Planck length $\ell_P=(\hbar G/c^3)^{1/2}$ the role of a minimum wavelength. We keep that physical assignment separate from the choice of a particular experimental clock. A length expressed using $G$ cannot independently calibrate a derivation whose target is $G$.
+
+In the same formulation the expanding Sphere defines the extent of nonlocality associated with a preparation. The full history of its boundary, the spatial volume already reached and the measure on possible results have different dimensions. In flat spacetime write $u=cT$ and
+\begin{align}
+ S_p(u)&=\{p+(u,u\mathbf n):|\mathbf n|=1\},&
+ C^+_p&=\bigcup_{u>0} S_p(u),\\
+ B_p(u)&=\{p+(u,\mathbf x):|\mathbf x|\leq u\},&
+ V_3(B_p(u))&=4\pi u^3/3.
+\end{align}
+The induced spacetime metric on $C^+_p$ is degenerate in its generator direction. Each cut has positive area $4\pi u^2$. A ball contains timelike displacements. The distinction is used explicitly in \cite[Theorem 21.3A]{Q}.
+
+For a free propagating mode, $\varphi=\mathbf k\cdot\mathbf x-\omega T$ can be constant along a ray while the phase at a fixed detector changes at frequency $\omega$. Similarly, $\dd x_4/\dd t=ic$ and $c\,\dd\tau/\dd t=\sqrt{c^2-v^2}$ refer respectively to the coordinate advance and the proper-time contribution in the master equation. On a null ray the latter vanishes. Confusing them would give two values for one derivative. In reading the stationarity arguments of \cite{P,W} we use the proper-time meaning.
+
+\subsection{Independence and the use of earlier theorems}
+A result proved earlier within a channel can be used in that channel. A mathematical representation can be introduced by construction if its required properties are proved. An empirical calibration remains visible at every later step that uses it. We use \emph{strict independence} for two proofs sharing no named intermediate structure beyond the physical principle. The target may of course have the same name. We distinguish this from two computations in the same already constructed theory. A contour calculation and a residue evaluation of that contour would not be independent derivations of the theory.
+
+The geometric sequence below uses the moving wavefront, its cuts, envelopes, oriented screens, areas and optical evolution. The algebraic sequence uses the imaginary advance, quadratic polarization, matrix factorization, commutators and representations. After comparison, any result obtained through a shared correspondence is identified explicitly. The distinction matters because \cite[Theorem IX.30.C.3]{D} gives the channels different information about orientation.
+
+\subsection{What the flat approximation means}
+McGucken's invariant local speed is compatible with gravitational deflection. In a convex normal neighborhood the null cone is generated by the exponential map applied to the tangent null cone. The flat equation $R=cT$ in an inertial system is exact in Minkowski space. Imposing it globally as a Euclidean distance formula across a curved region would rule out the focusing used in \cite[GR T9, T11 and T15]{G}. Below we use exact flat geometry when computing a flat twistor space and infinitesimal screens when transporting the construction through curvature.
+\section{From an expanding wavefront to projective incidence}
+\subsection{The geometric channel constructs the twistor line and its neighbors}
+\G Let a tangent vector $v$ lie in the screen perpendicular to an outgoing unit direction $n$. In oriented Euclidean three-space set $J_n v=n\times v$. The vector triple product gives
+\[
+ J_n^2v=n(n\cdot v)-v=-v.
+\]
+The metric and the outward choice determine an oriented conformal surface once the spatial orientation is fixed. In the chart $\zeta=(n_1+in_2)/(1+n_3)$ its metric is $4\,\dd\zeta\,\dd\bar\zeta/(1+|\zeta|^2)^2$. The complementary complex chart is $1/\zeta$. The sky is thus a projective line. We now determine how the position of the apex enters.
+
+\begin{theorem}[Incidence from wavefront cuts]\label{cuts}
+For translated flat fronts, complex analytic continuation of their retarded cuts gives two families of projective lines on the complex quadric of directions. Choosing one ruling and retaining the cut along its complementary coordinate constructs a threefold with fibers $\OO(1)\oplus\OO(1)$ over $\CP^1$. Each event gives a section. Two distinct real events share a point of their sections exactly at null separation.
+\end{theorem}
+\begin{proof}
+Take a large observation sphere of radius $R$ about the origin. Light from $(u,\mathbf x)$ arrives in direction $n$ at length time $u+|Rn-\mathbf x|$. Subtract $R$ and pass to the limit. The cut is
+\[
+ b_p(n)=u-\mathbf x\cdot n.
+\]
+This determines all four coordinates. Its spherical average is $u$ and the average of $-3nb_p$ is $\mathbf x$, since the rotational average of $n_i n_j$ is $\delta_{ij}/3$. Location has therefore been recovered before a twistor incidence equation has been introduced.
+
+In the indicated chart replace $\bar\zeta$ by an independent complex variable $w$. This is the unique local holomorphic extension of a real analytic cut on the totally real slice. Multiplication by $1+\zeta w$ gives
+\begin{equation}
+ B_p=(u-z)-(x-iy)\zeta-(x+iy)w+(u+z)\zeta w.
+\end{equation}
+The variables are the two projective parameters of the complex direction quadric. Indeed $n_1=(\zeta+w)/(1+\zeta w)$, $n_2=(\zeta-w)/(i(1+\zeta w))$, $n_3=(1-\zeta w)/(1+\zeta w)$ solve the unit equation. Homogenizing gives the smooth quadric $\CP^1\times\CP^1$. In a fixed ruling write $B_p=A_p(\zeta)+wD_p(\zeta)$. Each coefficient is linear in homogeneous sky coordinates $[s:t]$. Replacing $(s,t)$ by $\alpha(s,t)$ multiplies both coefficients by $\alpha$. This is the transition law of two degree-one bundles. The lifted point is
+\[
+ [A_p:D_p:s:t]\in\CP^3\setminus\{s=t=0\}.
+\]
+Every complex pair of linear polynomials occurs since the four coefficients invert linearly to $(u,x,y,z)\in\C^4$. Thus all points in this open set occur after analytic continuation. Adding the omitted line is the projective completion.
+
+A common point requires $A_{p-q}=D_{p-q}=0$ at the same $[s:t]$. The resultant of the two linear forms is
+\[
+ (\Delta u-\Delta z)(\Delta u+\Delta z)
+       -(\Delta x-i\Delta y)(\Delta x+i\Delta y).
+\]
+It vanishes precisely on the cone. For real events the future relation further requires $\Delta u>0$. Choosing the other ruling exchanges the two complex descriptions.
+\end{proof}
+The geometric inputs were translated spheres and their asymptotic cuts. Analytic extension and completion have been given explicitly. The physical set of real rays has not been enlarged by a claim that every complex twistor is itself a real photon.
+
+\subsection{The algebraic channel constructs the representation}
+\A Put $u=ct$. The fourth contribution squares to $-\dd u^2$. In an isotropic local frame a real quadratic expression has spatial block $\alpha I_3$, since rotations about each axis kill the off-diagonal entries and permute the diagonal entries. The mixed block is an invariant spatial vector and hence zero. Requiring all $(1,n)$ with $n^2=1$ to be null fixes the time entry to $-\alpha$. This is the uniqueness statement implicit in \cite[Theorem 4.6]{Q}. We use $\alpha=1$ in common length units and return to normalization in Section~\ref{scale}. This argument establishes uniqueness among nondegenerate quadratic metrics. It does not infer a global metric from isotropy at one event.
+
+For the opposite overall sign of the interval use the determinant representation
+\[
+ X=\begin{pmatrix}u+z&x-iy\\x+iy&u-z\end{pmatrix},\qquad
+ \det X=u^2-x^2-y^2-z^2.
+\]
+The three coefficient matrices square to $1$ and anticommute in pairs. The action $X\mapsto gXg^\dagger$, $\det g=1$, preserves this determinant and the future cone. The kernel consists of $\pm1$ since a kernel element fixes the identity and commutes with every Hermitian matrix. Its differential has real dimension six and trivial kernel, giving the connected Lorentz group. Every future rank-one $X$ equals $\lambda\lambda^\dagger$ by its positive nonzero eigenvalue.
+
+\begin{theorem}[An algebraic construction of incidence]\label{graph}
+Complexifying the displacement algebra gives the graph chart of $\operatorname{Gr}(2,4)$. In this chart translations act by shears. The real graphs are maximally isotropic for a Hermitian form of signature $(2,2)$ unique up to real scale.
+\end{theorem}
+\begin{proof}
+Let a displacement matrix act on a test column $\pi$. To record its argument and value introduce the graph in the direct sum of domain and range. With a choice of phase on the range it is
+\[
+ W_X=\{(iX\pi,\pi):\pi\in\C^2\},\quad
+ T_B=\begin{pmatrix}1&iB\\0&1\end{pmatrix},
+ \qquad T_BW_X=W_{X+B}.
+\]
+The graph construction gives the usual incidence relation $\omega=iX\pi$ as a result. The factor $i$ can be moved by a change of basis. The invariant statement concerns the real structure and form. Complexified Hermitian matrices span all complex two-by-two matrices. Every two-plane projecting isomorphically onto the second summand is such a graph. The intersection condition is $\ker(X-Y)\ne0$, and a fixed $[\omega:\pi]$ with $\pi\ne0$ imposes two independent complex linear conditions on $X$. Its solution is an affine two-plane of totally null differences.
+
+Write a general Hermitian form in blocks $(A,B;B^\dagger,D)$. Restriction to each real graph gives $XAX-iXB+iB^\dagger X+D=0$. Taking $X=t1$ gives $A=D=0$ and $B=B^\dagger$. The remaining requirement is that $B$ commute with all Hermitian matrices, hence $B=b1$. For $b=1$,
+\[
+ H=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ H(Z,Z)=2\operatorname{Re}(\pi^\dagger\omega).
+\]
+The sums and differences of the two summands diagonalize $H$ with two signs each. This proves uniqueness and signature.
+\end{proof}
+For a null twistor choose a unitary basis with $\pi=(r,0)$, $r>0$. The condition $\operatorname{Re}\omega_1=0$ is precisely what permits the first column of $X$ to be $-i\omega/r$ with real diagonal entry. Hermiticity fixes the first row and leaves the other diagonal entry real and free. This free parameter traces a real null line. Thus real events sweep the real five-dimensional null locus in the affine patch. The unrestricted complex graph construction sweeps the complex threefold. The projective group preserving the real incidence structure has connected conformal action through $SU(2,2)$ modulo its center, as in \cite[Theorem IX.17.1]{D} and \cite{ADM}.
+
+The cut coefficients in Theorem~\ref{cuts} are related to this graph by constant changes of bases and the phase on the range. Their common resultant is the determinant just derived. That comparison occurs after each construction. It is stronger than identifying a single abstract $S^2$ with $\CP^1$.
+
+\section{The infinity twistor and the physical normalization of the metric}\label{scale}
+Theorems 28--31 of \cite{F} introduce an Einstein-scale constraint $I_M$. Theorems 80--83 and \S 15.2.6 of \cite{H} distinguish the proposed worldsheet construction from its remaining field-theory matching calculation. Three separate tasks occur here. One must select the infinity line, normalize the interval, and, in curved space, verify that the selected metric is Einstein. Each can be tested directly.
+
+\subsection{Two determinations of the flat infinity twistor}
+\G In the cut construction a finite apex gives a section over the entire sky. Projection to the sky fails precisely at the added line $L_\infty=\{s=t=0\}$. Let $V$ denote the four-dimensional space of homogeneous columns and $K$ the two-plane over $L_\infty$. An alternating area on the two-dimensional quotient $V/K$ pulls back to a rank-two form with radical $K$. The space of such areas has dimension one. In the cut coordinates this gives
+\[
+ I(Z,Z')=st'-ts'.
+\]
+Changing the apex adds linear combinations of $s,t$ to the two coefficients of the cut. The quotient, its projective area and the incidence of a finite section with each sky direction are unchanged. Thus the whole affine family determines $[I]$.
+
+\A We instead determine all skew forms invariant under translations. Write
+\[
+ K_0=\begin{pmatrix}A&B\\-B^t&D\end{pmatrix},\qquad
+ T_X^t K_0T_X=K_0 .
+\]
+The upper right block gives $AX=0$ for every Hermitian $X$, hence $A=0$. The lower right gives $X^tB=B^t X$. Taking $X=1$ makes $B$ symmetric, taking $X$ diagonal makes $B$ diagonal, and the two off-diagonal Pauli matrices require the diagonal entries to be equal and opposite. Thus $B=0$. The only remaining freedom is
+\begin{equation}
+ I_{\alpha\beta}=\gamma\begin{pmatrix}0&0\\0&\epsilon\end{pmatrix},
+ \qquad \epsilon=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+ \label{inf}
+\end{equation}
+The Lorentz spin action preserves $\epsilon$. Translation invariance determined the form before its interpretation as an infinity twistor. This is a direct improvement over supplying an arbitrary skew tensor.
+
+\begin{prop}[Interval on finite lines]
+Let $Z_1,Z_2$ span the graph of $X$ and $Z_3,Z_4$ the graph of $Y$. Normalize the four-volume bracket by the ordered coordinates $(\omega^0,\omega^1,\pi_{0'},\pi_{1'})$. Then
+\[
+ \frac{\ang{1234}}{I(Z_1,Z_2)I(Z_3,Z_4)}
+ =-\frac{\det(X-Y)}{\gamma^2}.
+\]
+\end{prop}
+\begin{proof}
+Right multiply each pair of columns by the inverse of its matrix of lower components. Numerator and denominator acquire the same determinants. Subtract the second normalized pair from the first to obtain a block triangular matrix with upper block $i(X-Y)$. Taking determinants proves the assertion. In cut coordinates the same elimination gives the resultant of Theorem~\ref{cuts} with the corresponding volume convention.
+\end{proof}
+A pure conformal model admits transformations moving $L_\infty$. The affine history of translated sources distinguishes it. A change of length units still rescales numerical distances. These statements concern different freedoms.
+
+\subsection{How to recover the remaining scale}
+\G Let $p,q$ be events on the same inertial clock separated by proper length $L=c\Delta\tau$. In the rest description, the set reached from $p$ and still able to reach $q$ has spatial radii $\min(u,L-u)$. Integrating the physical ball volumes gives
+\[
+ V_4(p,q)=2\int_0^{L/2}\frac{4\pi}{3}u^3\dd u
+         =\frac{\pi L^4}{24},\qquad
+ L=\left(\frac{24V_4}{\pi}\right)^{1/4}.
+\]
+More generally, if $g_0$ represents the recovered cone class and $\mu$ is a measured four-volume density, the unique representative with that density is
+\[
+ g=\left(\frac{\mu}{\dd V_{g_0}}\right)^{1/2}g_0.
+\]
+Indeed $\dd V_{\Omega^2 g_0}=\Omega^4\dd V_{g_0}$. This argument uses the actual measure of the reached regions. Recomputing their volumes from an arbitrarily chosen $g_0$ would be circular.
+
+\A Take a freely transported massive phase standard from \cite[Remark 4.2]{Q}. For a timelike tangent $v$ in a fixed parametrization let $\dot\varphi$ be its unwrapped proper phase rate. The master equation and the rest character give
+\[
+ \dd S=-mc^2\dd\tau,\qquad
+ \Omega(p)=\frac{\hbar|\dot\varphi|}{mc\sqrt{-g_0(v,v)}}.
+\]
+Thus one calibrated massive character per event fixes the missing factor without using a volume integral. The action formula follows in the rest frame by multiplying the number of cycles $mc^2\dd\tau/h$ by $h$ and choosing the negative rest-action convention. Phase modulo $2\pi$ alone leaves a cycle-count ambiguity. An uncalibrated mass leaves the simultaneous freedom $m\mapsto m/a$, $\dd\tau\mapsto a\dd\tau$. A calibrated wavelength serves the same purpose through $\lambda_C$. In these formulas $\gamma$ in (\ref{inf}) is determined relative to a specified four-bracket and unit of length.
+
+\begin{cor}[The scope of the asymmetry]
+Given the measured advancing cuts one can forget size, phase and temporal order and retain incidence. Incidence alone does not invert this operation. With the additional affine and calibrated data above both reconstructions recover the metric in their stated domains.
+\end{cor}
+\begin{proof}
+A positive conformal rescaling preserves the null tangent equation and changes the null geodesic acceleration only by a multiple of its tangent. The same unparametrized incidence therefore allows proper times differing by a factor $\Omega$. Even the measured ratio of distance to elapsed time remains $c$ under equal local rescalings. Either reconstruction fixes this freedom by the preceding identities.
+\end{proof}
+This gives a precise version of the comparison in \cite[\S IX.24]{D}. A twistor model already supplied with a normalized infinity twistor has retained more information than conformal incidence. The derivation above identifies its source in the physical data and the freedom left when those data are suppressed.
+
+\subsection{Einstein scale in a curved vacuum}
+The two routes to the field equation in \cite{G} are material to the argument. We recall their last steps with their hypotheses. The metric connection and its curvature are GR T8 and T9. The contracted Bianchi identity is GR T10(d). We take the earlier channel-specific theorems at their stated scopes and test what follows from them.
+
+\A In four dimensions the natural symmetric divergence-free metric tensor of the differential order and regularity used in the Lovelock classification of \cite[Theorem 10.4.1]{G} is a linear combination of $G_{ab}$ and $g_{ab}$. The matter variation under a compactly supported infinitesimal diffeomorphism gives
+\[
+ 0=\int T^{ab}\nabla_a\xi_b\,\dd V=-\int(\nabla_a T^{ab})\xi_b\,\dd V
+\]
+on the matter equations. For a nonzero Einstein coefficient, division gives $G_{ab}+\Lambda g_{ab}=\kappa T_{ab}$. The weak static limit with $T_{00}\simeq\rho c^2$ and $R_{00}\simeq\nabla^2\Phi/c^2$ gives $\nabla^2\Phi=\kappa c^4\rho/2$ after subtraction of the cosmological background. Matching Newton's normalization gives $\kappa=8\pi G/c^4$. This is the calibration specified in \cite[Theorem 10.4.4]{G}. Higher-derivative actions lie outside that classification.
+
+\G In units $c=\hbar=k_B=1$ take a twist-free local horizon at a reference cut with vanishing expansion and shear. With affine tangent $k$ and parameter $s$ zero on the cut, Raychaudhuri's equation gives
+\[
+ \theta=-sR_{ab}k^ak^b+O(s^2),\quad
+ \delta A=-\int sR_{ab}k^ak^b\,\dd s\,\dd A.
+\]
+The approximate boost vector is $-\kappa_H sk$. Substitute the heat flux $-\kappa_H\int sT_{ab}k^ak^b\,\dd s\,\dd A$, temperature $\kappa_H/(2\pi)$ and entropy variation $\eta\delta A$ in the local equilibrium relation of \cite[Theorem 10.8.2]{G}. For all null $k$ this yields
+\[
+ (R_{ab}-2\pi T_{ab}/\eta)k^ak^b=0.
+\]
+A symmetric tensor vanishing on the null cone is proportional to the metric. Evaluate it at $(1,\pm n)$ to eliminate the mixed terms, then vary $n$ to fix the spatial block. Conservation and the contracted Bianchi identity fix the undetermined scalar to $R/2-\Lambda$. Restoring units yields $\kappa=2\pi k_B/(\hbar c\eta)$ and the Newtonian calibration fixes $\eta=k_B/(4\ell_P^2)$. This preserves the manuscript's order of inference. No downstream Schwarzschild entropy is required. The horizon argument uses local equilibrium, the stated area variation and temperature, and the applicability of the Clausius relation.
+
+\begin{theorem}[Einstein-scale prolongation]\label{tractor}
+On a four-dimensional conformal domain with representative $g$, set $P_{ab}=(R_{ab}-Rg_{ab}/6)/2$ and $J=P^a{}_a$. A nowhere zero scale $\sigma$ defines an Einstein representative $\widehat g=\sigma^{-2}g$ exactly when
+\[
+ (\nabla_a\nabla_b\sigma+P_{ab}\sigma)_0=0.
+\]
+Here the subscript denotes trace removal. The scale then gives a parallel triple in the standard conformal tractor connection.
+\end{theorem}
+\begin{proof}
+The difference of the two Levi-Civita connections is
+$-\sigma^{-1}(\delta^c_a\sigma_b+\delta^c_b\sigma_a-g_{ab}\sigma^c)$.
+Substitution in the Ricci contraction gives
+$\widehat P_{ab}=P_{ab}+\sigma^{-1}\nabla_a\nabla_b\sigma-
+\tfrac12\sigma^{-2}|\nabla\sigma|^2g_{ab}$.
+Its trace-free part proves the first assertion. Put $\mu_a=\nabla_a\sigma$ and $\rho=-(\Delta\sigma+J\sigma)/4$. Define
+\[
+ \mathcal D_a\begin{pmatrix}\sigma\\\mu_b\\\rho\end{pmatrix}=
+ \begin{pmatrix}
+ \nabla_a\sigma-\mu_a\\
+ \nabla_a\mu_b+P_{ab}\sigma+g_{ab}\rho\\
+ \nabla_a\rho-P_a{}^b\mu_b
+ \end{pmatrix}.
+\]
+The first two rows vanish. Taking the divergence of the second, using $\nabla^aP_{ab}=\nabla_bJ$, $R_{ab}=2P_{ab}+Jg_{ab}$ and the derivative of the trace equation gives $3(P_b{}^a\mu_a-\nabla_b\rho)=0$. Conversely the first two rows of a parallel triple give the trace-free equation. In either vacuum route above $\Ric=\Lambda g$ gives the explicit solution
+\[
+ (\sigma,\mu,\rho)=(1,0,-\Lambda/6),\qquad
+ 2\sigma\rho+|\mu|^2=-\Lambda/3.
+\]
+\end{proof}
+This is the scale construction of conformal geometry \cite{Gover} evaluated on McGucken's two gravitational chains. In a conformal spin description the complexified six-dimensional vector representation is $\Lambda^2\C^4$ with invariant pairing given by the wedge product. Indeed the exterior-square action preserves this pairing for determinant one, and its differential is injective between Lie algebras of dimension fifteen. Transporting the parallel triple to that representation gives a parallel skew spin tractor. A nonzero null vector gives a decomposable two-form because its Pfaffian vanishes. For nonzero norm the form has rank four. In the flat zero-cosmological-constant case the affine representative is precisely (\ref{inf}). A curved parallel tractor is a section of a bundle. Descending it to holomorphic data on a space of null surfaces requires the integrability tested below. The scale calculation alone supplies no such quotient.
+
+\section{McGucken's two laws of nonlocality and the New York--Los Angeles experiment}
+\subsection{Common preparation and causal reach}
+The independent presentations of December 2024 and April 2026 \cite{NY,NY2} describe direct preparation and transfer through an intermediary. We use the numbering of the quantum chain \cite[Theorems 21.4--21.5]{Q}. The first law requires a local preparation history, either direct or through local couplings to systems sharing such a history. The second assigns a radius $cT$ to the reach of a new preparation after elapsed time $T$. The word \emph{new} matters if a resource has already been distributed.
+
+\G Consider two rays on a single McGucken Sphere, with events $(r,rn)$ and $(s,sm)$. The spatial cosine rule, with the elapsed-time difference removed, gives
+\[
+ r^2+s^2-2rs\cos\theta-(s-r)^2=2rs(1-\cos\theta).
+\]
+At equal radius this is the square of $2r\sin(\theta/2)$. The antipodal distance grows at $2c$. Every point reached along each branch is reached at $c$.
+
+\A Represent the two displacements by positive rank-one matrices $\lambda\lambda^\dagger$ and $\mu\mu^\dagger$. Their difference has determinant $-|\det(\lambda,\mu)|^2$, by factoring it through $\operatorname{diag}(1,-1)$. Its negative is the squared spacelike interval. The two twistor points lie on the source line. The detector lines generally have no mutual intersection. This is the twistor expression of \cite[Theorem 21.3A]{Q}, which already proves the spacelike separation. It would be a mistake to cite that separation as an objection to McGucken's common-origin geometry.
+
+The six identifications of Theorem 21.12 can be checked on one outgoing front. On punctured space $r=|\mathbf x|$ has nonvanishing gradient and gives a foliation. Each leaf is a metric sphere. Secondary fronts of radius $c\delta t$ centered on it have outer envelope $r+c\delta t$, by equality in the triangle inequality with parallel radii. The normal lift $(\mathbf x,r,n)$ annihilates the contact form $\dd r-n\cdot\dd\mathbf x$ for $n=\mathbf x/r$. Spatial inversion about the center sends radius $r$ to $a^2/r$ for inversion radius $a$. The lifted spacetime displacement has zero Lorentzian norm. These descriptions supply geometry for propagating a preparation. Its quantum amplitude specifies what was prepared.
+
+\subsection{Direct preparation, prior resources and local transfer}
+Place electron $A$ in New York and electron $B$ in Los Angeles. For the operational version of Remark 21.30 take independently prepared product spins or a certified separable state. Absence of correlation in one basis would not certify that premise. Include all initially available auxiliary systems. If the total state is separable across laboratories, every branch of a protocol of local operations with classical messages has the form
+\[
+ \rho'_{AB}=\frac{1}{p}\sum_{j,k}w_j
+ K_k\rho_A^jK_k^\dagger\otimes L_k\rho_B^jL_k^\dagger.
+\]
+For a fixed classical transcript the total Kraus operator factors because operations at different laboratories commute and each successive local choice is fixed by the transcript. Summing transcripts and normalizing leaves a convex combination of product states. This proves the exclusion in the specified resource model. It includes classical randomness.
+
+Now implement McGucken's four-ancilla construction \cite[Theorem 21.7 and Remark 21.11]{Q}. Prepare $CD$ at $q_1$ and $EF$ at $q_2$, both in $\Phi^+=(|00\rangle+|11\rangle)/\sqrt2$. Bring $C$ to $A$, $F$ to $B$, and $D,E$ to a joint measurement. Use local spin exchanges at the end laboratories. Each exchange maps the incoming resource onto the local target. The two sources need not be the same event. For real Bell vectors $\beta_j\in\{\Phi^\pm,\Psi^\pm\}$, direct expansion gives
+\begin{align}
+ |\Phi^+\rangle_{CD}|\Phi^+\rangle_{EF}
+ &=\tfrac12\sum_{a,b=0}^1|a\rangle_C|ab\rangle_{DE}|b\rangle_F,\\
+ {}_{DE}\langle\beta_j|\Phi^+\rangle_{CD}|\Phi^+\rangle_{EF}
+ &=\tfrac12|\beta_j\rangle_{CF}.
+\end{align}
+Each branch has weight $1/4$ under the registration rule. After the exchanges the corresponding state of $AB$ is $\beta_j$. Without a branch label the ensemble is $\tfrac14\sum_j|\beta_j\rangle\langle\beta_j|=1_4/4$. Each local marginal is $1_2/2$ even on an individual branch. If an entangled pair has already been distributed directly to the two sites, local swaps can transfer it deterministically. The earlier distribution supplies the causal history.
+
+Let the sites be distance $D$ apart. A fresh source at one site needs at least $D/c$ to reach the other. A midway source can reach both in $D/(2c)$, since the travel distances sum to at least $D$. Intersection of possible cones is weaker than an actual interaction carrying the preparation. Two laboratories can have overlapping past cones even when no pair was distributed. This explains why the mediating history in McGucken's formulation is indispensable. In the harvesting case of Theorem 21.8 the initial field correlations enter that history. The separable-resource proof does not assume that an interacting vacuum is a product across the laboratories.
+
+\subsection{The singlet correlation and the quantum bound}
+Theorem 17.1 and Geometric Channel Derivation 17.4 of \cite{Q} supply a distinct quantitative result. Here we use the spin and registration results of the quantum chain, so this calculation cannot serve as an independent proof of registration. For a singlet $C_{ij}=\langle\sigma_i\otimes\sigma_j\rangle$ is invariant under simultaneous rotations. Hence $C_{ij}=b\delta_{ij}$. Opposite results on equal axes fix $b=-1$. The angular response is $E(a,b)=-a\cdot b$. Consequently
+\[
+ |S|\le |b+b'|+|b-b'|=2(\cos(\theta/2)+\sin(\theta/2))\le2\sqrt2 .
+\]
+Orthogonal $b,b'$ and analyzers along their sum and difference attain the bound. In the operator route, for commuting opposite-site observables with squares one,
+\[
+ \mathcal S=A(B+B')+A'(B-B'),\qquad
+ \mathcal S^2=4-[A,A'][B,B'].
+\]
+Each commutator has norm at most two. Thus $\|\mathcal S\|\le2\sqrt2$. Pauli matrices in the singlet attain equality. The two calculations distinguish a bound for the rotational singlet response from a state-independent operator bound. They also exhibit the input supplying correlations beyond detector locations.
+
+\section{Temporal orientation, chirality and both gravitational helicities}
+\subsection{Which orientation is determined by the advance?}
+McGucken relates the sign of the fourth advance to complex orientation in \cite[Propositions VII.1, VIII.1 and XIII.1]{P}, \cite[Propositions IV.1 and VII.1]{W}, \cite[Theorems 1--3]{R} and \cite[Propositions IX.17.6, IX.17.12 and IX.17.15]{D}. There are three distinct operations in these arguments.
+
+\G At fixed spatial orientation the outgoing normal selects $J_n$. Reversing the normal sends $J_n$ to $-J_n$. If $(e_1,e_2,n)$ is a positive frame and $m=(e_1+ie_2)/\sqrt2$, then $J_nm=-im$. Its conjugate spans the opposite eigenspace. The expansion selects an oriented transverse complex structure relative to the ambient orientation. On two-forms in oriented Lorentzian four-space, $\star^2=-1$ and
+\[
+ P_\pm=\tfrac12(1\mp i\star),\qquad
+ P_\pm^2=P_\pm,\qquad P_+P_-=0.
+\]
+Conjugation exchanges the eigenspaces. The signed screen construction gives an explicit local realization of the proposed correspondence.
+
+\A Retain the sign in the complex translation $X\mapsto X-iY$ with $Y$ positive Hermitian. On its graph,
+\[
+ H(Z,Z)=2\operatorname{Re}\pi^\dagger(iX+Y)\pi=2\pi^\dagger Y\pi>0.
+\]
+Reversing the tube gives $H<0$, and the real slice lies on $H=0$. Conversely any point with $H>0$ admits such a presentation by taking $Y$ proportional to the identity with coefficient $H/(2\|\pi\|^2)$ and applying Theorem~\ref{graph} to the remainder. Thus a specified imaginary time displacement selects the corresponding open twistor domain. This makes precise the domain selection in \cite{R}. A point in that domain does not by itself specify a unique massive worldline. Many $X,Y$ give the same point.
+
+\subsection{The positive-energy branch in the quantum theorem chain}
+There is a physical way to determine the sign of the tube used above. Theorem W.6, step 2 of \cite{Q} compares the rest character of the wavefront to the translation representation. With $x^0=c\tau$ the two characters are
+\[
+ \exp(-imc^2\tau/\hbar),\qquad \exp(-ip^0c\tau/\hbar).
+\]
+Equality for every $\tau$ gives $p^0=mc$ by differentiation at zero. The first character uses the signed advance and the proper-time action of QB4. The mass-shell norm alone would have allowed $-mc$. Proper orthochronous transport preserves the positive branch. At fixed nonzero spatial momentum the limit $m\downarrow0$ gives $p^0=|\mathbf p|$. This constructs the future massless branch by continuity. A massless representation specified separately has no rest frame and must inherit the same phase convention. Finite sums remain in the future cone by the triangle inequality. Extending the argument to an interacting representation requires the spectral construction of the quantum chain.
+
+For any real future timelike $y$ and $p$ in that joint spectrum, put $\langle p,y\rangle_L=p^0y^0-\mathbf p\cdot\mathbf y$. Analytically continuing a mode to $x-iy$ multiplies it by
+\[
+ e^{-\langle p,y\rangle_L/\hbar},\qquad
+ \langle p,y\rangle_L\ge p^0(y^0-|\mathbf y|)\ge0.
+\]
+The continued positive-frequency superposition therefore decays at large energy on compact subsets of the tube for spectral weights of polynomial growth. The Hermitian matrix $Y$ of $y$ has eigenvalues $y^0\pm|\mathbf y|$. Both are positive. Substitution in the twistor graph yields the positive orbit already calculated. This supplies the explicit chain from McGucken's phase through the translation spectrum to the holomorphic domain. A retarded real wave can have both frequency signs. The signed phase input is doing work that retarded support by itself cannot do.
+
+Remark IX.30.C.3.0.5 of \cite{D} limits the impossibility statement to the pure $C^*$-algebraic apparatus without a specified vacuum or forward spectrum. It expressly allows directional consequences after W.6. The following proposition isolates the precise logical issue.
+\begin{prop}[The signed input and the limit on two independent selections]
+Let the algebraic data map $F$ identify the two branches, $F(+)=F(-)$. A chirality assignment $C$ with $C(+)\ne C(-)$ cannot factor through $F$.
+\end{prop}
+\begin{proof}
+If $C=f\circ F$, equality of the arguments gives $C(+)=C(-)$. In particular $(ic)^2=(-ic)^2$ loses a sign which $2\pi^\dagger Y\pi$ can detect only if the sign of the imaginary displacement is retained.
+\end{proof}
+This is precisely the distinction in \cite[Proposition IX.17.6 and Theorem IX.30.C.3]{D}. The signed calculation is legitimate if it reads the original $+ic$ directly. Calling it a result of the sign-symmetric apparatus of that theorem would contradict its definition. The obstruction concerns that apparatus, not every possible algebraic use of the full principle.
+
+Spatial parity supplies a separate test. It preserves $u$, the rate of the outgoing radius and the sign of the time displacement. It reverses the four-volume orientation and therefore interchanges $P_+$ and $P_-$. Equivalently $X\mapsto\operatorname{adj}X$ preserves the positive cone and interchanges the spin representations. Fixing a spatial orientation defines which screen eigenspace is called right-handed. An observable preference for one coupling requires an interaction distinguishing these realizations. In Euclidean spin notation the natural tangent action is $q\mapsto a q b^{-1}$ on quaternions. At $q=1$, $a\ne1,b=1$ changes $q$. Therefore triviality of one factor in a proposed physical assignment, as in \cite[Theorem 2]{R}, requires specifying a projection or a changed action. It does not hold for the original tangent representation.
+
+\subsection{What the general-relativity chain already establishes}
+\A Linearize the field equation of \cite[Theorem 10.4.4]{G} in vacuum about flat space with $\Lambda=0$. Varying the metric connection gives
+\[
+ R^{(1)}_{\mu\nu}=\tfrac12(\partial_\rho\partial_\mu h^\rho{}_\nu+
+ \partial_\rho\partial_\nu h^\rho{}_\mu-\Box h_{\mu\nu}
+ -\partial_\mu\partial_\nu h).
+\]
+Trace reversal and $\partial^\mu\bar h_{\mu\nu}=0$ reduce the equation to $\Box\bar h_{\mu\nu}=0$. The residual gauge vector solves $\Box\xi=0$. For a nonzero plane-wave covector along $z$, use its four components to set $h_{0\mu}=0$, since $\delta h_{00}=-2ik_0\xi_0$ and $\delta h_{0i}=-i(k_0\xi_i+k_i\xi_0)$. The time divergence condition sets the trace to zero and the spatial conditions kill $h_{zi}$. This is GR T17, Theorem 13.2.2.5.
+
+\G In \cite[Lemma 13.2.3.3 and Theorem 13.2.3.5]{G} the deformable spatial sector carries the transverse trace-free wave. A small circle of test separations sees a quadratic distortion $a\cos2\phi+b\sin2\phi$. A symmetric form on a two-dimensional screen has three components and the vanishing area variation removes its trace. Its matrix is
+\[
+ h^{\rm TT}=\begin{pmatrix}a&b\\ b&-a\end{pmatrix}.
+\]
+A rotation through $\theta$ acting by $RhR^t$ sends $a\pm ib$ to $e^{\pm2i\theta}(a\pm ib)$. The circular basis therefore has both helicities. The counting uses the transverse trace-free character of the vacuum wave, as stated in the lemma. A generic spatial deformation could also have a trace.
+
+For a monochromatic positive-frequency mode the two complex coefficients can be prescribed independently. Reality relates them to negative-frequency coefficients. Both arise with the same time orientation. GR T17 and this basis change discharge the question of two radiative modes. The existence of both modes and the existence of a nonlinear holomorphic reconstruction are different propositions.
+
+\section{The nonlinear graviton and McGucken's resolution of the googly problem}
+\subsection{Reconstructing the complementary curvature from the spatial sector}
+The proposal of \cite[Propositions VIII.1 and XIII.1]{P} keeps an invariant advance and uses deformable spatial geometry for the complementary gravitational information. We give the proposal nonlinear equations. Write $h_{ij}$ for the spatial metric, $N$ for lapse, $\beta$ for shift and $K_{ij}=-(\partial_u h_{ij}-\mathcal L_\beta h_{ij})/(2N)$. Take vacuum with $\Lambda=0$. With a choice of magnetic orientation the electric and magnetic parts of Weyl are
+\begin{align}
+ E_{ij}&={}^{(3)}R_{ij}+K K_{ij}-K_i{}^kK_{kj},\\
+ B_{ij}&=\epsilon_i{}^{kl}D_k K_{lj},\qquad
+ \mathcal W^\pm=E\pm iB .
+\end{align}
+Project both antisymmetric pairs of spacetime curvature into a hypersurface. The Gauss identity adds the two products of $K$ in the displayed contraction. The missing normal contraction is recovered by setting the spacetime Ricci tensor to zero. A projection with one normal gives the Codazzi difference $D_kK_{lj}-D_lK_{kj}$, whose half contraction with $\epsilon$ gives $B$. The scalar constraint $\,{}^{(3)}R+K^2-K_{ij}K^{ij}=0$ eliminates the trace of $E$. Symmetry of $K$ eliminates the trace of $B$, and $D^j(K_{ij}-h_{ij}K)=0$ eliminates its antisymmetric part. On two-forms the Lorentzian Hodge operator exchanges electric and magnetic components with one minus sign. Its complex eigenblocks give the two combinations above.
+
+The spatial sector must include its rate of deformation. In fact $(h,K)$ and $(h,-K)$ both satisfy the vacuum constraints, have identical $E$, and opposite $B$. With the evolution
+\[
+ (\partial_u-\mathcal L_\beta)K_{ij}=-D_iD_jN+
+ N({}^{(3)}R_{ij}+K K_{ij}-2K_i{}^k K_{kj})
+\]
+and the definition of $K$, both curvature blocks can be reconstructed along the solution. This is a nonlinear two-sector reconstruction using GR T11. The blocks are complex conjugates in real Lorentz signature. Neither resides exclusively in the intrinsic metric. The invariant local expansion speed does not fix a coordinate lapse throughout a curved solution.
+
+\subsection{When the classical threefold exists}
+\begin{theorem}[Curvature obstruction in the two rulings]\label{frobenius}
+On a complex analytic conformal four-manifold with local spin bundles, the two-plane distribution obtained by parallel lifting one ruling of totally null planes to the projective spin bundle is involutive precisely when the Weyl spinor of the corresponding chirality vanishes. Reversing the ruling interchanges the chiralities.
+\end{theorem}
+\begin{proof}
+Lift the metric connection horizontally to the nonzero primed spinors and put $L_A=\pi^{A'}\nabla^H_{AA'}$. At a chosen point use a normal spin frame. The horizontal commutator modulo the distribution vanishes by torsion freedom. Its vertical action is curvature acting on $\pi$, contracted with $\pi^{A'}\pi^{B'}$. The trace-free Ricci term contains $\epsilon_{A'B'}$ and drops out. Scalar curvature terms contract a symmetric pair against the alternating spin form or give a radial vector. To vanish in the projective fiber a vertical variation $v^{D'}$ must be proportional to $\pi^{D'}$, equivalently $\pi_{D'}v^{D'}=0$. The remaining polynomial, up to overall sign, is
+\[
+ \epsilon_{AB}\widetilde\Psi_{A'B'C'D'}
+ \pi^{A'}\pi^{B'}\pi^{C'}\pi^{D'}.
+\]
+All coefficients vanish exactly when the symmetric spinor vanishes. Frobenius gives a local quotient of dimension $5-2=3$. Interchanging primed and unprimed indices proves the other case.
+\end{proof}
+
+\G The obstruction has an optical reading. In a parallel screen a separation matrix $D$ obeys $D''=-\mathcal R D$, hence $(D'D^{-1})'=-\mathcal R-(D'D^{-1})^2$. The shear of a geodesic congruence at a cut with scalar optical matrix is sourced by the trace-free screen projection of $R_{\mu\nu\rho\sigma}k^\nu k^\sigma$. Contraction with $m^im^j$ removes the Ricci trace and gives $-C(m,k,m,k)$ for the shear derivative. Requiring the corresponding chiral component to vanish for all generators tests the quartic above. This physical diagnostic uses a shared identification at its last step. It is not a second independent proof of the global correspondence.
+
+\subsection{Reconstruction in the integrable sector}
+In the quotient each point gives a rational curve. To compute its normal bundle, restrict displacements to the family of null planes at that point. The tangent subspace of a plane is $S\otimes\OO(-1)$ inside $S\otimes S'\otimes\OO$. The quotient of $S'\otimes\OO$ by $\OO(-1)$ is $\OO(1)$ by the alternating pairing. Thus the normal bundle is $\OO(1)\oplus\OO(1)$. Conversely for a threefold containing such a curve, the deformation theorem for compact complex submanifolds applies because $H^1(\OO(1)^{\oplus2})=0$. Its local moduli have tangent space $H^0(\OO(1)^{\oplus2})$ of dimension four. A normal section vanishes somewhere precisely when its pair of linear polynomials has zero resultant. This reconstructs the conformal class. Curves through a fixed twistor point form an integral null surface, so Theorem~\ref{frobenius} gives the required chirality. This is the local nonlinear graviton correspondence \cite{NG,ADM}. The deformation theorem is an explicit mathematical dependency.
+
+An exact nonlinear calculation illustrates the integrable case. On complex coordinates $(x,y,z,t)$ set $X_f=f_x\partial_y-f_y\partial_x$ and $\{f,g\}=f_xg_y-f_yg_x$. For a potential $\Theta$ put
+\[
+ L=\partial_z+X_{\Theta_x}+\lambda\partial_x,\qquad
+ M=\partial_t+X_{\Theta_y}+\lambda\partial_y.
+\]
+Since $[X_f,X_g]=X_{\{f,g\}}$, the terms linear in $\lambda$ cancel by equality of mixed derivatives and
+\[
+ [L,M]=X_{\Theta_{yz}-\Theta_{xt}+
+ \Theta_{xx}\Theta_{yy}-\Theta_{xy}^2}.
+\]
+The bracket vanishes when its Hamiltonian depends only on $(z,t)$. Adding a term linear in $x,y$ to $\Theta$ removes this function locally without changing $L,M$. This gives the heavenly equation in the indicated conventions.
+
+\subsection{Schwarzschild as a test of the two claims}
+Take GR T12 of \cite{G}, put $m=GM/c^2$ and use $f=1-2m/r$ in $-f\dd u^2+f^{-1}\dd r^2+r^2\dd\Omega^2$. In the static exterior $K=0$. In proper radial coordinate $\ell$, $r'=\sqrt f$ and $r''=m/r^2$. The spatial sectional curvatures are $-r''/r$ in radial planes and $(1-r'^2)/r^2$ in the sphere. Contracting gives
+\[
+ E=\frac{m}{r^3}\operatorname{diag}(-2,1,1),\quad B=0,\quad
+ C_{abcd}C^{abcd}=8\tr(E^2-B^2)=48m^2/r^6.
+\]
+The spatial reconstruction succeeds and neither complex Weyl block vanishes. Both ordinary holomorphic rulings fail the all-directions test. The first calculation uses spatial evolution and both curvatures. The second tests a specific integrable quotient.
+
+McGucken's proposed resolution relinquishes the demand that one chiral threefold carry the entire field. The equations above give a completion in spatial variables. They do not furnish a bijection between unrestricted Einstein solutions and deformations of a single ordinary complex threefold. Other approaches also change the geometric problem. Sharma uses partially integrable structures and a twistor action \cite{Sharma}. Adamo, Araneda, Seet and Sharma construct Schwarzschild using additional quadric data with a restricted holomorphic locus \cite{Schw}. A fair comparison must allow changed variables on both sides. The remaining comparison is an inverse map from the coupled McGucken twistor and spatial data, with their compatibility and gauge conditions, without already solving the spacetime evolution.
+
+\section{Massless fields and the Penrose transform}
+\subsection{A geometric construction by transport on the fronts}
+For flat propagation write $u=cT$. A radial solution of the wave equation satisfies $(\partial_u^2-\partial_r^2)(r\phi)=0$ away from the source. The outgoing part is $F(u-r)/r$. Its normalization follows from the flux of $-\nabla(1/4\pi r)$ through a small sphere. Consequently the retarded fundamental solution of $\partial_u^2-\Delta$ is $\delta(u-r)/(4\pi r)$. For smooth compactly supported Cauchy data $f,g$ integration gives
+\[
+ \phi(u,x)=\partial_u\left[\frac{u}{4\pi}\int_{S^2} f(x+un)\dd\Omega\right]
+ +\frac{u}{4\pi}\int_{S^2}g(x+un)\dd\Omega .
+\]
+The limit and first derivative at zero recover $f,g$ by vanishing of the first angular moment. The retarded choice uses the outgoing branch. A curved retarded Green function may have support inside its front.
+
+Take the linear cut functions of Theorem~\ref{cuts}. In complex linear coordinates write them as $x+\zeta y,z+\zeta t$. Every analytic function of these two arguments is killed by $\partial_x\partial_t-\partial_y\partial_z$ by the chain rule. Contour superposition preserves that identity. For example
+\[
+ \frac1{2\pi i}\oint\frac{\dd\zeta}{\zeta(x+\zeta y)}=\frac1x
+\]
+when the contour encloses zero and excludes the other pole. The contour requires pole and domain data. It does not by itself impose the retarded prescription.
+
+\subsection{Spin and the cohomological inverse}
+\A The matrix graph gives a systematic version. Write $D\pi=\pi_{A'}\dd\pi^{A'}$. For $n\ge0$, let $f$ represent a holomorphic cocycle of weight $-n-2$ on overlapping patches over a suitable complex domain. Set
+\begin{equation}
+ \phi_{A'_1\ldots A'_n}(X)=
+ \frac{1}{2\pi i}\oint_{L_X}\pi_{A'_1}\cdots\pi_{A'_n}
+ f(iX\pi,\pi)D\pi .
+\end{equation}
+The integrand has weight $n-(n+2)+2=0$. A difference of functions regular on the two disks integrates to zero. The transform therefore descends to first cohomology. Differentiation produces $i\pi_{B'}\partial_{\omega^B} f$. Contraction with a displayed index vanishes since $\pi^{A'}\pi_{A'}=0$. For $n=0$ use two derivatives. This yields the scalar wave equation or $\nabla^{AA'_1}\phi_{A'_1\ldots A'_n}=0$. For the opposite helicity, $n$ derivatives in $\omega$ acting on a cocycle of weight $n-2$ give the opposite-index field. In the divergence the two derivatives in $\omega$ are symmetric and contract against $\epsilon^{AB}$. This covers spin one and spin two as well as spin one-half.
+
+For the inverse take a small convex complex domain $U$ and correspondence space $U\times\CP^1$. Fibers over twistor points are contractible pieces of affine planes. Their relative de Rham resolution is exact by integration along those planes. Along the projective fibers the three terms of that resolution, starting at weight $k=-n-2$, have bundles
+\[
+ \OO(k),\quad S^*\otimes\OO(k+1),\quad
+ \Lambda^2 S^*\otimes\OO(k+2).
+\]
+Indeed the plane distribution is $S\otimes\OO(-1)$. A Laurent expansion modulo the two regular patches leaves $n+1$ coefficients in $H^1(\OO(-n-2))$, paired by residues with polynomials of degree $n$. For $n\ge1$ there is no row of degree-zero cohomology. The first differential on the surviving row is contraction of the derivative with one primed index, as in the contour calculation. Its kernel therefore equals the degree-one cohomology on twistor space. For $n=0$ the middle bundle $\OO(-1)$ has both cohomologies zero. The next differential goes from $H^1(\OO(-2))$ to $H^0(\OO)$ through the middle term. Splitting the first derivative into its two regular Laurent parts and differentiating again antisymmetrizes the two unprimed derivatives, giving $\partial_{00'}\partial_{11'}-\partial_{01'}\partial_{10'}$ up to basis. This establishes the local inverse for the displayed negative-weight classes using the relative resolution \cite{Adamo,ADM}. Global topology, allowed singularities and real boundary values require separate specifications.
+
+\section{The Ward correspondence and two explicit instantons}
+\subsection{How the gauge equation enters from the McGucken action}
+The gauge field in the scattering argument has a prior source in \cite[Theorems XVII.4 and XVII.5]{D}. The gauge theorem fixes a local, parity-even, Lorentz- and gauge-invariant kinetic term of mass dimension at most four on a chosen compact principal bundle. In four spacetime dimensions the connection has mass dimension one and curvature dimension two. At a given point a gauge choice can set the connection to zero. The inhomogeneous derivative of the gauge parameter removes the symmetric first derivatives there, leaving antisymmetric curvature. A gauge-invariant scalar linear in a two-form vanishes by Lorentz symmetry. At quadratic order only the contractions with the metric and with the alternating tensor remain. Parity excludes the latter from the kinetic term. For a compact simple factor the invariant quadratic pairing is unique up to normalization. For a product of factors one retains their normalizations and any allowed Abelian mixing. The Maxwell convention used in the manuscript gives
+\[
+ S_{\rm YM}=-\tfrac14\int (F_{\mu\nu},F^{\mu\nu})\,\dd V,\qquad
+ F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu+g[A_\mu,A_\nu].
+\]
+With $D_\mu=\partial_\mu+g[A_\mu,\cdot]$ the variation is
+$\delta F_{\mu\nu}=D_\mu\delta A_\nu-D_\nu\delta A_\mu$.
+Invariance of the pairing and integration by parts give
+$\delta S_{\rm YM}=\int(D_\mu F^{\mu\nu},\delta A_\nu)\dd V$ for compactly supported variations. Thus the source-free Yang--Mills equation follows. The identity $D_{[\mu}F_{\nu\rho]}=0$ follows from the Jacobi identity of the covariant derivatives. Restricting to one duality sector solves the field equation. In the next subsection the connection includes $g$ in its definition.
+
+Theorem XVII.5 selects the Einstein--Hilbert metric sector with the stated differential-order restriction, modulo the cosmological and dynamically trivial terms. In particular the gauge and gravity choices in the subsequent tree calculation are available within the McGucken programme. A demonstration that a worldsheet functional reproduces these choices has a different direction of inference.
+\subsection{Flatness on the null planes}
+A phase transported on a ray has an Abelian description. A multiplet whose frame may change along the ray has a matrix transport law. We state exactly what is required of the latter. On the complex domain of the preceding section take an analytic connection $D_{AA'}=\partial_{AA'}+A_{AA'}$ in a rank-$r$ bundle. Its curvature is
+\[
+ F_{AA'BB'}=\epsilon_{AB}\widetilde F_{A'B'}+\epsilon_{A'B'}F_{AB}.
+\]
+This decomposition follows by skew symmetry under interchange of the pairs. The two symmetric spinors have three components each and the two contractions with $\epsilon$ invert the decomposition.
+
+\G Parallel transport around an infinitesimal parallelogram in an incidence plane changes a frame by its oriented area times the restriction of $F$ at leading order. This follows by multiplying the four transports $1-A(v)\delta s+O(\delta s^2)$, retaining the change of the connection at the translated edges. The derivative terms give $\dd A$ and the product terms give $A\wedge A$. Flat transport on every such plane makes its parallel sections independent of path on a simply connected patch. They form a vector space attached to the corresponding twistor. Along the line of planes meeting at $p$, evaluation at $p$ identifies all these spaces with the same fiber. Hence the resulting holomorphic bundle is trivial on each event line.
+
+\A The compatibility condition for $\pi^{A'}D_{AA'}\psi=0$ is
+\[
+ [\pi^{A'}D_{0A'},\pi^{B'}D_{1B'}]=
+ \pi^{A'}\pi^{B'}\widetilde F_{A'B'}.
+\]
+It vanishes identically in the projective coordinate precisely when all three coefficients vanish. This is the anti-self-duality equation in the chosen convention. Conversely take holomorphic transition matrices $g$ on twistor space with trivial restrictions to the lines. In a neighborhood where holomorphic splitting depends analytically on $x$, write $g=\psi_+^{-1}\psi_-$. The incidence derivatives $V_A=\pi^{A'}\partial_{AA'}$ kill $g$. Thus $-(V_A\psi_\pm)\psi_\pm^{-1}$ agree on the overlap and define a global section of $\OO(1)$ on each line. Every such section is linear, so this expression equals $\pi^{A'}A_{AA'}(x)$. The curvature equation follows by compatibility. Two splittings differ by an invertible global weight-zero matrix on the line, hence by a spacetime gauge transformation. This proves the local Ward correspondence subject to its bundle hypotheses \cite{Ward,ADM}.
+
+The argument applies for all ranks. Applying it to a given internal sector and deriving the sector itself are separate problems. The $U(1)$ transport of a single phase does not specify the rank, real form or topological class of an arbitrary bundle. Even a theory that fixes a gauge group admits multiple instanton sectors.
+
+\subsection{A unit-charge gauge configuration}
+Use the Euclidean continuation discussed in \cite[\S IX.13]{D}. This changes the real slice. Let $[T_a,T_b]=\epsilon_{abc}T_c$ and $\tr(T_aT_b)=-\delta_{ab}/2$. For $i,j=1,2,3$ set $\eta^a_{ij}=\epsilon_{aij}$, $\eta^a_{i4}=\delta_{ai}$ and extend by antisymmetry. The two-forms are self-dual for the indicated Euclidean orientation. Put $s=x_\mu x_\mu$ and use the rotational ansatz $A^a_\mu=f(s)\eta^a_{\mu\nu}x^\nu$. The tensor product identity
+\[
+ \epsilon_{abc}\eta^b_{\mu\alpha}\eta^c_{\nu\beta}x^\alpha x^\beta
+ =s\eta^a_{\mu\nu}+x_\mu\eta^a_{\nu\alpha}x^\alpha
+ -x_\nu\eta^a_{\mu\alpha}x^\alpha
+\]
+follows by contracting the three-dimensional alternating symbols. Differentiation gives a coefficient $-2f+sf^2$ on $\eta$ and $2f'+f^2$ on the last two terms. Setting the latter to zero and integrating gives $f=2/(s+\rho^2)$. Thus
+\[
+ F^a_{\mu\nu}=-\frac{4\rho^2\eta^a_{\mu\nu}}{(s+\rho^2)^2}.
+\]
+The Bianchi identity implies the Yang--Mills equation since $\star F=F$. As $\eta^a_{\mu\nu}\eta^a_{\mu\nu}=12$, the charge is
+\[
+ -\frac1{8\pi^2}\int\tr(F\wedge F)
+ =\frac1{32\pi^2}\int\frac{192\rho^4\,\dd^4x}{(s+\rho^2)^4}
+ =6\int_0^\infty\frac{v\,\dd v}{(1+v)^4}=1.
+\]
+Switching the ruling reverses the duality convention. The solution is the Belavin--Polyakov--Schwartz--Tyupkin instanton. Its free size exemplifies the difference between deriving a family of allowed solutions and selecting a particular initial or boundary condition.
+
+\subsection{A gravitational instanton from the closure of the three area forms}
+Choose left or right invariant forms on the three-sphere with $\dd\sigma_1=\sigma_2\wedge\sigma_3$ and cyclic permutations. Set
+\[
+ e^0=\dd r/\sqrt F,\quad e^1=r\sigma_1/2,\quad e^2=r\sigma_2/2,\quad
+ e^3=r\sqrt F\,\sigma_3/2 .
+\]
+The three forms $\Omega_i=e^0\wedge e^i+e^j\wedge e^k$ for cyclic $(i,j,k)$ have the quaternionic normalization. Closure of $\Omega_3$ is $(r^2/4)'=r/2$. Closure of the first two requires
+\[
+ (r^2\sqrt F/4)'=r/(2\sqrt F),\qquad rF'=4(1-F).
+\]
+Therefore $F=1-a^4/r^4$ on the smooth exterior branch $r>a$. The induced metric is
+\[
+ g=\frac{\dd r^2}{F}+\frac{r^2}{4}
+ (\sigma_1^2+\sigma_2^2+F\sigma_3^2).
+\]
+For completeness, the Levi-Civita derivative on the three area forms is an antisymmetric matrix of one-forms. Write its entries as $\epsilon_{ijk}\alpha_j$. Closure gives $\epsilon_{ijk}J_k\alpha_j=0$ after taking the Hodge dual, where $J_k$ obey the quaternion identities. The first two equations give $\alpha_2=J_1\alpha_3$, $\alpha_1=-J_2\alpha_3$ with a consistent choice of signs. Substitution in the third forces $\alpha_3=0$. Thus all forms are parallel and the metric is hyperkähler, hence Ricci flat. Equivalently a parallel complex symplectic volume trivializes the canonical connection and annihilates its Ricci form. Near $r=a$ put $R^2=a(r-a)$. The normal two-metric begins with $\dd R^2+R^2\sigma_3^2$. Fiber period $2\pi$ gives the smooth bolt and the asymptotic quotient by $\mathbb Z_2$. This is the Eguchi--Hanson solution \cite{ADM}. Its symmetry ansatz and global identification are stated boundary choices. Neither instanton was assumed as the field equation.
+
+\section{Momentum twistors, positive configurations and tree amplitudes}
+\subsection{From the action period to a polygon of momenta}
+For the traveling phase $\varphi=\mathbf k\cdot\mathbf x-\omega T$, the action character gives $\mathbf p=\hbar\mathbf k$ and $E=\hbar\omega$. With $\lambda\nu=c$ this yields $E=c|\mathbf p|$. In a scattering calculation incoming legs have reversed sign in an all-outgoing convention. A sum of strictly future-pointing nonzero null vectors cannot vanish, because its time component is positive. Crossing or complex continuation is necessary.
+
+\G In a specified planar cyclic order lay out the conserved signed momenta head to tail, $p_i=y_i-y_{i+1}$. Conservation closes the polygon. Neighbors are null separated and their lines intersect in $Z_i$. Conversely the line $(Z_{i-1}Z_i)$ gives $y_i$ whenever its infinity bracket is nonzero. This is the incidence construction in \cite[Theorem 8]{F} and \cite{S,Hodges}. The $y_i$ are region momenta. Identifying them with positions of physical laboratories would confuse the units.
+
+\A Factor a null momentum as $p_i=\lambda_i\widetilde\lambda_i^t$. Write the primed or unprimed index raised with $\epsilon$ as needed, so $p_i^t\epsilon\lambda_i=0$. It follows that $\mu_i=y_i^t\epsilon\lambda_i=y_{i+1}^t\epsilon\lambda_i$. The columns $Z_i=(\lambda_i,\mu_i)$ absorb the earlier $i$ into the lower basis. The two-column matrix $(\lambda_{i-1},\lambda_i)$ is invertible away from collinearity, so
+\[
+ y_i^t\epsilon=(\mu_{i-1},\mu_i)(\lambda_{i-1},\lambda_i)^{-1}.
+\]
+Block elimination gives in this convention
+\[
+ \det(y_i-y_j)=
+ \frac{\ang{i-1\,i\,j-1\,j}}
+ {\ang{i-1\,i}\ang{j-1\,j}}.
+\]
+The numerator is the four-column determinant. Each denominator is the two-spinor determinant selected by the infinity form. Its appearance is forced by invariance under independent rescaling of the four projective columns.
+
+\subsection{Which positivity follows from phase ordering?}
+McGucken's Theorem 9 \cite{F} supplies a constructive positive representative. Take unwrapped phases $\theta_1<\cdots<\theta_n$ and $t_a=e^{\theta_a}$. For $Z_a=(1,t_a,\ldots,t_a^{k+3})^t$,
+\[
+ \det(Z_{a_1},\ldots,Z_{a_{k+4}})
+ =\prod_{i<j}(t_{a_j}-t_{a_i})>0
+\]
+for ordered indices. The determinant is alternating, contains all differences and has their total degree. The leading coefficient fixes the constant to one. This proves positivity throughout that family. On positive network coordinates $\alpha_e=e^{\rho_e}$ the translation-invariant volume in the $\rho_e$ gives $\bigwedge_e\dd\alpha_e/\alpha_e$ directly. The residue at one coordinate boundary deletes that factor with its orientation sign.
+
+The choice of family matters. For $k=0$ the ordered parameters $1,2,3,4$ give determinant $12$. Alter only the fourth coordinate of the last column from $64$ to $54$. The determinant changes by $-10$ times the three-column Vandermonde $2$, giving $-8$. The phases and first three coordinates are unchanged. This variation is excluded by the moment-curve prescription and allowed by the ordering alone. Consequently the prescription is sufficient. Extending positivity to a physical scattering ensemble requires its map into the positive region. Similarly a pushforward from cells gives a canonical form only when the image, multiplicities, boundary orientations and cancellation of internal residues have been controlled.
+
+\subsection{The recursion from complex propagation and factorization}
+Work with a color-ordered rational tree amplitude in a massless theory. Use the deformation
+\[
+ \widehat\lambda_n=\lambda_n+z\lambda_1,\qquad
+ \widehat{\widetilde\lambda}_1=\widetilde\lambda_1-z\widetilde\lambda_n .
+\]
+Each shifted leg is a rank-one product. The two changes cancel. For a partial momentum carrying the positive shift, $P(z)=P+zq$, $q^2=0$, so $P(z)^2=P^2+2zP\cdot q$. The simple zero is $z_P=-P^2/(2P\cdot q)$. At a physical pole use tree factorization with the complete internal states of that theory. Integrating $A(z)/z$ on the sphere gives
+\begin{equation}
+ A(0)=\sum_{P,h}A_L(z_P,h)\frac1{P^2}A_R(z_P,-h)
+             -\operatorname{Res}_{z=\infty}\frac{A(z)}{z}.
+\end{equation}
+Indeed $1/(2z_P P\cdot q)=-1/P^2$. Vanishing at infinity for a good shift gives the Britto--Cachazo--Feng--Witten recursion \cite{BCFW}. A polynomial contact term can have no finite factorization poles and a nonzero boundary contribution. This identifies exactly what on-shell incidence supplies and what the interaction must supply. McGucken's integrated Theorem 17, step 2 \cite{S}, invokes this recursion in its on-shell reduction. The contour calculation exposes its dynamical hypotheses.
+
+\subsection{Why the chosen gauge shift has no boundary term}
+Expand the Yang--Mills action just obtained. The cubic vertex contains one derivative and the quartic none. In Feynman gauge a hard propagator carrying $P+zq$ is $O(1/z)$ at generic kinematics. A tree has a unique path between the shifted legs. Soft subtrees attached to that path have fixed momentum. With $v_3$ cubic and $v_4$ quartic vertices on it, there are $v_3+v_4-1$ internal hard propagators. The path is at worst $O(z^{1-v_4})$ before external polarizations. For leg $1^-$ use $\lambda_1\widetilde r/[\,\widehat1\,r\,]$ and for leg $n^+$ use $s\widetilde\lambda_n/\ang{s\,\widehat n}$ with generic fixed reference spinors. Each polarization is $O(1/z)$. The complete tree therefore falls at least as $1/z$. The argument is made off exceptional collinear loci and then continued as a rational identity.
+
+The helicity zeros used below also admit a direct counting proof. A tree with $n$ external gluons has $v_3+2v_4=n-2$, so its numerator supplies at most $n-2$ momenta for $n$ polarization vectors. Some two external polarizations must be contracted. For all positive legs choose a common reference spinor, making every such contraction zero. With one negative leg use its undotted spinor as the reference of all positive legs. The mixed contractions also vanish. This is legitimate for generic $n\ge4$. Three-point complex kinematics can make the reference denominator vanish and must be treated separately. Finally, a simple internal tree pole separates a diagram into two subtrees. Current conservation kills longitudinal terms in the polarization completeness relation. The remaining transverse terms supply the physical helicity sum. Thus the boundary estimate and pole structure used here follow from the chosen gauge action and its gauge identities.
+\subsection{A derivation of the Parke--Taylor factor}
+Strip coupling, momentum delta function and overall phase. Three massless momenta at complex three-point kinematics have either all square or all angle brackets zero. Under $\lambda_i\mapsto t_i\lambda_i$, $\widetilde\lambda_i\mapsto t_i^{-1}\widetilde\lambda_i$ a helicity $h_i$ state has weight $t_i^{-2h_i}$. For $--+$ the holomorphic powers of brackets $12,23,31$ obey $a+c=2$, $a+b=2$, $b+c=-2$. Hence $(a,b,c)=(3,-1,-1)$. Parity gives the conjugate three-point seed.
+
+For the ordinary two-derivative Yang--Mills trees choose negative legs $1,2$ and positive leg $n$ for the shift above. Use the vanishing of all-plus and single-minus trees beyond three points and the good large-$z$ behavior \cite{BCFW}. In a consecutive partition both negative legs lie on the same side because the cut separates $1$ from $n$ and the other end of the first side contains at least $2$. Thus only a three-point positive end with legs $n-1,n$ contributes. At its pole
+\[
+ \widehat\lambda_n=\alpha\lambda_{n-1},\quad
+ \alpha=\frac{\ang{1n}}{\ang{1\,n-1}},\qquad
+ \widetilde\lambda_P=\widetilde\lambda_{n-1}+\alpha\widetilde\lambda_n .
+\]
+In the square-bracket three-point seed the two denominator factors are proportional to $[n-1\,n]$ and $\alpha[n-1\,n]$. The propagator cancels the remaining square bracket. With consistent momentum signs the insertion is
+\[
+ \frac{\ang{n-1\,1}}{\ang{n-1\,n}\ang{n1}}.
+\]
+The lower holomorphic amplitude is unchanged by the shifted dotted spinors. Iterating from three legs gives
+\[
+ A_n(1^-,2^-,3^+,\ldots,n^+)
+ =\frac{\ang{12}^4}{\ang{12}\ang{23}\cdots\ang{n1}} .
+\]
+This supplies the pole argument behind the numerator count in \cite{S}. Little-group weights by themselves permit multiplication by weight-zero cross ratios. The insertion fixes the adjacent poles.
+
+\G There is a separate geometric account of the denominator. On an ordered marked line take the cyclic form $\prod_i\dd z_i/(z_i-z_{i+1})$ divided by projective automorphisms. Differences transform by the inverse product of the two linear denominators under a fractional linear map, canceling the Jacobians. Collision of neighboring points has a simple residue equal to the lower cyclic form. Equivalently a chiral free pair with inverse $\bar\partial$ kernel $1/(z_i-z_j)$ has this single-trace factor by cyclic contraction. Lifting to homogeneous coordinates replaces differences by brackets with the compensating local weights. Four fermionic species on a degree-one line have sections $\chi^a=\theta^a_0s+\theta^a_1t$. Integration of $\chi^a(1)\chi^a(2)$ over the two coefficients gives $\ang{12}$ per species, hence the fourth power. This recovers the same answer in the specified twistor-string model \cite{Witten}. It uses its current system and field content. These are explicit inputs in this second calculation.
+
+\section{Gravitational determinants and the worldsheet matching problem}
+\subsection{Support, degree and what is integrated}
+For a stripped holomorphic gauge amplitude $A(\lambda)$ multiply by the momentum-conservation delta function. Represent that delta function by its Fourier integral over an event $x$. Fourier transformation of each dotted momentum spinor gives, with a consistent sign convention,
+\[
+ \widetilde A(\lambda,\mu)=
+ A(\lambda)\int\dd^4x\prod_{i=1}^n
+ \delta^2(\mu_i-x\lambda_i).
+\]
+This identity is an ordinary distributional computation in split signature with independent real spinors. Other signatures require appropriate complex contours. The support is the union of lines of common incidence. This proves the support statement for the maximally helicity violating tree sector from the form of the amplitude. If the amplitude depends polynomially on dotted spinors, derivatives of the delta functions occur. A general nonpolynomial factor need not have that support. The support calculation distinguishes an integrated interaction point from a literal common emission event for all external particles.
+
+For a rational map of degree $d$, each fermionic coordinate in the four-species model is a section of $\OO(d)$ with $d+1$ coefficients. A negative-helicity gluon contributes four fermionic factors. Saturation at genus zero gives $4q=4(d+1)$ or $d=q-1$. This derives the tree instance of \cite[Theorem 12]{F}. In genus $g$ the index is $d+1-g$ by Riemann--Roch. Replacing a zero-mode count by this index requires treating the complementary cohomology. The assignment $d=q-1+\ell$ used in \cite{F,W} invokes Witten's counting for the model and loop sector. A common-origin line alone cannot provide that index.
+
+\subsection{A determinant from the two helicity spinors}
+Consider the Einstein tree amplitude with negative helicities $1,2$ and the other helicities positive. Omit the coupling and the momentum delta function. For generic complex momenta satisfying $\sum_i\lambda_i\widetilde\lambda_i^t=0$ define
+\begin{align}
+ \Phi_{ij}&=\frac{[ij]}{\ang{ij}}\quad(i\ne j),&
+ \Phi_{ii}&=-\sum_{j\ne i}\Phi_{ij}\frac{a_j}{a_i},&
+ a_i&=\ang{i\xi}\ang{i\eta}.
+\end{align}
+The ratio has helicity weight $-2$ in both incident spinors. This is the Hodges matrix \cite{Hod}. Its properties can be proved before identifying it with a particular scattering theory.
+
+\begin{lemma}
+For generic noncollinear data the diagonal is independent of the reference spinors and the symmetric matrix kills the three-component family $v_i=\lambda_i^A\lambda_i^B C_{AB}$.
+\end{lemma}
+\begin{proof}
+Change $\xi$ to $\xi'$. The difference of the ratios $\ang{j\xi}/\ang{i\xi}$ is proportional to $\ang{ij}\ang{\xi\xi'}/(\ang{i\xi}\ang{i\xi'})$ by the two-spinor determinant identity. The remaining sum is proportional to $\sum_j[ij]\ang{j\eta}=0$ by conservation. The same argument changes $\eta$. By definition $\Phi a=0$ for every reference pair. Their linear span is the symmetric square of the spin plane, giving three independent null vectors for three or more distinct projective directions.
+\end{proof}
+For a rank $n-3$ matrix the complementary minors factor through the top exterior power of this kernel. Its three-row minors are, up to a fixed basis constant, $V_{ijk}=\ang{ij}\ang{jk}\ang{ki}$, as is seen by putting $\lambda=(1,z)$ and taking a Vandermonde determinant. Thus
+\[
+ \det{}'\Phi=\frac{\det\Phi^{ijk}_{ijk}}{V_{ijk}^2}
+\]
+is independent of the common deleted triple. For different row and column triples one uses the corresponding signed minors and product of two Vandermondes. The Einstein maximally helicity violating formula in the chosen overall sign convention is $M_n=\ang{12}^8\det{}'\Phi$. The eighth power shifts each negative leg from weight $-4$ to $+4$. We next derive its equivalent tree expansion and give a dynamical check at four points.
+
+Set $\xi=\lambda_1,\eta=\lambda_2$ after deleting rows and columns $1,2$ and use only the surviving entries. For positive labels $i,j$ put $w_{ij}=a_i a_j[ij]/\ang{ij}$. Multiplying the remaining matrix on both sides by $\operatorname{diag}(a_i)$ gives minus the weighted graph Laplacian on the positive labels. Indeed the off-diagonals are $w_{ij}$ and a diagonal is $-\sum_{j\ne i}w_{ij}$. Contributions from legs 1 and 2 to this sum vanish. Delete one more label $k$. Factor the positive Laplacian as $B\operatorname{diag}(w)B^t$ with $B$ an oriented edge incidence matrix. Cauchy--Binet on the deleted matrix selects edge sets with one fewer edge than vertices. A cycle makes the columns dependent and a disconnected graph leaves a row dependence. Each spanning tree contributes a squared determinant one by successively expanding at a leaf. Hence
+\[
+ M_n=(-1)^{n-3}\ang{12}^{6}
+ \frac{\displaystyle\sum_{\mathcal T}\prod_{ij\in\mathcal T}w_{ij}}
+ {\displaystyle\prod_{i=3}^{n}a_i^2}.
+\]
+The factor $V_{12k}^2=\ang{12}^2 a_k^2$ restores the deleted vertex. The determinant and tree formulas are exactly equal. This is one proof of equivalence, not two independent derivations of the Einstein interaction.
+
+\subsection{A four-point check with no adjustable kinematics}
+Use $\lambda_i=(1,z_i)^t$ at $z_i=0,1,2,4$ and dotted columns
+\[
+ \widetilde\lambda_1=(1,1)^t,\quad
+ \widetilde\lambda_2=(2,-1)^t,\quad
+ \widetilde\lambda_3=(-5,-1/2)^t,\quad
+ \widetilde\lambda_4=(2,1/2)^t .
+\]
+The last two follow by solving the four conservation equations. Delete $1,2,3$. We have $a_3=2$, $a_4=12$, $[43]=3/2$, $\ang{43}=-2$. Therefore $\Phi_{44}=1/8$, $V_{123}^2=4$ and $M_4=1/32$. On the gauge side the cyclic products give $A(1234)=-1/8$, $A(1243)=1/12$ and $\ang{12}[12]=-3$. Their four-point product is
+\[
+ \ang{12}[12]A(1234)A(1243)=\frac1{32}.
+\]
+The algebraic equality holds generally in this convention. Substitution of the cyclic denominators reduces it to $[43]/[12]=-\ang{12}/\ang{34}$, the equality of complementary two-particle invariants. The four-point product is the field-theory limit of the Kawai--Lewellen--Tye relation \cite{KLT}. It is an independent computational check after the interactions have been selected.
+
+\subsection{The McGucken worldsheet proposal}
+Definitions 11--12 in \cite{F} specify a target, a deformed complex operator, an Einstein restriction, a measure and a degree bundle. To see which insertion is forced, write a first-order kinetic term with a target vector-valued $(0,1)$ deformation $h$,
+\[
+ S_{\rm kin}=\int_\Sigma Y_I\left(\bar\partial Z^I+
+ h^I{}_{\bar J}(Z)\bar\partial\bar Z^{\bar J}\right).
+\]
+Here $Y$ is a worldsheet one-form valued in the target cotangent bundle with the dual projective weight. Its first variation in $h$ is
+\[
+ V_{\delta h}=\int_\Sigma Y_I\delta h^I{}_{\bar J}\bar\partial\bar Z^{\bar J}.
+\]
+Keeping the cotangent contraction makes the type of the insertion explicit. The infinitesimal integrability equation is $\bar\partial h=0$ modulo $h\sim h+\bar\partial v$. The finite equation is $\bar\partial h+[h,h]/2=0$. On the flat affine patch the infinity form has a dual Poisson bivector on the complementary coordinates. In Darboux coordinates $h^A=\epsilon^{AB}\partial_B H$ preserves that bivector by equality of mixed derivatives. Weight two for $H$ gives weight one for the vector coefficients. Conversely a symplectic vector field is locally Hamiltonian by the closed one-form criterion. This constructs the infinitesimal Einstein restriction in this sector. In the nondegenerate projective case one instead has a contact form proportional to $I_{\alpha\beta}Z^\alpha\dd Z^\beta$.
+
+For the rational-curve proposal of Theorem 30 one must still fix the measure on maps $Z(\sigma)=\sum_{r=0}^{d}U_r(\sigma^0)^{d-r}(\sigma^1)^r$ modulo domain automorphisms, the determinant factors of the field systems, and the insertions for both helicities. The calculation above supplies the degree-one gravity determinant, its tree expansion and a four-point normalization. The two determinants in a general degree formula involve distinct map and external data \cite{CS,Skinner}. Translation invariance in a set of logarithmic edge coordinates fixes their local Jacobian. It does not determine a field content or a determinant line on the full moduli space.
+
+There is a direct test of the amount of dynamics contained in incidence and Einstein scale. In units $c=\hbar=1$ compare the vacuum action with the one-parameter local effective action
+\[
+ S_\alpha=S_{\rm EH}+\alpha L^2\int
+ C_{ab}{}^{cd}C_{cd}{}^{ef}C_{ef}{}^{ab}\sqrt{-g}\,\dd^4x .
+\]
+About flat space the additional term begins at cubic order. It leaves the free null characteristics, affine infinity form and both linearized helicities unchanged. Contracting three equal-chirality linear Weyl spinors $\lambda_A\lambda_B\lambda_C\lambda_D$ cyclically produces $\ang{12}^2\ang{23}^2\ang{31}^2$ at complex three-point kinematics. This amplitude is absent from two-derivative Einstein theory. The example tests the inference from kinematics alone. GR T11 with its specified order restriction excludes the example. Once GR T11 is used as input, Einstein tree dynamics can be employed. Deriving that same input as a low-energy output of a new worldsheet functional requires an independent matching argument. This is precisely the task identified in \cite[\S15.2.6]{H}.
+
+GR T19 in \cite{G} also distinguishes classical radiative modes from its proposed exclusion of asymptotic graviton Fock quantization. Tree coefficients of classical solutions or formal perturbation series can be compared without asserting the existence of a physical graviton Fock space. A claim about a quantum gravitational scattering matrix would require reconciling that distinction with the asymptotic states of the proposed worldsheet theory.
+
+\section{What follows from the physical principle in each channel}
+The comparison with Penrose depends on which inverse problem one poses. Starting with a measured family of advancing wavefronts, the cut calculation recovers the apex, the complexification of the cut recovers the two rulings, and the family of finite apexes distinguishes the infinity line. Starting with the signed coordinate, the graph construction recovers the Hermitian form and the translation group determines the same projective infinity twistor. These are two explicit routes to the flat correspondence. Neither begins by assuming the Penrose incidence equation. The normalization tests show how much more can be recovered when volume or a calibrated phase clock is retained.
+
+The two reconstructions also explain why the statement that other approaches insert structure by hand requires a specified starting point. Given only conformal incidence, a scale must be supplied. Given a physical volume or a massive clock, the scale is calculable. Given a vacuum solution in either GR T11 chain, the parallel scale is calculable. Given only a universal local speed, the conformal rescaling freedom persists. These are separate mathematical statements with different inputs.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}XX@{}}
+\toprule
+Target & McGucken geometric construction & McGucken algebraic construction\\\midrule
+Location and incidence & Arrival cut and two linear coefficients & Displacement graph and kernel\\
+Infinity form & Area of the quotient by the infinity line & Unique alternating invariant of all translations\\
+Physical scale & Volume of reached regions & Massive phase character\\
+Einstein representative & Horizon balance in GR T11 & Metric tensor classification in GR T11\\
+Spin-two modes & Screen distortion & Gauge-reduced wave equation\\
+Directed domain & Outgoing screen at fixed spatial orientation & Future tube if the signed branch is retained\\
+Entanglement & Local history and singlet angular law & Transfer contractions and operator norm\\
+Gauge transport & Parallel frames on incidence planes & Vanishing curvature polynomial\\
+Scattering & Marked curve with a specified current system & Factorization, seeds and large-parameter behavior\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The lower rows are not a certificate of strict independence. The local inverse transforms use common analytic mathematics. The two gravitational amplitudes at four points share the choice of Einstein dynamics. The spinor tube calculation reads the sign directly and therefore cannot also implement a proof restricted to sign-symmetric data. The ordering and scope of these statements preserve the content-asymmetry distinction in McGucken's own manuscript.
+
+The strongest physical conclusion is that a family of expanding Spheres with measured advance contains enough structure to reconstruct more than the sky of a single event. In particular its translations and clocks perform distinct tasks in determining infinity and scale. The strongest limitation is equally specific. The two ordinary holomorphic quotients cannot simultaneously encode a curved real Lorentzian vacuum with nonzero Weyl tensor. McGucken's spatial sector supplies an explicit place to reconstruct the complementary curvature. To establish a full alternative twistor theory one would still have to recover the coupled evolution from the proposed twistor data and derive the worldsheet measure and interacting amplitudes with an independent normalization. The calculations here do not establish two strictly disjoint derivations of that entire system.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Primary manuscripts and mathematical references}
+\begin{thebibliography}{99}\small
+\bibitem{Q} E. McGucken, \emph{Quantum Mechanics Derived from the McGucken Principle}, quantum theorem chain, file dated 22 December 2026, v9. Postulate 4.1, Remarks 4.2--4.3, Theorems 4.6, 17.1, 21.3A--21.8, 21.12, Remarks 21.11 and 21.30, Theorem W.6. Author's manuscript.
+\bibitem{G} E. McGucken, \emph{General Relativity Derived from the McGucken Principle}, geometric and algebraic channels, file dated 16 December 2026. GR T1, T8--T12, T17 and T19. Author's manuscript.
+\bibitem{D} E. McGucken, \emph{The McGucken Principle's Duality: How Mathematical Physics Descends from the Algebraic and Geometric Channels}, file dated 25 December 2026, v15.792. Sections VI.4, IX.13, IX.17, IX.24, IX.30.C and XVII. Author's manuscript.
+\bibitem{NY} E. McGucken, \emph{The Second McGucken Principle of Nonlocality}, 13 December 2024. \url{https://elliotmcguckenphysics.com/2024/12/13/the-second-mcgucken-principles-of-nonlocality-only-systems-of-particles-with-intersecting-light-spheres-with-each-light-sphere-having-originated-from-each-respective-particle-can-ever-be-entangled/}
+\bibitem{NY2} E. McGucken, \emph{The McGucken Nonlocality Principle}, 17 April 2026, especially \S3. \url{https://elliotmcguckenphysics.com/2026/04/17/the-mcgucken-nonlocality-principle-all-quantum-nonlocality-begins-in-locality-and-all-double-slit-quantum-eraser-and-delayed-choice-experiments-exist-in-mcgucken-spheres/}
+\bibitem{P} E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding Dimension Gives Rise to Twistor Space}, 20 April 2026. \url{https://elliotmcguckenphysics.com/2026/04/20/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-gives-rise-to-twistor-space-dx%e2%82%84-dt-ic-as-the-physical-mechanism-underlying-penroses-twistor-theory/}
+\bibitem{W} E. McGucken, \emph{How the McGucken Principle of a Fourth Expanding Dimension Resolves the Open Problems of Witten's Twistor Programme}, 20 April 2026. \url{https://elliotmcguckenphysics.com/2026/04/20/how-the-mcgucken-principle-of-a-fourth-expanding-dimension-resolves-the-open-problems-of-wittens-twistor-programme-dx%e2%82%84-dt-ic-as-the-physical-mechanism-underlying-perturbative-gauge-theory/}
+\bibitem{F} E. McGucken, \emph{The McGucken Sphere as Spacetime's Foundational Atom: A Complete Constructive Derivation of Twistor Space, the Positive Grassmannian, and the Amplituhedron}, 27 April 2026. \url{https://elliotmcguckenphysics.com/2026/04/27/the-mcgucken-sphere-as-spacetimes-foundational-atom-a-complete-constructive-derivation-of-twistor-space-the-positive-grassmannian-and-the-amplituhedron-from-dx4-dtic/}
+\bibitem{H} E. McGucken, \emph{The McGucken Sphere as Spacetime's Foundational Atom: Deriving Arkani-Hamed's Amplituhedron and Penrose's Twistors}, 27 April 2026. \url{https://elliotmcguckenphysics.com/2026/04/27/the-mcgucken-sphere-as-spacetimes-foundational-atom-deriving-arkani-hameds-amplituhedron-and-penroses-twistors-as-theorems-of-the-mcgucken-principle-dx4-dtic/}
+\bibitem{R} E. McGucken, \emph{Completing Euclidean Twistor Unification}, 24 November 2026. \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/2026-11-24_Completing_Euclidean_Twistor_Unification_The_McGucken_Principle_dx4_dt_ic_as_the_Selection_Principle_for_Right_Handed_Spacetime.md}
+\bibitem{S} E. McGucken, \emph{Integrated McGucken Principle Scattering Amplitudes, Amplituhedron, Surfaceology Computational Reformulation}, integrated manuscript and public v7. \url{https://github.com/ElliotMcGucken/McGucken-Light-Time-Dimension-Theory-dx4dt-ic/blob/main/12-13-2026-Integrated_v7_McGucken_Principle_Scattering_Amplitudes_Amplituhedron_Surfaceology_Computational_Reformulation.tex}
+\bibitem{Pen} R. Penrose, Twistor algebra, \emph{J. Math. Phys.} \textbf{8} (1967), 345--366. \url{https://doi.org/10.1063/1.1705200}
+\bibitem{NG} R. Penrose, Nonlinear gravitons and curved twistor theory, \emph{Gen. Relativ. Gravit.} \textbf{7} (1976), 31--52. \url{https://doi.org/10.1007/BF00762011}
+\bibitem{Ward} R. S. Ward, On self-dual gauge fields, \emph{Phys. Lett. A} \textbf{61} (1977), 81--82. \url{https://doi.org/10.1016/0375-9601(77)90842-8}
+\bibitem{ADM} M. Atiyah, M. Dunajski and L. J. Mason, Twistor theory at fifty: from contour integrals to twistor strings (2017). \url{https://arxiv.org/abs/1704.07464}
+\bibitem{Adamo} T. Adamo, Lectures on twistor theory (2017). \url{https://arxiv.org/abs/1712.02196}
+\bibitem{Gover} A. R. Gover, Almost conformally Einstein manifolds and obstructions (2004). \url{https://arxiv.org/abs/math/0412393}
+\bibitem{Witten} E. Witten, Perturbative gauge theory as a string theory in twistor space (2003). \url{https://arxiv.org/abs/hep-th/0312171}
+\bibitem{BCFW} R. Britto, F. Cachazo, B. Feng and E. Witten, Direct proof of tree-level recursion relation in Yang--Mills theory (2005). \url{https://arxiv.org/abs/hep-th/0501052}
+\bibitem{Hodges} A. Hodges, Eliminating spurious poles from gauge-theoretic amplitudes (2009). \url{https://arxiv.org/abs/0905.1473}
+\bibitem{Hod} A. Hodges, A simple formula for gravitational MHV amplitudes (2012). \url{https://arxiv.org/abs/1204.1930}
+\bibitem{CS} F. Cachazo and D. Skinner, Gravity from rational curves (2012). \url{https://arxiv.org/abs/1207.0741}
+\bibitem{Skinner} D. Skinner, Twistor strings for $\mathcal N=8$ supergravity (2013). \url{https://arxiv.org/abs/1301.0868}
+\bibitem{KLT} H. Kawai, D. C. Lewellen and S.-H. H. Tye, A relation between tree amplitudes of closed and open strings, \emph{Nucl. Phys. B} \textbf{269} (1986), 1--23. \url{https://doi.org/10.1016/0550-3213(86)90362-7}
+\bibitem{Sharma} A. Sharma, Twistor action for general relativity (2021). \url{https://arxiv.org/abs/2104.07031}
+\bibitem{Schw} T. Adamo, B. Araneda, S. Seet and A. Sharma, Schwarzschild black holes from twistor space (2026). \url{https://arxiv.org/abs/2607.06236}
+\end{thebibliography}
+\end{document}
