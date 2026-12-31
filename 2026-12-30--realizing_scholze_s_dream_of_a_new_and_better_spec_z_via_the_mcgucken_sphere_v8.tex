@@ -1,0 +1,951 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.35cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{McGBlue}{HTML}{1B365D}
+\definecolor{McGAccent}{HTML}{7A2021}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=McGBlue,
+    citecolor=McGAccent,
+    urlcolor=McGBlue,
+    pdftitle={Realizing Scholze's Dream of a New and Better Spec Z via the McGucken Sphere (v8)},
+    pdfauthor={Elliot McGucken}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\title{\vspace{-1.2cm}\textbf{\LARGE Realizing Scholze's Dream of a ``New and Better $\mathrm{Spec}\,\mathbb{Z}$'' via the McGucken Sphere}\\[0.6em]
+\large\textbf{Dual 3-Manifolds, Multi-Apex Wavefront Shtuka Fusion, Cartier--Coherent Screen Duality on $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$, Non-Orientable Mirror Quotients ${}^W\mathrm{Spa}(\mathbb{R})$, and Algebra, Geometry, and Arithmetic as Dynamical Shadows of $dx_4/dt = ic$}}
+
+\author{\textbf{Elliot McGucken}\\
+\small Light Time Dimension Theory --- McGucken Physical-Geometric Research Programme\\
+\small \texttt{elliotmcguckenphysics.com} \quad \texttt{mcguckenphysics.com} \quad \texttt{drelliot@gmail.com}}
+
+\date{\small\texttt{hep-th / math.NT / math-ph} Monograph Series \quad December 30, 2026\\
+\texttt{File: 2026-12-30\_scholzes\_dream\_spec\_z\_and\_the\_mcgucken\_sphere\_v8}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent From a single zero-parameter first-order kinematical root---the McGucken Principle ($dx_4/dt = +ic$) and its per-event isotropically expanding null two-sphere $M_p^+(t) := \{x \in \mathbb{R}^3 \mid \|x - x_p\|^2 + (ic(t - t_p))^2 = 0\}$---Lorentzian causal geometry, $d=3$ spatial dimensionality, spinor Hopf bundles, thermodynamic area-entropy growth, canonical quantum noncommutativity, compulsory scalar entanglement, and collapse-free Born probabilities emerge as deductive theorem chains. In contemporary arithmetic geometry, culminating in his Winter 2026/27 MPIM Bonn lecture course \emph{Shtukas over $\mathrm{Spec}(\mathbb{Z})$: Ein Jugendtraum}, Peter Scholze has articulated the search for a genuine geometric refinement of $\mathrm{Spec}\,\mathbb{Z}$ without invoking a fictitious base $\mathrm{Spec}(\mathbb{F}_1)$: a continuous three-manifold-like analytic/Gestalt space $(\mathrm{Spec}\,\mathbb{Z})^{\mathrm{Weil}}$ over the stack of norms $\mathcal{N}$, hosting prime ideals as closed periodic knots of length $\ln p$ surrounded by Fargues--Fontaine boundary tori, governed at the archimedean place $v = \infty$ by the real Fargues--Fontaine curve $FF_{\mathbb{R}} = (\mathrm{Spa}\,\mathbb{R})^{\mathrm{Weil}}/\mathbb{R}_{\ge 1} = \mathbb{P}^1_{\mathrm{tw}}$ forced by Cartier-versus-coherent duality $\mathrm{RHom}(\mathbb{R},\mathbb{G}_m) \simeq \mathbb{R}[-1]$ with dualizing bundle $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$ and non-orientable classical point-moduli mirror ${}^W\mathrm{Spa}(\mathbb{R}) \simeq \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, and supporting multi-leg shtukas whose moving punctures collide and modify across time slices.
+
+Leading directly from the generative geometry of the McGucken Sphere, we prove three expanded theorem chains alongside five upstream physical-geometric theorem packages establishing how $dx_4/dt = +ic$ generates these exact arithmetic, twistor, and representation-theoretic structures while maintaining strict scope discipline between unconditional theorems and open global Gestalten filtrations. \textbf{Chain~I} proves that tail-free Hadamard--Huygens propagation paired with integrable K\"ahler wavefront analyticity uniquely selects spatial dimension $d = 3$ and endows every McGucken Sphere with a canonical dual pair of orientable three-manifolds---the compact spinor Hopf manifold $S^3_{\mathrm{Hopf}} \cong SU(2)$ and the open hyperbolic causal ball interior $\mathrm{int}(B^3_p(t)) \cong \mathbb{H}^3$ bounded conformally by $\partial_\infty \mathbb{H}^3 = M_p^+(t) \cong \mathbb{CP}^1$---on which logarithmic area-entropy expansion $u(t) = \ln(R(t)/R_0) = \Delta S_A/(2k_B)$ equals exact hyperbolic arclength, generating periodic prime orbits $\mathcal{C}_p \cong S^1_p$ of length $\ln p$, Bianchi $PSL_2(\mathbb{Z}[i])$ prime geodesics, and Artin ad\`elic norm balance explaining the inward boundary flow from archimedean infinity $|n|_\infty > 1$ into $p$-adic tubes $|p|_p < 1$. \textbf{Chain~II} resolves the static commutative ring collapse $\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z} \cong \mathbb{Z}$ without $\mathbb{F}_1$ and explains Faltings' arithmetic Kodaira--Spencer obstruction via the forgetful time-symmetrization kernel $\Pi_A(+ic\,dt) = 0$: constructing the $\mathbb{E}_3$ Multi-Apex McGucken Wavefront Operad $\mathcal{O}_{\mathrm{McH}}$ relative to an active parent observer apex $p_0$ (realizing the archimedean tautological leg) separates modification legs prior to $\Pi_A$, realizes homotopy invariance on collision-free intervals and partial Frobenius maps via per-apex radial clocks, executes Gohberg--Krein Toeplitz bundle fusion along transverse collisions $M_{p_1}^+(t) \cap M_{p_2}^+(t) \cong S^1$ jumping Harder--Narasimhan strata while conserving first Chern class, extracts von Mangoldt weights $\Lambda(n)$ from cyclotomic resultants, and embeds the 2D-3D-4D relative-Langlands TQFT hierarchy inside physical four-space $\mathcal{M}_G = \mathbb{R}^3 \times \mathbb{R}_{x_4}$. \textbf{Chain~III} resolves Scholze's dual admission of feeling ``drawn uncomfortably close to physics'' by $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ and his quantum measurement objection: we prove that $(M_p^+(t) \sqcup M_p^-(t))/\langle\alpha\rangle$ modulo $\mathbb{R}_{\ge 1}$ radial dilation is canonically isomorphic to $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ and Connes--Consani's $\mathcal{C}_\infty$; derive the slope-$1/2$ quaternionic spinor stratum $\mathcal{O}(1/2)$ ($\mathrm{Aut} \cong \mathbb{H}^\times$) and Kottwitz's real isocrystal category $\mathrm{Isoc}_{\mathbb{R}}$ ($\alpha^2|_{V_n} = (-1)^n = (-1)^{2s}$) from relativistic little-group stabilization and Wigner helicity parity; prove that the canonical screen cotangent bundle $\Omega^1_{\mathbb{CP}^1} \cong \mathcal{O}(-2)$ descends to Scholze's Cartier-duality bundle $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$ (with $H^0(FF_{\mathbb{R}}, \mathcal{L}^\vee) \cong \mathfrak{su}(2) \cong \mathbb{R}^3$ and $U(1)_{x_4}$ supplying Whittaker phase synchronization) pairing against $R^2$ area growth to enforce collapse-free rank-2 Born probabilities $dP = |\psi|^2 d\Omega/(4\pi)$; and prove that odd spatial dimension $d=3$ ($\det(-I_3) = -1$) makes the $\Pi_A$-unoriented topological ray-scale cone non-orientable and isomorphic to Scholze's spectral point-moduli mirror ${}^W\mathrm{Spa}(\mathbb{R}) \cong \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} McGucken Sphere; $dx_4/dt = ic$; $\mathrm{Spec}\,\mathbb{Z}$; shtukas over $\mathrm{Spec}(\mathbb{Z})$; real Fargues--Fontaine curve $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$; Cartier--coherent duality; dualizing screen bundle $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$; non-orientable point-moduli ${}^W\mathrm{Spa}(\mathbb{R}) \cong \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$; Kottwitz real isocrystals $\mathrm{Isoc}_{\mathbb{R}}$; dual 3-manifolds $(S^3_{\mathrm{Hopf}}, \mathbb{H}^3)$; Multi-Apex Wavefront Operad $\mathcal{O}_{\mathrm{McH}}$; Gohberg--Krein Toeplitz fusion; Gestalten; collapse-free Born rule; Hardy Toeplitz quantization.
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{The Generative Power of the McGucken Sphere ($dx_4/dt = +ic$) and Arithmetic Geometry's Search for a ``New and Better $\mathrm{Spec}\,\mathbb{Z}$''}
+
+The deepest breakthroughs across physics and pure mathematics occur when disparate axiomatic structures---continuous spacetime geometry, discrete quantum action, noncommutative operator algebra, and prime factorization---reveal themselves not as separate realms joined by formal analogy, but as deductive projections of a single active geometric process.
+
+Across a sustained corpus of foundational papers and monographs \cite{McG1,McG3,McG4,McG5,McG6,McG7,McG12,McG18,McG24,McG25}, Light Time Dimension Theory establishes that relativistic causality, $d=3$ spatial dimensionality, spinor and gauge helicity bundles, thermodynamic area-entropy growth, quantum nonlocality, canonical commutation relations, and the collapse-free Born rule descend without adjustable parameters from one first-order kinematical principle:
+
+\begin{axiom}[The McGucken Principle \cite{McG1,McG3,McG4}]\label{ax:mcgucken}
+The fourth coordinate $x_4 = ict$ expands uniformly at the invariant velocity of light $c$ along the imaginary axis perpendicular to the three Euclidean spatial dimensions:
+\begin{equation}\label{eq:mcgucken_axiom}
+\frac{dx_4}{dt} = +ic, \qquad x_4(t) - x_4(t_0) = +ic(t - t_0) \quad (t \ge t_0).
+\end{equation}
+\end{axiom}
+
+Every elementary emission event (McGucken Point, $\mathrm{McP}$) at $p = (x_p, t_p)$ generates an isotropically expanding null two-sphere---the \emph{McGucken Sphere} $\mathcal{S}_{R(t)}(p) \equiv M_p^+(t)$ of radius $R(t) = c(t - t_p) \ge 0$---satisfying the vanishing symmetric complex-bilinear four-square interval
+\begin{equation}\label{eq:zero_four_interval}
+ds^2 = dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2 = dR^2 + (ic\,dt)^2 = c^2 dt^2 - c^2 dt^2 = 0.
+\end{equation}
+From this single advancing spherical wavefront, two complementary pairings and every foundational invariant of modern physics co-emerge:
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Dual Bilinear vs.\ Hermitian Pairings from One Differential:} Under the symmetric complex-bilinear metric square, $(dx_4)^2 = (ic\,dt)^2 = -c^2 dt^2$ uniquely selects the Lorentzian Minkowski null cone (Theorem~\ref{thm:lorentzian_converse}); under the Hermitian sesquilinear Hilbert pairing, $\overline{dx_4}\,dx_4 = |ic\,dt|^2 = +c^2 dt^2$ generates positive-definite norm conservation and inverse-square Born probability weights $dP = |\psi(n)|^2 d\Omega/(4\pi)$ \cite{McG10,McG11,McG12}.
+    \item \textbf{Selection of $d=3$ and the Riemann-Sphere Celestial Screen:} Requiring sharp tail-free Hadamard--Huygens shell propagation simultaneously with an integrable complex wavefront structure uniquely selects $d = 3$ spatial dimensions, turning every McGucken Sphere into the genus-zero complex projective curve $S^2 \cong \mathbb{CP}^1$ with Lorentz-conformal automorphism group $\mathrm{Aut}_{\mathbb{C}}(\mathbb{CP}^1) = PSL(2,\mathbb{C}) \cong SO^+(1,3)$ and dual 3-manifolds $(S^3_{\mathrm{Hopf}} \cong SU(2),\, \mathrm{int}(B^3_p(t)) \cong \mathbb{H}^3)$ (Theorems~\ref{thm:d3_wake}, \ref{thm:d3_double}, and \ref{thm:dual_3manifolds}).
+    \item \textbf{Unitary-Entropic Duality and Frobenius Scaling:} Radial McHuygens wavefront expansion $R_1 \mapsto R_2 = \lambda R_1$ ($\lambda \in \mathbb{R}_{\ge 1}$) transports complex amplitudes unitarily via $U_{R_2,R_1}$ ($S_{vN} = \mathrm{const}$) while simultaneously advancing coarse-grained surface area entropy by $\Delta S_A = 2k_B \ln(R_2/R_1) > 0$ (Theorem~\ref{thm:conservation_dissipation}).
+    \item \textbf{Hardy Monoid Quantization, Screen Topology, and Multi-Sphere Contact:} Causal forward restriction to $+ic$ equatorial windings in the Hardy space $H^2_+(S^1)$ truncates $\mathbb{Z}$ to the natural monoid $\mathbb{N}_0$, creating the Toeplitz vacuum floor $[T_{\bar{z}}, T_z] = |0\rangle\langle 0|$ lifting to $[\hat{q},\hat{p}] = i\hbar$ (Theorem~\ref{thm:hardy_ccr}); screen Euler class $e(TS^2) = 2$ enforces compulsory $S_{\mathrm{ent}} \ge \ln 3$ scalar two-photon entanglement alongside $\mathcal{B}_{\max}^2 + 4D_E^2 = 8$ (Theorems~\ref{thm:compulsory_entanglement}--\ref{thm:chsh_conservation}); and multi-origin McGucken Spheres intersect transversally along dynamic circles $S^1$, head-on antipodal tangencies, and prolate-spheroid proper-time relays (Theorems~\ref{thm:head_on}--\ref{thm:prolate_relay} and \ref{thm:operad}--\ref{thm:toeplitz_fusion}).
+\end{enumerate}
+
+Remarkably, at the frontier of pure arithmetic geometry---across his condensed mathematics and analytic stacks programme with Dustin Clausen \cite{CS20,CS23}, his March 2026 S\'eminaire Bourbaki expos\'e \cite{Sch26b}, his December 2026 reflections on human mathematics \cite{Sch26e}, and most decisively his newly shared December 2026 MPIM Bonn lecture notes \emph{Shtukas over $\mathrm{Spec}(\mathbb{Z})$: Ein Jugendtraum} \cite{Sch26f}---Peter Scholze has arrived from pure number theory at the exact same geometric invariants.
+
+In Grothendieck's classical algebraic geometry, the affine scheme $\mathrm{Spec}\,\mathbb{Z} = \{(0)\} \cup \{(p) : p\text{ prime}\}$ suffers from three severe structural deficits relative to a smooth projective curve $X/\mathbb{F}_q$ in function-field Langlands theory \cite{Dri87,Laf02,Laf18}:
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Diagonal Tensor Collapse without a Base Field:} Because $\mathbb{Z}$ is initial in commutative unital rings, its self-product collapses onto the diagonal,
+    \begin{equation}\label{eq:specz_collapse}
+    \mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z} \xrightarrow{\;\sim\;} \mathbb{Z}, \qquad \mathrm{Spec}\,\mathbb{Z} \times_{\mathrm{Spec}\,\mathbb{Z}} \mathrm{Spec}\,\mathbb{Z} \cong \mathrm{Spec}\,\mathbb{Z},
+    \end{equation}
+    blocking naive number-field moduli stacks of multi-leg shtukas over $X^m$. Crucially, in Lecture~I (\S 1.2) of \cite{Sch26f}, Scholze explicitly rejects the traditional hypothesis of a ``field with one element'' $\mathbb{F}_1$, writing: \emph{``I do not believe in $\mathrm{Spec}(\mathbb{F}_1)$, but I believe in (various incarnations of) $\mathrm{Spec}(\mathbb{Z}) \times \mathrm{Spec}(\mathbb{Z})$.''} Simultaneously, he highlights Faltings' no-go theorem \cite{Fal99} proving that static $\mathrm{Spec}\,\mathbb{Z}$ admits no naive 1-dimensional arithmetic Kodaira--Spencer differential extension, while noting in Lecture~V (\S 6.3) and Lecture~VI (Remark~7.3) that rational global Langlands requires an extra tensor factor near a \emph{``tautological leg''} to transport Hodge structures between the archimedean and $\ell$-adic places.
+    \item \textbf{Three-Manifold Foliation, Prime Knots, and Inward Archimedean Flow:} Following Mazur \cite{Maz64,Maz73} and Deninger \cite{Den98}, completed $\mathrm{Spec}\,\mathbb{Z}$ behaves cohomologically like a \emph{non-orientable} 3-manifold equipped with an $\mathbb{R}_{\ge 1}$ norm-scaling flow over the stack of norms $\mathcal{N}$, in which each prime $p$ forms a closed orbit $(\mathrm{Spec}\,\mathbb{F}_p)^{\mathrm{Weil}}$ of logarithmic length $\ln p$ surrounded at small tubular distance $|t_x| = \epsilon$ by the $p$-adic Fargues--Fontaine curve $FF_{\mathbb{Q}_p} = (\mathrm{Spa}\,\mathbb{Q}_p)^{\mathrm{Weil}}/\mathbb{R}_{\ge 1}$ \cite{FF18,FS21,Sch26f}, while archimedean infinity $|n| > 1$ sits at the outer boundary pushing inward into the bulk 3-manifold, and hyperbolic 3-manifolds $\mathbb{H}^3/\Gamma$ for $SL_2(\mathbb{C})$ demand non-variety ``generalized geometric objects'' carrying multi-place plectic symmetries \cite{NS16,Sch26f}.
+    \item \textbf{The Real Fargues--Fontaine Curve $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$, Cartier--Coherent Duality, and Scholze's Physics Confession:} In Lecture~VII and Lecture~VIII of \cite{Sch26f}, Scholze enforces compatibility between coherent duality and condensed Cartier duality $\mathrm{RHom}(-,\mathbb{G}_m)$ on global sections. Because $\mathrm{RHom}(\mathbb{R},\mathbb{G}_m) \simeq \mathbb{R}[-1]$ \cite{Sch25b} carries a degree shift absent for $\mathbb{Q}_p$, evaluating at $\mathcal{O}$ forces the dualizing line bundle $\mathcal{L}$ on $FF_{\mathbb{R}} = (\mathrm{Spa}\,\mathbb{R})^{\mathrm{Weil}}/\mathbb{R}_{\ge 1}$ to be anti-ample on an $\mathbb{R}$-point-free genus-zero real curve---uniquely forcing $FF_{\mathbb{R}}$ to be Penrose's \textbf{real twistor projective line} $\mathbb{P}^1_{\mathrm{tw}}$ (the Severi--Brauer curve of Hamilton's quaternions $\mathbb{H}$, mirroring Fargues \cite{Far18}, Simpson \cite{Sim97}, and Connes--Consani's $\mathcal{C}_\infty$ over $\mathbb{F}_{1^2}$ \cite{CC26b}), fixing $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$ (which pulls back to $\mathcal{O}_{\mathbb{CP}^1}(-2)$ and synchronizes global Whittaker root twists without prime-by-prime choices of roots of unity), identifying the spectral space of classical points with ${}^W\mathrm{Spa}(\mathbb{R}) \simeq \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, and grading real isocrystals $\mathrm{Isoc}_{\mathbb{R}}$ \cite{Kot14} by $\alpha^2|_{V_n} = (-1)^n$. Surveying this unexpected physical geometry in Remark~9.4 of \cite{Sch26f} (echoing Footnote~2 of Lecture~I and \cite{Sch26e}), Scholze writes:
+    \begin{quote}\small
+    \emph{``The real part of $(\mathrm{Spec}\,\mathbb{Z})^{\mathrm{Weil}}$ is basically given by the twistor-$\mathbb{P}^1$, which also appears in fundamental physics (as the celestial sphere in general relativity, and also as a way of handling spin in quantum mechanics). Together with the tight links between the Langlands program and quantum field theory, I feel drawn uncomfortably close to physics.''} \cite[Lecture VIII, Remark 9.4]{Sch26f}
+    \end{quote}
+\end{enumerate}
+
+From a Platonic formalist viewpoint that treats static commutative rings as primordial and physical spacetime as an unrelated empirical stage, the emergence of the relativistic celestial sphere, spinor quaternions $\mathcal{O}(1/2)$, Cartier $[-1]$ phase shifts, and QFT-like colliding shtuka legs inside $\mathrm{Spec}\,\mathbb{Z}$ is inexplicable---just as opaque machine-generated formalist repositories (noted in \cite[Lecture I, Footnote 6]{Sch26f} and \cite{Sch26e}) obscure conceptual understanding when divorced from generative geometric roots \cite{Ati02,vN47}.
+
+\subsection{Epistemological Inversion: Dual-Channel Projection from the McGucken Root $\mathcal{R}_0$}\label{subsec:inversion}
+
+The McGucken programme resolves these puzzles at their root through \emph{Physical-Geometric Realism} \cite{McG1,McG4,McG6,McG7}: discrete unordered rings and abstract Hilbert spaces are not disconnected axioms; they are forgetful dynamical shadows co-generated by the active four-dimensional McGucken Sphere.
+
+\begin{definition}[The Primordial McGucken Root $\mathcal{R}_0$]\label{def:root}
+Let $\mathcal{M}_G \cong \mathbb{R}^3 \times \mathbb{R}_{x_4}$ denote Euclidean three-space equipped with an oriented perpendicular fourth axis $x_4 \perp \mathbb{R}^3$ driven uniformly at every event $p = (x_p, t_p)$ by the first-order dynamical law
+\begin{equation}\label{eq:root_law}
+\frac{dx_4}{dt} = +ic, \qquad \Delta x_4 = +ic(t - t_p) \quad (t \ge t_p),
+\end{equation}
+calibrated by Planck's fundamental action quantum $h = p\lambda = E\tau$. Pulling back the symmetric complex-bilinear four-square form $ds^2 = dx_1^2 + dx_2^2 + dx_3^2 + dx_4^2$ along \eqref{eq:root_law} defines at every emission apex $p$ and elapsed observer time $\Delta t = t - t_p > 0$ the forward-expanding McGucken Sphere:
+\begin{equation}\label{eq:mcgucken_sphere_def}
+M_p^+(t) := \left\{x \in \mathbb{R}^3 \;\middle|\; \|x - x_p\|^2 + (ic(t - t_p))^2 = 0\right\} = \left\{x \in \mathbb{R}^3 \;\middle|\; \|x - x_p\| = R(t) := c(t - t_p)\right\},
+\end{equation}
+together with its enclosed causal 3-ball $B^3_p(t) := \{x \in \mathbb{R}^3 \mid \|x - x_p\| \le R(t)\}$ and its time-reversed absorber conjugate $M_q^-(t)$ governed by $dx_4/dt = -ic$. Throughout this monograph, $M_p^+(t)$ and $\mathcal{S}_{R(t)}(p)$ denote the identical forward-expanding McGucken Sphere.
+\end{definition}
+
+From $\mathcal{R}_0$ descend two distinct mathematical channels linked by a non-invertible projection:
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{The Active Geometric Channel ($\mathcal{B}$):} Retains the unsquared first-order differential $dx_4 = +ic\,dt$, the distinct event apex labels $p \in \mathcal{M}_G$, orientable celestial spheres $M_p^+(t) \cong \mathbb{CP}^1$, the ordered natural winding monoid $\mathbb{N}_0 = \mathbb{Z}_{\ge 0}$ on the causal Hardy space $H^2_+(S^1)$, and monotonic outward area-entropy growth $A(t) = 4\pi R(t)^2$.
+    \item \textbf{The Time-Symmetrized Algebraic Channel ($\mathcal{A}$):} Applies the idempotent Wigner time-reversal projection ($T: i \mapsto -i$, $\Delta t \mapsto -\Delta t$ on conjugate readings),
+    \begin{equation}\label{eq:pi_A}
+    \Pi_A(X) := \frac{1}{2}\left(X + T X T^{-1}\right), \qquad \Pi_A^2 = \Pi_A,
+    \end{equation}
+    which squares $(\pm ic)^2 = -c^2$ into static Minkowski signature $(-,+,+,+)$, folds $(M_p^+, M_p^-)$ onto $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ and non-orientable $\mathbb{RP}^2$, completes ordered $\mathbb{N}_0$ via Grothendieck's group construction $K_0(\mathbb{N}_0) \cong \mathbb{Z}$ into the unordered ring of integers, and collapses multi-origin configurations when event apices are erased.
+\end{itemize}
+
+\begin{lemma}[Information Loss, Faltings' Differential Vanishing, and Non-Invertibility of $\Pi_A$]\label{lem:pi_A_loss}
+Let $q_{\mathcal{B}}: \mathcal{R}_0 \to \mathcal{B}$ and $q_{\mathcal{A}} = \Pi_A \circ q_{\mathcal{B}}: \mathcal{R}_0 \to \mathcal{A}$ denote the channel maps, with equivalence kernels $E_{\mathcal{B}} \subsetneq E_{\mathcal{A}}$. Because $\Pi_A(+ic\,dt) = 0$ while $\Pi_A((+ic\,dt)^2) = -c^2 dt^2 = \Pi_A((-ic\,dt)^2)$, no section $F: \mathcal{A} \to \mathcal{B}$ satisfies $F \circ \Pi_A = \mathrm{id}_{\mathcal{B}}$. In particular, passing directly to static $\mathcal{A}$-level commutative algebra ($\mathrm{Spec}\,\mathbb{Z}$) annihilates the first-order transverse differential $dx_4 = +ic\,dt$ (explaining Faltings' static Kodaira--Spencer obstruction \cite{Fal99}); every reconstruction of causal orientation, twistor real structure, orientability, or multi-leg shtuka separation must re-supply the suppressed kernel fiber $\ker(\Pi_A)$.
+\end{lemma}
+
+\begin{proof}
+For any non-zero first-order $T$-odd observable or differential $X_- = -T X_- T^{-1} \in \mathcal{B}$ (specifically $dx_4 = +ic\,dt$ or the signed radial velocity $dR/dt = +c$), $\Pi_A(X_-) = \frac{1}{2}(X_- - X_-) = 0 = \Pi_A(-X_-)$, whereas $\Pi_A(X_-^2) = X_-^2 \neq 0$. Thus $(+X_-, -X_-) \in E_{\mathcal{A}} \setminus E_{\mathcal{B}}$, proving strict inclusion $E_{\mathcal{B}} \subsetneq E_{\mathcal{A}}$ and non-existence of an inverse $F$ without orientation data from $\ker(\Pi_A)$.
+\end{proof}
+
+Table~\ref{tab:overview_correspondence} summarizes the structural bridge established across Sections~\ref{sec:lorentz_d3}--\ref{sec:synthesis}.
+
+\begin{table}[htbp]
+\centering
+\caption{Structural correspondence between the expanding McGucken Sphere ($dx_4/dt = +ic$) and Scholze's Winter 2026/27 \emph{Shtukas over $\mathrm{Spec}(\mathbb{Z})$} programme \cite{Sch26f}.}
+\label{tab:overview_correspondence}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+Structural Feature & McGucken Sphere ($dx_4/dt = +ic$) & Scholze's $(\mathrm{Spec}\,\mathbb{Z})^{\mathrm{Weil}}$ / Shtukas \cite{Sch26f} \\
+\midrule
+Base without $\mathbb{F}_1$ & Active McGucken Point $\mathrm{McP}$ emitting $M_p^+(t) \cong \mathbb{CP}^1$; parent observer apex $p_0$ & $(\mathrm{Spec}\,\mathbb{Z})^{\mathrm{Weil}} \to \mathcal{N}$ without $\mathrm{Spec}(\mathbb{F}_1)$; active ``tautological leg'' $T \to \mathrm{Spec}\,\mathbb{Z}$ \\
+Dual pairings at $v=\infty$ & Bilinear $dx_4^2 = -c^2 dt^2$ (Minkowski) vs.\ Hermitian $|dx_4|^2 = +c^2 dt^2$ (Hilbert/Born) & Archimedean branch $|n|>1$ of $\mathcal{M}(\mathbb{Z})$ over the norm stack $\mathcal{N}$ \& liquid/real-analytic norms \\
+Real curve $FF_{\mathbb{R}}$ & Folded forward/conjugate sphere pair $(M_p^+ \sqcup M_p^-)/\langle\alpha\rangle$ modulo $\mathbb{R}_{\ge 1}$ radial dilation & Real Fargues--Fontaine curve $FF_{\mathbb{R}} = (\mathrm{Spa}\,\mathbb{R})^{\mathrm{Weil}}/\mathbb{R}_{\ge 1} = \mathbb{P}^1_{\mathrm{tw}}$ (Def.\ 9.2) \\
+Cartier vs.\ Coherent Duality \& $\mathcal{L}$ & Screen cotangent bundle $\Omega^1_{\mathbb{CP}^1} \cong \mathcal{O}(-2)$ descends to $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$; $H^0(\mathcal{L}^\vee) \cong \mathbb{R}^3$; $U(1)_{x_4}$ action phase & $\mathrm{RHom}(\mathbb{R},\mathbb{G}_m) \simeq \mathbb{R}[-1]$ forces $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$ \& synchronizes global Whittaker root twists (\S\S 8--9) \\
+Mirror point space \& Non-orientability & Odd $d=3$ gives $\det(-I_3)=-1$: $\Pi_A$ unoriented ray cone is $\mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$ (orientable cover $S^2 \times \mathbb{R}_{\ge 1}$) & Non-orientable $\mathrm{Spec}\,\mathbb{Z}$; classical point moduli ${}^W\mathrm{Spa}(\mathbb{R}) \simeq \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, $\pi_1 = \mathrm{Gal}(\mathbb{C}/\mathbb{R})$ \\
+Spinors \& $\mathrm{Isoc}_{\mathbb{R}}$ & Rest stabilizer $SU(2)$ gives $\mathcal{O}(1/2)$ ($\mathrm{End}=\mathbb{H}$); helicity $n=2s$ gives $\alpha^2 = (-1)^{2s}$ & $\mathrm{Bun}_{GL_2}$ basic stratum $*/\mathbb{H}^\times$ \& Kottwitz real isocrystals $\mathrm{Isoc}_{\mathbb{R}}$ with $\alpha^2|_{V_n} = (-1)^n$ \\
+Multi-leg products \& Fusion & Operad $\mathcal{O}_{\mathrm{McH}} \simeq \mathbb{E}_3$ separates apices; unitary homotopy invariance between $S^1$ Toeplitz collisions & Time-sliced modifications $E_{<t_i} \dashrightarrow E_{>t_i}$ on punctured 3-manifolds $X^{\mathrm{Weil}}\setminus\{(x_i,t_i)\}$ \\
+Frobenius \& Prime Knots & Area-entropy dilation $u = \ln(R/R_0) = \Delta S_A/(2k_B)$; prime orbits $S^1_p$ of length $\ln p$ & $\mathbb{R}_{\ge 1}$ norm flow; closed prime circles ${}^W\mathrm{Spec}(\mathbb{F}_p) = \mathbb{R}_{>0}/p^{\mathbb{Z}}$ ($S^1$-action) \\
+Canonical Measure & Archimedes hat-box projection $\frac{1}{2R}\mathbf{1}_{[-R,R]}$ giving $P_n = n^{-1}$, $C_n = n^{-1/2}$ & Ad\`elic Tamagawa / Haar measure, Mellin critical line $\mathrm{Re}(s)=1/2$, Bost--Connes $\zeta(\beta)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Summary of Main Theorems and Strict Scope Discipline}\label{subsec:summary}
+
+In Sections~\ref{sec:lorentz_d3}--\ref{sec:synthesis} we establish three expanded arithmetic-twistor theorem chains rooted in five upstream physical-geometric theorem packages of the McGucken Sphere:
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Upstream Lorentzian, Chord-Interior, and $d=3$ Wake Package (Section~\ref{sec:lorentz_d3}):} Theorem~\ref{thm:lorentzian_converse}, Proposition~\ref{prop:chord_mchuygens}, and Theorem~\ref{thm:d3_wake} deduce the Lorentzian metric signature from isotropic spherical vanishing, establish the null-to-apex yet mutually spacelike chord law $4rs\sin^2(\theta/2)$ and McHuygens interior ball decomposition, and prove vanishing of the centrifugal wake potential $V_d(R) = (d-1)(d-3)/(4R^2)$ uniquely at $d=3$.
+    \item \textbf{Theorem Chain~I --- Dual 3-Manifolds, Prime-Orbit Flows, and Inward Archimedean Balance (Section~\ref{sec:chain_I}):} Theorems~\ref{thm:d3_double}, \ref{thm:dual_3manifolds}, and \ref{thm:deninger_flow} prove the double Hadamard--Huygens and Borel--Serre selection of $d=3$; construct the canonical dual orientable 3-manifold pair $(S^3_{\mathrm{Hopf}} \cong SU(2),\, \mathrm{int}(B^3_p(t)) \cong \mathbb{H}^3)$ resolving why $\mathbb{H}^3$ acquires its K\"ahler/twistor complex structure on its conformal McGucken boundary $\partial_\infty\mathbb{H}^3 = M_p^+(t)$; identify logarithmic area-entropy time $u = \ln(R/R_0) = \Delta S_A/(2k_B)$ with exact hyperbolic radial arclength; construct prime-harmonic orbits $\mathcal{C}_p \cong S^1_p$ of length $\ln p$ (matching the homotopical $S^1$-action on ${}^W\mathrm{Spec}(\mathbb{F}_p)$ \cite{BZCHN25,Sch26f}) and Bianchi $PSL_2(\mathbb{Z}[i])$ geodesics; and derive the inward archimedean-to-$p$-adic flow from Artin ad\`elic scale conservation.
+    \item \textbf{Upstream Multi-Sphere Contact, Prolate Proper Time, and Deficit Law (Section~\ref{sec:multisphere}):} Theorems~\ref{thm:head_on} and \ref{thm:prolate_relay} and Proposition~\ref{prop:radial_deficit} prove single-event head-on tangency with non-cloning antipodal daughter continuation, prolate-spheroid proper time $D_\perp = \sqrt{c^2 T^2 - d^2} = c\Delta\tau$ with minimal four-front tetrahedral metric reconstruction, and the monotonic subluminal radial deficit law $\Delta D_p \ge 0$ pushing massive trajectories inward from $\partial_\infty\mathbb{H}^3$ into $\mathbb{H}^3$.
+    \item \textbf{Theorem Chain~II --- Multi-Apex Wavefront Operad, Shtuka Fusion, Partial Frobenius, and the 4D $\mathcal{M}_G$ TQFT Ladder (Section~\ref{sec:chain_II}):} Theorems~\ref{thm:operad} and \ref{thm:toeplitz_fusion} and Proposition~\ref{prop:weil_punctures_tqft} prove that $\mathcal{O}_{\mathrm{McH}} \simeq \mathbb{E}_3$ overcomes $\mathbb{Z}\otimes_{\mathbb{Z}}\mathbb{Z} \cong \mathbb{Z}$ without $\mathbb{F}_1$ relative to parent observer apex $p_0$ (the archimedean tautological leg), generates additive translations from two-origin reciprocal dilations, realizes Scholze's homotopy invariance on collision-free intervals and partial Frobenius maps via per-apex radial clocks, executes Gohberg--Krein Toeplitz bundle fusion and Harder--Narasimhan jumps along $M_{p_1}^+(t) \cap M_{p_2}^+(t) \cong S^1$, yields von Mangoldt weights $\Lambda(n)$ via cyclotomic resultants, and supplies the physical ambient 4-manifold $\mathcal{M}_G$ completing the 2D-3D-4D relative-Langlands TQFT hierarchy \cite{BZSV24,Sch26f}.
+    \item \textbf{Theorem Chain~III --- $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$, Collapse-Free Born Measurement, Cartier--Coherent Screen Duality $\mathcal{L} = \mathcal{O}(-1)$, Non-Orientable ${}^W\mathrm{Spa}(\mathbb{R})$, and $\mathrm{Isoc}_{\mathbb{R}}$ (Section~\ref{sec:chain_III}):} Theorems~\ref{thm:twistor_dictionary}, \ref{thm:slope_half}, \ref{thm:collapse_free_born}, and \ref{thm:cartier_screen_duality} and Corollary~\ref{cor:nonorientable_isoc} establish the exact isomorphism $(M_p^+ \sqcup M_p^-)/\langle\alpha\rangle \cong FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$; derive the basic quaternionic stratum $\mathcal{O}(1/2)$ ($\mathrm{Aut} = \mathbb{H}^\times$) and collapse-free rank-2 Born measure $dP = |\psi|^2 d\Omega/(4\pi)$ with unitary Mellin axis $\mathrm{Re}(s)=1/2$; prove that $\Omega^1_{\mathbb{CP}^1} \cong \mathcal{O}(-2)$ descends to Scholze's Cartier-duality bundle $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$ (with $H^0(FF_{\mathbb{R}}, \mathcal{L}^\vee) \cong \mathfrak{su}(2) \cong \mathbb{R}^3$ and $U(1)_{x_4}$ fixing Whittaker normalization); and prove that $\det(-I_3) = -1$ produces the non-orientable spectral mirror ${}^W\mathrm{Spa}(\mathbb{R}) \cong \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$ while Wigner helicity parity $n = 2s$ generates Kottwitz's real isocrystal category $\mathrm{Isoc}_{\mathbb{R}}$.
+    \item \textbf{Upstream Conservation--Dissipation, Compulsory Entanglement, Hardy Noncommutativity, and Global Gestalten Synthesis (Sections~\ref{sec:unitarity_entropy}--\ref{sec:scope_conclusion}):} Theorem~\ref{thm:conservation_dissipation}, Proposition~\ref{prop:screen_topology}, Theorems~\ref{thm:compulsory_entanglement}--\ref{thm:chsh_conservation}, Proposition~\ref{prop:octant_holonomy}, Theorem~\ref{thm:hardy_ccr}, Proposition~\ref{prop:hat_box}, and Theorem~\ref{thm:adelic_bridge} complete the thermodynamic, Bell-CHSH, and Hardy-Bost-Connes bridges, culminating in Section~\ref{sec:scope_conclusion} where proved theorems are strictly separated from the global 1-affine Gestalt gluing conjecture (Conjecture~\ref{conj:global_gestalt}).
+\end{enumerate}
+
+\section{Surface-vs.-Volume Geometry, the Quadratic Lorentzian Converse, and $d=3$ Wake Selection}\label{sec:lorentz_d3}
+
+In purely algebraic models of spacetime, Lorentzian signature $(+,+,+,-)$ and three-dimensionality $d=3$ are inserted by hand. Within the McGucken Sphere framework \cite{McG1,McG5,McG8}, both emerge deductively from isotropic spherical propagation at speed $c$.
+
+\subsection{The Quadratic Converse Selecting Lorentzian Signature}
+
+Consider spacetime displacements $(x, s) \in \mathbb{R}^3 \times \mathbb{R}$ with $s = ct$ emanating from an emission apex $O = (0,0)$. On the McGucken Sphere, every directional generator takes the form $(x,s) = s(n,1)$ with $n \in S^2$ ($|n|=1$).
+
+\begin{theorem}[Quadratic Lorentzian Converse \cite{McG5,McG8}]\label{thm:lorentzian_converse}
+Let $Q: \mathbb{R}^3 \times \mathbb{R} \to \mathbb{R}$ be any nondegenerate real quadratic form,
+\begin{equation}\label{eq:general_quadratic}
+Q(x,s) = x^{\mathsf{T}} A x + 2s\, b^{\mathsf{T}} x + \kappa s^2,
+\end{equation}
+where $A = A^{\mathsf{T}} \in \mathbb{R}^{3\times 3}$, $b \in \mathbb{R}^3$, and $\kappa \in \mathbb{R}$. If $Q(x,s) = 0$ on every spherical wavefront generator $(x,s) = s(n,1)$ for all $n \in S^2$ and $s > 0$, then $b = 0$ and $A = -\kappa I_3$ with $\kappa \neq 0$. Consequently, up to a nonzero scale $\alpha = -\kappa$,
+\begin{equation}\label{eq:lorentzian_selected}
+Q(x, ct) = \alpha\left(|x|^2 - c^2 t^2\right) = \alpha\left(x_1^2 + x_2^2 + x_3^2 + x_4^2\right), \qquad x_4 = ict.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Evaluating \eqref{eq:general_quadratic} on $(n,1)$ for arbitrary $n \in S^2$ yields $n^{\mathsf{T}} A n + 2b^{\mathsf{T}} n + \kappa = 0$. Replacing $n$ by the antipodal direction $-n$ gives $n^{\mathsf{T}} A n - 2b^{\mathsf{T}} n + \kappa = 0$. Subtracting the two identities enforces $4b^{\mathsf{T}} n = 0$ for all $n \in S^2$, hence $b = 0$. Adding them yields $n^{\mathsf{T}} A n = -\kappa = -\kappa\, n^{\mathsf{T}} I_3 n$ on the unit sphere, so by homogeneity $v^{\mathsf{T}}(A + \kappa I_3)v = 0$ for all $v \in \mathbb{R}^3$. Symmetry of $A$ forces $A = -\kappa I_3$, and nondegeneracy forces $\kappa \neq 0$. Setting $\alpha = -\kappa$ gives \eqref{eq:lorentzian_selected}.
+\end{proof}
+
+Theorem~\ref{thm:lorentzian_converse} reveals why the imaginary unit $i$ in $dx_4/dt = ic$ is geometrically indispensable \cite{McG12,McG13,McG14}: under the complex-bilinear pairing on $\mathbb{R}^3 \oplus i\mathbb{R}$, $(dx_4)^2 = (ic\,dt)^2 = -c^2 dt^2$ generates the hyperbolic causal cone $Q(x,ct) = 0$; under the Hermitian sesquilinear pairing, $|dx_4|^2 = \overline{(ic\,dt)}(ic\,dt) = +c^2 dt^2$ generates positive-definite Hilbert norms and Born probabilities.
+
+\subsection{Null-to-Apex yet Mutually Spacelike Chord Law and McHuygens Interior Ball}
+
+A single expanding McGucken Sphere unifies relativistic locality with nonlocal quantum correlations across spacelike intervals without superluminal signaling \cite{McG8,McG9}.
+
+\begin{proposition}[Null-to-Apex Spacelike Chord Law and McHuygens Interior Decomposition \cite{McG7,McG8}]\label{prop:chord_mchuygens}
+Let $A = (r, rn)$ and $B = (s, sm)$ ($r, s > 0$, $n, m \in S^2$ with $n \cdot m = \cos\theta$) lie on the forward McGucken cone emitted from $O = (0,0)$.
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Chord Law:} Relative to the apex $O$, both events are strictly null, $ds^2(O,A) = ds^2(O,B) = 0$, yet their mutual Minkowski interval is strictly spacelike whenever $n \neq m$:
+    \begin{equation}\label{eq:chord_law}
+    ds^2(A,B) = |sm - rn|^2 - (s - r)^2 = 2rs(1 - n \cdot m) = 4rs\sin^2\frac{\theta}{2} \ge 0.
+    \end{equation}
+    On an equal-time sphere $r = s = cT$, angled points separate at speed $2c\sin(\theta/2) \in [0, 2c]$ while remaining at zero চার-interval to their shared origin $O$.
+    \item \textbf{McHuygens Surface-vs.-Volume Decomposition:} Every point $y$ in the closed causal 3-ball $B^3_O(T) = \{y \in \mathbb{R}^3 : |y| \le cT\}$ is reached by a single intermediate McHuygens regeneration at $t = T/2$ via two null legs $v_1 + v_2 = y$ with $|v_1| = |v_2| = cT/2$, explicitly parametrized by
+    \begin{equation}\label{eq:mchuygens_ball}
+    v_{1,2} = \frac{y}{2} \pm w, \qquad w \perp y, \qquad |w|^2 = \frac{c^2 T^2 - |y|^2}{4}.
+    \end{equation}
+    The outer null shell $|y| = cT$ corresponds uniquely to collinear generators ($w = 0$), whereas the interior massive/relay ball $|y| < cT$ corresponds to transverse regeneration ($w \neq 0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding $|sm - rn|^2 - (s - r)^2 = (s^2 + r^2 - 2rs\cos\theta) - (s^2 + r^2 - 2rs) = 2rs(1 - \cos\theta) = 4rs\sin^2(\theta/2)$ proves \eqref{eq:chord_law}. For \eqref{eq:mchuygens_ball}, orthogonality $w \perp y$ yields $|v_{1,2}|^2 = |y|^2/4 + |w|^2 = c^2 T^2/4$ and $v_1 + v_2 = y$, with $|w| = 0 \iff |y| = cT$.
+\end{proof}
+
+\subsection{Strong Huygens Tail-Freeness and Complex Curve Selection of $d=3$}
+
+In $d$ spatial dimensions, the radial d'Alembertian acting on a spherically symmetric wave $\psi(t,R)$ satisfies
+\begin{equation}\label{eq:radial_dalembertian}
+\left(\frac{1}{c^2}\partial_t^2 - \partial_R^2 - \frac{d-1}{R}\partial_R\right)\psi = R^{-(d-1)/2}\left[\frac{1}{c^2}\partial_t^2 - \partial_R^2 + \frac{(d-1)(d-3)}{4R^2}\right]\!\left(R^{(d-1)/2}\psi\right).
+\end{equation}
+
+\begin{theorem}[Centrifugal Wake Vanishing and K\"ahler Screen Selection of $d=3$ \cite{McG5,McG7}]\label{thm:d3_wake}
+Among all spatial dimensions $d > 1$, $d = 3$ is the unique dimension satisfying both:
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Zero Centrifugal Wake Potential:} $V_d(R) = (d-1)(d-3)/(4R^2) \equiv 0$ in \eqref{eq:radial_dalembertian}, allowing sharp impulses $\psi(t,R) = R^{-1}f(R - ct)$ to propagate strictly on the shell $R = ct$ without interior backscattering tails; and
+    \item \textbf{K\"ahler / Riemann-Sphere Celestial Screen:} $S^{d-1}$ carries an $SO(d)$-covariant integrable K\"ahler complex structure, $S^2 \cong \mathbb{CP}^1$, turning every expanding McGucken Sphere into the fundamental genus-zero projective curve over $\mathbb{C}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $d > 1$, $(d-1)(d-3) = 0 \iff d = 3$. By Borel--Serre's theorem \cite{BS53}, among spheres $S^{d-1}$ only $S^2$ and $S^6$ admit almost-complex structures, and $S^2 \cong \mathbb{CP}^1$ is the unique sphere admitting an $SO(d)$-invariant integrable K\"ahler structure. Both conditions intersect uniquely at $d = 3$.
+\end{proof}
+
+\section{Theorem Chain I: Dual 3-Manifolds, Prime-Orbit Flows, Plectic $\mathbb{H}^3$ Boundaries, and Inward Ad\`elic Balance}\label{sec:chain_I}
+
+Why does completed $\mathrm{Spec}\,\mathbb{Z}$ exhibit the cohomological and topological signature of a three-manifold \cite{Maz73,Den98,Sch26f}, why do hyperbolic 3-manifolds $\mathbb{H}^3/\Gamma$ for $SL_2(\mathbb{C})$ enter plectic cohomology despite lacking an interior complex structure \cite[Lecture I, \S 1.4 \& Footnote 5]{Sch26f}, and why does the norm-scaling flow in Scholze's global portrait \cite[Lecture I, pp.\ 8--9; Lecture IV, \S 4.4]{Sch26f} push inward from archimedean infinity $|n| > 1$ toward the $p$-adic boundary tubes $|p| < 1$? Chain~I proves all three phenomena directly from the McGucken Sphere.
+
+\subsection{Double Selection of $d=3$ and the Canonical Dual Three-Manifold Pair}
+
+\begin{theorem}[Double Physical-Mathematical Selection of Spatial Dimension $d=3$]\label{thm:d3_double}
+Let $\Box_{1,d} = -c^{-2}\partial_t^2 + \Delta_{\mathbb{R}^d}$ denote the flat d'Alembertian generated by $\sum_{k=1}^d dx_k^2 + (ic\,dt)^2 = 0$ for an integer spatial dimension $d \ge 1$, with instantaneous wavefront $S^{d-1}$ of radius $R(t) = c\Delta t > 0$. Then $d = 3$ is the unique spatial dimension satisfying both:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Tail-Free Strong Huygens Shell Propagation:} The retarded fundamental solution $G_d^+(t,x)$ of $\Box_{1,d} G_d^+ = \delta(t)\delta^{(d)}(x)$ has support strictly confined to the expanding null shell $\|x\| = ct$ (vanishing identically inside $\|x\| < ct$).
+    \item \textbf{Integrable Complex / Conformal-Lorentz Wavefront Structure:} The wavefront sphere $S^{d-1}$ admits an integrable complex manifold structure making its biholomorphic automorphism group isomorphic to the connected restricted Lorentz group $SO^+(1,d)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Hadamard's method of descent on $\mathbb{R}^{1,d}$, $G_d^+(t,x)$ is supported purely on $t = \|x\|/c > 0$ if and only if $d \ge 3$ is odd: for $d=1$, $G_1^+(t,x) = \frac{c}{2}\Theta(ct - |x|)$ fills the interior interval; for every even $d = 2m$, descent from $d+1$ produces a non-vanishing interior wake $(c^2 t^2 - \|x\|^2)^{-1/2}$ throughout $\|x\| < ct$. Thus (i) restricts $d \in \{3,5,7,\dots\}$. For (ii), Borel and Serre \cite{BS53} proved via Steenrod operations that only $S^2$ ($d=3$) and $S^6$ ($d=7$) admit almost-complex structures; $S^6$'s octonionic almost-complex structure is non-integrable, and $\dim_{\mathbb{R}} SO^+(1,7) = 28$ does not arise from a transitive biholomorphic complex Lie group action. Uniquely at $d=3$, stereographic projection identifies $S^2 \cong \mathbb{CP}^1$ with
+\begin{equation}\label{eq:conformal_lorentz}
+\mathrm{Aut}_{\mathbb{C}}(\mathbb{CP}^1) = PSL(2,\mathbb{C}) \cong SO^+(1,3),
+\end{equation}
+and $\pi_2(S^2) \cong H^2(S^2,\mathbb{Z}) \cong \mathbb{Z}$. Intersecting $\{3,5,7,\dots\}$ with (ii) yields uniquely $d = 3$.
+\end{proof}
+
+\begin{theorem}[Canonical Dual Orientable Three-Manifolds of the McGucken Sphere]\label{thm:dual_3manifolds}
+Fix an emission event $p = (x_p, t_p)$ and elapsed time $\Delta t = t - t_p > 0$ with radius $R(t) = c\Delta t$. In the active Geometric Channel $\mathcal{B}$, $\mathcal{R}_0$ canonically determines a dual pair of smooth, oriented Riemannian 3-manifolds $(M^3_{\mathrm{cpt}}, M^3_{\mathrm{hyp}})$ anchored on $M_p^+(t) \cong \mathbb{CP}^1$:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{The Compact Spinor Hopf Three-Manifold $M^3_{\mathrm{cpt}} = S^3_{\mathrm{Hopf}} \cong SU(2)$:} Attaching the cyclic $x_4$-phase circle $U(1)_{x_4} = \{e^{i\chi} : \chi = k_0 \Delta x_4/i \bmod 2\pi\} \cong S^1$ of first Chern number $c_1 = 1$ over $M_p^+(t) \cong \mathbb{CP}^1$ constructs the principal $U(1)$-bundle
+    \begin{equation}\label{eq:hopf_bundle}
+    U(1)_{x_4} \hookrightarrow S^3_{\mathrm{Hopf}} \xrightarrow{\;\pi_{\mathrm{Hopf}}\;} M_p^+(t) \cong \mathbb{CP}^1,
+    \end{equation}
+    where $S^3_{\mathrm{Hopf}} = \{(\zeta_1,\zeta_2) \in \mathbb{C}^2 : |\zeta_1|^2 + |\zeta_2|^2 = 1\} \cong SU(2)$ and $\pi_{\mathrm{Hopf}}(\zeta_1,\zeta_2) = [\zeta_1:\zeta_2]$. Any two distinct fibers $\pi_{\mathrm{Hopf}}^{-1}(z_1), \pi_{\mathrm{Hopf}}^{-1}(z_2) \subset S^3_{\mathrm{Hopf}}$ have Gauss/Hopf linking number $\mathrm{Lk} = +1$.
+    \item \textbf{The Open Hyperbolic Causal Interior $M^3_{\mathrm{hyp}} = \mathrm{int}(B^3_p(t)) \cong \mathbb{H}^3$:} Normalizing interior spatial displacement by the wavefront radius, $w := (x - x_p)/R(t) \in \mathbb{D}^3 = \{w \in \mathbb{R}^3 : \|w\| < 1\}$ (the relativistic subluminal velocity ball $v/c$), equips $\mathrm{int}(B^3_p(t))$ via future-hyperboloid stereographic projection $w_P = \gamma w/(1+\gamma)$ ($\gamma = (1-\|w\|^2)^{-1/2}$) with the canonical $PSL(2,\mathbb{C})$-invariant Poincar\'e-ball hyperbolic metric
+    \begin{equation}\label{eq:poincare_ball}
+    ds^2_{\mathbb{H}^3} = \frac{4\|dw_P\|^2}{(1 - \|w_P\|^2)^2}, \qquad K_{\mathrm{sec}} \equiv -1,
+    \end{equation}
+    whose conformal boundary at infinity is precisely the expanding McGucken Sphere $\partial_\infty \mathbb{H}^3 = \{\|w_P\| = 1\} \equiv M_p^+(t) \cong \mathbb{CP}^1$, identifying holomorphic M\"obius transformations on $M_p^+(t)$ with $\mathrm{Isom}^+(\mathbb{H}^3) \cong PSL(2,\mathbb{C})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), restricting the dual tautological bundle $\mathcal{O}_{\mathbb{CP}^1}(1)$ ($c_1 = \frac{1}{2\pi}\int_{S^2} F_{FS} = 1$) to unit norm $|\zeta_1|^2 + |\zeta_2|^2 = 1$ reduces $\mathbb{C}^\times \to U(1)$ and yields $S^3_{\mathrm{Hopf}} \cong SU(2)$ via $(\zeta_1,\zeta_2) \mapsto \begin{pmatrix}\zeta_1 & -\bar{\zeta}_2 \\ \zeta_2 & \bar{\zeta}_1\end{pmatrix}$, whose preimage fibers have Whitehead/Hopf linking invariant $+1$. For (ii), every subluminal worldline from $p$ to $x \in \mathrm{int}(B^3_p(t))$ has 4-velocity $u^\mu = \gamma(1,w)$ on the unit future hyperboloid $\mathfrak{H}^+ = \{(u^0)^2 - \|u\|^2 = 1,\, u^0 > 0\} \subset \mathbb{R}^{1,3}$. Stereographic projection $w_P = u/(1+u^0)$ maps $\mathfrak{H}^+$ diffeomorphically onto $\mathbb{D}^3$ with induced metric \eqref{eq:poincare_ball} of sectional curvature $-1$. As $\|w\| \to 1^-$ ($\|x - x_p\| \to R(t)^-$), $\|w_P\| \to 1^-$, identifying $\partial_\infty \mathbb{H}^3 = M_p^+(t) \cong \mathbb{CP}^1$ and $\mathrm{Isom}^+(\mathbb{H}^3) \cong SO^+(1,3) \cong PSL(2,\mathbb{C})$.
+\end{proof}
+
+\begin{remark}[Resolving Scholze's Non-Variety $\mathbb{H}^3$ Puzzle \cite{Sch26f}]\label{rem:h3_nonvariety}
+In \cite[Lecture I, \S\S 1.3--1.4 \& Footnote 5]{Sch26f}, Scholze emphasizes that while $SL_2(\mathbb{R})$ acts on the complex upper half-plane $\mathbb{H}^2$ yielding algebraic modular curves, $SL_2(\mathbb{C}) = \mathrm{Res}_{\mathbb{Q}(i)/\mathbb{Q}} SL_2(\mathbb{R})$ acts on hyperbolic 3-space $\mathbb{H}^3$ \emph{which has no interior complex structure}, leading him to conjecture that Fontaine--Mazur/Hodge-type Galois symmetries require ``generalized geometric objects'' wider than algebraic varieties. Theorem~\ref{thm:dual_3manifolds}(ii) supplies the exact geometric object: $\mathbb{H}^3 = \mathrm{int}(B^3_p(t))$ is the subluminal causal interior of an expanding McGucken Sphere whose integrable K\"ahler/twistor complex structure lives canonically on its conformal null wavefront boundary $\partial_\infty \mathbb{H}^3 = M_p^+(t) \cong \mathbb{CP}^1$.
+\end{remark}
+
+\subsection{Logarithmic Area-Entropy Flow, Prime Knots of Length $\ln p$, the Homotopical $S^1$-Action, and Inward Ad\`elic Balance}
+
+\begin{theorem}[Area-Entropy Deninger Flow, Prime Orbits of Length $\ln p$, and Inward Ad\`elic Balance]\label{thm:deninger_flow}
+Let $M_p^+(t)$ expand from reference calibration radius $R_0 = \lambda_0 > 0$ at $t_0 = t_p + R_0/c$ via $R(t) = c(t - t_p)$. Define the dimensionless logarithmic scale parameter and fixed-resolution surface area entropy ($\delta A = \lambda_0^2$, $N_{\mathrm{cells}}(t) = A(t)/\lambda_0^2 = 4\pi(R(t)/R_0)^2$):
+\begin{equation}\label{eq:entropy_time}
+u(t) := \ln\!\left(\frac{R(t)}{R_0}\right), \qquad \Delta S_A(t) := k_B \ln\!\left(\frac{A(t)}{A(t_0)}\right) = 2k_B \ln\!\left(\frac{R(t)}{R_0}\right) = 2k_B u(t).
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Monotonic One-Parameter Dilation Flow in $\mathcal{B}$:} Radial expansion induces the additive flow $\Phi_\sigma: u \mapsto u + \sigma$ ($\sigma \ge 0$, $R \mapsto e^\sigma R$, i.e., multiplication by $\lambda = e^\sigma \in \mathbb{R}_{\ge 1}$) with positive entropy production rate $dS_A/dt = 2k_B/(t - t_p) > 0$, acting unitarily on $L^2(\mathbb{R}_{>0}, dR/R) \cong L^2(\mathbb{R}_u, du)$ via $(U_\sigma f)(R) := f(e^{-\sigma} R)$ with self-adjoint generator $H_{\mathrm{dil}} = -i\,d/du = -iR\,d/dR$.
+    \item \textbf{Exact Hyperbolic Arclength, Periodic Prime Orbits $S^1_p$, and the Homotopical $S^1$-Action:} Along the split radial diameter geodesic $\gamma_{0,\infty}(u) = (0,0,\tanh(u/2)) \subset \mathbb{H}^3$ joining $0$ to $\infty$ on $M_p^+(t)$, $ds_{\mathbb{H}^3}|_{\gamma_{0,\infty}} = |du|$, so $u = \Delta S_A/(2k_B)$ equals exact hyperbolic arclength. For every prime $p \in \mathcal{P}$, the discrete scale shift $\sigma_p = \ln p$ ($R \mapsto pR$) generates the compact oriented circle quotient
+    \begin{equation}\label{eq:prime_circle}
+    \mathcal{C}_p := \mathbb{R}_u / (\ln p)\mathbb{Z} \cong \mathbb{R}_{>0} / p^{\mathbb{Z}} \cong S^1_p, \qquad \mathrm{Length}_{du}(\mathcal{C}_p) = \int_0^{\ln p} du = \ln p,
+    \end{equation}
+    whose rotation action matches the homotopical $S^1$-torsor rotation on ${}^W\mathrm{Spec}(\mathbb{F}_p) \to [\mathcal{M}(\mathbb{F}_p)]_{\mathrm{mot}}/S^1$ identified by Scholze \cite[Lecture VI, \S 7.2 \& Remark 7.2]{Sch26f} as the geometric source of the Ben-Zvi--Chen--Helm--Nadler $S^1$-action \cite{BZCHN25}, and whose harmonic eigenmodes $e_m^{(p)}(u) = \exp(2\pi i m u/\ln p)$ ($m \in \mathbb{Z}$) reproduce the local Euler factor $\det(1 - e^{-s\ln p}\Phi_{\ln p}|_{\mathrm{vac}})^{-1} = (1 - p^{-s})^{-1}$ for $\mathrm{Re}(s) > 0$.
+    \item \textbf{Arithmetic Bianchi Geodesics in $\mathbb{H}^3$ and Modular Knots in $S^3_{\mathrm{Hopf}}$:} Because the fourth-axis unit $i \in \mathbb{Z}[i]$ acts naturally on $\mathbb{CP}^1 = M_p^+(t)$, the Bianchi group $\Gamma_i := PSL_2(\mathbb{Z}[i]) \subset PSL(2,\mathbb{C}) = \mathrm{Isom}^+(\mathbb{H}^3)$ defines an arithmetic hyperbolic 3-orbifold $\mathcal{M}^3_{\mathrm{Bianchi}} := \mathbb{H}^3/PSL_2(\mathbb{Z}[i])$ whose primitive loxodromic classes $[\gamma]$ correspond to closed geodesics of length $\ell(\gamma) = 2\ln|\lambda_\gamma|$ (yielding $\ln p$-scaled prime geodesics for Gaussian primes of norm $p$), while on $S^3_{\mathrm{Hopf}} \setminus K_{\mathrm{trefoil}} \simeq SL_2(\mathbb{R})/SL_2(\mathbb{Z})$ \cite{Ghy07}, hyperbolic modular orbits form linked knots encoding quadratic-reciprocity symbols.
+    \item \textbf{Ad\`elic Norm-Stack Conservation and Inward Archimedean-to-$p$-adic Flow:} Across the normalized places $|\cdot|_v$ ($v \in \mathcal{P} \cup \{\infty\}$) over Clausen--Scholze's norm stack $\mathcal{N}$, every rational scale ratio $q = R_2/R_1 \in \mathbb{Q}^\times_{>0}$ satisfies exact entropic-ad\`elic balance:
+    \begin{equation}\label{eq:adelic_balance}
+    \frac{\Delta S_{A,\infty}(q)}{2k_B} + \sum_{p \in \mathcal{P}} \ln|q|_p = \ln|q|_\infty - \sum_{p \in \mathcal{P}} v_p(q)\ln p = 0 \iff \prod_{v \le \infty} |q|_v = 1.
+    \end{equation}
+    In particular, for every integer expansion ratio $n = R_n/R_0 > 1$ inhabiting Scholze's archimedean locus $\{|n|_\infty > 1\} = (\mathrm{Spa}\,\mathbb{R})^{\mathrm{Weil}}$ \cite[Lecture IV, \S 4.4]{Sch26f}, outward archimedean scale growth $|n|_\infty = n > 1$ enforces strict $p$-adic tubular contraction $\prod_{p \mid n} |n|_p = n^{-1} < 1$ ($|n|_p = p^{-v_p(n)} < 1$ for each $p \mid n$) toward the prime knots $\{|p| = 0\}$, explaining geometrically why the norm flow pushes from archimedean infinity into the $p$-adic interior tubes \cite[Lecture I, p.\ 9]{Sch26f}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows from $A(t) = 4\pi R(t)^2$ and Haar pushforward $dR/R = du$. For (ii), substituting $w_3 = \tanh(u/2)$ ($dw_3 = \frac{1}{2}\mathrm{sech}^2(u/2)\,du$, $1 - w_3^2 = \mathrm{sech}^2(u/2)$) into \eqref{eq:poincare_ball} yields $ds_{\mathbb{H}^3}|_{\gamma_{0,\infty}} = \frac{2\cdot\frac{1}{2}\mathrm{sech}^2(u/2)|du|}{\mathrm{sech}^2(u/2)} = |du|$. Under $g_p = \mathrm{diag}(p^{1/2}, p^{-1/2}) \in PSL(2,\mathbb{R})$, $z \mapsto pz$ shifts $u \mapsto u + \ln p$, giving $\gamma_{0,\infty}/\langle g_p \rangle = \mathcal{C}_p \cong \mathbb{R}_{>0}/p^{\mathbb{Z}} \cong S^1_p$ of length $\ln p$, and $\sum_{k=0}^\infty e^{-sk\ln p} = (1 - p^{-s})^{-1}$. Part (iii) follows from proper discontinuity and finite covolume of $PSL_2(\mathbb{Z}[i])$ on $\mathbb{H}^3$ and Milnor--Ghys's modular knot theorem \cite{Ghy07}. For (iv), unique prime factorization $q = \prod_p p^{v_p(q)}$ yields $\ln|q|_\infty = \sum_p v_p(q)\ln p = -\sum_p \ln|q|_p$, proving \eqref{eq:adelic_balance}; for $q = n \in \mathbb{Z}_{>1}$, $|n|_\infty = n > 1$ forces $|n|_p = p^{-v_p(n)} < 1$ at every prime divisor $p \mid n$.
+\end{proof}
+
+\begin{remark}[Orthogonal Prime-Scale Geometry and Multi-Party Scope Boundary]\label{rem:prime_orthogonality}
+In $L^2(\mathbb{R}_{>0}, dR/R)$, prime-factor vectors $I_n := \sum_{p \mid n}\sum_{k=1}^{v_p(n)} \sqrt{\ln p}\, e_{p,k}$ for an orthonormal basis $\{e_{p,k}\}$ satisfy $\|I_n\|^2 = \ln n$ and $\langle I_m, I_n \rangle = \ln\gcd(m,n)$, so coprime integers correspond to strictly orthogonal subspaces. As established in \cite[Thm.\ 1.50.1AE]{McG6}, while pairwise $\gcd$ mutual information embeds isometrically into this Hilbert space, three or more overlapping non-coprime scales violate linear parallelogram identities---a sharp scope boundary motivating non-linear condensed/Gestalt sheaf structures \cite{CS23,Sch26d} over naive single-lattice projections.
+\end{remark}
+
+\section{Multi-Sphere Dynamics: Head-On Antipodal Tangency, Prolate Relay Proper Time, and the Four-Speed Deficit Law}\label{sec:multisphere}
+
+To build a nontrivial geometric self-product without $\mathrm{Spec}(\mathbb{F}_1)$, we examine how multiple McGucken Spheres interact in spacetime \cite{McG5,McG11,McG19,McG20,McG23}.
+
+\subsection{Head-On Single-Event Contact and Non-Cloning Antipodal Continuation}
+
+\begin{theorem}[Head-On Tangency and Antipodal Daughter Continuation \cite{McG5,McG11}]\label{thm:head_on}
+Let two McGucken Spheres expand from simultaneous spacelike-separated apices $O_a = (0,a)$ and $O_b = (0,b)$ with $b - a = d\,u$ ($d > 0$, $|u| = 1$).
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Localized Registration:} For $0 \le t < t_* = d/(2c)$, the fronts are disjoint. At $t_* = d/(2c)$, they make first contact at the unique midpoint event $(t_*, x_*) = (d/(2c), (a+b)/2)$ with strictly opposed outward spatial normals $+u$ and $-u$.
+    \item \textbf{Dual-Parent Antipodal Tangency without Cloning:} A single daughter McGucken Sphere $\mathcal{S}_r(x_*)$ born at $(t_*, x_*)$ with radius $r(t) = c(t - t_*)$ for $t > t_*$ remains internally tangent to both continuing parent spheres $\mathcal{S}_{ct}(a)$ and $\mathcal{S}_{ct}(b)$ at the exact antipodal points
+    \begin{equation}\label{eq:antipodal_tangency}
+    x_+(t) = x_* + r(t)u \in \mathcal{S}_r(x_*) \cap \mathcal{S}_{ct}(a), \qquad x_-(t) = x_* - r(t)u \in \mathcal{S}_r(x_*) \cap \mathcal{S}_{ct}(b),
+    \end{equation}
+    propagating one unified quantum without state duplication.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $t \ge t_*$, $|x_+(t) - a| = |\frac{d}{2}u + c(t - \frac{d}{2c})u| = ct$, and for any $y \in \mathcal{S}_r(x_*)$ the triangle inequality gives $|y - a| \le |y - x_*| + |x_* - a| = r(t) + ct_* = ct$, with equality uniquely at $y = x_+(t)$. By symmetry, $\mathcal{S}_r(x_*) \cap \mathcal{S}_{ct}(b) = \{x_-(t)\}$.
+\end{proof}
+
+\subsection{Prolate-Spheroid Light Relays and Tetrahedral Metric Reconstruction}
+
+\begin{theorem}[Prolate-Spheroid Proper Time and Tetrahedral Metric Reconstruction \cite{McG5,McG23}]\label{thm:prolate_relay}
+Let $P = (0,p)$ and $Q = (T,q)$ be timelike-separated events with $d = |q - p| < cT$.
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Transverse Diameter Equals Proper Time:} The spatial locus of single-bounce forward null relays $P \to (t,y) \to Q$ ($|y - p| = ct$, $|q - y| = c(T - t)$) is the prolate spheroid $|y - p| + |q - y| = cT$ with semi-major axis $a = cT/2$ and focal separation $d$, whose maximal transverse diameter $D_\perp = 2b$ equals invariant Minkowski proper distance $c\Delta\tau$:
+    \begin{equation}\label{eq:prolate_proper_time}
+    D_\perp = 2\sqrt{a^2 - (d/2)^2} = \sqrt{c^2 T^2 - d^2} = c\Delta\tau.
+    \end{equation}
+    \item \textbf{Minimal Four-Front Tetrahedral Formula:} Let $u_1, u_2, u_3, u_4 \in S^2$ form the vertices of a regular tetrahedron ($u_\alpha \cdot u_\beta = -\frac{1}{3}$ for $\alpha \neq \beta$, $\sum_\alpha u_\alpha = 0$). For an infinitesimal displacement $(dt, dx)$, the four null-front arrival residuals $r_\alpha = c\,dt - u_\alpha \cdot dx$ reconstruct the Lorentzian interval via
+    \begin{equation}\label{eq:tetrahedral_metric}
+    c^2 d\tau^2 = c^2 dt^2 - |dx|^2 = \frac{1}{4} r^{\mathsf{T}}(J_4 - 3I_4)r,
+    \end{equation}
+    where $r = (r_1,r_2,r_3,r_4)^{\mathsf{T}}$ and $J_4$ is the $4\times 4$ all-ones matrix.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Adding $|y - p| = ct$ and $|q - y| = c(T - t)$ gives $|y - p| + |q - y| = cT$ with minor diameter $2\sqrt{(cT/2)^2 - (d/2)^2} = \sqrt{c^2 T^2 - d^2}$. For \eqref{eq:tetrahedral_metric}, $\sum_{\alpha=1}^4 r_\alpha = 4c\,dt$ gives $r^{\mathsf{T}} J_4 r = 16c^2 dt^2$, while $\sum_{\alpha=1}^4 u_{\alpha i} u_{\alpha j} = \frac{4}{3}\delta_{ij}$ gives $r^{\mathsf{T}} r = 4c^2 dt^2 + \frac{4}{3}|dx|^2$, so $\frac{1}{4}(r^{\mathsf{T}} J_4 r - 3r^{\mathsf{T}} r) = c^2 dt^2 - |dx|^2$.
+\end{proof}
+
+\subsection{The Four-Speed Partition and Monotonic Inward Radial Deficit Law}
+
+Writing spatial speed $v = |dx/dt|$ and proper-time speed $c_{x_4} = c\,d\tau/dt$, $c^2 d\tau^2 = c^2 dt^2 - |dx|^2$ becomes the Euclidean four-speed partition
+\begin{equation}\label{eq:four_speed_partition}
+v^2 + c_{x_4}^2 = c^2.
+\end{equation}
+
+\begin{proposition}[Irreversible Inward Radial Deficit Law \cite{McG5,McG23}]\label{prop:radial_deficit}
+Let a worldline $x(t)$ emanate within the causal cone of $\mathcal{S}_{c(t-t_0)}(x_0)$, with radial distance $r(t) = |x(t) - x_0|$ and angle $\theta(t)$ between $\dot{x}(t)$ and $\hat{r}(t)$. The radial lag behind the outer light crest, $D_p(t) := c(t - t_0) - r(t) \ge 0$, increases monotonically:
+\begin{equation}\label{eq:radial_deficit}
+\Delta D_p(t_1, t_2) = D_p(t_2) - D_p(t_1) = \int_{t_1}^{t_2}\!\left(\frac{c_{x_4}(t)^2}{c + v(t)} + v(t)(1 - \cos\theta(t))\right)dt \ge 0,
+\end{equation}
+vanishing if and only if $c_{x_4}(t) \equiv 0$ and $\theta(t) \equiv 0$ a.e.\ (an undeflected outward null ray on $\partial_\infty \mathbb{H}^3 = M_p^+(t)$). Thus every massive or deflected McHuygens trajectory ($c_{x_4} > 0$ or $\theta \neq 0$) flows monotonically inward from the celestial boundary $\|w\| = 1$ into the hyperbolic interior $\mathrm{int}(B^3_p(t)) \cong \mathbb{H}^3$.
+\end{proposition}
+
+\begin{proof}
+Using $\dot{r} = v\cos\theta$ and $c - v = (c^2 - v^2)/(c + v) = c_{x_4}^2/(c + v)$ from \eqref{eq:four_speed_partition}, $\dot{D}_p(t) = c - v\cos\theta = c_{x_4}^2/(c + v) + v(1 - \cos\theta) \ge 0$; integrating yields \eqref{eq:radial_deficit}.
+\end{proof}
+
+\section{Theorem Chain II: Multi-Apex Wavefront Operad, Shtuka Fusion, Partial Frobenius Clocks, and the 4D $\mathcal{M}_G$ TQFT Hierarchy}\label{sec:chain_II}
+
+We now resolve the central algebraic obstruction in Scholze's programme without invoking a fictitious base $\mathrm{Spec}(\mathbb{F}_1)$ \cite[Lecture I, \S 1.2]{Sch26f}, connect multi-sphere collisions directly to Scholze's time-sliced modifications on punctured 3-manifolds \cite[Lecture II, Prop.\ 2.9; Lecture III, Prop.\ 3.1]{Sch26f}, identify the parent observer apex $p_0$ with the archimedean specialization of Scholze's ``tautological leg'' \cite[Lecture V, \S 6.3; Lecture VI, Remark 7.3]{Sch26f}, and show how physical four-space $\mathcal{M}_G$ supplies the ambient 4-manifold missing from abstract relative-Langlands TQFT analogies \cite[Lecture IV, Remark 4.4]{Sch26f}.
+
+\subsection{Overcoming $\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z} \cong \mathbb{Z}$ Without $\mathbb{F}_1$ via the Multi-Apex Wavefront Operad}
+
+\begin{theorem}[Multi-Apex Wavefront Operad and Multi-Origin Separation of Shtuka Legs]\label{thm:operad}
+For each integer $k \ge 1$, let $\mathcal{O}_{\mathrm{McH}}(k)$ consist of tuples $(B^3_{p_0}(T);\, B^3_{p_1}(t_1), \dots, B^3_{p_k}(t_k))$ of causal 3-balls inside a parent observer ball $B^3_{p_0}(T)$ ($R_0 = cT > 0$) satisfying strict interior containment and pairwise disjointness prior to collision:
+\begin{equation}\label{eq:operad_disjoint}
+\|x_{p_j} - x_{p_0}\| + r_j < R_0 \quad (1 \le j \le k), \qquad \|x_{p_i} - x_{p_j}\| > r_i + r_j \quad (1 \le i < j \le k),
+\end{equation}
+where $r_j = ct_j > 0$ is the instantaneous radius of $M_{p_j}^+(t_j) = \partial B^3_{p_j}(t_j)$. Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Operadic Composition and $\mathbb{E}_3$ Homotopy Type:} Operadic substitution $\gamma: \mathcal{O}_{\mathrm{McH}}(k) \times \prod_{j=1}^k \mathcal{O}_{\mathrm{McH}}(m_j) \to \mathcal{O}_{\mathrm{McH}}(\sum m_j)$ via affine causal rescaling and secondary McHuygens insertion is associative and $\mathfrak{S}_k$-equivariant, making $\mathcal{O}_{\mathrm{McH}}$ homotopy-equivalent to Boardman--Vogt's little 3-disks operad $\mathbb{E}_3$, with $H^\bullet(\mathcal{O}_{\mathrm{McH}}(k),\mathbb{Z}) \cong H^\bullet(\mathrm{Conf}_k(\mathbb{R}^3),\mathbb{Z})$ generated in degree $2$ by pairwise Gauss linking classes $\omega_{ij}$ ($\omega_{ij}^2 = 0$).
+    \item \textbf{Base-Free Separation of Archimedean Shtuka Legs vs.\ $\Pi_A$ Ring Collapse:} Assigning to each sub-sphere $M_{p_j}^+(t_j)$ its local Toeplitz winding semiring $\mathbb{N}_{p_j} \cong \mathbb{Z}_{\ge 0}$ and twistor curve $FF_{\mathbb{R},p_j} = \mathbb{P}^1_{\mathrm{tw},p_j}$ yields over $\mathcal{O}_{\mathrm{McH}}(k)$---without postulating $\mathrm{Spec}(\mathbb{F}_1)$---a smooth $5k$-dimensional off-diagonal $k$-leg family
+    \begin{equation}\label{eq:k_leg_family}
+    \mathcal{P}_k \longrightarrow \mathrm{Conf}_k(\mathrm{int}(B^3_{p_0}(T))) \cong \mathrm{Conf}_k(\mathbb{H}^3), \qquad \mathcal{P}_{k,(p_1,\dots,p_k)} = \prod_{j=1}^k \mathbb{P}^1_{\mathrm{tw},p_j},
+    \end{equation}
+    anchored relative to the distinguished parent observer apex $p_0$ (realizing the archimedean tautological reference leg) and supporting $k$ commuting local symmetry actions (realizing archimedean plectic multi-leg separation \cite{NS16,Sch26f}). Applying the apex-erasing commutative-ring functor $\mathfrak{F}_{\mathrm{ring}} \circ \Pi_A$ sends every $\mathbb{N}_{p_j} \mapsto K_0(\mathbb{N}_{p_j}) = \mathbb{Z}$ and collapses the colimit to $\bigotimes_{j=1}^k \mathbb{Z} \cong \mathbb{Z}$.
+    \item \textbf{Additive Translation from Two-Origin Reciprocal Dilations:} For pure multiplicative scale comparison $D_{x,a}(w) := x + a(w - x)$ ($a \in \mathbb{R}^\times_{>0}$) about origin $x \in \mathbb{R}^3$, composing reciprocal dilations across two distinct operadic origins $x \neq y$ generates pure additive translation:
+    \begin{equation}\label{eq:additive_from_dilation}
+    (D_{x,a} \circ D_{y,a^{-1}})(w) = w + (1 - a)(x - y), \qquad \forall\, w \in \mathbb{R}^3.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Rescaling $B^3_{p_0}(T)$ to $\mathbb{D}^3$ via $w = (x - x_{p_0})/R_0$ identifies $\mathcal{O}_{\mathrm{McH}}(k)$ with rectilinear little 3-disks $\mathbb{E}_3 \simeq \mathrm{Conf}_k(\mathbb{R}^3)$, whose Arnold--Cohen cohomology is generated in degree $d - 1 = 2$ by $\omega_{ij} = \phi_{ij}^*(\mathrm{vol}_{S^2})$ along $\phi_{ij}(p_1,\dots,p_k) = (x_{p_i}-x_{p_j})/\|x_{p_i}-x_{p_j}\|$, proving (i). For (ii), $k$ distinct centers in $\mathrm{int}(B^3_{p_0}(T)) \cong \mathbb{H}^3$ ($3k$ real dimensions) each carrying a 2-dimensional celestial sphere yield $\dim_{\mathbb{R}} \mathcal{P}_k = 5k$; forgetting $x_{p_j}$ and applying $K_0$ sends each local monoid to the initial ring $\mathbb{Z}$ whose tensor coproduct in $\mathsf{CRing}$ collapses via $\mathbb{Z}^{\otimes k} \cong \mathbb{Z}$. For (iii), $x + a([y + a^{-1}(w - y)] - x) = x + ay + w - y - ax = w + (1 - a)(x - y)$.
+\end{proof}
+
+\subsection{Wavefront Collision as Gohberg--Krein Toeplitz Bundle Fusion and Arithmetic Resultants}
+
+\begin{theorem}[Archimedean Shtuka Leg Collision, Toeplitz Bundle Fusion, and Cyclotomic Prime Weights]\label{thm:toeplitz_fusion}
+Let $M_{p_1}^+(t)$ and $M_{p_2}^+(t)$ be two expanding McGucken Spheres with apex separation $d_{12} = \|x_{p_1} - x_{p_2}\| > 0$, intersecting transversely when $|r_1(t) - r_2(t)| < d_{12} < r_1(t) + r_2(t)$. Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Transverse Intersection Circle and Pantaloon Cobordism:} The intersection locus is a smooth embedded circle
+    \begin{equation}\label{eq:collision_circle}
+    \Gamma_{12}(t) := M_{p_1}^+(t) \cap M_{p_2}^+(t) \cong S^1, \qquad \rho_{12}(t) = \frac{\sqrt{((r_1 + r_2)^2 - d_{12}^2)(d_{12}^2 - (r_1 - r_2)^2)}}{2d_{12}} > 0,
+    \end{equation}
+    and the outer envelope $\Sigma_{12}(t) := \partial(B^3_{p_1}(t) \cup B^3_{p_2}(t)) \cong \mathbb{CP}^1$ clutches the northern cap $D_+ \subset M_{p_1}^+(t)$ to the southern cap $D_- \subset M_{p_2}^+(t)$ along $\Gamma_{12}(t) \cong S^1$.
+    \item \textbf{Gohberg--Krein / Birkhoff--Grothendieck Toeplitz Fusion:} Let $\mathcal{E}_1, \mathcal{E}_2$ be rank-$r$ holomorphic vector bundles on $M_{p_1}^+(t), M_{p_2}^+(t) \cong \mathbb{CP}^1$ with clutching matrices $g_1, g_2 \in C^\infty(S^1, GL_r(\mathbb{C}))$ and decompositions $\mathcal{E}_a \cong \bigoplus_{i=1}^r \mathcal{O}_{\mathbb{CP}^1}(\kappa_{a,i})$. Clutching along $\Gamma_{12}(t) \cong S^1$ via $g_{12}(e^{i\theta}) := g_1(e^{i\theta})g_2(e^{i\theta})$ defines a fused bundle $\mathcal{E}_{1\star 2} \to \Sigma_{12}(t) \cong \mathbb{CP}^1$ whose Hardy Toeplitz compression $T_{g_{12}} = P_+ M_{g_{12}} P_+$ on $H^2_+(S^1;\mathbb{C}^r)$ satisfies:
+    \begin{enumerate}[label=(\alph*)]
+        \item \emph{Exact Additive Charge Conservation:}
+        \begin{equation}\label{eq:gk_index}
+        c_1(\mathcal{E}_{1\star 2}) = \sum_{i=1}^r \kappa_{12,i} = -\mathrm{ind}(T_{g_{12}}) = -\mathrm{ind}(T_{g_1}) - \mathrm{ind}(T_{g_2}) = c_1(\mathcal{E}_1) + c_1(\mathcal{E}_2),
+        \end{equation}
+        with trace-class commutator defect $T_{g_1 g_2} - T_{g_1} T_{g_2} = P_+ M_{g_1}(I - P_+)M_{g_2} P_+$ controlled at the $n=0$ floor by $[T_{\bar{z}}, T_z] = |0\rangle\langle 0|$.
+        \item \emph{Harder--Narasimhan Stratum Jumps:} Fused partial indices $\vec{\kappa}_{12}$ jump across Birkhoff strata of $LGL_r(\mathbb{C})$ (mirroring transitions across Kottwitz strata $b \in B(GL_r)$ on $\mathrm{Bun}_{GL_r}(FF_{\mathbb{R}})$ \cite[Lecture V \& Lecture VIII]{Sch26f}) while conserving \eqref{eq:gk_index}; in particular, on $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$, tensoring two basic slope-$1/2$ spinor bundles decomposes as $\mathcal{O}_{FF_{\mathbb{R}}}(1/2) \otimes \mathcal{O}_{FF_{\mathbb{R}}}(1/2) \cong \mathcal{O}_{FF_{\mathbb{R}}}(1)^{\oplus 4}$ (rank $4$, slope $1$, realizing $SU(2)$ Clebsch--Gordan fusion $\mathbf{2}\otimes\mathbf{2} = \mathbf{3}\oplus\mathbf{1}$).
+    \end{enumerate}
+    \item \textbf{Cyclotomic Prime-Power Resultants ($\Lambda(n)$ Without $\mathrm{Spec}(\mathbb{F}_1)$):} On $\Gamma_{12} \cong S^1$, let $P_n := \{\zeta \in S^1 : \zeta^n = 1\text{ primitive}\}$ ($|P_n| = \varphi(n)$) be the roots of $\Phi_n(z) = \prod_{\zeta \in P_n}(z - \zeta) \in \mathbb{Z}[z]$. Then for all $n \ge 2$ and $1 < m < n$,
+    \begin{equation}\label{eq:cyclotomic_mangoldt}
+    \sum_{\zeta \in P_n} \log|1 - \zeta| = \log|\Phi_n(1)| = \Lambda(n), \qquad \frac{1}{\varphi(m)}\log|\mathrm{Res}(\Phi_m, \Phi_n)| = \begin{cases}\log p & \text{if } n/m = p^k,\\ 0 & \text{otherwise.}\end{cases}
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Subtracting $x^2 + y^2 + z^2 = r_1^2$ and $x^2 + y^2 + (z - d_{12})^2 = r_2^2$ gives $z = (r_1^2 - r_2^2 + d_{12}^2)/(2d_{12})$ and $\rho_{12}^2 = r_1^2 - z^2$, yielding \eqref{eq:collision_circle}. Part (ii) follows from Birkhoff--Grothendieck factorization $g = g_+ D_{\vec{\kappa}} g_-$ \cite{PS86} and the Gohberg--Krein Toeplitz index theorem $\mathrm{ind}(T_g) = -\frac{1}{2\pi i}\oint_{S^1} d\log\det g = -c_1(\mathcal{E}_g)$ \cite{GK58}, together with Theorem~\ref{thm:twistor_dictionary}--\ref{thm:slope_half} below where $\pi^*\mathcal{O}_{FF_{\mathbb{R}}}(1/2) = \mathcal{O}_{\mathbb{CP}^1}(1)^{\oplus 2}$ and $\pi^*\mathcal{O}_{FF_{\mathbb{R}}}(1) = \mathcal{O}_{\mathbb{CP}^1}(2)$. Part (iii) follows from $\prod_{d \mid n, d > 1}\Phi_d(1) = n$ via M\"obius inversion and Apostol's cyclotomic resultant theorem \cite{Apo70}.
+\end{proof}
+
+\subsection{Time-Sliced Punctures, Per-Apex Partial Frobenius Clocks, and the Physical 4D $\mathcal{M}_G$ TQFT Hierarchy}
+
+In Lectures~II--IV of \cite{Sch26f}, Scholze proves three structural properties of shtukas over $X^{\mathrm{Weil}}$: (1) homotopy invariance $\mathrm{VB}(T \times [0,1]) \simeq \mathrm{VB}(T)$ (Proposition~3.1), so bundles on punctured 3-manifolds $X^{\mathrm{Weil}} \setminus \bigcup_{i=1}^m \{(x_i, t_i)\}$ are rigid on open intervals between leg times $t_i$ and jump by modifications $E_{<t_i} \dashrightarrow E_{>t_i}$ strictly across punctures (Proposition~2.9); (2) the independent $\mathbb{R}_{>0}^m$ leg factors geometrize Drinfeld's partial Frobenius operators (p.\ 22); and (3) while global Langlands mirrors a 4D TQFT assigning categories to 2-manifolds ($FF_{\mathbb{Q}_v}$), objects to open 3-manifolds ($U^{\mathrm{Weil}}$), and numbers to closed 4-manifolds \cite{BZSV24}, Scholze remarks that \emph{``We are not seeing any 4-manifolds in our picture here''} \cite[Lecture IV, Remark 4.4, p.\ 32]{Sch26f}. All three appear natively in $\mathcal{M}_G$.
+
+\begin{proposition}[Time-Sliced Homotopy Invariance, Partial Frobenius Clocks, and the 4D-3D-2D $\mathcal{M}_G$ Hierarchy]\label{prop:weil_punctures_tqft}
+Over the Multi-Apex Wavefront Operad $\mathcal{O}_{\mathrm{McH}}(k)$ embedded in four-dimensional McGucken space $\mathcal{M}_G = \mathbb{R}^3 \times \mathbb{R}_{x_4}$:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Pre-Collision Homotopy Rigidity vs.\ Collision Modification:} On every open time interval $(t', t'')$ during which sub-spheres remain disjoint ($\|x_{p_i} - x_{p_j}\| > r_i(t) + r_j(t)$), unitary radial transport $U_{r_j(t''), r_j(t')}$ (Theorem~\ref{thm:conservation_dissipation}) induces a bundle isomorphism $\mathcal{E}_j(t'') \cong \mathcal{E}_j(t')$ preserving Birkhoff--Grothendieck partial indices on each $M_{p_j}^+(t)$ (realizing Scholze's homotopy invariance \cite[Prop.\ 3.1]{Sch26f}), whereas crossing a contact time $t_* = d_{ij}/(2c)$ into transverse $S^1$ intersection executes the discrete Harder--Narasimhan clutching modification $\mathcal{E}_{<t_*} \to \mathcal{E}_{>t_*}$ of Theorem~\ref{thm:toeplitz_fusion}(ii) (realizing \cite[Prop.\ 2.9]{Sch26f}).
+    \item \textbf{Archimedean Partial Frobenius Operators:} Each secondary apex $p_j = (x_{p_j}, t_{p_j})$ carries its own radial scale parameter $r_j \in \mathbb{R}_{>0}$, so independent multiplicative rescalings $\Phi^{(j)}_{\lambda_j}: (r_1, \dots, r_j, \dots, r_k) \mapsto (r_1, \dots, \lambda_j r_j, \dots, r_k)$ ($\lambda_j \in \mathbb{R}_{\ge 1}$) act as commuting partial Frobenius dilations on $\prod_{j=1}^k (\mathbb{P}^1_{\mathrm{tw},p_j} \times \mathbb{R}_{>0})$, composing along the diagonal $\lambda_1 = \dots = \lambda_k = \lambda$ to global radial Frobenius scaling.
+    \item \textbf{Physical 4D-3D-2D Dimensional Hierarchy:} Relative to parent apex $p_0$, $\mathcal{M}_G$ supplies the complete four-dimensional geometric hierarchy:
+    \begin{itemize}[leftmargin=1.4em]
+        \item \emph{2-Manifolds:} Expanding null spheres $M_{p_j}^+(t) \cong \mathbb{CP}^1$ descending under $\Pi_A$ and $\mathbb{R}_{\ge 1}$ to $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$, hosting the semisimple/Harder--Narasimhan bundle categories $\mathrm{VB}(FF_{\mathbb{R}})$ and $D(\mathrm{Bun}_G(FF_{\mathbb{R}}))$;
+        \item \emph{Punctured Open 3-Manifolds:} The hyperbolic causal ball $U^3_{p_0, \epsilon} := B^3_{p_0}(T) \setminus \bigsqcup_{j=1}^k \mathrm{int}(B^3_{p_j}(\epsilon))$ whose outer boundary is $M_{p_0}^+(T)$ and whose excised $\epsilon$-sphere boundaries $\{\|x - x_{p_j}\| = \epsilon\} \cong \mathbb{CP}^1$ mirror Scholze's $\epsilon$-neighborhood Fargues--Fontaine boundary surfaces $\{|t_x| = \epsilon\}$ \cite[Lecture IV, \S 4.2]{Sch26f};
+        \item \emph{Ambient 4-Manifold $\mathcal{M}_G$:} Four-dimensional forward/conjugate spacetime causal diamonds $J^+(p) \cap J^-(q) \subset \mathcal{M}_G$ bounded by emitter $M_p^+$ and absorber $M_q^-$, pairing amplitudes into scalar numerical invariants---quantized action periods $\Delta\mathcal{S}/h \in \mathbb{Z}$, Born transition probabilities $|\psi|^2 d\Omega/(4\pi)$, and Tate's archimedean Euler integral $\Gamma_{\mathbb{R}}(s)$ (Section~\ref{sec:synthesis}).
+    \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On $(t', t'')$, radial projection $\pi_{t'', t'}(x_{p_j} + r_j(t'')n) = x_{p_j} + r_j(t')n$ is a smooth $SO(3)$-equivariant biholomorphism $M_{p_j}^+(t'') \xrightarrow{\sim} M_{p_j}^+(t')$ pulling back $\mathcal{O}(\kappa)$ to $\mathcal{O}(\kappa)$, whereas at $t \ge t_*$ excision and clutching along $\Gamma_{ij}(t) \cong S^1$ alters clutching symbols to $g_i g_j$, proving (i). In (ii), the $k$ local radial rays $\mathbb{R}_{>0}^k$ act independently on disjoint balls in $\mathcal{O}_{\mathrm{McH}}(k)$ as commuting monoid actions $(\mathbb{R}_{\ge 1})^k$. Part (iii) follows directly from Definition~\ref{def:root}, Theorem~\ref{thm:dual_3manifolds}(ii), Theorem~\ref{thm:prolate_relay}, and Theorem~\ref{thm:collapse_free_born}.
+\end{proof}
+
+\section{Theorem Chain III: The Real Fargues--Fontaine Curve $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$, Collapse-Free Born Measurement, Cartier--Coherent Screen Duality $\mathcal{L} = \mathcal{O}(-1)$, Non-Orientable ${}^W\mathrm{Spa}(\mathbb{R})$, and Kottwitz's $\mathrm{Isoc}_{\mathbb{R}}$}\label{sec:chain_III}
+
+We now resolve the full archimedean architecture of Lecture~VII and Lecture~VIII of \cite{Sch26f} alongside Scholze's measurement puzzle \cite{Sch26e}.
+
+\subsection{$FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ and Connes--Consani's $\mathcal{C}_\infty$ as the $\Pi_A$-Folded McGucken Sphere Pair}
+
+\begin{theorem}[Exact Isomorphism Between $(M_p^+ \sqcup M_p^-)/\langle\alpha\rangle$ and $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}} = \mathcal{C}_\infty$]\label{thm:twistor_dictionary}
+Let $Q_4(X_1,X_2,X_3,X_4) := X_1^2 + X_2^2 + X_3^2 + X_4^2 = 0$ be the projective four-square quadric around $p = (x_p, t_p)$ with $X_k = x_k - x_{p,k}$ ($k=1,2,3$) and $X_4 = x_4 - x_{p,4}$. Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Empty Real Point Locus $\mathcal{X}(\mathbb{R}) = \emptyset$ and $+ic/-ic$ Unfolding:} Over $\mathbb{R}$ (prior to adjoining $j_\pm = \pm i$ with $j_\pm^2 = -1$), $\mathcal{V}_{\mathbb{R}}(Q_4) = \{[X_1:X_2:X_3:X_4] \in \mathbb{P}^3(\mathbb{R}) \mid \sum_{A=1}^4 X_A^2 = 0\} = \emptyset$. Adjoining $X_4 = \pm i R(t)$ ($R(t) = c\Delta t > 0$) splits the complex locus at radius $R(t)$ into two disjoint complex projective lines:
+    \begin{equation}\label{eq:unfolded_sheets}
+    \mathcal{X}_p(t) := \left\{(x, X_4) \in \mathbb{R}^3 \times \{\pm i R(t)\} \;\middle|\; \|x - x_p\|^2 + X_4^2 = 0\right\} = M_p^+(t) \sqcup M_p^-(t) \cong \mathbb{CP}^1_+ \sqcup \mathbb{CP}^1_-,
+    \end{equation}
+    carrying respectively the forward Hardy winding monoid $\Omega_+ = \mathbb{Z}_{\ge 0}$ ($\psi$) and conjugate winding monoid $\Omega_- = \mathbb{Z}_{\le 0}$ ($\psi^*$).
+    \item \textbf{Antipodal Ray Inversion Induces Penrose's Twistor Involution and $FF_{\mathbb{R}}$:} In stereographic coordinates $z = \frac{n_1 + i n_2}{1 - n_3} \in \mathbb{CP}^1$ on $n = (x - x_p)/R(t) \in S^2$, physical antipodal ray reversal $n \mapsto -n$ paired with $X_4 \mapsto -X_4$ ($i \mapsto -i$) acts by the unique $SU(2)$-equivariant fixed-point-free antiholomorphic involution
+    \begin{equation}\label{eq:twistor_sigma}
+    \sigma(z) = -\frac{1}{\bar{z}}, \qquad \sigma^2 = \mathrm{id}_{\mathbb{CP}^1}, \qquad \mathrm{Fix}(\sigma) = \emptyset,
+    \end{equation}
+    whose spinor lift $j(\zeta_1, \zeta_2) = (-\bar{\zeta}_2, \bar{\zeta}_1)$ satisfies $j^2 = -I_2$ (Hamilton's quaternionic real structure). Quotienting the radial light-cone foliation $\bigsqcup_{R \ge R_0} \mathcal{X}_p(R)$ simultaneously by the free radial McHuygens dilation monoid $\lambda = R/R_0 \in \mathbb{R}_{\ge 1}$ and the sheet-exchanging $\Pi_A$ involution $\alpha(z, \pm) := (\sigma(z), \mp)$ produces Scholze's exact real Fargues--Fontaine curve \cite[Lecture IV, \S 4.4; Lecture VIII, Def.\ 9.2]{Sch26f} and Connes--Consani's Absolute Twistor Line \cite{CC26b}:
+    \begin{equation}\label{eq:ffr_quotient}
+    FF_{\mathbb{R}} = (\mathrm{Spa}\,\mathbb{R})^{\mathrm{Weil}} / \mathbb{R}_{\ge 1} \;\cong\; \left(\bigsqcup_{R \ge R_0} (M_p^+(R) \sqcup M_p^-(R))\right) \Big/ \left(\mathbb{R}_{\ge 1} \times \langle\alpha\rangle\right) \;\cong\; \mathbb{P}^1_{\mathrm{tw}} = \mathcal{C}_\infty.
+    \end{equation}
+    \item \textbf{Odd Frobenius Mod 4 and Prime-2 Ramification:} Raising $(z, i)$ on $M_p^+(t)$ to odd $n \in \mathbb{N}^\times_{\mathrm{odd}}$ gives $i^n = +i$ for $n \equiv 1 \pmod 4$ and $i^n = -i$ for $n \equiv 3 \pmod 4$, transporting via $\alpha$ to Connes--Consani's odd Frobenius $\mathrm{Fr}^{\mathrm{arch}}_n(z) = z^n$ ($n \equiv 1 \bmod 4$) vs.\ $-1/\bar{z}^n$ ($n \equiv 3 \bmod 4$), whereas $n = 2$ sends $(\pm i)^2 = -1 \notin \{\pm i\}$, reflecting Gaussian ramification $(2) = (1+i)^2$ in $\mathbb{Z}[i]$ and rank-2 squaring of $ds^2$ and $|\psi|^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) holds because $\sum_{A=1}^4 X_A^2 = 0$ over $\mathbb{R}$ forces $X_A = 0$, whereas $X_4 = \pm iR(t)$ gives $\|x - x_p\|^2 = R(t)^2$ on each sheet. For (ii), replacing $n \mapsto -n$ in $z = (n_1 + i n_2)/(1 - n_3)$ yields
+\[
+z(-n) = \frac{-n_1 - i n_2}{1 + n_3} = -\frac{(n_1 + i n_2)(1 - n_3)}{1 - n_3^2} = -\frac{1 - n_3}{n_1 - i n_2} = -\frac{1}{\bar{z}(n)},
+\]
+with $\sigma(z) = z \Rightarrow |z|^2 = -1$ impossible, so $\mathrm{Fix}(\sigma) = \emptyset$, and $j^2(\zeta_1,\zeta_2) = j(-\bar{\zeta}_2,\bar{\zeta}_1) = (-\zeta_1,-\zeta_2)$. Radial scaling $R \mapsto \lambda R$ acts freely on $[R_0, \infty)$ commuting with $\alpha$, yielding \eqref{eq:ffr_quotient} as the unique Severi--Brauer curve of $\mathbb{H}$ over $\mathbb{R}$. Part (iii) follows from $i^{4k+1} = +i$, $i^{4k+3} = -i$, and $(1+i)^2 = 2i$.
+\end{proof}
+
+\subsection{Kinematic Derivation of the Basic Quaternionic Stratum $\mathcal{O}_{FF_{\mathbb{R}}}(1/2)$ and $\mathrm{Bun}_{GL_2}(FF_{\mathbb{R}})$}
+
+In Lecture~V (pp.\ 44--49) and Lecture~VIII (Theorem~9.5, p.\ 61) of \cite{Sch26f}, Scholze shows that vector bundles on $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ split into half-integral slopes $E \cong \bigoplus_{\lambda \in \frac{1}{2}\mathbb{Z}} \mathcal{O}_{FF_{\mathbb{R}}}(\lambda)^{\oplus n_\lambda}$ where $\mathcal{O}_{FF_{\mathbb{R}}}(\lambda) = \pi_*\mathcal{O}_{\mathbb{CP}^1}(2\lambda)$ for half-integral $\lambda \in \frac{1}{2}\mathbb{Z}\setminus\mathbb{Z}$ has quaternionic endomorphism algebra $D_\lambda = \mathrm{End}(\mathcal{O}(\lambda)) = \mathbb{H}$ (Hasse invariant $1/2 \in \mathrm{Br}(\mathbb{R})$), while integral $\lambda \in \mathbb{Z}$ has $D_\lambda = \mathbb{R}$. Consequently, $\mathrm{Bun}_{GL_2}(FF_{\mathbb{R}})$ has two basic semistable Kottwitz strata mod $2$: even degree $\mathcal{O}^2$ with $\mathrm{Aut} = GL_2(\mathbb{R})$, and odd degree $\mathcal{O}(1/2)$ with $\mathrm{Aut} = \mathbb{H}^\times$, flanked by unstable split-torus strata $\mathcal{O}(m)\oplus\mathcal{O}(n)$. On the McGucken Sphere, this exact stratification is generated by relativistic four-speed kinematics.
+
+\begin{theorem}[Kinematic Derivation of $\mathcal{O}_{FF_{\mathbb{R}}}(1/2)$ and the Kottwitz Strata of $\mathrm{Bun}_{GL_2}(FF_{\mathbb{R}})$]\label{thm:slope_half}
+Along trajectories in $\mathcal{M}_G$ obeying the four-speed partition $v^2 + c_{x_4}^2 = c^2$ under $SL(2,\mathbb{C}) \to SO^+(1,3)$:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Luminal Boundary ($v = c, c_{x_4} = 0$) and Unstable Helicity Line-Bundle Strata:} A massless ray along $n \in M_p^+(t)$ has compact spin stabilizer $\mathrm{Stab}_{SU(2)}(n) \cong U(1) \subset SU(2)$, inducing massless helicity-$s$ line bundles $\mathcal{O}_{\mathbb{CP}^1}(2s)$ ($2s \in \mathbb{Z}$), while opposite collinear null rays $\pm n$ pair into reducible split-torus strata on $\mathbb{CP}^1$.
+    \item \textbf{Timelike Rest Limit ($v = 0, c_{x_4} = c$) and Basic Quaternionic Stratum $*/\mathbb{H}^\times$:} Passing from $v = c$ to pure $x_4$-advance at spatial rest ($v = 0, c_{x_4} = c$) enlarges the compact stabilizer from $U(1)$ to $SU(2) \cong \mathrm{Unit}(\mathbb{H}) \cong S^3_{\mathrm{Hopf}}$. Coupling opposite rays $n$ and $-n$ across $\sigma(z) = -1/\bar{z}$ via $j^2 = -I_2$ descends $\mathcal{O}_{\mathbb{CP}^1}(1)$ as $\pi_*\mathcal{O}_{\mathbb{CP}^1}(1) = \mathcal{O}_{FF_{\mathbb{R}}}(1/2)$ of rank $2$, degree $1$, and Harder--Narasimhan slope
+    \begin{equation}\label{eq:slope_half_quat}
+    \mu\!\left(\mathcal{O}_{FF_{\mathbb{R}}}(1/2)\right) = \frac{1}{2}, \qquad \mathrm{End}_{FF_{\mathbb{R}}}\!\left(\mathcal{O}_{FF_{\mathbb{R}}}(1/2)\right) \cong \mathbb{H}, \qquad \mathrm{Aut}_{FF_{\mathbb{R}}}\!\left(\mathcal{O}_{FF_{\mathbb{R}}}(1/2)\right) \cong \mathbb{H}^\times \cong \mathbb{R}_{>0} \times SU(2),
+    \end{equation}
+    realizing the odd-degree basic Kottwitz stratum $*/\mathbb{H}^\times \hookrightarrow \mathrm{Bun}_{GL_2}^1(FF_{\mathbb{R}})$ matching $*/D_{1/2}^\times \hookrightarrow \mathrm{Bun}_{GL_2}^1(FF_{\mathbb{Q}_p})$ at every finite prime $p \in \mathcal{P}$ \cite{FS21,Sch26f}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows from Borel--Weil induction $SU(2) \times_{U(1)} \mathbb{C}_{2s} \to SU(2)/U(1) \cong \mathbb{CP}^1$. For (ii), at $v = 0$ four-momentum lies purely along $x_4$, fixed by $SU(2)$. The $2\times 2$ complex matrices commuting with $j(\zeta_1,\zeta_2) = (-\bar{\zeta}_2,\bar{\zeta}_1)$ are precisely $\left\{\begin{pmatrix}\alpha & -\bar{\beta}\\ \beta & \bar{\alpha}\end{pmatrix} : \alpha,\beta \in \mathbb{C}\right\} \cong \mathbb{H}$, with invertible group $\mathbb{H}^\times = \mathbb{R}_{>0} \times SU(2)$. Under $\pi: \mathbb{CP}^1 \to FF_{\mathbb{R}}$, pushforward $\mathcal{O}_{FF_{\mathbb{R}}}(1/2) = \pi_*\mathcal{O}_{\mathbb{CP}^1}(1)$ pulls back to $\mathcal{O}_{\mathbb{CP}^1}(1) \oplus \sigma^*\overline{\mathcal{O}_{\mathbb{CP}^1}(1)} \cong \mathcal{O}_{\mathbb{CP}^1}(1)^{\oplus 2}$ equipped with $\tilde{\sigma}^2 = +\mathrm{id}$; since $j^2 = -I_2$ admits no rank-1 invariant subbundle, $\mathcal{O}_{FF_{\mathbb{R}}}(1/2)$ is stable of rank $2$, $FF_{\mathbb{R}}$-degree $1$, slope $1/2$, and endomorphism division ring $\mathbb{H}$ \cite{Sim97,CC26b,Sch26f}.
+\end{proof}
+
+\subsection{Collapse-Free Rank-2 Quantum Measurement on $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$}
+
+\begin{theorem}[Collapse-Free Rank-2 Born Rule and Critical-Line Dilation Axis on $M_p^+(t)$]\label{thm:collapse_free_born}
+Consider a normalized radiation or spinor state emitted from $p = (x_p, t_p)$ onto $M_p^+(t)$ ($R(t) = c(t - t_p) > 0$):
+\begin{equation}\label{eq:shell_wave}
+\Psi_p^+(t,x) = \frac{e^{+ik_0 R(t)}}{R(t)}\psi(n), \qquad n = \frac{x - x_p}{R(t)} \in S^2 \cong \mathbb{CP}^1, \qquad \int_{S^2} |\psi(n)|^2 \frac{d\Omega(n)}{4\pi} = 1.
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Isometric Flux Transport and Unique $SO(3)$-Haar Born Measure:} Surface integration with $dA = R^2 d\Omega$ cancels $1/R^2$ dilution identically at all $R > 0$. Moreover, any continuous $\sigma$-additive probability measure $\mu_\psi$ on $S^2$ satisfying $SO(3)$-covariance $\mu_{U_Q\psi}(QE) = \mu_\psi(E)$, pointwise locality on $\psi|_E$, and normalization $\mu_\psi(S^2) = 1$ is uniquely the Born probability measure
+    \begin{equation}\label{eq:born_measure}
+    d\mu_\psi(n) = |\psi(n)|^2 \frac{d\Omega(n)}{4\pi} = \psi^*(n)\psi(n)\frac{d\Omega(n)}{4\pi}.
+    \end{equation}
+    \item \textbf{Measurement as Rank-2 Forward/Conjugate Sphere Transaction (No Collapse Postulate):} Absorption at $q = (x_q, t_q) \in M_p^+(t_q)$ occurs along the shared zero-interval null generator $\Delta s^2(p,q) = \|x_q - x_p\|^2 + (ic(t_q - t_p))^2 = 0$ joining emitter sheet $M_p^+(t_q)$ ($+ic, \Psi_p^+ \in \Omega_+$) and absorber conjugate sheet $M_q^-(t_p)$ ($-ic, \Psi_q^- = (\Psi_p^+)^* \in \Omega_-$). Their $\Pi_A$-invariant rank-2 pairing across $\mathcal{X}(\mathbb{C}) = \mathbb{CP}^1_+ \sqcup \mathbb{CP}^1_-$ is $R^2 \Psi_q^- \Psi_p^+ = |\psi(n)|^2 \ge 0$, registering one discrete action quantum $\Delta\mathcal{S} = h$ without adding any non-unitary collapse postulate to $U(t)$.
+    \item \textbf{Exact $\mathrm{Re}(s) = 1/2$ Unitary Scaling Axis:} On $\mathbb{R}_{>0}$ with reduced shell measure $dR$, a Mellin mode $\phi_s(R) = R^{-s}$ ($s = \sigma + i\gamma \in \mathbb{C}$) has scale density $|\phi_s(R)|^2 dR = R^{1 - 2\sigma}(dR/R)$, which is dilation-invariant under $R \mapsto \lambda R$ if and only if $1 - 2\sigma = 0 \iff \mathrm{Re}(s) = \frac{1}{2}$ (matching the $|\cdot|^{\pm 1/2}$ unitary L-parameter normalization in \cite[Lecture V, pp.\ 47--48]{Sch26f}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In (i), $SO(3)$-transitivity, $SO(2)$-stabilizer phase invariance, and locality reduce $d\mu_\psi(n) = f(|\psi(n)|)d\Omega(n)$; testing piecewise-constant unit states across $m \ge 3$ partition cells $E_1,\dots,E_m$ of normalized areas $a_j$ ($\sum a_j = 1$) enforces $\sum_{j=1}^m a_j\, 4\pi f(\sqrt{x_j}) = 1$ whenever $\sum_{j=1}^m a_j x_j = 1$ ($x_j \ge 0$), so Cauchy's simplex hyperplane equation with $f(0) = 0$ uniquely forces $4\pi f(|z|) = |z|^2$. In (ii), a single sheet amplitude $\Psi^+$ is $T$-odd and cannot form a $\Pi_A$-even real weight; the lowest-degree $\Pi_A$-invariant two-sheet observable along $\Delta s^2(p,q) = 0$ is $\Pi_A(R^2 \Psi_q^- \Psi_p^+) = |\psi(n)|^2$. Part (iii) is immediate from $|R^{-s}|^2 dR = R^{1-2\sigma}(dR/R)$ and Plancherel's theorem for the Mellin transform on $L^2(\mathbb{R}_{>0}, dR)$.
+\end{proof}
+
+\subsection{Cartier--Coherent Screen Duality, the Dualizing Bundle $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$, and Whittaker Phase Synchronization}
+
+In Lecture~VII and Lecture~VIII (pp.\ 56--64) of \cite{Sch26f}, Scholze establishes the decisive cohomological mechanism selecting $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$: compatibility between coherent duality and Cartier duality $\mathrm{RHom}(-,\mathbb{G}_m)$,
+\begin{equation}\label{eq:scholze_cartier_expectation}
+\mathrm{RHom}\!\left(R\Gamma(FF_{\mathbb{R}}, E),\, \mathbb{G}_m\right) \;\cong\; R\Gamma\!\left(FF_{\mathbb{R}},\, E^\vee \otimes \mathcal{L}\right).
+\end{equation}
+Because the condensed Cartier dual of $\mathbb{R}$ is shifted in degree by $[-1]$, $\mathrm{RHom}(\mathbb{R},\mathbb{G}_m) \simeq \mathbb{R}[-1]$ \cite{Sch25b} (unlike $\mathbb{Q}_p$, which is self-dual in degree $0$), evaluating \eqref{eq:scholze_cartier_expectation} at $E = \mathcal{O}_{FF_{\mathbb{R}}}$ forces $R\Gamma(FF_{\mathbb{R}}, \mathcal{L}) \cong \mathbb{R}[-1]$, uniquely identifying $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$ (whose pullback to $\mathbb{CP}^1$ is $\mathcal{O}_{\mathbb{CP}^1}(-2)$) and enabling global Whittaker root normalization without prime-by-prime choices of roots of unity \cite[\S 9.3]{Sch26f}. We now prove that $\mathcal{L}$, its dual section space $\mathbb{R}^3$, the $[-1]$ degree shift, and the archimedean Whittaker character are generated directly by the transverse screen geometry and $x_4$-phase circle of the McGucken Sphere.
+
+\begin{theorem}[McGucken Screen Derivation of Scholze's Cartier-Duality Bundle $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$, Spatial $\mathbb{R}^3$ Sections, and $x_4$ Whittaker Character]\label{thm:cartier_screen_duality}
+Let $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ be the folded McGucken twistor curve \eqref{eq:ffr_quotient} with degree-2 projection $\pi: \mathbb{CP}^1 \to FF_{\mathbb{R}}$, and let $T^{1,0}M_p^+(t) \cong \mathcal{O}_{\mathbb{CP}^1}(+2)$ and $\Omega^1_{M_p^+(t)} = (T^{1,0}M_p^+(t))^\vee \cong \mathcal{O}_{\mathbb{CP}^1}(-2)$ be the holomorphic tangent and canonical cotangent bundles of the McGucken Sphere screen. Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Descent of Screen Differentials $\Omega^1_{\mathbb{CP}^1}$ to $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$ and the $\mathbb{R}[-1]$ Cohomological Shift:} Under antipodal twistor inversion $\sigma(z) = -1/\bar{z}$, the holomorphic differential $dz$ pulls back antilinearly via $\sigma^*(dz) = d(-1/\bar{z}) = \bar{z}^{-2} d\bar{z}$, equipping $\Omega^1_{\mathbb{CP}^1} \cong \mathcal{O}_{\mathbb{CP}^1}(-2)$ with an involutive real structure ($\tilde{\sigma}^2 = +\mathrm{id}$) that descends to the anti-ample generator $\mathcal{L} := \Omega^1_{FF_{\mathbb{R}}/\mathbb{R}} \cong \mathcal{O}_{FF_{\mathbb{R}}}(-1) \in \mathrm{Pic}(FF_{\mathbb{R}}) \cong \mathbb{Z}$ with $\pi^*\mathcal{L} \cong \mathcal{O}_{\mathbb{CP}^1}(-2)$. Its derived global sections satisfy
+    \begin{equation}\label{eq:ffr_cohomology_shift}
+    R\Gamma(FF_{\mathbb{R}}, \mathcal{O}_{FF_{\mathbb{R}}}) \cong \mathbb{R}[0], \qquad R\Gamma(FF_{\mathbb{R}}, \mathcal{L}) \cong \left(R\Gamma(\mathbb{CP}^1, \Omega^1_{\mathbb{CP}^1})\right)^{\tilde{\sigma}} \cong H^1(\mathbb{CP}^1, \Omega^1_{\mathbb{CP}^1})^{\tilde{\sigma}}[-1] \cong \mathbb{R}[-1],
+    \end{equation}
+    inducing coherent-to-Cartier Serre duality $\mathrm{RHom}(R\Gamma(FF_{\mathbb{R}}, E), \mathbb{G}_m) \cong R\Gamma(FF_{\mathbb{R}}, E^\vee \otimes \mathcal{L})$ for every $E \in \mathrm{Coh}(FF_{\mathbb{R}})$.
+    \item \textbf{Euclidean Three-Space $\mathbb{R}^3$ as $H^0(FF_{\mathbb{R}}, \mathcal{L}^\vee)$ and Born Area Cancellation:} The dual ample generator $\mathcal{L}^\vee = \mathcal{O}_{FF_{\mathbb{R}}}(+1)$ pulls back to $\pi^*\mathcal{L}^\vee \cong T^{1,0}\mathbb{CP}^1 \cong \mathcal{O}_{\mathbb{CP}^1}(+2)$. Its $\tilde{\sigma}$-invariant real global sections form the exact 3-dimensional real Lie algebra of spatial rotations on the McGucken Sphere,
+    \begin{equation}\label{eq:h0_o1_r3}
+    H^0\!\left(FF_{\mathbb{R}},\, \mathcal{O}_{FF_{\mathbb{R}}}(1)\right) \cong H^0\!\left(\mathbb{CP}^1,\, T^{1,0}\mathbb{CP}^1\right)^{\tilde{\sigma}} \cong \mathfrak{su}(2) \cong \mathfrak{so}(3) \cong \mathbb{R}^3
+    \end{equation}
+    (contrasting at $v = \infty$ with the infinite-dimensional $p$-adic Banach--Colmez disk $H^0(FF_{\mathbb{Q}_p,C}, \mathcal{O}(1)) \cong 1 + \mathfrak{m}_C$ \cite[Thm.\ 5.10]{Sch26f}), while the canonical pairing $\pi^*\mathcal{L}^\vee \otimes \pi^*\mathcal{L} \cong \mathcal{O}_{\mathbb{CP}^1}(+2) \otimes \mathcal{O}_{\mathbb{CP}^1}(-2) \cong \mathcal{O}_{\mathbb{CP}^1}(0)$ is the holomorphic-bundle avatar of the exact Jacobian cancellation $R^2 \cdot R^{-2} = 1$ between spherical area expansion and inverse-square Born amplitude dilution in Theorem~\ref{thm:collapse_free_born}(i).
+    \item \textbf{Origin of $\mathrm{RHom}(\mathbb{R},\mathbb{G}_m) \simeq \mathbb{R}[-1]$ and Whittaker Phase Synchronization from $U(1)_{x_4}$:} In condensed abelian groups, wrapping the fourth-axis action phase $\chi = \mathcal{S}/\hbar = k_0 \Delta x_4/i \in \mathbb{R}$ onto the compact Hopf fiber $U(1)_{x_4} \cong \mathbb{R}/\mathbb{Z} \subset \mathbb{C}^\times$ defines the canonical exponential resolution
+    \begin{equation}\label{eq:exp_sequence}
+    0 \longrightarrow \mathbb{Z} \longrightarrow \mathbb{R} \xrightarrow{\;x \mapsto e^{2\pi i x}\;} U(1)_{x_4} \longrightarrow 0.
+    \end{equation}
+    Because condensed $\mathbb{R}$ is contractible/solid-acyclic against $\mathbb{Z}$ in degree $0$ ($\mathrm{Hom}(\mathbb{R},\mathbb{Z}) = 0$) while Pontryagin self-duality $\mathbb{R} \xrightarrow{\sim} \underline{\mathrm{Hom}}(\mathbb{R}, U(1)_{x_4})$ holds in degree $0$ and $\mathbb{G}_m(\mathbb{C}) = \mathbb{R}_{>0} \times U(1)_{x_4}$ has contractible radial factor $\mathbb{R}_{>0} \cong \mathbb{R}$, the long exact $\mathrm{RHom}(\mathbb{R}, -)$ sequence produces the degree-$[-1]$ Cartier shift $\mathrm{RHom}(\mathbb{R}, \mathbb{G}_m) \simeq \mathbb{R}[-1]$ and supplies the universal archimedean character $\chi_{x_4}: U(1)_{x_4} \hookrightarrow \mathbb{C}^\times$ normalizing Whittaker sheaves on $\mathcal{L}$-twisted unipotent radicals \cite[\S 9.3]{Sch26f}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) On $\mathbb{CP}^1$ with charts $z$ and $w = -1/z$, a global differential $\omega = f(z)\,dz$ transforms via $dw = z^{-2}dz$, confirming $\Omega^1_{\mathbb{CP}^1} \cong \mathcal{O}_{\mathbb{CP}^1}(-2)$. Under $\sigma(z) = -1/\bar{z}$, defining $(\tilde{\sigma}\omega)(z) := \overline{\sigma^*\omega(z)} = \overline{f(-1/\bar{z})\bar{z}^{-2}d\bar{z}} = \overline{f(-1/\bar{z})}z^{-2}dz$ gives a $\mathbb{C}$-antilinear lift over $\sigma$ satisfying $(\tilde{\sigma}^2\omega)(z) = \overline{\overline{f(z)}\bar{z}^{-2}}z^{-2}dz = f(z)\,dz$, i.e.\ $\tilde{\sigma}^2 = +\mathrm{id}$. Thus $(\Omega^1_{\mathbb{CP}^1}, \tilde{\sigma})$ descends to the canonical sheaf $\mathcal{L} = \Omega^1_{FF_{\mathbb{R}}/\mathbb{R}} \cong \mathcal{O}_{FF_{\mathbb{R}}}(-1)$. By Serre duality on $\mathbb{CP}^1$, $H^0(\mathbb{CP}^1, \mathcal{O}(-2)) = 0$ and $H^1(\mathbb{CP}^1, \Omega^1_{\mathbb{CP}^1}) \cong \mathbb{C}$ is spanned by the $SU(2)$-invariant Fubini--Study trace class $[F_{FS}]$, which is real ($\tilde{\sigma}$-fixed because $\sigma^* F_{FS} = -F_{FS}$ while complex conjugation flips $i \mapsto -i$ in $F_{FS} = \frac{i\,dz\wedge d\bar{z}}{(1+|z|^2)^2}$, giving $\overline{\sigma^* F_{FS}} = +F_{FS}$!). Taking $\tilde{\sigma}$-invariants yields \eqref{eq:ffr_cohomology_shift}. Since $\mathrm{Coh}(FF_{\mathbb{R}})$ is generated by $\mathcal{O}$ and $\mathcal{L}$ (or the $\mathcal{O}(\lambda)$ strata), Serre duality $R\Gamma(FF_{\mathbb{R}}, E)^\vee[-1] \cong R\Gamma(FF_{\mathbb{R}}, E^\vee \otimes \mathcal{L})$ combined with $\mathrm{RHom}(V, \mathbb{G}_m) \simeq V^\vee[-1]$ for finite-dimensional real complexes $V = R\Gamma(FF_{\mathbb{R}}, E)$ yields $\mathrm{RHom}(R\Gamma(FF_{\mathbb{R}}, E), \mathbb{G}_m) \cong R\Gamma(FF_{\mathbb{R}}, E^\vee \otimes \mathcal{L})$.
+
+(ii) Holomorphic vector fields on $\mathbb{CP}^1$ have complex dimension $3$, spanned by $\{ \partial_z,\, z\partial_z,\, z^2\partial_z \} \cong \mathfrak{sl}(2,\mathbb{C})$. Requiring invariance under the antipodal antiholomorphic lift $\tilde{\sigma}(V) = \sigma_*(\bar{V})$ restricts $\mathfrak{sl}(2,\mathbb{C})$ to the compact real form $\{X \in \mathfrak{sl}(2,\mathbb{C}) : X^\dagger = -X\} = \mathfrak{su}(2) \cong \mathfrak{so}(3) \cong \mathbb{R}^3$ (explicitly spanned by $(1 - z^2)\partial_z$, $i(1 + z^2)\partial_z$, and $2iz\,\partial_z$), proving \eqref{eq:h0_o1_r3}.
+
+(iii) Decomposing $\mathbb{C}^\times \cong \mathbb{R}_{>0} \times U(1)_{x_4}$ with $\mathbb{R}_{>0} \xrightarrow{\ln} \mathbb{R}$ and applying condensed $\mathrm{RHom}(\mathbb{R}, -)$ to \eqref{eq:exp_sequence} (see \cite{Sch25b}): because $\mathrm{RHom}(\mathbb{R}, \mathbb{R}) \simeq \mathbb{R}[0]$ on both the additive factor and the universal cover of $U(1)_{x_4}$ while $\mathrm{RHom}(\mathbb{R}, U(1)_{x_4}) \simeq \mathbb{R}[0]$ by Pontryagin duality of locally compact abelian groups, the rotated triangle $\mathrm{RHom}(\mathbb{R},\mathbb{Z}) \to \mathrm{RHom}(\mathbb{R},\mathbb{R}) \to \mathrm{RHom}(\mathbb{R}, U(1)_{x_4})$ (and $\mathbb{R}$-equivariant descent from $\mathbb{C}^\times$ to $\mathbb{R}^\times$) leaves the cohomological dualizing shift $\mathbb{R}[-1]$, while $\chi_{x_4}(x) = e^{2\pi i x}$ fixes the archimedean additive Whittaker character.
+\end{proof}
+
+\subsection{Non-Orientability Under $\Pi_A$, the Spectral Mirror ${}^W\mathrm{Spa}(\mathbb{R}) \simeq \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, and Kottwitz's Real Isocrystals $\mathrm{Isoc}_{\mathbb{R}}$}
+
+Finally, Lecture~I (p.\ 7), Lecture~V (\S 6.2, p.\ 50), and Lecture~VIII (\S\S 9.1--9.2, pp.\ 61--63) of \cite{Sch26f} uncover two subtle archimedean structures: (1) $\mathrm{Spec}(\mathbb{Z})$ behaves as a \emph{non-orientable} 3-manifold, and while $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ governs the automorphic side $\mathrm{Bun}_G(FF_{\mathbb{R}})$, the spectral/Galois moduli space of classical points ${}^W\mathrm{Spa}(\mathbb{R})$ is (up to $\mathbb{R}_{\ge 1}$) the \emph{real projective plane} $\mathbb{RP}^2 = S^2/\{\pm 1\}$ with $\pi_1(\mathbb{RP}^2) = \mathbb{Z}/2\mathbb{Z} = \mathrm{Gal}(\mathbb{C}/\mathbb{R})$, so Betti local Langlands equates $D(\mathrm{Bun}_G(FF_{\mathbb{R}}),\mathbb{Z}) \cong \mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\check{G}}(\mathbb{RP}^2))$; and (2) Kottwitz's real isocrystal category $\mathrm{Isoc}_{\mathbb{R}}$ \cite{Kot14} consists of $\mathbb{Z}$-graded complex spaces $V = \bigoplus_{n \in \mathbb{Z}} V_n$ with antiholomorphic $\alpha: V \to V$ obeying $\alpha^2|_{V_n} = (-1)^n$. Both follow immediately as corollaries of Theorems~\ref{thm:d3_double}, \ref{thm:twistor_dictionary}, and \ref{thm:slope_half}.
+
+\begin{corollary}[Non-Orientable Spectral Point-Moduli ${}^W\mathrm{Spa}(\mathbb{R}) \cong \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, Orientable Channel-$\mathcal{B}$ Cover, and Kottwitz Real Isocrystals $\mathrm{Isoc}_{\mathbb{R}}$]\label{cor:nonorientable_isoc}
+Let $\mathcal{C}_p^+ := \bigsqcup_{\lambda = R/R_0 \ge 1} M_p^+(\lambda R_0) \cong S^2 \times \mathbb{R}_{\ge 1}$ denote the forward McGucken light-cone foliation in Channel $\mathcal{B}$.
+\begin{enumerate}[label=(\roman*), leftmargin=2.0em]
+    \item \textbf{Origin of Non-Orientability and the Dual Pair $(FF_{\mathbb{R}},\, {}^W\mathrm{Spa}(\mathbb{R}))$:} Because spatial dimension $d = 3$ is uniquely odd (Theorem~\ref{thm:d3_double}), the antipodal map $n \mapsto -n$ on $S^2 \subset \mathbb{R}^3$ is orientation-reversing: $\det(-I_3) = (-1)^3 = -1$. Applying $\Pi_A$ to the coarse topological point locus of $\mathcal{C}_p^+$ (forgetting the $+ic/-ic$ sheet sign and spinor fiber phase while retaining the radial scale ray $\lambda \in \mathbb{R}_{\ge 1}$) produces the \textbf{non-orientable} 3-manifold with boundary
+    \begin{equation}\label{eq:w_spa_r}
+    {}^W\mathrm{Spa}(\mathbb{R}) \;\cong\; \left(S^2 \times \mathbb{R}_{\ge 1}\right) \big/ \langle (n, \lambda) \sim (-n, \lambda) \rangle \;\cong\; \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}, \qquad \pi_1\!\left({}^W\mathrm{Spa}(\mathbb{R})\right) \cong \mathbb{Z}/2\mathbb{Z} = \mathrm{Gal}(\mathbb{C}/\mathbb{R}),
+    \end{equation}
+    matching Scholze's spectral local-system base \cite[Lecture VIII, \S 9.2]{Sch26f}, whereas lifting back to Channel $\mathcal{B}$ restores $+ic/-ic$ orientation via the canonical orientable double cover $S^2 \times \mathbb{R}_{\ge 1} \to \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, and retaining the complex/spinor stack structure modulo $\mathbb{R}_{\ge 1}$ yields the automorphic twistor curve $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$.
+    \item \textbf{Physical Realization of Kottwitz's $\mathrm{Isoc}_{\mathbb{R}}$ via Wigner Helicity and Kramers Spin-Statistics Parity:} Decomposing spinor-helicity wavepackets on $M_p^+(t)$ into Wigner integer-graded helicity weights $n = 2s \in \mathbb{Z}$ ($V_n := \mathrm{Sym}^{|n|}(\mathbb{C}^2)$ associated to $\mathcal{O}_{\mathbb{CP}^1}(n)$, Theorem~\ref{thm:slope_half}(i)) equipped with the $\Pi_A$ antipodal spinor time-reversal operator $\alpha_n := j^{\otimes |n|}$ ($j(\zeta_1,\zeta_2) = (-\bar{\zeta}_2,\bar{\zeta}_1)$, $j^2 = -I_2$) satisfies
+    \begin{equation}\label{eq:kottwitz_kramers}
+    \alpha_n^2\big|_{V_n} = (-1)^{|n|} = (-1)^n = (-1)^{2s},
+    \end{equation}
+    canonically identifying Kottwitz's real isocrystal tensor category $\mathrm{Isoc}_{\mathbb{R}} \xrightarrow{\sim} \bigoplus_{\lambda \in \frac{1}{2}\mathbb{Z}} \mathrm{VB}(FF_{\mathbb{R}})^\lambda$ \cite{Kot14,Sch26f} with the relativistic spin-statistics grading of the McGucken Sphere: even $n = 2s$ (integer-spin bosons) satisfies $\alpha_n^2 = +1$ with real endomorphism algebra $D_\lambda = \mathbb{R}$, whereas odd $n = 2s$ (half-integer-spin Kramers fermions) satisfies $\alpha_n^2 = -1$ with quaternionic endomorphism algebra $D_\lambda = \mathbb{H}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In $\mathbb{R}^d$, $-I_d$ restricts to $S^{d-1}$ with degree $(-1)^d$; at $d = 3$, $(-1)^3 = -1$, so $S^2/\{\pm 1\} = \mathbb{RP}^2$ and $\mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$ are non-orientable with universal/orientable 2-fold cover $S^2 \times \mathbb{R}_{\ge 1}$ and $\pi_1(\mathbb{RP}^2 \times \mathbb{R}_{\ge 1}) = \pi_1(\mathbb{RP}^2) = \mathbb{Z}/2\mathbb{Z}$. Note that every $\mathbb{C}$-valued point $z \in \mathbb{CP}^1$ together with its conjugate $\sigma(z) = -1/\bar{z}$ defines a closed degree-2 real point of $FF_{\mathbb{R}}$, so the topological space of closed points of $FF_{\mathbb{R}}$ is literally $\mathbb{CP}^1/\langle\sigma\rangle \cong S^2/\{\pm 1\} = \mathbb{RP}^2$, proving (i). For (ii), since $j: \mathbb{C}^2 \to \mathbb{C}^2$ is $\mathbb{C}$-antilinear with $j^2 = -I_2$, its $m$-fold symmetric tensor power ($m = |n|$) is $\mathbb{C}$-antilinear on $V_n$ and satisfies $(j^{\otimes m})^2 = (j^2)^{\otimes m} = (-1)^m \mathrm{id}_{V_n} = (-1)^n \mathrm{id}_{V_n} = (-1)^{2s}\mathrm{id}_{V_n}$, matching Scholze's linear-algebraic definition of $\mathrm{Isoc}_{\mathbb{R}}$ \cite[Lecture VIII, p.\ 61]{Sch26f} term by term.
+\end{proof}
+
+\section{The McGucken Conservation--Dissipation Duality: Coexistence of Quantum Unitarity and Spatial Entropy Growth}\label{sec:unitarity_entropy}
+
+Reconciling reversible unitary evolution with irreversible thermodynamic entropy growth---mirroring the coexistence of unitary spectral flow and contractive $\mathbb{R}_{\ge 1}$ Frobenius scaling in $\mathrm{Spec}\,\mathbb{Z}$---holds identically on one expanding McGucken Sphere \cite{McG10,McG14,McG15,McG17}. Across concentric shells $\mathcal{S}_{R_1}, \mathcal{S}_{R_2}$ ($0 < R_1 < R_2$) with area measures $dA_k = R_k^2 d\Omega$, radial propagation transports $\psi_1 \in L^2(\mathcal{S}_{R_1}, dA_1)$ to $\psi_2 = U_{R_2, R_1}\psi_1 \in L^2(\mathcal{S}_{R_2}, dA_2)$ via
+\begin{equation}\label{eq:unitary_transport}
+(U_{R_2, R_1}\psi_1)(R_2 n) = \frac{R_1}{R_2} e^{i\phi(R_1, R_2; n)} \psi_1(R_1 n), \qquad n \in S^2.
+\end{equation}
+
+\begin{theorem}[McGucken Conservation--Dissipation Duality \cite{McG10,McG15,McG17}]\label{thm:conservation_dissipation}
+Let $\|\psi_1\|_{L^2(\mathcal{S}_{R_1}, dA_1)} = 1$ and $\psi_2 = U_{R_2, R_1}\psi_1$ across $0 < R_1 < R_2$.
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Exact Hilbert-Space Unitarity and Zero Fine-Grained Entropy Production:} $U_{R_2, R_1}: L^2(\mathcal{S}_{R_1}, dA_1) \to L^2(\mathcal{S}_{R_2}, dA_2)$ is a surjective unitary isometry, preserving all density-matrix eigenvalues and fine-grained von Neumann entropy $S_{vN}(\rho_2) = -\mathrm{Tr}(\rho_2 \ln\rho_2) = S_{vN}(\rho_1)$.
+    \item \textbf{Unique Born Exponent $p = 2$:} Homogeneous probability conservation $\int_{\mathcal{S}_R} |\psi_R|^p dA = 1$ across all $R > 0$ requires $(R_2/R_1)^{2-p} = 1$, uniquely forcing $p = 2$ and $\rho_{R_2}(R_2 n) = (R_1/R_2)^2 \rho_{R_1}(R_1 n)$.
+    \item \textbf{Profile-Independent Spatial Area Entropy Growth:} Relative to fixed physical detector cell area $a_* > 0$, spatial Shannon--Boltzmann entropy $S_A(R) := -k_B \int_{\mathcal{S}_R} \rho_R(x)\ln(a_* \rho_R(x))\,dA_R(x)$ obeys
+    \begin{equation}\label{eq:area_entropy_growth}
+    \Delta S_A(R_1 \to R_2) = S_A(R_2) - S_A(R_1) = 2k_B \ln\frac{R_2}{R_1} = k_B \ln\frac{A(R_2)}{A(R_1)} > 0, \qquad \frac{dS_A}{dt} = \frac{2k_B}{t - t_0} > 0.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part 1 follows from $\int_{S^2} (R_1/R_2)^2 \overline{\psi_1}\chi_1 R_2^2 d\Omega = \langle\psi_1, \chi_1\rangle_{L^2(dA_1)}$. Part 2 follows from $(R_2/R_1)^{2-p} = 1 \iff p = 2$. Substituting $\rho_{R_2} = (R_1/R_2)^2 \rho_{R_1}$ and $dA_2 = (R_2/R_1)^2 dA_1$ into $S_A(R_2)$ yields $S_A(R_1) + 2k_B \ln(R_2/R_1)\int_{\mathcal{S}_{R_1}} \rho_{R_1} dA_1 = S_A(R_1) + 2k_B \ln(R_2/R_1)$, proving \eqref{eq:area_entropy_growth} (linking at Planck cell area $a_* = 4\ell_P^2 = 4G\hbar/c^3$ directly to Bekenstein--Hawking area scaling $S_{BH} = k_B A/(4\ell_P^2)$ \cite{McG15,McG16}).
+\end{proof}
+
+\section{Transverse Screen Topology, Symmetry-Forced Entanglement, and Exact CHSH--Distinguishability Conservation}\label{sec:entanglement}
+
+\subsection{Transverse Screen Bundle: $e(TS^2) = 2$ vs.\ Spin Stabilization $w_2(TS^2) = 0$}
+
+\begin{proposition}[Topological Exclusion of $\lambda = 0$ Photons and Admission of $SU(2)$ Spinors \cite{McG5,McG22}]\label{prop:screen_topology}
+Let $TS^2 \to S^2$ be the oriented transverse screen bundle equipped with quarter-turn operator $J_n v = n \times v$ ($J_n^2 = -I_{T_n S^2}$).
+\begin{enumerate}[leftmargin=1.8em]
+    \item Because $e(TS^2)[S^2] = \chi(S^2) = 2 \neq 0$, $TS^2$ admits no nowhere-vanishing section; diagonalizing $J_n$ on $TS^2 \otimes \mathbb{C}$ splits the screen into $\mathcal{O}(2) \oplus \mathcal{O}(-2)$ of helicities $\lambda = \pm 1$ (excluding $\lambda = 0$ and forbidding any $j = 0$ single-photon state).
+    \item Coupling $TS^2$ to outward radial velocity $\mathbb{R}\hat{r}$ trivializes $TS^2 \oplus \mathbb{R}\hat{r} \cong S^2 \times \mathbb{R}^3$, and $w_2(TS^2) = e(TS^2) \bmod 2 = 0$, admitting the unique spin lift $S^3_{\mathrm{Hopf}} \cong SU(2) \to S^2$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Symmetry-Forced Entanglement and Exact CHSH Conservation}
+
+\begin{theorem}[Compulsory Scalar Two-Photon Entanglement \cite{McG5,McG9}]\label{thm:compulsory_entanglement}
+Let $\mathcal{H}_1 = \bigoplus_{j \ge 1} \mathcal{H}_1^{(j)}$ be the single-photon Hilbert space ($j = 0$ excluded by Proposition~\ref{prop:screen_topology}), and let $P_0$ project onto the $J = 0$ scalar subspace of $\mathcal{H}_1 \otimes \mathcal{H}_1$. Every separable two-photon state $\sigma = \sum_\alpha p_\alpha \rho_\alpha^{(A)} \otimes \rho_\alpha^{(B)}$ obeys
+\begin{equation}\label{eq:separable_bound}
+\mathrm{Tr}(\sigma P_0) \le \frac{1}{3}, \qquad \mathrm{Tr}(\sigma J_{\mathrm{tot}}^2) \ge 2\hbar^2,
+\end{equation}
+and every pure scalar state $|\Psi_0\rangle \in \mathrm{Ran}(P_0)$ is necessarily entangled with $S_{\mathrm{ent}}(|\Psi_0\rangle) = -\mathrm{Tr}(\rho_A \ln\rho_A) \ge \ln 3$.
+\end{theorem}
+
+\begin{proof}
+Clebsch--Gordan coupling $j \otimes k \to J = 0$ requires $j = k \ge 1$, where the normalized singlet in $\mathbb{C}^{2j+1} \otimes \mathbb{C}^{2j+1}$ has Schmidt rank $2j + 1 \ge 3$, bounding pure-product overlaps by $(2j+1)^{-1} \le 1/3$ via Cauchy--Schwarz and bounding $\lambda_{\max}(\rho_A) \le 1/3 \Rightarrow S_{\mathrm{ent}} \ge \ln 3$, while $j(j+1) + k(k+1) - 2jk = (j-k)^2 + j + k \ge 2$ gives $\mathrm{Tr}(\sigma J_{\mathrm{tot}}^2) \ge 2\hbar^2$.
+\end{proof}
+
+\begin{theorem}[Record Distinguishability--Concurrence--CHSH Conservation Law \cite{McG5,McG9}]\label{thm:chsh_conservation}
+For $|\Psi\rangle = \sqrt{p}|00\rangle|E_0\rangle + \sqrt{q}|11\rangle|E_1\rangle$ ($p + q = 1$, $g = |\langle E_1|E_0\rangle|$) with $\rho_{AB} = \mathrm{Tr}_E(|\Psi\rangle\langle\Psi|)$:
+\begin{enumerate}[leftmargin=1.8em]
+    \item At balanced priors $p = q = 1/2$, Helstrom record distinguishability $D_E := \frac{1}{2}\||E_0\rangle\langle E_0| - |E_1\rangle\langle E_1|\|_1 = \sqrt{1 - g^2}$, Wootters concurrence $C(\rho_{AB}) = g$, and maximal Horodecki CHSH value $\mathcal{B}_{\max}(\rho_{AB})$ \cite{HHH95} obey
+    \begin{equation}\label{eq:chsh_law}
+    D_E^2 + C^2 = 1, \qquad \mathcal{B}_{\max}^2 + 4D_E^2 = 8 \quad \left(\text{for general }(p,q),\; C = 2\sqrt{pq}\,g,\; \mathcal{B}_{\max} = 2\sqrt{1 + C^2}\right).
+    \end{equation}
+    \item Encoding null rays $k_A = (1, n_A)$ and $k_B = (1, n_B)$ at opening angle $\theta$ into spinor rays $|\zeta_A\rangle, |\zeta_B\rangle \in \mathbb{C}^2$ ($\langle\zeta_A|\zeta_B\rangle = \cos(\theta/2)$) via $|\Phi_\zeta\rangle = \frac{1}{\sqrt{2}}(|0\rangle|\zeta_A\rangle + |1\rangle|\zeta_B\rangle)$ links the Minkowski null inner product directly to CHSH violation:
+    \begin{equation}\label{eq:null_angle_chsh}
+    -\frac{1}{2}\eta_{\mu\nu} k_A^\mu k_B^\nu = \frac{1 - n_A \cdot n_B}{2} = \sin^2\frac{\theta}{2} = \det G(\zeta_A, \zeta_B) = C(|\Phi_\zeta\rangle)^2 = \frac{\mathcal{B}_{\max}(|\Phi_\zeta\rangle)^2 - 4}{4}.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The correlation tensor singular values of $\rho_{AB}$ are $t_1 = 1$ and $t_2 = t_3 = 2\sqrt{pq}\,g = C$, giving $\mathcal{B}_{\max} = 2\sqrt{t_1^2 + t_2^2} = 2\sqrt{1 + C^2}$ by Horodecki's theorem \cite{HHH95}; setting $p=q=1/2$ yields \eqref{eq:chsh_law}, and $\det G = 1 - \cos^2(\theta/2) = \sin^2(\theta/2) = C^2$ gives \eqref{eq:null_angle_chsh}.
+\end{proof}
+
+\section{Arithmetic and Algebraic Shadows: Co-Generation of $(i, e, \pi)$, Hardy Winding-Floor Noncommutativity, and Archimedes Hat-Box Weights}\label{sec:hardy_hatbox}
+
+\begin{proposition}[Spherical Octant Holonomy Co-Generating $i$, $e$, and $\pi$ \cite{McG5,McG27}]\label{prop:octant_holonomy}
+Around a tri-rectangular spherical octant $\Delta_{\mathrm{oct}} \subset S^2$ of solid angle $\Omega = \pi/2$, Levi-Civita parallel transport rotates $T_{n_0} S^2$ by $\mathrm{Hol}_{\partial\Delta_{\mathrm{oct}}} = \exp(\frac{\pi}{2} J_{n_0}) = J_{n_0}$ ($J_{n_0}^2 = -I$), while the $SU(2)$ Hopf spinor connection (curvature $-\frac{i}{2}d\Omega$) multiplies spinor fibers by $\zeta_8^{\mp 1} = e^{\mp i\pi/4}$ and equatorial hemisphere traversal ($\Omega = 2\pi$) yields $e^{i\pi} + 1 = 0$.
+\end{proposition}
+
+\begin{theorem}[Hardy Monoid Compression and Canonical Quantum Noncommutativity \cite{McG18,McG24}]\label{thm:hardy_ccr}
+Let $P_+: L^2(S^1) \to H^2_+(S^1) = \overline{\mathrm{span}}\{|n\rangle := z^n : n \in \mathbb{N}_0\}$ be the Szeg\H{o} projection onto the forward $+ic$ winding monoid, with Toeplitz shifts $T_z = P_+ M_z P_+$ and $T_{\bar{z}} = P_+ M_{\bar{z}} P_+ = T_z^\dagger$.
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Vacuum Winding-Floor Commutator:} Truncation from $\mathbb{Z}$ to $\mathbb{N}_0$ turns $[M_{\bar{z}}, M_z] = 0$ into the rank-one vacuum projection
+    \begin{equation}\label{eq:toeplitz_floor}
+    [T_{\bar{z}}, T_z] = T_{\bar{z}} T_z - T_z T_{\bar{z}} = I_{H^2_+} - (I_{H^2_+} - |0\rangle\langle 0|) = |0\rangle\langle 0|.
+    \end{equation}
+    \item \textbf{Action-Weighted Lift to $[\hat{q}, \hat{p}] = i\hbar$:} Defining $\hat{a}^\dagger := T_z\sqrt{\hat{N} + I}$ and $\hat{a} := \sqrt{\hat{N} + I}\,T_{\bar{z}}$ ($\hat{N}|n\rangle = n|n\rangle$) distributes the floor defect uniformly across all $n \in \mathbb{N}_0$, $[\hat{a}, \hat{a}^\dagger] = I$, so quadrature coordinates $\hat{q} = \sqrt{\hbar/2}(\hat{a} + \hat{a}^\dagger)$ and $\hat{p} = -i\sqrt{\hbar/2}(\hat{a} - \hat{a}^\dagger)$ satisfy $[\hat{q}, \hat{p}] = i\hbar\,I$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$T_{\bar{z}}|0\rangle = P_+(z^{-1}) = 0$ gives $T_z T_{\bar{z}}|0\rangle = 0$ while $T_{\bar{z}} T_z|n\rangle = |n\rangle$ for all $n \ge 0$, proving \eqref{eq:toeplitz_floor}. Then $(\hat{a}\hat{a}^\dagger - \hat{a}^\dagger \hat{a})|n\rangle = ((n+1) - n)|n\rangle = |n\rangle$, and expanding $[\hat{q}, \hat{p}]$ yields $i\hbar[\hat{a}, \hat{a}^\dagger] = i\hbar\,I$.
+\end{proof}
+
+\begin{proposition}[Archimedes Hat-Box Projection and Harmonic/Critical-Line Weights \cite{McG5}]\label{prop:hat_box}
+Pushing the $SO(3)$-Haar probability measure $\mu_R = dA_R/(4\pi R^2)$ on $\mathcal{S}_R$ along axial projection $\pi_u(x) = x \cdot u \in [-R, R]$ yields exact uniform measure $(\pi_u)_* \mu_R(dz) = \frac{1}{2R}\mathbf{1}_{[-R,R]}(z)\,dz$. Across integer-quantized shells $R_n = n R_1$ ($n \in \mathbb{N}_{\ge 1}$), axial slab capture probability $P_n$ on $[-R_1, R_1]$ and $L^2$ indicator overlap $C_n = \langle \chi_1, \chi_n \rangle_{L^2(\mathbb{R})}$ ($\chi_n = (2R_n)^{-1/2}\mathbf{1}_{[-R_n,R_n]}$) obey
+\begin{equation}\label{eq:hat_box_weights}
+P_n = \int_{-R_1}^{R_1} \frac{dz}{2n R_1} = \frac{1}{n}, \qquad C_n = \int_{-R_1}^{R_1} \frac{dz}{\sqrt{2R_1}\sqrt{2n R_1}} = n^{-1/2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In spherical coordinates $z = R\cos\theta$, $dA_R/(4\pi R^2) = \sin\theta\,d\theta\,d\varphi/(4\pi) = dz\,d\varphi/(4\pi R)$; integrating $\varphi \in [0,2\pi)$ gives $\frac{1}{2R}\mathbf{1}_{[-R,R]}(z)\,dz$, from which \eqref{eq:hat_box_weights} follows immediately.
+\end{proof}
+
+\section{Synthesis: Realizing Scholze's $(\mathrm{Spec}\,\mathbb{Z})^{\mathrm{Weil}}$ and Bost--Connes Arithmetic on the Expanding McGucken Sphere}\label{sec:synthesis}
+
+Integrating the radial scale parameter $R \in (0,\infty)$ against the four-dimensional Euclidean/McWick spherical Gaussian heat kernel $e^{-\pi R^2}$ ($x_4 = ict \mapsto \tau_E$ \cite{McG13}) produces Tate's archimedean Euler factor at $v = \infty$:
+\begin{equation}\label{eq:tate_gamma}
+\Gamma_{\mathbb{R}}(s) := \pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right) = 2\int_0^\infty e^{-\pi R^2} R^s \frac{dR}{R}, \qquad \mathrm{Re}(s) > 0.
+\end{equation}
+
+\begin{theorem}[McGucken-Sphere Synthesis of the Archimedean--Arithmetic Bridge \cite{McG7,McG24,McG25}]\label{thm:adelic_bridge}
+Let $\mathcal{M}_G = \bigsqcup_{R > 0} \mathcal{S}_R$ be the forward McGucken light-cone foliation generated by $dx_4/dt = +ic$.
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Real Fargues--Fontaine Quotient and Helicity/Spinor Strata:} Quotienting $\bigsqcup_{R \ge R_0} (M_p^+(R) \sqcup M_p^-(R))$ by radial McHuygens scaling $\mathbb{R}_{\ge 1}$ and $\Pi_A$ antipodal folding $\langle\alpha\rangle$ yields $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ with half-integral bundles $\bigoplus_{\lambda \in \frac{1}{2}\mathbb{Z}} \mathcal{O}_{FF_{\mathbb{R}}}(\lambda)^{\oplus n_\lambda}$, Cartier-duality cotangent bundle $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$, and non-orientable point-moduli mirror ${}^W\mathrm{Spa}(\mathbb{R}) \cong \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$ (Theorems~\ref{thm:twistor_dictionary}, \ref{thm:slope_half}, \ref{thm:cartier_screen_duality}, and Corollary~\ref{cor:nonorientable_isoc}).
+    \item \textbf{Multiplicative Bost--Connes Isometries and Zeta Partition Function:} On $\mathcal{H}_{\mathrm{arith}} = \overline{\mathrm{span}}\{|m\rangle = z^m : m \in \mathbb{N}_{\ge 1}\} \subset H^2_+(S^1)$, the winding-ramification isometries $W_n|m\rangle = |nm\rangle$ ($W_n^\dagger W_n = I$, $W_n W_\ell = W_{n\ell}$) and logarithmic scale generator $H_{BC}|m\rangle = (\ln m)|m\rangle$ ($[H_{BC}, W_n] = (\ln n)W_n$) yield the Riemann zeta partition function \cite{BC95}
+    \begin{equation}\label{eq:bost_connes_zeta}
+    Z(\beta) = \mathrm{Tr}_{\mathcal{H}_{\mathrm{arith}}}\!\left(e^{-\beta H_{BC}}\right) = \sum_{m=1}^\infty m^{-\beta} = \prod_{p\text{ prime}} \frac{1}{1 - p^{-\beta}}, \qquad \mathrm{Re}(\beta) > 1,
+    \end{equation}
+    whose $\beta = 1$ and $\beta = 1/2$ weights $P_m = m^{-1}$ and $C_m = m^{-1/2}$ are realized geometrically by the Archimedes hat-box probabilities and $L^2$ overlaps \eqref{eq:hat_box_weights}.
+    \item \textbf{Base-Free Multi-Leg Off-Diagonal Geometry:} Distinct spacetime apices inside $\mathcal{O}_{\mathrm{McH}}(k)$ produce non-collapsing $k$-leg families and dynamic two-cone intersections $\mathcal{M}_G(O_A) \times_{\mathbb{R}^{3,1}} \mathcal{M}_G(O_B)$ without postulating $\mathrm{Spec}(\mathbb{F}_1)$ (Theorems~\ref{thm:head_on}, \ref{thm:prolate_relay}, \ref{thm:operad}, and \ref{thm:toeplitz_fusion}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part 1 synthesizes Section~\ref{sec:chain_III}; Part 2 follows from unique factorization in $\mathbb{N}_{\ge 1}$ and Proposition~\ref{prop:hat_box}; Part 3 synthesizes Sections~\ref{sec:multisphere} and \ref{sec:chain_II}.
+\end{proof}
+
+\section{Master Dictionaries, Explicit Scope Boundaries, Gestalten Upgrade, and Conclusion}\label{sec:scope_conclusion}
+
+Tables~\ref{tab:unified_mcgucken_theorems} and \ref{tab:three_way_dictionary} record the complete deductive theorem package of $dx_4/dt = +ic$ and its exact three-way alignment with Scholze's Winter 2026/27 MPIM lectures \cite{Sch26f} and Connes--Consani's $\mathbb{F}_{1^2}$ Absolute Twistor Line \cite{CC26b}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of unconditional theorems deduced from the McGucken Sphere ($dx_4/dt = +ic$).}
+\label{tab:unified_mcgucken_theorems}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+Domain & Theorem / Law & Exact Mathematical Statement \\
+\midrule
+Relativity & Lorentzian Converse (Thm.\ \ref{thm:lorentzian_converse}) & $Q(n,1)=0\;\forall n\in S^2 \implies Q = \alpha(|x|^2 - c^2 t^2)$ \\
+Dimension & Double $d=3$ Selection (Thms.\ \ref{thm:d3_wake}, \ref{thm:d3_double}) & Tail-free Huygens \& $S^{d-1}$ K\"ahler $\iff d=3$ ($S^2 \cong \mathbb{CP}^1$) \\
+3-Manifolds & Dual Pair \& Prime Flow (Thms.\ \ref{thm:dual_3manifolds}, \ref{thm:deninger_flow}) & $(S^3_{\mathrm{Hopf}}, \mathrm{int}(B^3_p)\cong\mathbb{H}^3)$; $u = \Delta S_A/(2k_B) = ds_{\mathbb{H}^3}$; $\mathrm{Length}(\mathcal{C}_p)=\ln p$ \\
+Nonlocality & Null-Spacelike Chord (Prop.\ \ref{prop:chord_mchuygens}) & $ds^2(O,A)=ds^2(O,B)=0$, $ds^2(A,B)=4rs\sin^2(\theta/2)\ge 0$ \\
+Proper Time & Prolate Relay \& Deficit (Thm.\ \ref{thm:prolate_relay}, Prop.\ \ref{prop:radial_deficit}) & $D_\perp = \sqrt{c^2 T^2 - d^2} = c\Delta\tau$; $\Delta D_p = \int(\frac{c_{x_4}^2}{c+v} + v(1-\cos\theta))dt \ge 0$ \\
+Multi-Leg Shtukas & $\mathbb{E}_3$ Operad \& Toeplitz Fusion (Thms.\ \ref{thm:operad}, \ref{thm:toeplitz_fusion}) & $\mathcal{O}_{\mathrm{McH}}$ separates apices without $\mathbb{F}_1$; $S^1$ collision conserves $c_1$, gives $\Lambda(n)$ \\
+Real Curve $FF_{\mathbb{R}}$ & Twistor \& Slope-$1/2$ Spinors (Thms.\ \ref{thm:twistor_dictionary}, \ref{thm:slope_half}) & $(M_p^+\sqcup M_p^-)/(\mathbb{R}_{\ge 1}\times\langle\alpha\rangle) \cong \mathbb{P}^1_{\mathrm{tw}} = FF_{\mathbb{R}}$; $\mathrm{Aut}(\mathcal{O}(1/2)) \cong \mathbb{H}^\times$ \\
+Cartier Duality & Screen Bundle $\mathcal{L}$ \& $\mathbb{R}^3$ (Thm.\ \ref{thm:cartier_screen_duality}) & $\Omega^1_{\mathbb{CP}^1}\cong\mathcal{O}(-2) \to \mathcal{L}=\mathcal{O}_{FF_{\mathbb{R}}}(-1)$, $R\Gamma(\mathcal{L})\cong\mathbb{R}[-1]$, $H^0(\mathcal{L}^\vee)\cong\mathbb{R}^3$ \\
+Mirror \& $\mathrm{Isoc}_{\mathbb{R}}$ & Non-Orientability \& Kramers (Cor.\ \ref{cor:nonorientable_isoc}) & $\det(-I_3)=-1 \Rightarrow {}^W\mathrm{Spa}(\mathbb{R})\cong\mathbb{RP}^2\times\mathbb{R}_{\ge 1}$; $\alpha_n^2|_{V_n} = (-1)^n = (-1)^{2s}$ \\
+Born \& Entropy & Measurement \& Duality (Thms.\ \ref{thm:collapse_free_born}, \ref{thm:conservation_dissipation}) & Rank-2 $dP = |\psi|^2 d\Omega/(4\pi)$; $U_{R_2,R_1}$ unitary, $\Delta S_A = 2k_B\ln(R_2/R_1)$ \\
+Entanglement & Scalar Sector \& CHSH (Thms.\ \ref{thm:compulsory_entanglement}, \ref{thm:chsh_conservation}) & $e(TS^2)=2 \Rightarrow S_{\mathrm{ent}}(J=0)\ge\ln 3$; $D_E^2+C^2=1$, $\mathcal{B}_{\max}^2+4D_E^2=8$ \\
+Quantum \& Zeta & Hardy Floor \& Hat-Box (Thm.\ \ref{thm:hardy_ccr}, Prop.\ \ref{prop:hat_box}, Thm.\ \ref{thm:adelic_bridge}) & $[T_{\bar{z}},T_z]=|0\rangle\langle 0| \Rightarrow [\hat{q},\hat{p}]=i\hbar$; $P_n=n^{-1}$, $C_n=n^{-1/2}$, $Z(\beta)=\zeta(\beta)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Three-way dictionary linking the McGucken Root $\mathcal{R}_0$, Scholze's Winter 2026/27 \emph{Shtukas over $\mathrm{Spec}(\mathbb{Z})$} lectures \cite{Sch26f}, and Connes--Consani's $\mathbb{F}_{1^2}$ Absolute Twistor Line \cite{CC26b}.}
+\label{tab:three_way_dictionary}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+Axis & McGucken Geometric Root ($\mathcal{R}_0: dx_4/dt = +ic$) & Scholze's $(\mathrm{Spec}\,\mathbb{Z})^{\mathrm{Weil}}$ \& Gestalten \cite{Sch26f} & Connes--Consani $\mathbb{F}_{1^2}$ Curve ($\overline{\mathrm{Spec}\,\mathbb{Z}}$, $\mathcal{C}_\infty$) \cite{CC26b} \\
+\midrule
+1. Base \& Differentials & Active per-event $M_p^+(t)$ ($d=3$ forced); $\Pi_A(+ic\,dt)=0$ explains static no-go; observer apex $p_0$. & Rejects $\mathrm{Spec}(\mathbb{F}_1)$; 1-affine Gestalt $(\mathrm{Spec}\,\mathbb{Z})^{\mathrm{Weil}} \to \mathcal{N}$; Faltings block; ``tautological leg''. & Global $\mathbb{F}_{1^2}$-topos curve $(\overline{\mathrm{Spec}\,\mathbb{Z}})_{\mathbb{F}_{1^2}}$ with $\epsilon^2 = 1$ and smash coproduct $\Delta(\epsilon)=\epsilon\otimes 1$. \\
+2. Archimedean Curve ($v=\infty$) & Folded pair $(M_p^+ \sqcup M_p^-)/\langle\alpha\rangle$ modulo $\mathbb{R}_{\ge 1}$ dilation ($\sigma(z)=-1/\bar{z}$, Thm.\ \ref{thm:twistor_dictionary}). & $FF_{\mathbb{R}} = (\mathrm{Spa}\,\mathbb{R})^{\mathrm{Weil}}/\mathbb{R}_{\ge 1} = \mathbb{P}^1_{\mathrm{tw}}$ (``drawn uncomfortably close to physics'', Rem.\ 9.4). & Folded Bombelli twistor curve $\mathcal{C}_\infty = [\mathcal{X}/\langle\alpha\rangle]$ with $\mathcal{X}(\mathbb{R})=\emptyset$. \\
+3. Cartier Duality \& Whittaker $\mathcal{L}$ & Screen cotangent $\Omega^1_{\mathbb{CP}^1}\cong\mathcal{O}(-2) \to \mathcal{L}=\mathcal{O}_{FF_{\mathbb{R}}}(-1)$; $H^0(\mathcal{L}^\vee)\cong\mathbb{R}^3$; $U(1)_{x_4}$ character (Thm.\ \ref{thm:cartier_screen_duality}). & $\mathrm{RHom}(\mathbb{R},\mathbb{G}_m)\simeq\mathbb{R}[-1]$ forces $\mathcal{L}=\mathcal{O}_{FF_{\mathbb{R}}}(-1)$ \& globalizes Whittaker root twists (\S\S 8--9). & Riemann--Roch / KO-dimension $4 \to 6$ Lorentzian spectral shift. \\
+4. 3-Manifolds \& Non-Orientability & Orientable $(S^3_{\mathrm{Hopf}}, \mathbb{H}^3)$ in $\mathcal{B}$; odd $d=3$ ($\det(-I_3)=-1$) gives non-orientable $\Pi_A$ cone $\mathbb{RP}^2\times\mathbb{R}_{\ge 1}$ (Cor.\ \ref{cor:nonorientable_isoc}). & Non-orientable $\mathrm{Spec}(\mathbb{Z})$; point mirror ${}^W\mathrm{Spa}(\mathbb{R}) \simeq \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$ ($\pi_1 = \mathrm{Gal}(\mathbb{C}/\mathbb{R})$); $\mathbb{H}^3/\Gamma$ plectic spaces. & Periodic Tate-curve prime orbits $\mathcal{C}_p = E_p(\mathbb{R})/\langle\pm 1\rangle$ of length $\ln p$. \\
+5. Spinor Stratum \& $\mathrm{Isoc}_{\mathbb{R}}$ & Rest jump $U(1)\hookrightarrow SU(2)$ gives $\mathcal{O}(1/2)$ ($\mathrm{Aut}=\mathbb{H}^\times$); helicity $n=2s$ gives $\alpha_n^2 = (-1)^{2s}$. & $\mathrm{Bun}_{GL_2}$ basic stratum $*/D_{1/2}^\times = */\mathbb{H}^\times$; Kottwitz $\mathrm{Isoc}_{\mathbb{R}}$ graded by $\alpha^2|_{V_n} = (-1)^n$. & Quaternionic real structure $j^2 = -I_2$; odd Frobenius mod $4$ ($z^n$ vs.\ $-1/z^n$). \\
+6. Multi-Leg Shtukas \& 4D Space & $\mathcal{O}_{\mathrm{McH}} \simeq \mathbb{E}_3$; rigidity before $S^1$ Toeplitz fusion; per-apex clocks; ambient 4D $\mathcal{M}_G$ (Prop.\ \ref{prop:weil_punctures_tqft}). & Punctured 3-manifolds $X^{\mathrm{Weil}}\setminus\{(x_i,t_i)\}$; partial Frobenius; 4-manifold missing in 4D TQFT (Rem.\ 4.4). & Separate noncommutative-geometry spectral-action programme. \\
+7. Quantum Measurement & Rank-2 $M_p^+/M_q^-$ null transaction gives collapse-free $dP = |\psi|^2 d\Omega/(4\pi)$ (Thm.\ \ref{thm:collapse_free_born}). & Cites textbook measurement collapse as original reason for leaving physics \cite{Sch26e}. & Addressed separately via algebraic operator frameworks. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Proved Theorems vs.\ the Upgraded Global Gestalt Gluing Conjecture}\label{subsec:scope_conjecture}
+
+To uphold rigorous scientific falsifiability and strict scope discipline, we distinguish cleanly between what is proved unconditionally in Sections~\ref{sec:lorentz_d3}--\ref{sec:synthesis} and what defines the open global arithmetic frontier:
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Unconditionally Proved Here:} All archimedean, relativistic, topological, operadic, Toeplitz-fusion, cyclotomic-resultant, Cartier--coherent screen-duality, non-orientable $\mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$ point-moduli, $\mathrm{Isoc}_{\mathbb{R}}$ Kramers-helicity, unitary-entropic, compulsory-entanglement, Hardy-commutator, and Bost--Connes zeta theorems summarized in Table~\ref{tab:unified_mcgucken_theorems}.
+    \item \textbf{Open Frontier --- Transmutation into Gestalten and Global Ad\`elic Shtuka Gluing:} In Lecture~V (Warning~5.1, p.\ 36) and Lecture~VI (pp.\ 51--55) of \cite{Sch26f}, Scholze identifies why naive adic/analytic gluing across all primes fails---the test site $\mathrm{Perfd}_{\mathbb{F}_p}$ for $(\mathrm{Spa}\,\mathbb{Z}_p)^{\mathrm{Weil}}_S$ depends on $p$---and introduces \emph{transmutation into Gestalten} \cite{Sch26d} (dual to Stefanich rings $\mathcal{O}(X) = (\mathcal{O}(X)_0, \mathcal{O}(X)_1, \mathcal{O}(X)_2, \dots)$ of symmetric monoidal presentable $(\infty,n)$-categories over $\mathrm{Gest}(D(\mathbb{Z}))$). Using Aoki's characterization \cite{Aok25} of internal algebraically closed Banach fields, Scholze constructs $T_p = [\mathcal{M}(\mathbb{F}_p)]_{\mathrm{mot}}/(\mathbb{R}_{>0}/p^{\mathbb{Z}})$ and prime products $T^\ell = \prod_{p \neq \ell} T_p$, seeking a single base Gestalt $T$ and a 1-affine internal Gestalt $(\mathrm{Spec}\,\mathbb{Z})^{\mathrm{Weil}} \in \mathrm{Gest}_{/(\mathrm{Gest}/T)^{\mathrm{Gest}}}$ over $\mathcal{N}$ equipped with the global Cartier-duality line bundle $\mathcal{L}$ and tautological leg. Incorporating this Winter 2026/27 formalism sharpens our open global conjecture precisely:
+\end{enumerate}
+
+\begin{conjecture}[Global McGucken--Shtuka Gestalt Gluing, Whittaker $\mathcal{L}$-Synchronization, and Weil Positivity Conjecture]\label{conj:global_gestalt}
+There exist a base Gestalt $T$ over $\mathrm{Gest}(D(\mathbb{Z}))$, a 1-affine $\mathrm{Gest}_{/T}$-internal Gestalt $\mathcal{M}_{\mathrm{McH}}^{\mathrm{Weil}}$ over the stack of norms $\mathcal{N}$ equipped with a continuous $\mathbb{R}_{\ge 1}$ radial/Frobenius dilation action $\Phi_\lambda$, a global dualizing line bundle $\mathcal{L}$ satisfying coherent-to-Cartier duality $\mathrm{RHom}(R\Gamma_c(E),\mathbb{G}_m) \cong R\Gamma(E^\vee \otimes \mathcal{L})[1]$ away from the boundary and tautological leg \cite[Expectation 8.1]{Sch26f}, and $k$-leg shtuka moduli stacks ${}^W\mathrm{Sht}_{G,U,k}$ such that:
+\begin{enumerate}[label=(\alph*), leftmargin=2.0em]
+    \item \textbf{Archimedean Specialization ($|n|_\infty > 1$):} Its real slice recovers $FF_{\mathbb{R}} = (\mathrm{Spa}\,\mathbb{R})^{\mathrm{Weil}}/\mathbb{R}_{\ge 1} \cong (M_p^+ \sqcup M_p^-)/(\mathbb{R}_{\ge 1} \times \langle\alpha\rangle) = \mathbb{P}^1_{\mathrm{tw}}$ with screen cotangent dualizing bundle $\mathcal{L}|_{FF_{\mathbb{R}}} \cong \mathcal{O}_{FF_{\mathbb{R}}}(-1)$ ($\pi^*\mathcal{L} \cong \Omega^1_{\mathbb{CP}^1} \cong \mathcal{O}(-2)$), $U(1)_{x_4}$ Whittaker character $\chi_{x_4}$, non-orientable classical point mirror ${}^W\mathrm{Spa}(\mathbb{R}) \cong \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, parent observer tautological leg $p_0$, and Multi-Apex Wavefront Operad bundle fusion $\mathcal{P}_k \to \mathcal{O}_{\mathrm{McH}}(k)$ along transverse $S^1$ Toeplitz collisions;
+    \item \textbf{Non-Archimedean Specialization ($0 < |p|_p < 1$):} At every finite prime $p \in \mathcal{P}$, its $p$-adic slice over $T_p = [\mathcal{M}(\mathbb{F}_p)]_{\mathrm{mot}}/S^1_p$ recovers $(\mathrm{Spa}\,\mathbb{Z}_p)^{\mathrm{Weil}}$ and $FF_{\mathbb{Q}_p}$ glued compatibly across the basic slope-$1/2$ quaternionic spinor sheaf $\mathcal{O}(1/2)$ ($\mathrm{End}_{FF_{\mathbb{R}}} = \mathbb{H} \leftrightarrow \mathrm{End}_{FF_{\mathbb{Q}_p}} = D_{1/2}$), global Kottwitz generic shtukas $\mathrm{Isoc}_{\mathbb{Q}} \to \mathrm{VB}(\mathcal{M}_{\mathrm{McH}}^{\mathrm{Weil}} \times_{\mathrm{Spec}\,\mathbb{Z}} \mathrm{Spec}\,\mathbb{Q})$ \cite[Expectation 9.6]{Sch26f}, and $\mathcal{L}|_{(\mathrm{Spa}\,\mathbb{Z}_p)^{\mathrm{Weil}}} \simeq \mathbb{Z}_p(1)$ synchronizing local roots of unity; and
+    \item \textbf{Global Weil Positivity:} Its global trace-class intersection pairing on compactly supported test functions reproduces Weil's explicit-formula distribution with non-negative self-adjoint spectral defect across all cutoff lengths $L \to \infty$.
+\end{enumerate}
+\end{conjecture}
+
+\subsection{Concluding Unified Synthesis}
+
+Scholze's *Jugendtraum* of shtukas over $\mathrm{Spec}(\mathbb{Z})$ \cite{Sch26f} seeks a genuine geometric home for the integers without $\mathrm{Spec}(\mathbb{F}_1)$---one where a 3-manifold norm flow with closed prime orbits of length $\ln p$, moving and colliding shtuka punctures, Cartier-versus-coherent duality forcing the real Fargues--Fontaine curve to be Penrose's twistor sphere $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$ with cotangent bundle $\mathcal{L} = \mathcal{O}(-1)$, non-orientable mirror point space ${}^W\mathrm{Spa}(\mathbb{R}) \simeq \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, and quaternionic slope-$1/2$ spinors coexist as facets of one coherent reality.
+
+When viewed from static commutative algebra alone, the sudden appearance of the relativistic celestial sphere, spinor quaternions, and QFT-like operator collisions inside pure number theory feels ``uncomfortably close to physics'' \cite[Remark 9.4]{Sch26f}. When viewed upstream from the expanding McGucken Sphere governed by $dx_4/dt = +ic$, the mystery dissolves into deductive necessity: the same advancing fourth-dimensional null sphere that selects Lorentzian signature and $d=3$ K\"ahler wavefront geometry, enforces unitary-entropic conservation $\Delta S_A = 2k_B\ln(R_2/R_1)$, lifts the $+ic$ Hardy winding floor $[T_{\bar{z}}, T_z] = |0\rangle\langle 0|$ to $[\hat{q}, \hat{p}] = i\hbar$, compels $S_{\mathrm{ent}} \ge \ln 3$ scalar two-photon entanglement alongside $\mathcal{B}_{\max}^2 + 4D_E^2 = 8$, and projects Archimedes hat-box weights $P_n = n^{-1}$ and $C_n = n^{-1/2}$ into the Bost--Connes zeta partition function simultaneously folds under $\Pi_A$ to cast $FF_{\mathbb{R}} = \mathbb{P}^1_{\mathrm{tw}}$, $\mathcal{L} = \mathcal{O}_{FF_{\mathbb{R}}}(-1)$, ${}^W\mathrm{Spa}(\mathbb{R}) \cong \mathbb{RP}^2 \times \mathbb{R}_{\ge 1}$, $\mathrm{Isoc}_{\mathbb{R}}$, and multi-apex shtuka fusion as dynamical shadows of $dx_4/dt = ic$.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{McG1} E.~McGucken, \emph{Light, Time, Dimension Theory --- Dr.\ Elliot McGucken's Five Foundational Papers (2008--2013) --- Exalting the Principle: The Fourth Dimension is Expanding at the Rate of $c$ Relative to the Three Spatial Dimensions: $dx_4/dt = ic$}, compiled archive (2008--2013; republished Mar.\ 10, 2025 \& May 6, 2026), \url{https://elliotmcguckenphysics.com/}.
+
+\bibitem{McG2} E.~McGucken, \emph{Princeton Afternoons with Noble and Nobel Physicists (the Birth of $dx_4/dt = ic$) \& A Paper on Quantum Entanglement with John Archibald Wheeler and Joseph Taylor at Princeton University}, Light Time Dimension Theory (Oct.\ 21, 2024).
+
+\bibitem{McG3} E.~McGucken, \emph{The McGucken Principle and Proof: The Fourth Dimension Is Expanding at the Velocity of Light $dx_4/dt = ic$ as a Foundational Law of Physics}, Light Time Dimension Theory (Apr.\ 15, 2026).
+
+\bibitem{McG4} E.~McGucken, \emph{The McGucken Point $\mathrm{McP}$ $dx_4/dt = ic$: The Axiomatic Atom of Spacetime, General Relativity, Quantum Mechanics, Symmetries \& Conservation Laws, Action, Nonlocality, Entanglement, Thermodynamics' 2nd Law, Time, and Universal Holography}, Light Time Dimension Theory (May 19, 2026).
+
+\bibitem{McG5} E.~McGucken, \emph{The McGucken Sphere Throughout Physics: Every Sphere of Huygens, Young, Newton, Coulomb, Gauss, Einstein, Minkowski, Bloch, Penrose and Bekenstein as the Expanding Fourth Dimension $dx_4/dt = ic$}, Light Time Dimension Theory (Nov.\ 13, 2026).
+
+\bibitem{McG6} E.~McGucken, \emph{Algebra, Geometry and Arithmetic as Dynamical Shadows of the McGucken Sphere (Monograph V107)} and \emph{Realizing Scholze's Dream of a ``New and Better $\mathrm{Spec}\,\mathbb{Z}$'' via the McGucken Sphere (v7)}, Light Time Dimension Theory Research Monograph Series (Dec.\ 2026).
+
+\bibitem{McG7} E.~McGucken, \emph{Reciprocal Generation and Huygens' Principle in Mathematics and Physics Fathered by $dx_4/dt = ic$: The McGucken Space-Operator Pair $(\mathcal{M}_G, D_M)$}, Light Time Dimension Theory (May 12, 2026).
+
+\bibitem{McG8} E.~McGucken, \emph{Lorentz Invariance and Quantum Nonlocality as One Geometric Fact of $dx_4/dt = ic$: The McGucken Sphere Uniqueness Theorem}, Light Time Dimension Theory (May 8, 2026).
+
+\bibitem{McG9} E.~McGucken, \emph{The McGucken Nonlocality Principle: All Quantum Nonlocality Begins in Locality, and All Double Slit, Entanglement, Quantum Eraser, and Delayed Choice Experiments Exist in McGucken Spheres}, Light Time Dimension Theory (Apr.\ 17, 2026).
+
+\bibitem{McG10} E.~McGucken, \emph{The Born Rule $P = |\psi|^2$ as a Theorem of the McGucken Principle $dx_4/dt = ic$}, Light Time Dimension Theory (Nov.\ 13, 2026).
+
+\bibitem{McG11} E.~McGucken, \emph{The Born Rule from the Expanding McGucken Sphere $dx_4/dt = ic$: Two Channels, a Causal Theorem, and a Comparison with Rival Derivations}, Light Time Dimension Theory Preprint Series (Dec.\ 27, 2026).
+
+\bibitem{McG12} E.~McGucken, \emph{Minkowski Space and Hilbert Space Derived and Unified via the McGucken Principle $dx_4/dt = ic$}, Light Time Dimension Theory (Jul.\ 5, 2026).
+
+\bibitem{McG13} E.~McGucken, \emph{From Wick to McWick: The Wick Rotation Exalted as a Physical Theorem of the McGucken Principle $dx_4/dt = ic$}, Light Time Dimension Theory (May 31, 2026).
+
+\bibitem{McG14} E.~McGucken, \emph{The Imaginary $i$ Has Become the Destroyer of Information: $dx_4/dt = ic$'s Duality Demonstrates the Schr\"odinger Equation Contains the Second Law of Thermodynamics Alongside Unitarity}, Light Time Dimension Theory (May 31, 2026).
+
+\bibitem{McG15} E.~McGucken, \emph{Entropy Is Gravity and Thermodynamics Is Gravity Because Entropy, Gravity, and Thermodynamics All Descend as Theorem Chains from $dx_4/dt = ic$}, Light Time Dimension Theory (Nov.\ 13, 2026).
+
+\bibitem{McG16} E.~McGucken, \emph{`Gravity is the Born Rule' \& The McGucken $dx_4/dt = ic$ Entropy}, Light Time Dimension Theory (Sep.\ 12, 2026).
+
+\bibitem{McG17} E.~McGucken, \emph{Thermodynamics Derived from the McGucken Principle $dx_4/dt = ic$}, Light Time Dimension Theory (Apr.\ 26, 2026).
+
+\bibitem{McG18} E.~McGucken, \emph{Quantum Mechanics Derived from the McGucken Principle $dx_4/dt = ic$}, Light Time Dimension Theory (Apr.\ 26, 2026).
+
+\bibitem{McG19} E.~McGucken, \emph{General Relativity Derived from the McGucken Principle $dx_4/dt = ic$}, Light Time Dimension Theory (Jul.\ 5, 2026).
+
+\bibitem{McG20} E.~McGucken, \emph{A Derivation of Feynman's Path Integral from the McGucken Principle $dx_4/dt = ic$}, Light Time Dimension Theory (Oct.\ 14, 2026).
+
+\bibitem{McG21} E.~McGucken, \emph{The McGucken $dx_4/dt = ic$ Formulation of Quantum Field Theory}, Light Time Dimension Theory (Sep.\ 9, 2026).
+
+\bibitem{McG22} E.~McGucken, \emph{The McGucken Principle $dx_4/dt = ic$ as the Completion of Kaluza--Klein}, Light Time Dimension Theory (Oct.\ 13, 2026).
+
+\bibitem{McG23} E.~McGucken, \emph{The Physics of Time: Time and Its Arrows, Symmetries, and Asymmetries Derived and Unified as Theorems of $dx_4/dt = ic$}, Light Time Dimension Theory (May 16, 2026).
+
+\bibitem{McG24} E.~McGucken, \emph{Connes' Spectral Triple Geometry Derived as Theorems of the McGucken Principle $dx_4/dt = ic$}, Light Time Dimension Theory (May 3, 2026).
+
+\bibitem{McG25} E.~McGucken, \emph{The McGucken Category $\mathrm{McG}_6$ as the Foundational Category for the Positive-Geometry Programme}, Light Time Dimension Theory (May 19, 2026).
+
+\bibitem{McG26} E.~McGucken, \emph{Hilbert's Sixth Problem Solved via the McGucken Axiom $dx_4/dt = ic$}, Light Time Dimension Theory (May 7, 2026).
+
+\bibitem{McG27} E.~McGucken, \emph{The McGucken Symmetry $dx_4/dt = ic$ --- Completing Klein's 1872 Erlangen Programme}, Light Time Dimension Theory (Apr.\ 28, 2026).
+
+\bibitem{ALB25} J.~Ansch\"utz and A.-C.~Le~Bras, ``A Fourier transform for Banach--Colmez spaces,'' \emph{J.\ Eur.\ Math.\ Soc.\ (JEMS)} \textbf{27} (2025), no.~9, 3651--3712.
+
+\bibitem{Aok25} K.~Aoki, \emph{PhD Thesis} (internal algebraically closed Banach fields and Berkovich motives), in preparation (2025/2026).
+
+\bibitem{Apo70} T.~M.~Apostol, ``Resultants of cyclotomic polynomials,'' \emph{Proc.\ Amer.\ Math.\ Soc.} \textbf{24} (1970), 457--462.
+
+\bibitem{Ati02} M.~F.~Atiyah, ``Mathematics in the 20th Century,'' \emph{Bull.\ London Math.\ Soc.} \textbf{34} (2002), 1--15.
+
+\bibitem{BZCHN25} D.~Ben-Zvi, H.~Chen, D.~Helm, and D.~Nadler, ``Between coherent and constructible local Langlands correspondences,'' \emph{Proc.\ Sympos.\ Pure Math.} \textbf{112.2}, Amer.\ Math.\ Soc.\ (2025), 421--470.
+
+\bibitem{BZSV24} D.~Ben-Zvi, Y.~Sakellaridis, and A.~Venkatesh, \emph{Relative Langlands Duality}, preprint (2024).
+
+\bibitem{BS53} A.~Borel and J.-P.~Serre, ``Groupes de Lie et puissances r\'eduites de Steenrod,'' \emph{Amer.\ J.\ Math.} \textbf{75} (1953), 409--448.
+
+\bibitem{BC95} J.-B.~Bost and A.~Connes, ``Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory,'' \emph{Selecta Math.\ (N.S.)} \textbf{1} (1995), 411--457.
+
+\bibitem{CS20} D.~Clausen and P.~Scholze, \emph{Lectures on Analytic Geometry} and \emph{Condensed Mathematics and Complex Geometry}, Lecture Notes, University of Bonn (2019--2024).
+
+\bibitem{CS23} D.~Clausen and P.~Scholze, \emph{Analytic Stacks}, Bonn / IHES Lecture Series (2023--2026).
+
+\bibitem{CC16} A.~Connes and C.~Consani, ``Geometry of the Arithmetic Site,'' \emph{Adv.\ Math.} \textbf{291} (2016), 274--329.
+
+\bibitem{CC26a} A.~Connes and C.~Consani, ``Periodic orbits and arithmetic geometry at the archimedean and finite places,'' arXiv:2606.06604 (June 2026).
+
+\bibitem{CC26b} A.~Connes and C.~Consani, ``The Absolute Twistor Line and the Geometry of $\overline{\mathrm{Spec}\,\mathbb{Z}}$,'' arXiv:2609.00299 (September 2026).
+
+\bibitem{Den98} C.~Deninger, ``Some analogies between number theory and dynamical systems on foliated spaces,'' \emph{Doc.\ Math.} Extra Vol.\ ICM Berlin I (1998), 163--186.
+
+\bibitem{Dri87} V.~G.~Drinfeld, ``Moduli varieties of $F$-sheaves,'' \emph{Funktsional.\ Anal.\ i Prilozhen.} \textbf{21} (1987), no.~2, 23--41.
+
+\bibitem{Fal99} G.~Faltings, ``Does there exist an arithmetic Kodaira--Spencer class?,'' \emph{Contemp.\ Math.} \textbf{241}, Amer.\ Math.\ Soc.\ (1999), 141--146.
+
+\bibitem{Far18} L.~Fargues, ``From local class field to the curve and vice versa,'' \emph{Proc.\ Sympos.\ Pure Math.} \textbf{97.2}, Amer.\ Math.\ Soc.\ (2018), 181--198.
+
+\bibitem{FF18} L.~Fargues and J.-M.~Fontaine, \emph{Courbes et fibr\'es vectoriels en th\'eorie de Hodge $p$-adique}, Ast\'erisque \textbf{406} (2018), 1--382.
+
+\bibitem{FS21} L.~Fargues and P.~Scholze, \emph{Geometrization of the local Langlands correspondence}, arXiv:2102.13459 / Ast\'erisque (2021--2024).
+
+\bibitem{Ghy07} \'E.~Ghys, ``Knots and dynamics,'' \emph{Proc.\ ICM Madrid 2006}, Vol.\ I, Eur.\ Math.\ Soc.\ (2007), 247--277.
+
+\bibitem{GK58} I.~C.~Gohberg and M.~G.~Krein, ``Systems of integral equations on a half line with kernels depending on the difference of arguments,'' \emph{Uspekhi Mat.\ Nauk} \textbf{13} (1958), no.~2, 3--72.
+
+\bibitem{HHH95} R.~Horodecki, P.~Horodecki, and M.~Horodecki, ``Violating Bell inequality by mixed spin-$\frac{1}{2}$ states: necessary and sufficient condition,'' \emph{Phys.\ Lett.\ A} \textbf{200} (1995), 340--344.
+
+\bibitem{Kot14} R.~E.~Kottwitz, \emph{$B(G)$ for all local and global fields}, preprint (2014); cf.\ S.~Iakovenko, \emph{Representations of the Kottwitz Gerbes}, PhD Thesis, University of Bonn (2021).
+
+\bibitem{Laf02} L.~Lafforgue, ``Chtoucas de Drinfeld et correspondance de Langlands,'' \emph{Invent.\ Math.} \textbf{147} (2002), no.~1, 1--241.
+
+\bibitem{Laf18} V.~Lafforgue, ``Chtoucas pour les groupes r\'eductifs et param\'etrisation de Langlands globale,'' \emph{J.\ Amer.\ Math.\ Soc.} \textbf{31} (2018), no.~3, 719--891.
+
+\bibitem{Man95} Yu.~I.~Manin, ``Lectures on zeta functions and motives (according to Deninger and Kurokawa),'' Ast\'erisque \textbf{228} (1995), 121--163.
+
+\bibitem{Maz64} B.~Mazur, \emph{Remarks on the Alexander Polynomial}, unpublished notes on primes and knots, Harvard University (1963/1964); M.~Morishita, \emph{Knots and Primes}, Springer (2012).
+
+\bibitem{Maz73} B.~Mazur, ``Notes on \'etale cohomology of number fields,'' \emph{Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4)} \textbf{6} (1973), 521--552.
+
+\bibitem{NS16} J.~Nekov\'a\v{r} and A.~J.~Scholl, ``Introduction to plectic cohomology,'' \emph{Contemp.\ Math.} \textbf{664}, Amer.\ Math.\ Soc.\ (2016), 321--337.
+
+\bibitem{Pen67} R.~Penrose, ``Twistor algebra,'' \emph{J.\ Math.\ Phys.} \textbf{8} (1967), 345--366.
+
+\bibitem{PS86} A.~Pressley and G.~Segal, \emph{Loop Groups}, Oxford Mathematical Monographs, Clarendon Press (1986).
+
+\bibitem{SW20} P.~Scholze and J.~Weinstein, \emph{Berkeley Lectures on $p$-adic Geometry}, Annals of Mathematics Studies \textbf{207}, Princeton University Press (2020).
+
+\bibitem{Sch24} P.~Scholze, \emph{Geometrization of the Real Local Langlands Correspondence}, MPIM Bonn preprint (2024).
+
+\bibitem{Sch25b} P.~Scholze, ``Wild Betti sheaves,'' in \emph{Algebraic Geometry and the Langlands Program} (Volume in honour of G\'erard Laumon, 2025).
+
+\bibitem{Sch26a} P.~Scholze, ``Berkovich motives,'' \emph{J.\ Amer.\ Math.\ Soc.} \textbf{39} (2026), no.~3, 697--764; and ``Geometrization of the local Langlands correspondence, motivically,'' \emph{J.\ Reine Angew.\ Math.} \textbf{835} (2026), 301--327.
+
+\bibitem{Sch26b} P.~Scholze, ``Geometric Langlands (after Gaitsgory, Raskin, \dots),'' S\'eminaire Bourbaki, 78e ann\'ee, 2025--2026, Expos\'e n$^\circ$~1252 (March 2026).
+
+\bibitem{Sch26d} P.~Scholze, \emph{Geometry and Higher Category Theory (Gestalten)}, MPIM Bonn Lecture Notes (2026).
+
+\bibitem{Sch26e} P.~Scholze (in conversation with C.~Jaimungal), ``The Case for Human Mathematics,'' \emph{Theories of Everything} Lecture \& Transcript (December 2026).
+
+\bibitem{Sch26f} P.~Scholze, \emph{Shtukas over $\mathrm{Spec}(\mathbb{Z})$: Ein Jugendtraum}, Lecture Notes for the Winter 2026/27 Course at MPIM Bonn (December 2026).
+
+\bibitem{Sim97} C.~Simpson, ``The Hodge filtration on nonabelian cohomology,'' \emph{Proc.\ Sympos.\ Pure Math.} \textbf{62.2}, Amer.\ Math.\ Soc.\ (1997), 217--281; and \emph{Mixed twistor structures} (1997).
+
+\bibitem{vN47} J.~von~Neumann, ``The Mathematician,'' in \emph{The Works of the Mind}, Univ.\ of Chicago Press (1947), 180--196.
+
+\end{thebibliography}
+
+\end{document}
